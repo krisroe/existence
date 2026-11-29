@@ -135,7 +135,7 @@
  <document>
   <id>20</id>
   <type>AdditionalTextFile</type>
-  <purpose>Transcript</purpose>
+  <purpose>Transcript,Commentary</purpose>
   <googledrivefileid>11LtMAwdj6PnU8xcFAosEQk5SZFtRpGPc</googledrivefileid>
   <comment>Rickroll Connection Transcript</comment>
  </document>
@@ -1185,6 +1185,18 @@
   <videoid>17</videoid>
   <location>VideoDescription</location>
   <parody>false</parody>
+ </lyricsanalysis>
+ <lyricsanalysis>
+  <id>11</id>
+  <videoid>18</videoid>
+  <location>Commentary</location>
+  <parody>false</parody>
+ </lyricsanalysis>
+ <lyricsanalysis>
+  <id>12</id>
+  <videoid>18</videoid>
+  <location>Commentary</location>
+  <parody>true</parody>
  </lyricsanalysis>
  <!-- template -->
  <!--
