@@ -297,6 +297,51 @@ namespace Existence.Earth.Countries
         }
     }
 
+    /// <summary>
+    /// How the members of a country-like thing's parliament (or lower house, if it has two) are elected, for parliaments
+    /// elected with at least some proportionality, whether the parliament holds executive power or only legislative power.
+    /// Which allocation formula, threshold, list type and so on a system uses is not part of this
+    /// </summary>
+    public enum ParliamentaryProportionalElectoralSystemFamily
+    {
+        /// <summary>
+        /// seats are won by parties in proportion to their votes, in one national district or in regional ones, with no
+        /// constituency seats won by plurality or majority
+        /// e.g. Israel, Netherlands, Spain, Sweden, Brazil
+        /// </summary>
+        Proportional,
+
+        /// <summary>
+        /// some seats are won in constituencies by plurality or majority, and others by proportional party lists, with
+        /// the two counted separately, so list seats don't compensate for disproportionality in the constituency seats
+        /// e.g. Japan, Hungary, Mexico
+        /// </summary>
+        ProportionalWithConstituencyParallel,
+
+        /// <summary>
+        /// some seats are won in constituencies, and list seats top them up so that each party's total seats are
+        /// proportional to its votes, subject to overhang, thresholds and similar details
+        /// e.g. Germany, New Zealand, Scotland, Wales
+        /// </summary>
+        ProportionalWithConstituencyCompensated,
+
+        /// <summary>
+        /// voters rank candidates in multi-member districts, and seats go to candidates who reach a quota, with surplus
+        /// and eliminated candidates' votes transferred to next preferences
+        /// e.g. Ireland, Malta, Northern Ireland
+        /// </summary>
+        SingleTransferableVote,
+    }
+
+    public class ParliamentaryProportionalElectoralSystemFamilyAttribute : Attribute
+    {
+        public ParliamentaryProportionalElectoralSystemFamily ParliamentaryProportionalElectoralSystemFamily { get; set; }
+        public ParliamentaryProportionalElectoralSystemFamilyAttribute(ParliamentaryProportionalElectoralSystemFamily ParliamentaryProportionalElectoralSystemFamily)
+        {
+            this.ParliamentaryProportionalElectoralSystemFamily = ParliamentaryProportionalElectoralSystemFamily;
+        }
+    }
+
     public class CountryAttribute : SingularObjectAttribute
     {
         public CountryLikeThings Country { get; set; }
@@ -344,6 +389,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.AlbaniaTirana)]
         [NumberOfMembers(2400000)] //2.4 million
         [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
         Albania,
 
         [UnitedNationsMembership(1962, 10, 8)]
@@ -358,6 +404,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.AndorraAndorraLaVella)]
         [NumberOfMembers(88000)] //88,000
         [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.ProportionalWithConstituencyParallel)]
         Andorra,
 
         [UnitedNationsMembership(1976, 12, 1)]
@@ -365,6 +412,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.AngolaLuanda)]
         [NumberOfMembers(39000000)] //39 million
         [ExecutivePowerType(ExecutivePowerTypes.Presidential)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
         Angola,
 
         [UnitedNationsMembership(1981, 11, 11)]
@@ -379,6 +427,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.ArgentinaBuenosAires)]
         [NumberOfMembers(45900000)] //45.9 million
         [ExecutivePowerType(ExecutivePowerTypes.Presidential)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
         Argentina,
 
         [UnitedNationsMembership(1992, 3, 2)]
@@ -386,6 +435,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.ArmeniaYerevan)]
         [NumberOfMembers(3000000)] //3 million
         [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
         Armenia,
 
         [UnitedNationsMembership(1945, 11, 1)]
@@ -400,6 +450,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.AustriaVienna)]
         [NumberOfMembers(9200000)] //9.2 million
         [ExecutivePowerType(ExecutivePowerTypes.ParliamentaryWithPaperPresident)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
         Austria,
 
         [UnitedNationsMembership(1992, 3, 2)]
@@ -449,6 +500,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.BelgiumBrussels)]
         [NumberOfMembers(11900000)] //11.9 million
         [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
         Belgium,
 
         [UnitedNationsMembership(1981, 9, 25)]
@@ -479,6 +531,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.BoliviaSantaCruzDeLaSierra)]
         [NumberOfMembers(11300000)] //11.3 million
         [ExecutivePowerType(ExecutivePowerTypes.Presidential)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.ProportionalWithConstituencyCompensated)]
         Bolivia,
 
         [UnitedNationsMembership(1992, 5, 22)]
@@ -486,6 +539,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.BosniaAndHerzegovinaSarajevo)]
         [NumberOfMembers(3100000)] //3.1 million
         [ExecutivePowerType(ExecutivePowerTypes.Directorial)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
         BosniaAndHerzegovina,
 
         [UnitedNationsMembership(1966, 10, 17)]
@@ -500,6 +554,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.BrazilSaoPaulo)]
         [NumberOfMembers(213400000)] //213.4 million
         [ExecutivePowerType(ExecutivePowerTypes.Presidential)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
         Brazil,
 
         [FullName("Brunei Darussalam")]
@@ -515,6 +570,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.BulgariaSofia)]
         [NumberOfMembers(6400000)] //6.4 million
         [ExecutivePowerType(ExecutivePowerTypes.ParliamentaryWithPaperPresident)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
         Bulgaria,
 
         [UnitedNationsMembership(1960, 9, 20)]
@@ -566,6 +622,7 @@ namespace Existence.Earth.Countries
         [LocalName("Cabo Verde")]
         [NumberOfMembers(527000)] //527,000
         [ExecutivePowerType(ExecutivePowerTypes.ParliamentaryWithPaperPresident)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
         CapeVerde,
 
         [UnitedNationsMembership(1960, 9, 20)]
@@ -587,6 +644,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.ChileSantiago)]
         [NumberOfMembers(18500000)] //18.5 million
         [ExecutivePowerType(ExecutivePowerTypes.Presidential)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
         Chile,
 
         [UnitedNationsMembership(1945, 10, 24)]
@@ -603,6 +661,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.ColombiaBogota)]
         [NumberOfMembers(53100000)] //53.1 million
         [ExecutivePowerType(ExecutivePowerTypes.Presidential)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
         Colombia,
 
         [UnitedNationsMembership(1975, 11, 12)]
@@ -626,6 +685,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.CostaRicaSanJose)]
         [NumberOfMembers(5200000)] //5.2 million
         [ExecutivePowerType(ExecutivePowerTypes.Presidential)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
         CostaRica,
 
         [UnitedNationsMembership(1992, 5, 22)]
@@ -633,6 +693,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.CroatiaZagreb)]
         [NumberOfMembers(3870000)] //3.87 million
         [ExecutivePowerType(ExecutivePowerTypes.ParliamentaryWithNonPaperPresident)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
         Croatia,
 
         [UnitedNationsMembership(1945, 10, 24)]
@@ -662,6 +723,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.NorthernCyprusNorthNicosia)]
         [NumberOfMembers(480000)] //480,000
         [ExecutivePowerType(ExecutivePowerTypes.ParliamentaryWithNonPaperPresident)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
         CyprusNorth,
 
         [UnitedNationsMembership(1960, 9, 20)]
@@ -669,6 +731,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.CyprusSouthNicosia)]
         [NumberOfMembers(970000)] //970,000
         [ExecutivePowerType(ExecutivePowerTypes.Presidential)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
         CyprusSouth,
 
         [UnitedNationsMembership(1993, 1, 19)]
@@ -677,6 +740,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.CzechRepublicPrague)]
         [NumberOfMembers(10900000)] //10.9 million
         [ExecutivePowerType(ExecutivePowerTypes.ParliamentaryWithPaperPresident)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
         CzechRepublic,
 
         [UnitedNationsMembership(1945, 10, 24)]
@@ -684,6 +748,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.DenmarkCopenhagen)]
         [NumberOfMembers(6000000)] //6 million
         [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
         Denmark,
 
         [UnitedNationsMembership(1977, 9, 20)]
@@ -705,6 +770,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.DominicanRepublicSantoDomingo)]
         [NumberOfMembers(11500000)] //11.5 million
         [ExecutivePowerType(ExecutivePowerTypes.Presidential)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
         DominicanRepublic,
 
         [UnitedNationsMembership(2002, 9, 27)]
@@ -713,6 +779,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.EastTimorDili)]
         [NumberOfMembers(1400000)] //1.4 million
         [ExecutivePowerType(ExecutivePowerTypes.ParliamentaryWithNonPaperPresident)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
         EastTimor,
 
         [UnitedNationsMembership(1945, 12, 21)]
@@ -720,6 +787,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.EcuadorGuayaquil)]
         [NumberOfMembers(17300000)] //17.3 million
         [ExecutivePowerType(ExecutivePowerTypes.Presidential)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
         Ecuador,
 
         [UnitedNationsMembership(1945, 10, 24)]
@@ -734,6 +802,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.ElSalvadorSanSalvador)]
         [NumberOfMembers(6000000)] //6 million
         [ExecutivePowerType(ExecutivePowerTypes.Autocracy)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
         ElSalvador,
 
         [UnitedNationsMembership(1968, 11, 12)]
@@ -756,6 +825,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.EstoniaTalinn)]
         [NumberOfMembers(1370000)] //1.37 million
         [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
         Estonia,
 
         [UnitedNationsMembership(1945, 11, 13)]
@@ -770,6 +840,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.FijiSuva)]
         [NumberOfMembers(930000)] //930,000
         [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
         Fiji,
 
         [UnitedNationsMembership(1955, 12, 14)]
@@ -777,6 +848,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.FinlandHelsinki)]
         [NumberOfMembers(5640000)] //5.64 million
         [ExecutivePowerType(ExecutivePowerTypes.ParliamentaryWithPaperPresident)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
         Finland,
 
         [UnitedNationsMembership(1945, 10, 24)]
@@ -806,6 +878,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.GeorgiaTbilisi)]
         [NumberOfMembers(3700000)] //3.7 million
         [ExecutivePowerType(ExecutivePowerTypes.Autocracy)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
         Georgia,
 
         [UnitedNationsMembership(1973, 9, 18)]
@@ -813,6 +886,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.GermanyBerlin)]
         [NumberOfMembers(83500000)] //83.5 million
         [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.ProportionalWithConstituencyCompensated)]
         Germany,
 
         [UnitedNationsMembership(1957, 3, 8)]
@@ -827,6 +901,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.GreeceAthens)]
         [NumberOfMembers(10400000)] //10.4 million
         [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
         Greece,
 
         [UnitedNationsMembership(1974, 9, 17)]
@@ -841,6 +916,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.GuatemalaGuatemalaCity)]
         [NumberOfMembers(18700000)] //18.7 million
         [ExecutivePowerType(ExecutivePowerTypes.Presidential)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
         Guatemala,
 
         [UnitedNationsMembership(1958, 12, 12)]
@@ -862,6 +938,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.GuyanaGeorgetown)]
         [NumberOfMembers(830000)] //830,000
         [ExecutivePowerType(ExecutivePowerTypes.Presidential)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
         Guyana,
 
         [UnitedNationsMembership(1945, 10, 24)]
@@ -876,6 +953,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.HondurasSanPedroSula)]
         [NumberOfMembers(10800000)] //10.8 million
         [ExecutivePowerType(ExecutivePowerTypes.Presidential)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
         Honduras,
 
         [UnitedNationsMembership(1955, 12, 14)]
@@ -883,6 +961,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.HungaryBudapest)]
         [NumberOfMembers(9540000)] //9.54 million
         [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.ProportionalWithConstituencyParallel)]
         Hungary,
 
         [UnitedNationsMembership(1946, 11, 19)]
@@ -890,6 +969,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.IcelandReykjavik)]
         [NumberOfMembers(390000)] //390,000
         [ExecutivePowerType(ExecutivePowerTypes.ParliamentaryWithPaperPresident)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
         Iceland,
 
         [UnitedNationsMembership(1945, 10, 30)]
@@ -904,6 +984,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.IndonesiaJakarta)]
         [NumberOfMembers(284400000)] //284.4 million
         [ExecutivePowerType(ExecutivePowerTypes.Presidential)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
         Indonesia,
 
         [UnitedNationsMembership(1945, 10, 24)]
@@ -919,6 +1000,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.IraqBaghdad)]
         [NumberOfMembers(46100000)] //46.1 million
         [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
         Iraq,
 
         [UnitedNationsMembership(1955, 12, 14)]
@@ -926,6 +1008,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.IrelandDublin)]
         [NumberOfMembers(5460000)] //5.46 million
         [ExecutivePowerType(ExecutivePowerTypes.ParliamentaryWithPaperPresident)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.SingleTransferableVote)]
         Ireland,
 
         [UnitedNationsMembership(1949, 5, 11)]
@@ -933,6 +1016,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.IsraelTelAviv)]
         [NumberOfMembers(10100000)] //10.1 million
         [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
         Israel,
 
         [UnitedNationsMembership(1955, 12, 14)]
@@ -940,6 +1024,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.ItalyRome)]
         [NumberOfMembers(58900000)] //58.9 million
         [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.ProportionalWithConstituencyParallel)]
         Italy,
 
         [UnitedNationsMembership(1960, 9, 20)]
@@ -962,6 +1047,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.JapanTokyo)]
         [NumberOfMembers(123300000)] //123.3 million
         [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.ProportionalWithConstituencyParallel)]
         Japan,
 
         [UnitedNationsMembership(1955, 12, 14)]
@@ -976,6 +1062,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.KazakhstanAlmaty)]
         [NumberOfMembers(20500000)] //20.5 million
         [ExecutivePowerType(ExecutivePowerTypes.Autocracy)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.ProportionalWithConstituencyParallel)]
         Kazakhstan,
 
         [UnitedNationsMembership(1963, 12, 16)]
@@ -1004,6 +1091,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.KyrgyzstanBishkek)]
         [NumberOfMembers(7300000)] //7.3 million
         [ExecutivePowerType(ExecutivePowerTypes.Autocracy)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.ProportionalWithConstituencyParallel)]
         Kyrgyzstan,
 
         [UnitedNationsMembership(1955, 12, 14)]
@@ -1019,6 +1107,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.LatviaRiga)]
         [NumberOfMembers(1860000)] //1.86 million
         [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
         Latvia,
 
         [UnitedNationsMembership(1945, 10, 24)]
@@ -1026,6 +1115,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.LebanonBeirut)]
         [NumberOfMembers(5800000)] //5.8 million
         [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
         Lebanon,
 
         [UnitedNationsMembership(1966, 10, 17)]
@@ -1033,6 +1123,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.LesothoMaseru)]
         [NumberOfMembers(2360000)] //2.36 million
         [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.ProportionalWithConstituencyCompensated)]
         Lesotho,
 
         [UnitedNationsMembership(1945, 11, 2)]
@@ -1077,6 +1168,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.LiechtensteinVaduz)]
         [NumberOfMembers(40000)] //40,000
         [ExecutivePowerType(ExecutivePowerTypes.ExecutiveMonarchy)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
         Liechtenstein,
 
         [UnitedNationsMembership(1991, 9, 17)]
@@ -1084,6 +1176,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.LithuaniaVilnius)]
         [NumberOfMembers(2890000)] //2.89 million
         [ExecutivePowerType(ExecutivePowerTypes.SemiPresidentialPremierPresidential)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.ProportionalWithConstituencyParallel)]
         Lithuania,
 
         [UnitedNationsMembership(1945, 10, 24)]
@@ -1091,6 +1184,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.LuxembourgLuxembourgCity)]
         [NumberOfMembers(680000)] //680,000
         [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
         Luxembourg,
 
         [UnitedNationsMembership(1960, 9, 20)]
@@ -1134,6 +1228,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.MaltaValletta)]
         [NumberOfMembers(570000)] //570,000
         [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.SingleTransferableVote)]
         Malta,
 
         /// <summary>
@@ -1171,6 +1266,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.MexicoMexicoCity)]
         [NumberOfMembers(132000000)] //132 million
         [ExecutivePowerType(ExecutivePowerTypes.Presidential)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.ProportionalWithConstituencyParallel)]
         Mexico,
 
         [UnitedNationsMembership(1991, 9, 17)]
@@ -1187,6 +1283,7 @@ namespace Existence.Earth.Countries
         [FullName("Republic of Moldova")]
         [NumberOfMembers(2400000)] //2.4 million
         [ExecutivePowerType(ExecutivePowerTypes.ParliamentaryWithNonPaperPresident)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
         Moldova,
 
         [UnitedNationsMembership(1993, 5, 28)]
@@ -1194,6 +1291,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.MonacoMonacoCity)]
         [NumberOfMembers(38000)] //38,000
         [ExecutivePowerType(ExecutivePowerTypes.ExecutiveMonarchy)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.ProportionalWithConstituencyParallel)]
         Monoco,
 
         [UnitedNationsMembership(1961, 10, 27)]
@@ -1201,6 +1299,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.MongoliaUlaanbaatar)]
         [NumberOfMembers(3500000)] //3.5 million
         [ExecutivePowerType(ExecutivePowerTypes.ParliamentaryWithNonPaperPresident)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.ProportionalWithConstituencyParallel)]
         Mongolia,
 
         [UnitedNationsMembership(2006, 6, 28)]
@@ -1208,6 +1307,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.MontenegroPodgorica)]
         [NumberOfMembers(630000)] //630,000
         [ExecutivePowerType(ExecutivePowerTypes.ParliamentaryWithPaperPresident)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
         Montenegro,
 
         [UnitedNationsMembership(1956, 11, 12)]
@@ -1222,6 +1322,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.MozambiqueMaputo)]
         [NumberOfMembers(35600000)] //35.6 million
         [ExecutivePowerType(ExecutivePowerTypes.Presidential)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
         Mozambique,
 
         [UnitedNationsMembership(1990, 4, 23)]
@@ -1229,6 +1330,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.NamibiaWindhoek)]
         [NumberOfMembers(3100000)] //3.1 million
         [ExecutivePowerType(ExecutivePowerTypes.Presidential)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
         Namibia,
 
         [UnitedNationsMembership(1999, 9, 14)]
@@ -1243,6 +1345,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.NepalKathmandu)]
         [NumberOfMembers(29600000)] //29.6 million
         [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.ProportionalWithConstituencyParallel)]
         Nepal,
 
         [UnitedNationsMembership(1945, 12, 10)]
@@ -1251,6 +1354,7 @@ namespace Existence.Earth.Countries
         [FullName("Kingdom of the Netherlands")]
         [NumberOfMembers(18000000)] //18 million
         [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
         Netherlands,
 
         [UnitedNationsMembership(1945, 10, 24)]
@@ -1258,6 +1362,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.NewZealandAuckland)]
         [NumberOfMembers(5300000)] //5.3 million
         [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.ProportionalWithConstituencyCompensated)]
         NewZealand,
 
         [UnitedNationsMembership(1945, 10, 24)]
@@ -1304,6 +1409,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.NorthernIrelandBelfast)]
         [NumberOfMembers(1930000)] //1.93 million
         [ExecutivePowerType(ExecutivePowerTypes.Dependency)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.SingleTransferableVote)]
         NorthernIreland,
 
         [UnitedNationsMembership(1991, 9, 17)]
@@ -1319,6 +1425,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.NorthMacedoniaSkopje)]
         [NumberOfMembers(1800000)] //1.8 million
         [ExecutivePowerType(ExecutivePowerTypes.ParliamentaryWithPaperPresident)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
         NorthMacedonia,
 
         [UnitedNationsMembership(1945, 11, 27)]
@@ -1326,6 +1433,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.NorwayOslo)]
         [NumberOfMembers(5600000)] //5.6 million
         [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
         Norway,
 
         [UnitedNationsMembership(1971, 10, 7)]
@@ -1407,6 +1515,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.ParaguayAsunción)]
         [NumberOfMembers(6200000)] //6.2 million
         [ExecutivePowerType(ExecutivePowerTypes.Presidential)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
         Paraguay,
 
         [UnitedNationsMembership(1945, 10, 31)]
@@ -1414,6 +1523,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.PeruLima)]
         [NumberOfMembers(34400000)] //34.4 million
         [ExecutivePowerType(ExecutivePowerTypes.Presidential)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
         Peru,
 
         [UnitedNationsMembership(1945, 10, 24)]
@@ -1421,6 +1531,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.PhilippinesQuezonCity)]
         [NumberOfMembers(113600000)] //113.6 million
         [ExecutivePowerType(ExecutivePowerTypes.Presidential)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.ProportionalWithConstituencyParallel)]
         Philippines,
 
         [UnitedNationsMembership(1945, 10, 24)]
@@ -1428,6 +1539,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.PolandWarsaw)]
         [NumberOfMembers(37400000)] //37.4 million
         [ExecutivePowerType(ExecutivePowerTypes.ParliamentaryWithNonPaperPresident)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
         Poland,
 
         [UnitedNationsMembership(1955, 12, 14)]
@@ -1435,6 +1547,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.PortugalLisbon)]
         [NumberOfMembers(10750000)] //10.75 million
         [ExecutivePowerType(ExecutivePowerTypes.ParliamentaryWithNonPaperPresident)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
         Portugal,
 
         [UnitedNationsMembership(1971, 9, 21)]
@@ -1449,6 +1562,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.RomaniaBucharest)]
         [NumberOfMembers(19000000)] //19 million
         [ExecutivePowerType(ExecutivePowerTypes.SemiPresidentialPremierPresidential)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
         Romania,
 
         [UnitedNationsMembership(1945, 10, 24)]
@@ -1457,6 +1571,7 @@ namespace Existence.Earth.Countries
         [FullName("Russian Federation")]
         [NumberOfMembers(146000000)] //146 million
         [ExecutivePowerType(ExecutivePowerTypes.Autocracy)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.ProportionalWithConstituencyParallel)]
         Russia,
 
         [UnitedNationsMembership(1962, 9, 18)]
@@ -1499,6 +1614,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.SanMarinoSanMarinoCity)]
         [NumberOfMembers(34000)] //34,000
         [ExecutivePowerType(ExecutivePowerTypes.Directorial)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
         SanMarino,
 
         [UnitedNationsMembership(1975, 9, 16)]
@@ -1529,6 +1645,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.ScotlandEdinburgh)]
         [NumberOfMembers(5550000)] //5.55 million
         [ExecutivePowerType(ExecutivePowerTypes.Dependency)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.ProportionalWithConstituencyCompensated)]
         Scotland,
         
         [UnitedNationsMembership(1960, 9, 28)]
@@ -1536,6 +1653,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.SenegalDakar)]
         [NumberOfMembers(18600000)] //18.6 million
         [ExecutivePowerType(ExecutivePowerTypes.SemiPresidentialPresidentParliamentary)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.ProportionalWithConstituencyParallel)]
         Senegal,
 
         [UnitedNationsMembership(2000, 11, 1)]
@@ -1543,6 +1661,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.SerbiaBelgrade)]
         [NumberOfMembers(6600000)] //6.6 million
         [ExecutivePowerType(ExecutivePowerTypes.Autocracy)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
         Serbia,
 
         [UnitedNationsMembership(1976, 9, 21)]
@@ -1557,6 +1676,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.SierraLeoneFreetown)]
         [NumberOfMembers(8800000)] //8.8 million
         [ExecutivePowerType(ExecutivePowerTypes.Presidential)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
         SierraLeone,
 
         /// <summary>
@@ -1574,6 +1694,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.SlovakiaBratislava)]
         [NumberOfMembers(5420000)] //5.42 million
         [ExecutivePowerType(ExecutivePowerTypes.ParliamentaryWithPaperPresident)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
         Slovakia,
 
         [UnitedNationsMembership(1992, 5, 22)]
@@ -1581,6 +1702,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.SloveniaLjubljana)]
         [NumberOfMembers(2130000)] //2.13 million
         [ExecutivePowerType(ExecutivePowerTypes.ParliamentaryWithPaperPresident)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
         Slovenia,
 
         [UnitedNationsMembership(1978, 9, 19)]
@@ -1604,6 +1726,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.SouthAfricaJohannesburg)]
         [NumberOfMembers(63100000)] //63.1 million
         [ExecutivePowerType(ExecutivePowerTypes.ParliamentElectedPresident)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
         SouthAfrica,
 
         [UnitedNationsMembership(1991, 9, 17)]
@@ -1612,6 +1735,7 @@ namespace Existence.Earth.Countries
         [FullName("Republic of Korea")]
         [NumberOfMembers(51700000)] //51.7 million
         [ExecutivePowerType(ExecutivePowerTypes.Presidential)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.ProportionalWithConstituencyParallel)]
         SouthKorea,
 
         [UnitedNationsMembership(2011, 7, 14)]
@@ -1626,6 +1750,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.SpainMadrid)]
         [NumberOfMembers(49400000)] //49.4 million
         [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
         Spain,
 
         [UnitedNationsMembership(1955, 12, 14)]
@@ -1633,6 +1758,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.SriLankaColombo)]
         [NumberOfMembers(21800000)] //21.8 million
         [ExecutivePowerType(ExecutivePowerTypes.SemiPresidentialPresidentParliamentary)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
         SriLanka,
 
         [UnitedNationsMembership(1956, 11, 12)]
@@ -1647,6 +1773,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.SurinameParamaribo)]
         [NumberOfMembers(640000)] //640,000
         [ExecutivePowerType(ExecutivePowerTypes.ParliamentElectedPresident)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
         Suriname,
 
         [UnitedNationsMembership(1968, 9, 24)]
@@ -1664,6 +1791,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.SwedenStockholm)]
         [NumberOfMembers(10600000)] //10.6 million
         [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
         Sweden,
 
         [UnitedNationsMembership(2002, 9, 10)]
@@ -1671,6 +1799,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.SwitzerlandZurich)]
         [NumberOfMembers(9050000)] //9.05 million
         [ExecutivePowerType(ExecutivePowerTypes.Directorial)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
         Switzerland,
 
         [UnitedNationsMembership(1945, 10, 24)]
@@ -1686,6 +1815,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.TajikistanDushanbe)]
         [NumberOfMembers(10800000)] //10.8 million
         [ExecutivePowerType(ExecutivePowerTypes.Autocracy)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.ProportionalWithConstituencyParallel)]
         Tajikistan,
 
         [UnitedNationsMembership(1961, 12, 14)]
@@ -1701,6 +1831,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.ThailandBangkok)]
         [NumberOfMembers(71600000)] //71.6 million
         [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.ProportionalWithConstituencyParallel)]
         Thailand,
 
         [UnitedNationsMembership(1960, 9, 20)]
@@ -1737,6 +1868,7 @@ namespace Existence.Earth.Countries
         [LocalName("Türkiye")]
         [NumberOfMembers(85700000)] //85.7 million
         [ExecutivePowerType(ExecutivePowerTypes.Presidential)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
         Turkey,
 
         [UnitedNationsMembership(1992, 3, 2)]
@@ -1765,6 +1897,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.UkraineKiev)]
         [NumberOfMembers(35000000)] //35 million
         [ExecutivePowerType(ExecutivePowerTypes.SemiPresidentialPremierPresidential)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
         Ukraine,
 
         [UnitedNationsMembership(1971, 12, 9)]
@@ -1795,6 +1928,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.UruguayMontevideo)]
         [NumberOfMembers(3450000)] //3.45 million
         [ExecutivePowerType(ExecutivePowerTypes.Presidential)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
         Uruguay,
 
         [UnitedNationsMembership(1992, 3, 2)]
@@ -1827,6 +1961,7 @@ namespace Existence.Earth.Countries
         [FullName("Bolivarian Republic of Venezuela")]
         [NumberOfMembers(28500000)] //28.5 million
         [ExecutivePowerType(ExecutivePowerTypes.Autocracy)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.ProportionalWithConstituencyParallel)]
         Venezuela,
 
         [UnitedNationsMembership(1977, 9, 20)]
@@ -1845,6 +1980,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.WalesCardiff)]
         [NumberOfMembers(3200000)] //3.2 million
         [ExecutivePowerType(ExecutivePowerTypes.Dependency)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.ProportionalWithConstituencyCompensated)]
         Wales,
 
         /// <summary>
