@@ -1837,6 +1837,17 @@ namespace Existence.Earth.Countries
         Vietnam,
 
         /// <summary>
+        /// Wales is a part of the United Kingdom with its own devolved parliament (the Senedd) and Welsh Government.
+        /// Unlike Scotland and Northern Ireland, it shares a legal system with England, and its independence movement,
+        /// led by Plaid Cymru, is smaller. It has its own national football association with separate FIFA membership.
+        /// </summary>
+        [Capital((int)WorldCities.WalesCardiff)]
+        [LargestCity((int)WorldCities.WalesCardiff)]
+        [NumberOfMembers(3200000)] //3.2 million
+        [ExecutivePowerType(ExecutivePowerTypes.Dependency)]
+        Wales,
+
+        /// <summary>
         /// de facto capital is Aden since the Houthi's control Sana'a. Population is the full population
         /// of internationally recognized Yemen.
         /// </summary>

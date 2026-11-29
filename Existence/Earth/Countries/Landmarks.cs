@@ -18,6 +18,8 @@ namespace Existence.Earth.Countries
 
         /// <summary>
         /// Built by the Romans in the 2nd century AD to protect their province of Britannia from northern tribes.
+        /// Runs from Wallsend, near Newcastle, to Bowness-on-Solway in Cumbria, all in England and mostly in Northumberland.
+        /// The Scottish border is about 60 to 100 km further north,
         /// </summary>
         [Country(CountryLikeThings.UnitedKingdom)]
         public static class HadriansWall { }

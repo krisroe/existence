@@ -367,6 +367,7 @@ namespace Existence.Earth.Countries
         VenezuelaCaracas,
         VietnamHanoi,
         VietnamHoChiMinhCity,
+        WalesCardiff,
         WestBankJericho,
         WestBankRamallah,
         /// <summary>
