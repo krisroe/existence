@@ -3,406 +3,413 @@
   <Input>
     <Method Algorithms="OrderedSeats,QuotientTable,DivisorRounding">Sainte-Laguë</Method>
     <NumberOfSeats>120</NumberOfSeats>
-    <ElectoralThreshold>5</ElectoralThreshold>
+    <ElectoralThreshold Base="PartyVotes">5</ElectoralThreshold>
+    <TurnoutBase Meaning="RegisteredVoters">3796891</TurnoutBase>
+    <TurnoutRaw Meaning="BallotsInBoxes">2931604</TurnoutRaw>
+    <InvalidAndBlankVotes RelevantToCalculation="false">16263</InvalidAndBlankVotes>
+    <RulesChanges>The Electoral Amendment Act 2025 ended same-day enrolment, closing the roll 13 days before election day, and disqualified more prisoners from voting. It also changed donation disclosure, party registration deadlines and the advance voting period.</RulesChanges>
     <Parties>
-      <Party Id="1" Name="Labour" Votes="710330" ElectorateSeats="21" AboveThreshold="true" Seats="36" ListSeats="15" OverhangSeats="0" TotalSeats="36" />
-      <Party Id="2" Name="National" Votes="706680" ElectorateSeats="42" AboveThreshold="true" Seats="35" ListSeats="0" OverhangSeats="7" TotalSeats="42" />
-      <Party Id="3" Name="Green" Votes="321902" ElectorateSeats="2" AboveThreshold="true" Seats="16" ListSeats="14" OverhangSeats="0" TotalSeats="16" />
-      <Party Id="4" Name="ACT" Votes="264121" ElectorateSeats="1" AboveThreshold="true" Seats="13" ListSeats="12" OverhangSeats="0" TotalSeats="13" />
-      <Party Id="5" Name="NZ First" Votes="236630" AboveThreshold="true" Seats="12" ListSeats="12" OverhangSeats="0" TotalSeats="12" />
-      <Party Id="6" Name="Opportunity" Votes="144298" AboveThreshold="true" Seats="7" ListSeats="7" OverhangSeats="0" TotalSeats="7" />
-      <Party Id="7" Name="Te Pāti Māori" Votes="13845" ElectorateSeats="5" AboveThreshold="true" Seats="1" ListSeats="0" OverhangSeats="4" TotalSeats="5" />
-      <Party Id="8" Name="Legalise Cannabis" Votes="4829" AboveThreshold="false" Seats="0" ListSeats="0" OverhangSeats="0" TotalSeats="0" />
-      <Party Id="9" Name="NZ Outdoors &amp; Freedom" Votes="2685" AboveThreshold="false" Seats="0" ListSeats="0" OverhangSeats="0" TotalSeats="0" />
-      <Party Id="10" Name="Animal Justice" Votes="2585" AboveThreshold="false" Seats="0" ListSeats="0" OverhangSeats="0" TotalSeats="0" />
-      <Party Id="11" Name="Conservative" Votes="1886" AboveThreshold="false" Seats="0" ListSeats="0" OverhangSeats="0" TotalSeats="0" />
-      <Party Id="12" Name="Women's Rights" Votes="1856" AboveThreshold="false" Seats="0" ListSeats="0" OverhangSeats="0" TotalSeats="0" />
-      <Party Id="13" Name="NZ Loyal" Votes="1855" AboveThreshold="false" Seats="0" ListSeats="0" OverhangSeats="0" TotalSeats="0" />
-      <Party Id="14" Name="Vision New Zealand" Votes="1529" AboveThreshold="false" Seats="0" ListSeats="0" OverhangSeats="0" TotalSeats="0" />
-      <Party Id="15" Name="Te Tai Tokerau" Votes="1217" AboveThreshold="false" Seats="0" ListSeats="0" OverhangSeats="0" TotalSeats="0" />
-      <Party Id="16" Name="Free Palestine" Votes="1168" AboveThreshold="false" Seats="0" ListSeats="0" OverhangSeats="0" TotalSeats="0" />
-      <Party Id="17" Name="Alliance" Votes="1149" AboveThreshold="false" Seats="0" ListSeats="0" OverhangSeats="0" TotalSeats="0" />
+      <Party Id="1" Name="Labour" Votes="863238" ElectorateSeats="22" AboveThreshold="true" Seats="36" ListSeats="14" OverhangSeats="0" TotalSeats="36" />
+      <Party Id="2" Name="National" Votes="819012" ElectorateSeats="40" AboveThreshold="true" Seats="34" ListSeats="0" OverhangSeats="6" TotalSeats="40" />
+      <Party Id="3" Name="Green" Votes="406356" ElectorateSeats="3" AboveThreshold="true" Seats="17" ListSeats="14" OverhangSeats="0" TotalSeats="17" />
+      <Party Id="4" Name="ACT" Votes="304521" ElectorateSeats="1" AboveThreshold="true" Seats="13" ListSeats="12" OverhangSeats="0" TotalSeats="13" />
+      <Party Id="5" Name="NZ First" Votes="277565" AboveThreshold="true" Seats="12" ListSeats="12" OverhangSeats="0" TotalSeats="12" />
+      <Party Id="6" Name="Opportunity" Votes="175093" AboveThreshold="true" Seats="7" ListSeats="7" OverhangSeats="0" TotalSeats="7" />
+      <Party Id="7" Name="Te Pāti Māori" Votes="18310" ElectorateSeats="5" AboveThreshold="true" Seats="1" ListSeats="0" OverhangSeats="4" TotalSeats="5" />
+      <Party Id="8" Name="Legalise Cannabis" Votes="6230" AboveThreshold="false" Seats="0" ListSeats="0" OverhangSeats="0" TotalSeats="0" />
+      <Party Id="9" Name="Animal Justice" Votes="3136" AboveThreshold="false" Seats="0" ListSeats="0" OverhangSeats="0" TotalSeats="0" />
+      <Party Id="10" Name="NZ Outdoors &amp; Freedom" Votes="2991" AboveThreshold="false" Seats="0" ListSeats="0" OverhangSeats="0" TotalSeats="0" />
+      <Party Id="11" Name="Conservative" Votes="2246" AboveThreshold="false" Seats="0" ListSeats="0" OverhangSeats="0" TotalSeats="0" />
+      <Party Id="12" Name="Women's Rights" Votes="2231" AboveThreshold="false" Seats="0" ListSeats="0" OverhangSeats="0" TotalSeats="0" />
+      <Party Id="13" Name="NZ Loyal" Votes="2043" AboveThreshold="false" Seats="0" ListSeats="0" OverhangSeats="0" TotalSeats="0" />
+      <Party Id="14" Name="Vision New Zealand" Votes="1963" AboveThreshold="false" Seats="0" ListSeats="0" OverhangSeats="0" TotalSeats="0" />
+      <Party Id="15" Name="Te Tai Tokerau" Votes="1554" AboveThreshold="false" Seats="0" ListSeats="0" OverhangSeats="0" TotalSeats="0" />
+      <Party Id="16" Name="Alliance" Votes="1322" AboveThreshold="false" Seats="0" ListSeats="0" OverhangSeats="0" TotalSeats="0" />
+      <Party Id="17" Name="Free Palestine" Votes="1079" AboveThreshold="false" Seats="0" ListSeats="0" OverhangSeats="0" TotalSeats="0" />
     </Parties>
   </Input>
   <Output>
-    <PartyVotes>2418565</PartyVotes>
-    <QualifyingVotes>2397806</QualifyingVotes>
-    <NumberOfMembers>131</NumberOfMembers>
+    <TurnoutPercentage>77.21</TurnoutPercentage>
+    <TotalVotes>2905153</TotalVotes>
+    <PartyVotes>2888890</PartyVotes>
+    <ElectoralThresholdVotes>2888890</ElectoralThresholdVotes>
+    <QualifyingVotes>2864095</QualifyingVotes>
+    <NumberOfMembers>130</NumberOfMembers>
     <OrderedSeatsByRecipient>
       <Recipient Name="Labour" Seats="36" />
-      <Recipient Name="National" Seats="35" />
-      <Recipient Name="Green" Seats="16" />
+      <Recipient Name="National" Seats="34" />
+      <Recipient Name="Green" Seats="17" />
       <Recipient Name="ACT" Seats="13" />
       <Recipient Name="NZ First" Seats="12" />
       <Recipient Name="Opportunity" Seats="7" />
       <Recipient Name="Te Pāti Māori" Seats="1" />
     </OrderedSeatsByRecipient>
     <OrderedSeats>
-      <OrderedSeat SeatNumber="1" PoliticalParty="Labour" DivisorCalculation="2*0 + 1" Divisor="1" Quotient="710330">
+      <OrderedSeat SeatNumber="1" PoliticalParty="Labour" DivisorCalculation="2*0 + 1" Divisor="1" Quotient="863238">
         <Recipient Name="Labour" />
       </OrderedSeat>
-      <OrderedSeat SeatNumber="2" PoliticalParty="National" DivisorCalculation="2*0 + 1" Divisor="1" Quotient="706680">
+      <OrderedSeat SeatNumber="2" PoliticalParty="National" DivisorCalculation="2*0 + 1" Divisor="1" Quotient="819012">
         <Recipient Name="National" />
       </OrderedSeat>
-      <OrderedSeat SeatNumber="3" PoliticalParty="Green" DivisorCalculation="2*0 + 1" Divisor="1" Quotient="321902">
+      <OrderedSeat SeatNumber="3" PoliticalParty="Green" DivisorCalculation="2*0 + 1" Divisor="1" Quotient="406356">
         <Recipient Name="Green" />
       </OrderedSeat>
-      <OrderedSeat SeatNumber="4" PoliticalParty="ACT" DivisorCalculation="2*0 + 1" Divisor="1" Quotient="264121">
+      <OrderedSeat SeatNumber="4" PoliticalParty="ACT" DivisorCalculation="2*0 + 1" Divisor="1" Quotient="304521">
         <Recipient Name="ACT" />
       </OrderedSeat>
-      <OrderedSeat SeatNumber="5" PoliticalParty="Labour" DivisorCalculation="2*1 + 1" Divisor="3" Quotient="236776.66666666666666666666667">
+      <OrderedSeat SeatNumber="5" PoliticalParty="Labour" DivisorCalculation="2*1 + 1" Divisor="3" Quotient="287746">
         <Recipient Name="Labour" />
       </OrderedSeat>
-      <OrderedSeat SeatNumber="6" PoliticalParty="NZ First" DivisorCalculation="2*0 + 1" Divisor="1" Quotient="236630">
+      <OrderedSeat SeatNumber="6" PoliticalParty="NZ First" DivisorCalculation="2*0 + 1" Divisor="1" Quotient="277565">
         <Recipient Name="NZ First" />
       </OrderedSeat>
-      <OrderedSeat SeatNumber="7" PoliticalParty="National" DivisorCalculation="2*1 + 1" Divisor="3" Quotient="235560">
+      <OrderedSeat SeatNumber="7" PoliticalParty="National" DivisorCalculation="2*1 + 1" Divisor="3" Quotient="273004">
         <Recipient Name="National" />
       </OrderedSeat>
-      <OrderedSeat SeatNumber="8" PoliticalParty="Opportunity" DivisorCalculation="2*0 + 1" Divisor="1" Quotient="144298">
+      <OrderedSeat SeatNumber="8" PoliticalParty="Opportunity" DivisorCalculation="2*0 + 1" Divisor="1" Quotient="175093">
         <Recipient Name="Opportunity" />
       </OrderedSeat>
-      <OrderedSeat SeatNumber="9" PoliticalParty="Labour" DivisorCalculation="2*2 + 1" Divisor="5" Quotient="142066">
+      <OrderedSeat SeatNumber="9" PoliticalParty="Labour" DivisorCalculation="2*2 + 1" Divisor="5" Quotient="172647.6">
         <Recipient Name="Labour" />
       </OrderedSeat>
-      <OrderedSeat SeatNumber="10" PoliticalParty="National" DivisorCalculation="2*2 + 1" Divisor="5" Quotient="141336">
+      <OrderedSeat SeatNumber="10" PoliticalParty="National" DivisorCalculation="2*2 + 1" Divisor="5" Quotient="163802.4">
         <Recipient Name="National" />
       </OrderedSeat>
-      <OrderedSeat SeatNumber="11" PoliticalParty="Green" DivisorCalculation="2*1 + 1" Divisor="3" Quotient="107300.66666666666666666666667">
+      <OrderedSeat SeatNumber="11" PoliticalParty="Green" DivisorCalculation="2*1 + 1" Divisor="3" Quotient="135452">
         <Recipient Name="Green" />
       </OrderedSeat>
-      <OrderedSeat SeatNumber="12" PoliticalParty="Labour" DivisorCalculation="2*3 + 1" Divisor="7" Quotient="101475.71428571428571428571429">
+      <OrderedSeat SeatNumber="12" PoliticalParty="Labour" DivisorCalculation="2*3 + 1" Divisor="7" Quotient="123319.71428571428571428571429">
         <Recipient Name="Labour" />
       </OrderedSeat>
-      <OrderedSeat SeatNumber="13" PoliticalParty="National" DivisorCalculation="2*3 + 1" Divisor="7" Quotient="100954.28571428571428571428571">
+      <OrderedSeat SeatNumber="13" PoliticalParty="National" DivisorCalculation="2*3 + 1" Divisor="7" Quotient="117001.71428571428571428571429">
         <Recipient Name="National" />
       </OrderedSeat>
-      <OrderedSeat SeatNumber="14" PoliticalParty="ACT" DivisorCalculation="2*1 + 1" Divisor="3" Quotient="88040.33333333333333333333333">
+      <OrderedSeat SeatNumber="14" PoliticalParty="ACT" DivisorCalculation="2*1 + 1" Divisor="3" Quotient="101507">
         <Recipient Name="ACT" />
       </OrderedSeat>
-      <OrderedSeat SeatNumber="15" PoliticalParty="Labour" DivisorCalculation="2*4 + 1" Divisor="9" Quotient="78925.555555555555555555555556">
+      <OrderedSeat SeatNumber="15" PoliticalParty="Labour" DivisorCalculation="2*4 + 1" Divisor="9" Quotient="95915.33333333333333333333333">
         <Recipient Name="Labour" />
       </OrderedSeat>
-      <OrderedSeat SeatNumber="16" PoliticalParty="NZ First" DivisorCalculation="2*1 + 1" Divisor="3" Quotient="78876.666666666666666666666667">
+      <OrderedSeat SeatNumber="16" PoliticalParty="NZ First" DivisorCalculation="2*1 + 1" Divisor="3" Quotient="92521.66666666666666666666667">
         <Recipient Name="NZ First" />
       </OrderedSeat>
-      <OrderedSeat SeatNumber="17" PoliticalParty="National" DivisorCalculation="2*4 + 1" Divisor="9" Quotient="78520">
+      <OrderedSeat SeatNumber="17" PoliticalParty="National" DivisorCalculation="2*4 + 1" Divisor="9" Quotient="91001.33333333333333333333333">
         <Recipient Name="National" />
       </OrderedSeat>
-      <OrderedSeat SeatNumber="18" PoliticalParty="Labour" DivisorCalculation="2*5 + 1" Divisor="11" Quotient="64575.454545454545454545454545">
-        <Recipient Name="Labour" />
-      </OrderedSeat>
-      <OrderedSeat SeatNumber="19" PoliticalParty="Green" DivisorCalculation="2*2 + 1" Divisor="5" Quotient="64380.4">
+      <OrderedSeat SeatNumber="18" PoliticalParty="Green" DivisorCalculation="2*2 + 1" Divisor="5" Quotient="81271.2">
         <Recipient Name="Green" />
       </OrderedSeat>
-      <OrderedSeat SeatNumber="20" PoliticalParty="National" DivisorCalculation="2*5 + 1" Divisor="11" Quotient="64243.636363636363636363636364">
-        <Recipient Name="National" />
-      </OrderedSeat>
-      <OrderedSeat SeatNumber="21" PoliticalParty="Labour" DivisorCalculation="2*6 + 1" Divisor="13" Quotient="54640.769230769230769230769231">
+      <OrderedSeat SeatNumber="19" PoliticalParty="Labour" DivisorCalculation="2*5 + 1" Divisor="11" Quotient="78476.181818181818181818181818">
         <Recipient Name="Labour" />
       </OrderedSeat>
-      <OrderedSeat SeatNumber="22" PoliticalParty="National" DivisorCalculation="2*6 + 1" Divisor="13" Quotient="54360">
+      <OrderedSeat SeatNumber="20" PoliticalParty="National" DivisorCalculation="2*5 + 1" Divisor="11" Quotient="74455.636363636363636363636364">
         <Recipient Name="National" />
       </OrderedSeat>
-      <OrderedSeat SeatNumber="23" PoliticalParty="ACT" DivisorCalculation="2*2 + 1" Divisor="5" Quotient="52824.2">
+      <OrderedSeat SeatNumber="21" PoliticalParty="Labour" DivisorCalculation="2*6 + 1" Divisor="13" Quotient="66402.923076923076923076923077">
+        <Recipient Name="Labour" />
+      </OrderedSeat>
+      <OrderedSeat SeatNumber="22" PoliticalParty="National" DivisorCalculation="2*6 + 1" Divisor="13" Quotient="63000.923076923076923076923077">
+        <Recipient Name="National" />
+      </OrderedSeat>
+      <OrderedSeat SeatNumber="23" PoliticalParty="ACT" DivisorCalculation="2*2 + 1" Divisor="5" Quotient="60904.2">
         <Recipient Name="ACT" />
       </OrderedSeat>
-      <OrderedSeat SeatNumber="24" PoliticalParty="Opportunity" DivisorCalculation="2*1 + 1" Divisor="3" Quotient="48099.333333333333333333333333">
+      <OrderedSeat SeatNumber="24" PoliticalParty="Opportunity" DivisorCalculation="2*1 + 1" Divisor="3" Quotient="58364.333333333333333333333333">
         <Recipient Name="Opportunity" />
       </OrderedSeat>
-      <OrderedSeat SeatNumber="25" PoliticalParty="Labour" DivisorCalculation="2*7 + 1" Divisor="15" Quotient="47355.333333333333333333333333">
+      <OrderedSeat SeatNumber="25" PoliticalParty="Green" DivisorCalculation="2*3 + 1" Divisor="7" Quotient="58050.857142857142857142857143">
+        <Recipient Name="Green" />
+      </OrderedSeat>
+      <OrderedSeat SeatNumber="26" PoliticalParty="Labour" DivisorCalculation="2*7 + 1" Divisor="15" Quotient="57549.2">
         <Recipient Name="Labour" />
       </OrderedSeat>
-      <OrderedSeat SeatNumber="26" PoliticalParty="NZ First" DivisorCalculation="2*2 + 1" Divisor="5" Quotient="47326">
+      <OrderedSeat SeatNumber="27" PoliticalParty="NZ First" DivisorCalculation="2*2 + 1" Divisor="5" Quotient="55513">
         <Recipient Name="NZ First" />
       </OrderedSeat>
-      <OrderedSeat SeatNumber="27" PoliticalParty="National" DivisorCalculation="2*7 + 1" Divisor="15" Quotient="47112">
+      <OrderedSeat SeatNumber="28" PoliticalParty="National" DivisorCalculation="2*7 + 1" Divisor="15" Quotient="54600.8">
         <Recipient Name="National" />
       </OrderedSeat>
-      <OrderedSeat SeatNumber="28" PoliticalParty="Green" DivisorCalculation="2*3 + 1" Divisor="7" Quotient="45986">
-        <Recipient Name="Green" />
-      </OrderedSeat>
-      <OrderedSeat SeatNumber="29" PoliticalParty="Labour" DivisorCalculation="2*8 + 1" Divisor="17" Quotient="41784.117647058823529411764706">
+      <OrderedSeat SeatNumber="29" PoliticalParty="Labour" DivisorCalculation="2*8 + 1" Divisor="17" Quotient="50778.705882352941176470588235">
         <Recipient Name="Labour" />
       </OrderedSeat>
-      <OrderedSeat SeatNumber="30" PoliticalParty="National" DivisorCalculation="2*8 + 1" Divisor="17" Quotient="41569.411764705882352941176471">
+      <OrderedSeat SeatNumber="30" PoliticalParty="National" DivisorCalculation="2*8 + 1" Divisor="17" Quotient="48177.176470588235294117647059">
         <Recipient Name="National" />
       </OrderedSeat>
-      <OrderedSeat SeatNumber="31" PoliticalParty="ACT" DivisorCalculation="2*3 + 1" Divisor="7" Quotient="37731.571428571428571428571429">
+      <OrderedSeat SeatNumber="31" PoliticalParty="Labour" DivisorCalculation="2*9 + 1" Divisor="19" Quotient="45433.578947368421052631578947">
+        <Recipient Name="Labour" />
+      </OrderedSeat>
+      <OrderedSeat SeatNumber="32" PoliticalParty="Green" DivisorCalculation="2*4 + 1" Divisor="9" Quotient="45150.666666666666666666666667">
+        <Recipient Name="Green" />
+      </OrderedSeat>
+      <OrderedSeat SeatNumber="33" PoliticalParty="ACT" DivisorCalculation="2*3 + 1" Divisor="7" Quotient="43503">
         <Recipient Name="ACT" />
       </OrderedSeat>
-      <OrderedSeat SeatNumber="32" PoliticalParty="Labour" DivisorCalculation="2*9 + 1" Divisor="19" Quotient="37385.789473684210526315789474">
-        <Recipient Name="Labour" />
-      </OrderedSeat>
-      <OrderedSeat SeatNumber="33" PoliticalParty="National" DivisorCalculation="2*9 + 1" Divisor="19" Quotient="37193.684210526315789473684211">
+      <OrderedSeat SeatNumber="34" PoliticalParty="National" DivisorCalculation="2*9 + 1" Divisor="19" Quotient="43105.894736842105263157894737">
         <Recipient Name="National" />
       </OrderedSeat>
-      <OrderedSeat SeatNumber="34" PoliticalParty="Green" DivisorCalculation="2*4 + 1" Divisor="9" Quotient="35766.888888888888888888888889">
-        <Recipient Name="Green" />
-      </OrderedSeat>
-      <OrderedSeat SeatNumber="35" PoliticalParty="Labour" DivisorCalculation="2*10 + 1" Divisor="21" Quotient="33825.238095238095238095238095">
+      <OrderedSeat SeatNumber="35" PoliticalParty="Labour" DivisorCalculation="2*10 + 1" Divisor="21" Quotient="41106.571428571428571428571429">
         <Recipient Name="Labour" />
       </OrderedSeat>
-      <OrderedSeat SeatNumber="36" PoliticalParty="NZ First" DivisorCalculation="2*3 + 1" Divisor="7" Quotient="33804.285714285714285714285714">
+      <OrderedSeat SeatNumber="36" PoliticalParty="NZ First" DivisorCalculation="2*3 + 1" Divisor="7" Quotient="39652.142857142857142857142857">
         <Recipient Name="NZ First" />
       </OrderedSeat>
-      <OrderedSeat SeatNumber="37" PoliticalParty="National" DivisorCalculation="2*10 + 1" Divisor="21" Quotient="33651.428571428571428571428571">
+      <OrderedSeat SeatNumber="37" PoliticalParty="National" DivisorCalculation="2*10 + 1" Divisor="21" Quotient="39000.571428571428571428571429">
         <Recipient Name="National" />
       </OrderedSeat>
-      <OrderedSeat SeatNumber="38" PoliticalParty="Labour" DivisorCalculation="2*11 + 1" Divisor="23" Quotient="30883.913043478260869565217391">
+      <OrderedSeat SeatNumber="38" PoliticalParty="Labour" DivisorCalculation="2*11 + 1" Divisor="23" Quotient="37532.086956521739130434782609">
         <Recipient Name="Labour" />
       </OrderedSeat>
-      <OrderedSeat SeatNumber="39" PoliticalParty="National" DivisorCalculation="2*11 + 1" Divisor="23" Quotient="30725.217391304347826086956522">
-        <Recipient Name="National" />
-      </OrderedSeat>
-      <OrderedSeat SeatNumber="40" PoliticalParty="ACT" DivisorCalculation="2*4 + 1" Divisor="9" Quotient="29346.777777777777777777777778">
-        <Recipient Name="ACT" />
-      </OrderedSeat>
-      <OrderedSeat SeatNumber="41" PoliticalParty="Green" DivisorCalculation="2*5 + 1" Divisor="11" Quotient="29263.818181818181818181818182">
+      <OrderedSeat SeatNumber="39" PoliticalParty="Green" DivisorCalculation="2*5 + 1" Divisor="11" Quotient="36941.454545454545454545454545">
         <Recipient Name="Green" />
       </OrderedSeat>
-      <OrderedSeat SeatNumber="42" PoliticalParty="Opportunity" DivisorCalculation="2*2 + 1" Divisor="5" Quotient="28859.6">
+      <OrderedSeat SeatNumber="40" PoliticalParty="National" DivisorCalculation="2*11 + 1" Divisor="23" Quotient="35609.217391304347826086956522">
+        <Recipient Name="National" />
+      </OrderedSeat>
+      <OrderedSeat SeatNumber="41" PoliticalParty="Opportunity" DivisorCalculation="2*2 + 1" Divisor="5" Quotient="35018.6">
         <Recipient Name="Opportunity" />
       </OrderedSeat>
-      <OrderedSeat SeatNumber="43" PoliticalParty="Labour" DivisorCalculation="2*12 + 1" Divisor="25" Quotient="28413.2">
+      <OrderedSeat SeatNumber="42" PoliticalParty="Labour" DivisorCalculation="2*12 + 1" Divisor="25" Quotient="34529.52">
         <Recipient Name="Labour" />
       </OrderedSeat>
-      <OrderedSeat SeatNumber="44" PoliticalParty="National" DivisorCalculation="2*12 + 1" Divisor="25" Quotient="28267.2">
-        <Recipient Name="National" />
-      </OrderedSeat>
-      <OrderedSeat SeatNumber="45" PoliticalParty="Labour" DivisorCalculation="2*13 + 1" Divisor="27" Quotient="26308.518518518518518518518519">
-        <Recipient Name="Labour" />
-      </OrderedSeat>
-      <OrderedSeat SeatNumber="46" PoliticalParty="NZ First" DivisorCalculation="2*4 + 1" Divisor="9" Quotient="26292.222222222222222222222222">
-        <Recipient Name="NZ First" />
-      </OrderedSeat>
-      <OrderedSeat SeatNumber="47" PoliticalParty="National" DivisorCalculation="2*13 + 1" Divisor="27" Quotient="26173.333333333333333333333333">
-        <Recipient Name="National" />
-      </OrderedSeat>
-      <OrderedSeat SeatNumber="48" PoliticalParty="Green" DivisorCalculation="2*6 + 1" Divisor="13" Quotient="24761.692307692307692307692308">
-        <Recipient Name="Green" />
-      </OrderedSeat>
-      <OrderedSeat SeatNumber="49" PoliticalParty="Labour" DivisorCalculation="2*14 + 1" Divisor="29" Quotient="24494.137931034482758620689655">
-        <Recipient Name="Labour" />
-      </OrderedSeat>
-      <OrderedSeat SeatNumber="50" PoliticalParty="National" DivisorCalculation="2*14 + 1" Divisor="29" Quotient="24368.27586206896551724137931">
-        <Recipient Name="National" />
-      </OrderedSeat>
-      <OrderedSeat SeatNumber="51" PoliticalParty="ACT" DivisorCalculation="2*5 + 1" Divisor="11" Quotient="24011">
+      <OrderedSeat SeatNumber="43" PoliticalParty="ACT" DivisorCalculation="2*4 + 1" Divisor="9" Quotient="33835.666666666666666666666667">
         <Recipient Name="ACT" />
       </OrderedSeat>
-      <OrderedSeat SeatNumber="52" PoliticalParty="Labour" DivisorCalculation="2*15 + 1" Divisor="31" Quotient="22913.870967741935483870967742">
-        <Recipient Name="Labour" />
-      </OrderedSeat>
-      <OrderedSeat SeatNumber="53" PoliticalParty="National" DivisorCalculation="2*15 + 1" Divisor="31" Quotient="22796.129032258064516129032258">
+      <OrderedSeat SeatNumber="44" PoliticalParty="National" DivisorCalculation="2*12 + 1" Divisor="25" Quotient="32760.48">
         <Recipient Name="National" />
       </OrderedSeat>
-      <OrderedSeat SeatNumber="54" PoliticalParty="Labour" DivisorCalculation="2*16 + 1" Divisor="33" Quotient="21525.151515151515151515151515">
+      <OrderedSeat SeatNumber="45" PoliticalParty="Labour" DivisorCalculation="2*13 + 1" Divisor="27" Quotient="31971.777777777777777777777778">
         <Recipient Name="Labour" />
       </OrderedSeat>
-      <OrderedSeat SeatNumber="55" PoliticalParty="NZ First" DivisorCalculation="2*5 + 1" Divisor="11" Quotient="21511.818181818181818181818182">
-        <Recipient Name="NZ First" />
-      </OrderedSeat>
-      <OrderedSeat SeatNumber="56" PoliticalParty="Green" DivisorCalculation="2*7 + 1" Divisor="15" Quotient="21460.133333333333333333333333">
+      <OrderedSeat SeatNumber="46" PoliticalParty="Green" DivisorCalculation="2*6 + 1" Divisor="13" Quotient="31258.153846153846153846153846">
         <Recipient Name="Green" />
       </OrderedSeat>
-      <OrderedSeat SeatNumber="57" PoliticalParty="National" DivisorCalculation="2*16 + 1" Divisor="33" Quotient="21414.545454545454545454545455">
+      <OrderedSeat SeatNumber="47" PoliticalParty="NZ First" DivisorCalculation="2*4 + 1" Divisor="9" Quotient="30840.555555555555555555555556">
+        <Recipient Name="NZ First" />
+      </OrderedSeat>
+      <OrderedSeat SeatNumber="48" PoliticalParty="National" DivisorCalculation="2*13 + 1" Divisor="27" Quotient="30333.777777777777777777777778">
         <Recipient Name="National" />
       </OrderedSeat>
-      <OrderedSeat SeatNumber="58" PoliticalParty="Opportunity" DivisorCalculation="2*3 + 1" Divisor="7" Quotient="20614">
+      <OrderedSeat SeatNumber="49" PoliticalParty="Labour" DivisorCalculation="2*14 + 1" Divisor="29" Quotient="29766.827586206896551724137931">
+        <Recipient Name="Labour" />
+      </OrderedSeat>
+      <OrderedSeat SeatNumber="50" PoliticalParty="National" DivisorCalculation="2*14 + 1" Divisor="29" Quotient="28241.793103448275862068965517">
+        <Recipient Name="National" />
+      </OrderedSeat>
+      <OrderedSeat SeatNumber="51" PoliticalParty="Labour" DivisorCalculation="2*15 + 1" Divisor="31" Quotient="27846.387096774193548387096774">
+        <Recipient Name="Labour" />
+      </OrderedSeat>
+      <OrderedSeat SeatNumber="52" PoliticalParty="ACT" DivisorCalculation="2*5 + 1" Divisor="11" Quotient="27683.727272727272727272727273">
+        <Recipient Name="ACT" />
+      </OrderedSeat>
+      <OrderedSeat SeatNumber="53" PoliticalParty="Green" DivisorCalculation="2*7 + 1" Divisor="15" Quotient="27090.4">
+        <Recipient Name="Green" />
+      </OrderedSeat>
+      <OrderedSeat SeatNumber="54" PoliticalParty="National" DivisorCalculation="2*15 + 1" Divisor="31" Quotient="26419.741935483870967741935484">
+        <Recipient Name="National" />
+      </OrderedSeat>
+      <OrderedSeat SeatNumber="55" PoliticalParty="Labour" DivisorCalculation="2*16 + 1" Divisor="33" Quotient="26158.727272727272727272727273">
+        <Recipient Name="Labour" />
+      </OrderedSeat>
+      <OrderedSeat SeatNumber="56" PoliticalParty="NZ First" DivisorCalculation="2*5 + 1" Divisor="11" Quotient="25233.181818181818181818181818">
+        <Recipient Name="NZ First" />
+      </OrderedSeat>
+      <OrderedSeat SeatNumber="57" PoliticalParty="Opportunity" DivisorCalculation="2*3 + 1" Divisor="7" Quotient="25013.285714285714285714285714">
         <Recipient Name="Opportunity" />
       </OrderedSeat>
-      <OrderedSeat SeatNumber="59" PoliticalParty="ACT" DivisorCalculation="2*6 + 1" Divisor="13" Quotient="20317">
-        <Recipient Name="ACT" />
-      </OrderedSeat>
-      <OrderedSeat SeatNumber="60" PoliticalParty="Labour" DivisorCalculation="2*17 + 1" Divisor="35" Quotient="20295.142857142857142857142857">
-        <Recipient Name="Labour" />
-      </OrderedSeat>
-      <OrderedSeat SeatNumber="61" PoliticalParty="National" DivisorCalculation="2*17 + 1" Divisor="35" Quotient="20190.857142857142857142857143">
+      <OrderedSeat SeatNumber="58" PoliticalParty="National" DivisorCalculation="2*16 + 1" Divisor="33" Quotient="24818.545454545454545454545455">
         <Recipient Name="National" />
       </OrderedSeat>
-      <OrderedSeat SeatNumber="62" PoliticalParty="Labour" DivisorCalculation="2*18 + 1" Divisor="37" Quotient="19198.108108108108108108108108">
+      <OrderedSeat SeatNumber="59" PoliticalParty="Labour" DivisorCalculation="2*17 + 1" Divisor="35" Quotient="24663.942857142857142857142857">
         <Recipient Name="Labour" />
       </OrderedSeat>
-      <OrderedSeat SeatNumber="63" PoliticalParty="National" DivisorCalculation="2*18 + 1" Divisor="37" Quotient="19099.459459459459459459459459">
-        <Recipient Name="National" />
-      </OrderedSeat>
-      <OrderedSeat SeatNumber="64" PoliticalParty="Green" DivisorCalculation="2*8 + 1" Divisor="17" Quotient="18935.411764705882352941176471">
+      <OrderedSeat SeatNumber="60" PoliticalParty="Green" DivisorCalculation="2*8 + 1" Divisor="17" Quotient="23903.294117647058823529411765">
         <Recipient Name="Green" />
       </OrderedSeat>
-      <OrderedSeat SeatNumber="65" PoliticalParty="Labour" DivisorCalculation="2*19 + 1" Divisor="39" Quotient="18213.589743589743589743589744">
+      <OrderedSeat SeatNumber="61" PoliticalParty="ACT" DivisorCalculation="2*6 + 1" Divisor="13" Quotient="23424.692307692307692307692308">
+        <Recipient Name="ACT" />
+      </OrderedSeat>
+      <OrderedSeat SeatNumber="62" PoliticalParty="National" DivisorCalculation="2*17 + 1" Divisor="35" Quotient="23400.342857142857142857142857">
+        <Recipient Name="National" />
+      </OrderedSeat>
+      <OrderedSeat SeatNumber="63" PoliticalParty="Labour" DivisorCalculation="2*18 + 1" Divisor="37" Quotient="23330.756756756756756756756757">
         <Recipient Name="Labour" />
       </OrderedSeat>
-      <OrderedSeat SeatNumber="66" PoliticalParty="NZ First" DivisorCalculation="2*6 + 1" Divisor="13" Quotient="18202.307692307692307692307692">
+      <OrderedSeat SeatNumber="64" PoliticalParty="National" DivisorCalculation="2*18 + 1" Divisor="37" Quotient="22135.459459459459459459459459">
+        <Recipient Name="National" />
+      </OrderedSeat>
+      <OrderedSeat SeatNumber="65" PoliticalParty="Labour" DivisorCalculation="2*19 + 1" Divisor="39" Quotient="22134.307692307692307692307692">
+        <Recipient Name="Labour" />
+      </OrderedSeat>
+      <OrderedSeat SeatNumber="66" PoliticalParty="Green" DivisorCalculation="2*9 + 1" Divisor="19" Quotient="21387.157894736842105263157895">
+        <Recipient Name="Green" />
+      </OrderedSeat>
+      <OrderedSeat SeatNumber="67" PoliticalParty="NZ First" DivisorCalculation="2*6 + 1" Divisor="13" Quotient="21351.153846153846153846153846">
         <Recipient Name="NZ First" />
       </OrderedSeat>
-      <OrderedSeat SeatNumber="67" PoliticalParty="National" DivisorCalculation="2*19 + 1" Divisor="39" Quotient="18120">
+      <OrderedSeat SeatNumber="68" PoliticalParty="Labour" DivisorCalculation="2*20 + 1" Divisor="41" Quotient="21054.585365853658536585365854">
+        <Recipient Name="Labour" />
+      </OrderedSeat>
+      <OrderedSeat SeatNumber="69" PoliticalParty="National" DivisorCalculation="2*19 + 1" Divisor="39" Quotient="21000.307692307692307692307692">
         <Recipient Name="National" />
       </OrderedSeat>
-      <OrderedSeat SeatNumber="68" PoliticalParty="ACT" DivisorCalculation="2*7 + 1" Divisor="15" Quotient="17608.066666666666666666666667">
+      <OrderedSeat SeatNumber="70" PoliticalParty="ACT" DivisorCalculation="2*7 + 1" Divisor="15" Quotient="20301.4">
         <Recipient Name="ACT" />
       </OrderedSeat>
-      <OrderedSeat SeatNumber="69" PoliticalParty="Labour" DivisorCalculation="2*20 + 1" Divisor="41" Quotient="17325.12195121951219512195122">
+      <OrderedSeat SeatNumber="71" PoliticalParty="Labour" DivisorCalculation="2*21 + 1" Divisor="43" Quotient="20075.302325581395348837209302">
         <Recipient Name="Labour" />
       </OrderedSeat>
-      <OrderedSeat SeatNumber="70" PoliticalParty="National" DivisorCalculation="2*20 + 1" Divisor="41" Quotient="17236.097560975609756097560976">
+      <OrderedSeat SeatNumber="72" PoliticalParty="National" DivisorCalculation="2*20 + 1" Divisor="41" Quotient="19975.902439024390243902439024">
         <Recipient Name="National" />
       </OrderedSeat>
-      <OrderedSeat SeatNumber="71" PoliticalParty="Green" DivisorCalculation="2*9 + 1" Divisor="19" Quotient="16942.210526315789473684210526">
-        <Recipient Name="Green" />
-      </OrderedSeat>
-      <OrderedSeat SeatNumber="72" PoliticalParty="Labour" DivisorCalculation="2*21 + 1" Divisor="43" Quotient="16519.302325581395348837209302">
-        <Recipient Name="Labour" />
-      </OrderedSeat>
-      <OrderedSeat SeatNumber="73" PoliticalParty="National" DivisorCalculation="2*21 + 1" Divisor="43" Quotient="16434.418604651162790697674419">
-        <Recipient Name="National" />
-      </OrderedSeat>
-      <OrderedSeat SeatNumber="74" PoliticalParty="Opportunity" DivisorCalculation="2*4 + 1" Divisor="9" Quotient="16033.111111111111111111111111">
+      <OrderedSeat SeatNumber="73" PoliticalParty="Opportunity" DivisorCalculation="2*4 + 1" Divisor="9" Quotient="19454.777777777777777777777778">
         <Recipient Name="Opportunity" />
       </OrderedSeat>
-      <OrderedSeat SeatNumber="75" PoliticalParty="Labour" DivisorCalculation="2*22 + 1" Divisor="45" Quotient="15785.111111111111111111111111">
-        <Recipient Name="Labour" />
-      </OrderedSeat>
-      <OrderedSeat SeatNumber="76" PoliticalParty="NZ First" DivisorCalculation="2*7 + 1" Divisor="15" Quotient="15775.333333333333333333333333">
-        <Recipient Name="NZ First" />
-      </OrderedSeat>
-      <OrderedSeat SeatNumber="77" PoliticalParty="National" DivisorCalculation="2*22 + 1" Divisor="45" Quotient="15704">
-        <Recipient Name="National" />
-      </OrderedSeat>
-      <OrderedSeat SeatNumber="78" PoliticalParty="ACT" DivisorCalculation="2*8 + 1" Divisor="17" Quotient="15536.529411764705882352941176">
-        <Recipient Name="ACT" />
-      </OrderedSeat>
-      <OrderedSeat SeatNumber="79" PoliticalParty="Green" DivisorCalculation="2*10 + 1" Divisor="21" Quotient="15328.666666666666666666666667">
+      <OrderedSeat SeatNumber="74" PoliticalParty="Green" DivisorCalculation="2*10 + 1" Divisor="21" Quotient="19350.285714285714285714285714">
         <Recipient Name="Green" />
       </OrderedSeat>
-      <OrderedSeat SeatNumber="80" PoliticalParty="Labour" DivisorCalculation="2*23 + 1" Divisor="47" Quotient="15113.404255319148936170212766">
+      <OrderedSeat SeatNumber="75" PoliticalParty="Labour" DivisorCalculation="2*22 + 1" Divisor="45" Quotient="19183.066666666666666666666667">
         <Recipient Name="Labour" />
       </OrderedSeat>
-      <OrderedSeat SeatNumber="81" PoliticalParty="National" DivisorCalculation="2*23 + 1" Divisor="47" Quotient="15035.744680851063829787234043">
+      <OrderedSeat SeatNumber="76" PoliticalParty="National" DivisorCalculation="2*21 + 1" Divisor="43" Quotient="19046.790697674418604651162791">
         <Recipient Name="National" />
       </OrderedSeat>
-      <OrderedSeat SeatNumber="82" PoliticalParty="Labour" DivisorCalculation="2*24 + 1" Divisor="49" Quotient="14496.530612244897959183673469">
-        <Recipient Name="Labour" />
-      </OrderedSeat>
-      <OrderedSeat SeatNumber="83" PoliticalParty="National" DivisorCalculation="2*24 + 1" Divisor="49" Quotient="14422.040816326530612244897959">
-        <Recipient Name="National" />
-      </OrderedSeat>
-      <OrderedSeat SeatNumber="84" PoliticalParty="Green" DivisorCalculation="2*11 + 1" Divisor="23" Quotient="13995.739130434782608695652174">
-        <Recipient Name="Green" />
-      </OrderedSeat>
-      <OrderedSeat SeatNumber="85" PoliticalParty="Labour" DivisorCalculation="2*25 + 1" Divisor="51" Quotient="13928.039215686274509803921569">
-        <Recipient Name="Labour" />
-      </OrderedSeat>
-      <OrderedSeat SeatNumber="86" PoliticalParty="NZ First" DivisorCalculation="2*8 + 1" Divisor="17" Quotient="13919.411764705882352941176471">
+      <OrderedSeat SeatNumber="77" PoliticalParty="NZ First" DivisorCalculation="2*7 + 1" Divisor="15" Quotient="18504.333333333333333333333333">
         <Recipient Name="NZ First" />
       </OrderedSeat>
-      <OrderedSeat SeatNumber="87" PoliticalParty="ACT" DivisorCalculation="2*9 + 1" Divisor="19" Quotient="13901.105263157894736842105263">
-        <Recipient Name="ACT" />
+      <OrderedSeat SeatNumber="78" PoliticalParty="Labour" DivisorCalculation="2*23 + 1" Divisor="47" Quotient="18366.765957446808510638297872">
+        <Recipient Name="Labour" />
       </OrderedSeat>
-      <OrderedSeat SeatNumber="88" PoliticalParty="National" DivisorCalculation="2*25 + 1" Divisor="51" Quotient="13856.470588235294117647058824">
-        <Recipient Name="National" />
-      </OrderedSeat>
-      <OrderedSeat SeatNumber="89" PoliticalParty="Te Pāti Māori" DivisorCalculation="2*0 + 1" Divisor="1" Quotient="13845">
+      <OrderedSeat SeatNumber="79" PoliticalParty="Te Pāti Māori" DivisorCalculation="2*0 + 1" Divisor="1" Quotient="18310">
         <Recipient Name="Te Pāti Māori" />
       </OrderedSeat>
-      <OrderedSeat SeatNumber="90" PoliticalParty="Labour" DivisorCalculation="2*26 + 1" Divisor="53" Quotient="13402.452830188679245283018868">
-        <Recipient Name="Labour" />
-      </OrderedSeat>
-      <OrderedSeat SeatNumber="91" PoliticalParty="National" DivisorCalculation="2*26 + 1" Divisor="53" Quotient="13333.584905660377358490566038">
+      <OrderedSeat SeatNumber="80" PoliticalParty="National" DivisorCalculation="2*22 + 1" Divisor="45" Quotient="18200.266666666666666666666667">
         <Recipient Name="National" />
       </OrderedSeat>
-      <OrderedSeat SeatNumber="92" PoliticalParty="Opportunity" DivisorCalculation="2*5 + 1" Divisor="11" Quotient="13118">
+      <OrderedSeat SeatNumber="81" PoliticalParty="ACT" DivisorCalculation="2*8 + 1" Divisor="17" Quotient="17913">
+        <Recipient Name="ACT" />
+      </OrderedSeat>
+      <OrderedSeat SeatNumber="82" PoliticalParty="Green" DivisorCalculation="2*11 + 1" Divisor="23" Quotient="17667.652173913043478260869565">
+        <Recipient Name="Green" />
+      </OrderedSeat>
+      <OrderedSeat SeatNumber="83" PoliticalParty="Labour" DivisorCalculation="2*24 + 1" Divisor="49" Quotient="17617.102040816326530612244898">
+        <Recipient Name="Labour" />
+      </OrderedSeat>
+      <OrderedSeat SeatNumber="84" PoliticalParty="National" DivisorCalculation="2*23 + 1" Divisor="47" Quotient="17425.787234042553191489361702">
+        <Recipient Name="National" />
+      </OrderedSeat>
+      <OrderedSeat SeatNumber="85" PoliticalParty="Labour" DivisorCalculation="2*25 + 1" Divisor="51" Quotient="16926.235294117647058823529412">
+        <Recipient Name="Labour" />
+      </OrderedSeat>
+      <OrderedSeat SeatNumber="86" PoliticalParty="National" DivisorCalculation="2*24 + 1" Divisor="49" Quotient="16714.530612244897959183673469">
+        <Recipient Name="National" />
+      </OrderedSeat>
+      <OrderedSeat SeatNumber="87" PoliticalParty="NZ First" DivisorCalculation="2*8 + 1" Divisor="17" Quotient="16327.352941176470588235294118">
+        <Recipient Name="NZ First" />
+      </OrderedSeat>
+      <OrderedSeat SeatNumber="88" PoliticalParty="Labour" DivisorCalculation="2*26 + 1" Divisor="53" Quotient="16287.509433962264150943396226">
+        <Recipient Name="Labour" />
+      </OrderedSeat>
+      <OrderedSeat SeatNumber="89" PoliticalParty="Green" DivisorCalculation="2*12 + 1" Divisor="25" Quotient="16254.24">
+        <Recipient Name="Green" />
+      </OrderedSeat>
+      <OrderedSeat SeatNumber="90" PoliticalParty="National" DivisorCalculation="2*25 + 1" Divisor="51" Quotient="16059.058823529411764705882353">
+        <Recipient Name="National" />
+      </OrderedSeat>
+      <OrderedSeat SeatNumber="91" PoliticalParty="ACT" DivisorCalculation="2*9 + 1" Divisor="19" Quotient="16027.421052631578947368421053">
+        <Recipient Name="ACT" />
+      </OrderedSeat>
+      <OrderedSeat SeatNumber="92" PoliticalParty="Opportunity" DivisorCalculation="2*5 + 1" Divisor="11" Quotient="15917.545454545454545454545455">
         <Recipient Name="Opportunity" />
       </OrderedSeat>
-      <OrderedSeat SeatNumber="93" PoliticalParty="Labour" DivisorCalculation="2*27 + 1" Divisor="55" Quotient="12915.090909090909090909090909">
+      <OrderedSeat SeatNumber="93" PoliticalParty="Labour" DivisorCalculation="2*27 + 1" Divisor="55" Quotient="15695.236363636363636363636364">
         <Recipient Name="Labour" />
       </OrderedSeat>
-      <OrderedSeat SeatNumber="94" PoliticalParty="Green" DivisorCalculation="2*12 + 1" Divisor="25" Quotient="12876.08">
-        <Recipient Name="Green" />
-      </OrderedSeat>
-      <OrderedSeat SeatNumber="95" PoliticalParty="National" DivisorCalculation="2*27 + 1" Divisor="55" Quotient="12848.727272727272727272727273">
+      <OrderedSeat SeatNumber="94" PoliticalParty="National" DivisorCalculation="2*26 + 1" Divisor="53" Quotient="15453.056603773584905660377358">
         <Recipient Name="National" />
       </OrderedSeat>
-      <OrderedSeat SeatNumber="96" PoliticalParty="ACT" DivisorCalculation="2*10 + 1" Divisor="21" Quotient="12577.190476190476190476190476">
-        <Recipient Name="ACT" />
-      </OrderedSeat>
-      <OrderedSeat SeatNumber="97" PoliticalParty="Labour" DivisorCalculation="2*28 + 1" Divisor="57" Quotient="12461.929824561403508771929825">
+      <OrderedSeat SeatNumber="95" PoliticalParty="Labour" DivisorCalculation="2*28 + 1" Divisor="57" Quotient="15144.526315789473684210526316">
         <Recipient Name="Labour" />
       </OrderedSeat>
-      <OrderedSeat SeatNumber="98" PoliticalParty="NZ First" DivisorCalculation="2*9 + 1" Divisor="19" Quotient="12454.210526315789473684210526">
+      <OrderedSeat SeatNumber="96" PoliticalParty="Green" DivisorCalculation="2*13 + 1" Divisor="27" Quotient="15050.222222222222222222222222">
+        <Recipient Name="Green" />
+      </OrderedSeat>
+      <OrderedSeat SeatNumber="97" PoliticalParty="National" DivisorCalculation="2*27 + 1" Divisor="55" Quotient="14891.127272727272727272727273">
+        <Recipient Name="National" />
+      </OrderedSeat>
+      <OrderedSeat SeatNumber="98" PoliticalParty="Labour" DivisorCalculation="2*29 + 1" Divisor="59" Quotient="14631.15254237288135593220339">
+        <Recipient Name="Labour" />
+      </OrderedSeat>
+      <OrderedSeat SeatNumber="99" PoliticalParty="NZ First" DivisorCalculation="2*9 + 1" Divisor="19" Quotient="14608.684210526315789473684211">
         <Recipient Name="NZ First" />
       </OrderedSeat>
-      <OrderedSeat SeatNumber="99" PoliticalParty="National" DivisorCalculation="2*28 + 1" Divisor="57" Quotient="12397.894736842105263157894737">
-        <Recipient Name="National" />
-      </OrderedSeat>
-      <OrderedSeat SeatNumber="100" PoliticalParty="Labour" DivisorCalculation="2*29 + 1" Divisor="59" Quotient="12039.491525423728813559322034">
-        <Recipient Name="Labour" />
-      </OrderedSeat>
-      <OrderedSeat SeatNumber="101" PoliticalParty="National" DivisorCalculation="2*29 + 1" Divisor="59" Quotient="11977.627118644067796610169492">
-        <Recipient Name="National" />
-      </OrderedSeat>
-      <OrderedSeat SeatNumber="102" PoliticalParty="Green" DivisorCalculation="2*13 + 1" Divisor="27" Quotient="11922.296296296296296296296296">
-        <Recipient Name="Green" />
-      </OrderedSeat>
-      <OrderedSeat SeatNumber="103" PoliticalParty="Labour" DivisorCalculation="2*30 + 1" Divisor="61" Quotient="11644.754098360655737704918033">
-        <Recipient Name="Labour" />
-      </OrderedSeat>
-      <OrderedSeat SeatNumber="104" PoliticalParty="National" DivisorCalculation="2*30 + 1" Divisor="61" Quotient="11584.918032786885245901639344">
-        <Recipient Name="National" />
-      </OrderedSeat>
-      <OrderedSeat SeatNumber="105" PoliticalParty="ACT" DivisorCalculation="2*11 + 1" Divisor="23" Quotient="11483.521739130434782608695652">
+      <OrderedSeat SeatNumber="100" PoliticalParty="ACT" DivisorCalculation="2*10 + 1" Divisor="21" Quotient="14501">
         <Recipient Name="ACT" />
       </OrderedSeat>
-      <OrderedSeat SeatNumber="106" PoliticalParty="Labour" DivisorCalculation="2*31 + 1" Divisor="63" Quotient="11275.079365079365079365079365">
-        <Recipient Name="Labour" />
-      </OrderedSeat>
-      <OrderedSeat SeatNumber="107" PoliticalParty="NZ First" DivisorCalculation="2*10 + 1" Divisor="21" Quotient="11268.095238095238095238095238">
-        <Recipient Name="NZ First" />
-      </OrderedSeat>
-      <OrderedSeat SeatNumber="108" PoliticalParty="National" DivisorCalculation="2*31 + 1" Divisor="63" Quotient="11217.142857142857142857142857">
+      <OrderedSeat SeatNumber="101" PoliticalParty="National" DivisorCalculation="2*28 + 1" Divisor="57" Quotient="14368.631578947368421052631579">
         <Recipient Name="National" />
       </OrderedSeat>
-      <OrderedSeat SeatNumber="109" PoliticalParty="Green" DivisorCalculation="2*14 + 1" Divisor="29" Quotient="11100.068965517241379310344828">
+      <OrderedSeat SeatNumber="102" PoliticalParty="Labour" DivisorCalculation="2*30 + 1" Divisor="61" Quotient="14151.442622950819672131147541">
+        <Recipient Name="Labour" />
+      </OrderedSeat>
+      <OrderedSeat SeatNumber="103" PoliticalParty="Green" DivisorCalculation="2*14 + 1" Divisor="29" Quotient="14012.27586206896551724137931">
         <Recipient Name="Green" />
       </OrderedSeat>
-      <OrderedSeat SeatNumber="110" PoliticalParty="Opportunity" DivisorCalculation="2*6 + 1" Divisor="13" Quotient="11099.846153846153846153846154">
+      <OrderedSeat SeatNumber="104" PoliticalParty="National" DivisorCalculation="2*29 + 1" Divisor="59" Quotient="13881.559322033898305084745763">
+        <Recipient Name="National" />
+      </OrderedSeat>
+      <OrderedSeat SeatNumber="105" PoliticalParty="Labour" DivisorCalculation="2*31 + 1" Divisor="63" Quotient="13702.190476190476190476190476">
+        <Recipient Name="Labour" />
+      </OrderedSeat>
+      <OrderedSeat SeatNumber="106" PoliticalParty="Opportunity" DivisorCalculation="2*6 + 1" Divisor="13" Quotient="13468.692307692307692307692308">
         <Recipient Name="Opportunity" />
       </OrderedSeat>
-      <OrderedSeat SeatNumber="111" PoliticalParty="Labour" DivisorCalculation="2*32 + 1" Divisor="65" Quotient="10928.153846153846153846153846">
-        <Recipient Name="Labour" />
-      </OrderedSeat>
-      <OrderedSeat SeatNumber="112" PoliticalParty="National" DivisorCalculation="2*32 + 1" Divisor="65" Quotient="10872">
+      <OrderedSeat SeatNumber="107" PoliticalParty="National" DivisorCalculation="2*30 + 1" Divisor="61" Quotient="13426.42622950819672131147541">
         <Recipient Name="National" />
       </OrderedSeat>
-      <OrderedSeat SeatNumber="113" PoliticalParty="Labour" DivisorCalculation="2*33 + 1" Divisor="67" Quotient="10601.940298507462686567164179">
+      <OrderedSeat SeatNumber="108" PoliticalParty="Labour" DivisorCalculation="2*32 + 1" Divisor="65" Quotient="13280.584615384615384615384615">
         <Recipient Name="Labour" />
       </OrderedSeat>
-      <OrderedSeat SeatNumber="114" PoliticalParty="ACT" DivisorCalculation="2*12 + 1" Divisor="25" Quotient="10564.84">
+      <OrderedSeat SeatNumber="109" PoliticalParty="ACT" DivisorCalculation="2*11 + 1" Divisor="23" Quotient="13240.043478260869565217391304">
         <Recipient Name="ACT" />
       </OrderedSeat>
-      <OrderedSeat SeatNumber="115" PoliticalParty="National" DivisorCalculation="2*33 + 1" Divisor="67" Quotient="10547.462686567164179104477612">
-        <Recipient Name="National" />
-      </OrderedSeat>
-      <OrderedSeat SeatNumber="116" PoliticalParty="Green" DivisorCalculation="2*15 + 1" Divisor="31" Quotient="10383.935483870967741935483871">
-        <Recipient Name="Green" />
-      </OrderedSeat>
-      <OrderedSeat SeatNumber="117" PoliticalParty="Labour" DivisorCalculation="2*34 + 1" Divisor="69" Quotient="10294.637681159420289855072464">
-        <Recipient Name="Labour" />
-      </OrderedSeat>
-      <OrderedSeat SeatNumber="118" PoliticalParty="NZ First" DivisorCalculation="2*11 + 1" Divisor="23" Quotient="10288.260869565217391304347826">
+      <OrderedSeat SeatNumber="110" PoliticalParty="NZ First" DivisorCalculation="2*10 + 1" Divisor="21" Quotient="13217.380952380952380952380952">
         <Recipient Name="NZ First" />
       </OrderedSeat>
-      <OrderedSeat SeatNumber="119" PoliticalParty="National" DivisorCalculation="2*34 + 1" Divisor="69" Quotient="10241.739130434782608695652174">
+      <OrderedSeat SeatNumber="111" PoliticalParty="Green" DivisorCalculation="2*15 + 1" Divisor="31" Quotient="13108.258064516129032258064516">
+        <Recipient Name="Green" />
+      </OrderedSeat>
+      <OrderedSeat SeatNumber="112" PoliticalParty="National" DivisorCalculation="2*31 + 1" Divisor="63" Quotient="13000.190476190476190476190476">
         <Recipient Name="National" />
       </OrderedSeat>
-      <OrderedSeat SeatNumber="120" PoliticalParty="Labour" DivisorCalculation="2*35 + 1" Divisor="71" Quotient="10004.647887323943661971830986">
+      <OrderedSeat SeatNumber="113" PoliticalParty="Labour" DivisorCalculation="2*33 + 1" Divisor="67" Quotient="12884.149253731343283582089552">
         <Recipient Name="Labour" />
+      </OrderedSeat>
+      <OrderedSeat SeatNumber="114" PoliticalParty="National" DivisorCalculation="2*32 + 1" Divisor="65" Quotient="12600.184615384615384615384615">
+        <Recipient Name="National" />
+      </OrderedSeat>
+      <OrderedSeat SeatNumber="115" PoliticalParty="Labour" DivisorCalculation="2*34 + 1" Divisor="69" Quotient="12510.69565217391304347826087">
+        <Recipient Name="Labour" />
+      </OrderedSeat>
+      <OrderedSeat SeatNumber="116" PoliticalParty="Green" DivisorCalculation="2*16 + 1" Divisor="33" Quotient="12313.818181818181818181818182">
+        <Recipient Name="Green" />
+      </OrderedSeat>
+      <OrderedSeat SeatNumber="117" PoliticalParty="National" DivisorCalculation="2*33 + 1" Divisor="67" Quotient="12224.059701492537313432835821">
+        <Recipient Name="National" />
+      </OrderedSeat>
+      <OrderedSeat SeatNumber="118" PoliticalParty="ACT" DivisorCalculation="2*12 + 1" Divisor="25" Quotient="12180.84">
+        <Recipient Name="ACT" />
+      </OrderedSeat>
+      <OrderedSeat SeatNumber="119" PoliticalParty="Labour" DivisorCalculation="2*35 + 1" Divisor="71" Quotient="12158.281690140845070422535211">
+        <Recipient Name="Labour" />
+      </OrderedSeat>
+      <OrderedSeat SeatNumber="120" PoliticalParty="NZ First" DivisorCalculation="2*11 + 1" Divisor="23" Quotient="12068.043478260869565217391304">
+        <Recipient Name="NZ First" />
       </OrderedSeat>
     </OrderedSeats>
-    <NextOrderedSeat SeatNumber="121" PoliticalParty="National" DivisorCalculation="2*35 + 1" Divisor="71" Quotient="9953.23943661971830985915493">
+    <NextOrderedSeat SeatNumber="121" PoliticalParty="National" DivisorCalculation="2*34 + 1" Divisor="69" Quotient="11869.739130434782608695652174">
       <Recipient Name="National" />
     </NextOrderedSeat>
-    <VotesNeededForNextOrderedSeat>3651</VotesNeededForNextOrderedSeat>
+    <VotesNeededForNextOrderedSeat>13683</VotesNeededForNextOrderedSeat>
     <NextOrderedSeatIrrelevantBecausePartyHasOverhangSeat />
   </Output>
 </Election>

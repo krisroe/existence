@@ -276,19 +276,19 @@ namespace Existence.Earth.Countries.NewZealand
         }
 
         /// <summary>
-        /// preliminary results from election night, as of 2026-11-08 1:46 PM NZDT with 85.90% of votes counted and about
-        /// 399,000 special votes still to count. Official results are due on 2026-11-27 and the writ is due back on
-        /// 2026-12-03, so these can change, and the date of taking office and which parties form the government aren't
-        /// known yet. The party vote divided all 120 seats by the Sainte-Laguë method among the parties that qualified,
-        /// and each party's list seats are its share minus the electorates it won. There were 11 overhang seats: 7 for
-        /// National, which won 42 electorates and was entitled to 35 seats, and 4 for Te Pāti Māori, which won 5
-        /// electorates and was entitled to 1. Parties without seats are below the threshold since none won an
-        /// electorate. Vote percentages are out of 2,418,565 valid party votes counted, and are truncated rather than
-        /// rounded
+        /// official results from the Electoral Commission, including special votes. The writ is due back on 2026-12-03, and
+        /// judicial recounts can be applied for until 2026-12-02, so the date of taking office and which parties form the
+        /// government aren't known yet. The party vote divided 120 seats by the Sainte-Laguë method among the parties that
+        /// qualified, and each party's list seats are its share minus the electorates it won. There were 10 overhang
+        /// seats: 6 for National, which won 40 electorates and was entitled to 34 seats, and 4 for Te Pāti Māori, which
+        /// won 5 electorates and was entitled to 1, making 130 members. Parties without seats are below the threshold
+        /// since none won an electorate. Vote percentages are out of 2,888,890 valid party votes, and are truncated rather
+        /// than rounded. There were 16,263 informal party votes, and 2,931,604 votes cast in all, of which 26,451 weren't
+        /// valid or informal party votes, most likely special votes that were disallowed
         /// </summary>
         [ElectionDate(2026, 11, 7)]
         [ParliamentaryElectoralThreshold(5)]
-        [NumberOfMembers(131)]
+        [NumberOfMembers(130)]
         public static class v55
         {
             /// <summary>
@@ -299,35 +299,35 @@ namespace Existence.Earth.Countries.NewZealand
             {
                 [PoliticalParties((int)PoliticalParties.Labour)]
                 [PoliticalPartyLeader((int)Politicians.HipkinsChris)]
-                [VotePercentage(29.36)]
-                [NumberOfProportionalSeats(15)]
-                [NumberOfElectorateSeats(21)]
+                [VotePercentage(29.88)]
+                [NumberOfProportionalSeats(14)]
+                [NumberOfElectorateSeats(22)]
                 [NumberOfSeats(36)]
                 public static class Labour { }
 
                 /// <summary>
-                /// won 7 more electorates than its share of the party vote
+                /// won 6 more electorates than its share of the party vote
                 /// </summary>
                 [PoliticalParties((int)PoliticalParties.National)]
                 [PoliticalPartyLeader((int)Politicians.LuxonChristopher)]
-                [VotePercentage(29.21)]
+                [VotePercentage(28.35)]
                 [NumberOfProportionalSeats(0)]
-                [NumberOfElectorateSeats(42)]
-                [NumberOfSeats(42)]
+                [NumberOfElectorateSeats(40)]
+                [NumberOfSeats(40)]
                 public static class National { }
 
                 [PoliticalParties((int)PoliticalParties.Green)]
                 [PoliticalPartyLeader((int)Politicians.DavidsonMarama)]
                 [PoliticalPartyLeader((int)Politicians.SwarbrickChlöe)]
-                [VotePercentage(13.30)]
+                [VotePercentage(14.06)]
                 [NumberOfProportionalSeats(14)]
-                [NumberOfElectorateSeats(2)]
-                [NumberOfSeats(16)]
+                [NumberOfElectorateSeats(3)]
+                [NumberOfSeats(17)]
                 public static class Green { }
 
                 [PoliticalParties((int)PoliticalParties.ACT)]
                 [PoliticalPartyLeader((int)Politicians.SeymourDavid)]
-                [VotePercentage(10.92)]
+                [VotePercentage(10.54)]
                 [NumberOfProportionalSeats(12)]
                 [NumberOfElectorateSeats(1)]
                 [NumberOfSeats(13)]
@@ -335,7 +335,7 @@ namespace Existence.Earth.Countries.NewZealand
 
                 [PoliticalParties((int)PoliticalParties.NewZealandFirst)]
                 [PoliticalPartyLeader((int)Politicians.PetersWinston)]
-                [VotePercentage(9.78)]
+                [VotePercentage(9.60)]
                 [NumberOfProportionalSeats(12)]
                 [NumberOfElectorateSeats(0)]
                 [NumberOfSeats(12)]
@@ -343,7 +343,7 @@ namespace Existence.Earth.Countries.NewZealand
 
                 [PoliticalParties((int)PoliticalParties.Opportunity)]
                 [PoliticalPartyLeader((int)Politicians.WongQiulae)]
-                [VotePercentage(5.96)]
+                [VotePercentage(6.06)]
                 [NumberOfProportionalSeats(7)]
                 [NumberOfElectorateSeats(0)]
                 [NumberOfSeats(7)]
@@ -355,7 +355,7 @@ namespace Existence.Earth.Countries.NewZealand
                 [PoliticalParties((int)PoliticalParties.TePātiMāori)]
                 [PoliticalPartyLeader((int)Politicians.NgarewaPackerDebbie)]
                 [PoliticalPartyLeader((int)Politicians.WaititiRawiri)]
-                [VotePercentage(0.57)]
+                [VotePercentage(0.63)]
                 [NumberOfProportionalSeats(0)]
                 [NumberOfElectorateSeats(5)]
                 [NumberOfSeats(5)]
@@ -364,15 +364,9 @@ namespace Existence.Earth.Countries.NewZealand
                 [PoliticalParties((int)PoliticalParties.LegaliseCannabis)]
                 [PoliticalPartyLeader((int)Politicians.HerbertMaki)]
                 [PoliticalPartyLeader((int)Politicians.ApplebyMichael)]
-                [VotePercentage(0.19)]
+                [VotePercentage(0.21)]
                 [BelowElectoralThreshold]
                 public static class LegaliseCannabis { }
-
-                [PoliticalParties((int)PoliticalParties.NewZealandOutdoorsAndFreedom)]
-                [PoliticalPartyLeader((int)Politicians.GreySue)]
-                [VotePercentage(0.11)]
-                [BelowElectoralThreshold]
-                public static class NewZealandOutdoorsAndFreedom { }
 
                 [PoliticalParties((int)PoliticalParties.AnimalJustice)]
                 [PoliticalPartyLeader((int)Politicians.McNeilRobert)]
@@ -380,6 +374,12 @@ namespace Existence.Earth.Countries.NewZealand
                 [VotePercentage(0.10)]
                 [BelowElectoralThreshold]
                 public static class AnimalJustice { }
+
+                [PoliticalParties((int)PoliticalParties.NewZealandOutdoorsAndFreedom)]
+                [PoliticalPartyLeader((int)Politicians.GreySue)]
+                [VotePercentage(0.10)]
+                [BelowElectoralThreshold]
+                public static class NewZealandOutdoorsAndFreedom { }
 
                 [PoliticalParties((int)PoliticalParties.Conservative)]
                 [PoliticalPartyLeader((int)Politicians.HoughtonHelen)]
@@ -415,17 +415,17 @@ namespace Existence.Earth.Countries.NewZealand
                 [BelowElectoralThreshold]
                 public static class TeTaiTokerau { }
 
-                [PoliticalParties((int)PoliticalParties.FreePalestine)]
-                [PoliticalPartyLeader((int)Politicians.HopkinsonPaul)]
-                [VotePercentage(0.04)]
-                [BelowElectoralThreshold]
-                public static class FreePalestine { }
-
                 [PoliticalParties((int)PoliticalParties.Alliance)]
                 [PoliticalPartyLeader((int)Politicians.BillotVictor)]
                 [VotePercentage(0.04)]
                 [BelowElectoralThreshold]
                 public static class Alliance { }
+
+                [PoliticalParties((int)PoliticalParties.FreePalestine)]
+                [PoliticalPartyLeader((int)Politicians.HopkinsonPaul)]
+                [VotePercentage(0.03)]
+                [BelowElectoralThreshold]
+                public static class FreePalestine { }
             }
         }
     }
