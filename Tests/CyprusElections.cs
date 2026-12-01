@@ -1,4 +1,4 @@
-using Microsoft.VisualStudio.TestTools.UnitTesting;
+﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -254,12 +254,13 @@ namespace Existence.Tests
         [DataRow("SingleSeat", "constituency South: a constituency needs at least 2 seats")]
         [DataRow("TwoLists", "Constituency North: Liberals has more than one list")]
         [DataRow("IndependentDisagrees", "some of Pirates's lists have Independent=\"true\" and some don't")]
-        [DataRow("IndependentWithDHondt", "Independent is only for Hare (Cyprus)")]
+        [DataRow("IndependentWithSainteLague", "Independent is only for D'Hondt and Hare (Cyprus)")]
         [DataRow("RemainingSeatsWithDHondt", "RemainingSeatsElectoralThreshold is only for Hare (Cyprus)")]
         [DataRow("QuotaNotRoundedDown", "the first allocation quota has to be rounded down")]
         [DataRow("NoQuota", "Input is missing the Quota element")]
         [DataRow("BadDivides", "Divides for Quota can only be PartyAboveThresholdVotes, ValidVotes, not \"Votes\"")]
         [DataRow("NoQuotaWithDHondt", "Input is missing the Quota element")]
+        [DataRow("ConstituencyScope", "Scope for ElectoralThreshold can only be National for Hare (Cyprus)")]
         [DataRow("QuotaWithSainteLague", "Constituency North: Quota isn't for Sainte-Laguë, which gives no seats from whole quotas")]
         public void ValidateBadInputIsRejected(string sCase, string sExpectedError)
         {
@@ -268,6 +269,7 @@ namespace Existence.Tests
                 Method = sCase.EndsWith("WithDHondt") ? FakeElection.DHondt : sCase.EndsWith("WithSainteLague") ? FakeElection.SainteLague : FakeElection.HareCyprus,
                 ElectoralThreshold = 3.6m,
                 RemainingSeatsElectoralThreshold = sCase == "RemainingSeatsWithDHondt" ? 7.2m : null,
+                ElectoralThresholdScope = sCase == "ConstituencyScope" ? "Constituency" : null,
                 Quota = sCase switch
                 {
                     "QuotaNotRoundedDown" => ("ValidVotes", false),
@@ -276,7 +278,7 @@ namespace Existence.Tests
                 },
                 Constituencies =
                 {
-                    new FakeConstituency("North", 5, P(Liberals, 500), P(Conservatives, 300), P(Socialists, 200) with { NationalParty = sCase == "TwoLists" ? Liberals : null }, P(Pirates, 100) with { Independent = sCase is "IndependentDisagrees" or "IndependentWithDHondt" }),
+                    new FakeConstituency("North", 5, P(Liberals, 500), P(Conservatives, 300), P(Socialists, 200) with { NationalParty = sCase == "TwoLists" ? Liberals : null }, P(Pirates, 100) with { Independent = sCase is "IndependentDisagrees" or "IndependentWithSainteLague" }),
                     new FakeConstituency("South", 4, P(Conservatives, 450), P(Socialists, 350), P(Pirates, 100)) { WinnerTakeAll = sCase == "WinnerTakeAll" },
                 },
             };

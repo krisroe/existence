@@ -279,6 +279,23 @@ namespace Existence.Earth.Human.Politics
     }
 
     /// <summary>
+    /// how a party's share of the vote is compared with the electoral threshold
+    /// </summary>
+    public enum ElectoralThresholdComparison
+    {
+        /// <summary>
+        /// a party needs at least the threshold, so exactly the threshold passes
+        /// </summary>
+        AtLeast,
+
+        /// <summary>
+        /// a party needs more than the threshold, so exactly the threshold fails, as in Northern Cyprus, where parties
+        /// with five percent or less win no seats
+        /// </summary>
+        MoreThan,
+    }
+
+    /// <summary>
     /// how a quota is worked out: some votes divided by the number of seats (a Hare quota), giving a party a seat for
     /// each whole quota of its votes
     /// </summary>
@@ -418,9 +435,26 @@ namespace Existence.Earth.Human.Politics
         /// from base seats: D'Hondt gives each party its votes divided by some common divisor, rounded down, so a quota
         /// above that divisor gives no party more base seats than its seats, and one below it gives every party at least
         /// as many, which either adds up to too many, which fails, or is the result itself</param>
-        public static DHondtSeatDistribution CalculateDHondtParliamentarySeatDistributionSingleDistrict(IReadOnlyList<PoliticalPartyVotes> Parties, IEnumerable<(int, int)> SurplusVoteAgreements, int NumberOfSeats, SimpleFraction ElectoralThreshold, IEnumerable<int>? MinorityLists = null, SimpleFraction? MinorityListQuotientBonus = null, long InvalidAndBlankVotesInElectoralThreshold = 0, QuotaDefinition? Quota = null)
+        /// <param name="ElectoralThresholdComparison">whether a party needs at least the electoral threshold or more than
+        /// it</param>
+        /// <param name="NationallyQualifyingParties">for an electoral threshold applied nationally, as in Northern Cyprus,
+        /// the IDs of the parties that passed it, which then qualify here whatever their votes, while the others don't;
+        /// <paramref name="ElectoralThreshold"/> isn't applied to this district's votes. Null to apply the threshold to
+        /// this district's votes</param>
+        /// <param name="Independents">IDs of independent candidates, whose votes are only divided by 1, so they can win
+        /// at most one seat, as in Northern Cyprus. They aren't subject to the electoral threshold and can't be in
+        /// surplus vote agreements. Null if there are none</param>
+        public static DHondtSeatDistribution CalculateDHondtParliamentarySeatDistributionSingleDistrict(IReadOnlyList<PoliticalPartyVotes> Parties, IEnumerable<(int, int)> SurplusVoteAgreements, int NumberOfSeats, SimpleFraction ElectoralThreshold, IEnumerable<int>? MinorityLists = null, SimpleFraction? MinorityListQuotientBonus = null, long InvalidAndBlankVotesInElectoralThreshold = 0, QuotaDefinition? Quota = null, ElectoralThresholdComparison ElectoralThresholdComparison = ElectoralThresholdComparison.AtLeast, IEnumerable<int>? NationallyQualifyingParties = null, IEnumerable<int>? Independents = null)
         {
             Election e = new Election(Parties);
+            HashSet<Party> independents = new HashSet<Party>();
+            foreach (int iId in Independents ?? Enumerable.Empty<int>())
+            {
+                Party party = e.FindParty(iId) ?? throw new ArgumentException($"independent ID {iId} has no votes", nameof(Independents));
+                if (!independents.Add(party)) throw new ArgumentException($"{party.Name} is an independent more than once", nameof(Independents));
+                party.MaxSeats = 1;
+            }
+            HashSet<Party>? qualifyingNationally = NationallyQualifyingParties?.Select(iId => e.FindParty(iId) ?? throw new ArgumentException($"nationally qualifying party ID {iId} has no votes", nameof(NationallyQualifyingParties))).ToHashSet();
             HashSet<Party> minorityLists = new HashSet<Party>();
             foreach (int iId in MinorityLists ?? Enumerable.Empty<int>())
             {
@@ -431,10 +465,10 @@ namespace Existence.Earth.Human.Politics
                 throw new ArgumentException($"the minority list quotient bonus {MinorityListQuotientBonus} must have a numerator that isn't negative and a positive denominator", nameof(MinorityListQuotientBonus));
 
             DHondtSeatDistribution r = new DHondtSeatDistribution();
-            List<Party> qualifying = ApplyElectoralThreshold(r, e, NumberOfSeats, ElectoralThreshold, InvalidAndBlankVotesInElectoralThreshold, minorityLists);
+            List<Party> qualifying = ApplyElectoralThreshold(r, e, NumberOfSeats, ElectoralThreshold, InvalidAndBlankVotesInElectoralThreshold, minorityLists.Union(independents).ToHashSet(), ElectoralThresholdComparison, qualifyingNationally);
             if (MinorityListQuotientBonus != null && MinorityListQuotientBonus.Numerator > 0)
             {
-                HashSet<Party> withBonus = qualifying.Where(p => minorityLists.Contains(p) && !IsAtElectoralThreshold(p.Votes, r.ElectoralThresholdVotes, ElectoralThreshold)).ToHashSet();
+                HashSet<Party> withBonus = qualifying.Where(p => minorityLists.Contains(p) && !PassesElectoralThreshold(r, p, ElectoralThreshold, ElectoralThresholdComparison, qualifyingNationally)).ToHashSet();
                 e.ApplyQuotientBonus(withBonus, MinorityListQuotientBonus);
                 r.MinorityListsWithQuotientBonus.AddRange(qualifying.Where(withBonus.Contains).Select(p => p.Name));
             }
@@ -454,11 +488,17 @@ namespace Existence.Earth.Human.Politics
                 r.Quota = (decimal)lQuotaVotes / e.QuotientScale / NumberOfSeats;
                 foreach (Party next in qualifying) next.Seats = (int)(checked(next.QuotientVotes * NumberOfSeats) / lQuotaVotes);
             }
-            foreach (Party next in qualifying) r.BaseSeats[next.Name] = next.Seats;
+            foreach (Party next in qualifying)
+            {
+                next.Seats = Math.Min(next.Seats, next.MaxSeats);
+                r.BaseSeats[next.Name] = next.Seats;
+            }
             int iBaseSeats = qualifying.Sum(p => p.Seats);
             if (iBaseSeats > NumberOfSeats) throw new InvalidOperationException($"the base seats add up to {iBaseSeats}, more than the {NumberOfSeats} there are, which the rounded-down quota allows");
 
             List<Party[]> recipients = GetRecipients(r, e, SurplusVoteAgreements, qualifying);
+            Party[]? withIndependent = recipients.FirstOrDefault(a => a.Length > 1 && a.Any(independents.Contains));
+            if (withIndependent != null) throw new ArgumentException($"{GetName(withIndependent)} is a surplus vote agreement with an independent", nameof(SurplusVoteAgreements));
 
             //the votes needed for the next seat can go to either party of a surplus vote agreement, which only works out
             //when the bonus is the same for both
@@ -657,6 +697,11 @@ namespace Existence.Earth.Human.Politics
             /// the party's seats so far
             /// </summary>
             public int Seats { get; set; }
+
+            /// <summary>
+            /// the most seats the party can win, which is 1 for an independent candidate
+            /// </summary>
+            public int MaxSeats { get; set; } = int.MaxValue;
 
             /// <summary>
             /// what the party's votes are multiplied by for its quotients, as a whole number over
@@ -1097,10 +1142,12 @@ namespace Existence.Earth.Human.Politics
         private static (Party[] Winner, Party Party) PickWinner(List<Party[]> recipients, LinearDivisor divisor)
         {
             //apply the divisor calculation to the parties that passed the electoral threshold, and to the surplus vote agreements that didn't get annulled
-            Party[] winner = PickHighestQuotient(recipients, QuotientVotesOf, SeatsOf, divisor.Scaled);
+            List<Party[]> eligible = recipients.Where(a => a.Any(p => p.Seats < p.MaxSeats)).ToList();
+            if (eligible.Count == 0) throw new InvalidOperationException("every party that qualifies has all the seats it can win, since independents can only win one each");
+            Party[] winner = PickHighestQuotient(eligible, QuotientVotesOf, SeatsOf, divisor.Scaled);
 
             //apply the divisor calculation to the parties in the agreeement to determine who gets the next seat within the agreement parties
-            Party party = PickHighestQuotient(ByVotes(winner), p => p.QuotientVotes, p => p.Seats, divisor.Scaled);
+            Party party = PickHighestQuotient(ByVotes(winner).Where(p => p.Seats < p.MaxSeats).ToArray(), p => p.QuotientVotes, p => p.Seats, divisor.Scaled);
 
             return (winner, party);
         }
@@ -1149,8 +1196,11 @@ namespace Existence.Earth.Human.Politics
         /// threshold, not negative</param>
         /// <param name="exempt">parties that qualify whatever their votes, such as those that won an electorate
         /// under mixed-member proportional</param>
+        /// <param name="comparison">whether a party needs at least the threshold or more than it</param>
+        /// <param name="qualifyingNationally">for a threshold already applied nationally, the parties that passed it, in
+        /// which case the threshold isn't applied again here; null to apply it here</param>
         /// <returns>the parties that passed the electoral threshold, in the order the parties were given</returns>
-        private static List<Party> ApplyElectoralThreshold(SeatDistributionBase r, Election e, int NumberOfSeats, SimpleFraction ElectoralThreshold, long InvalidAndBlankVotesInElectoralThreshold, HashSet<Party> exempt)
+        private static List<Party> ApplyElectoralThreshold(SeatDistributionBase r, Election e, int NumberOfSeats, SimpleFraction ElectoralThreshold, long InvalidAndBlankVotesInElectoralThreshold, HashSet<Party> exempt, ElectoralThresholdComparison comparison = ElectoralThresholdComparison.AtLeast, HashSet<Party>? qualifyingNationally = null)
         {
             if (NumberOfSeats <= 0) throw new ArgumentException("the number of seats must be positive", nameof(NumberOfSeats));
             if (ElectoralThreshold.Numerator < 0 || ElectoralThreshold.Denominator <= 0) throw new ArgumentException($"the electoral threshold {ElectoralThreshold} must have a numerator that isn't negative and a positive denominator", nameof(ElectoralThreshold));
@@ -1163,7 +1213,7 @@ namespace Existence.Earth.Human.Politics
             List<Party> qualifying = new List<Party>();
             foreach (Party next in e.Parties)
             {
-                if (exempt.Contains(next) || IsAtElectoralThreshold(next.Votes, r.ElectoralThresholdVotes, ElectoralThreshold))
+                if (exempt.Contains(next) || PassesElectoralThreshold(r, next, ElectoralThreshold, comparison, qualifyingNationally))
                     qualifying.Add(next);
                 else
                     r.PoliticalPartiesBelowElectoralThreshold.Add(next.Name);
@@ -1174,14 +1224,44 @@ namespace Existence.Earth.Human.Politics
         }
 
         /// <summary>
+        /// whether a party passes the electoral threshold in a district, or nationally when the threshold was applied there
+        /// </summary>
+        /// <param name="qualifyingNationally">the parties that passed a threshold applied nationally, or null to compare
+        /// the party's share of the district's votes</param>
+        private static bool PassesElectoralThreshold(SeatDistributionBase r, Party party, SimpleFraction ElectoralThreshold, ElectoralThresholdComparison comparison, HashSet<Party>? qualifyingNationally)
+        {
+            return qualifyingNationally?.Contains(party) ?? IsAtElectoralThreshold(party.Votes, r.ElectoralThresholdVotes, ElectoralThreshold, comparison);
+        }
+
+        /// <summary>
         /// whether a party's share of the vote reaches the electoral threshold, compared as fractions so it's exact
         /// </summary>
         /// <param name="electoralThresholdVotes">the votes the threshold is a percentage of, from
         /// <see cref="SeatDistributionBase.ElectoralThresholdVotes"/></param>
         /// <param name="ElectoralThreshold">percentage needed, such as 13/4 for 3.25%</param>
-        private static bool IsAtElectoralThreshold(long votes, long electoralThresholdVotes, SimpleFraction ElectoralThreshold)
+        /// <param name="Comparison">whether a party needs at least the threshold or more than it</param>
+        private static bool IsAtElectoralThreshold(long votes, long electoralThresholdVotes, SimpleFraction ElectoralThreshold, ElectoralThresholdComparison Comparison = ElectoralThresholdComparison.AtLeast)
         {
-            return new SimpleFraction(votes, electoralThresholdVotes) >= ElectoralThreshold.FromPercentage(); //share of the vote needed, such as 13/400 for 3.25%
+            SimpleFraction share = new SimpleFraction(votes, electoralThresholdVotes);
+            SimpleFraction needed = ElectoralThreshold.FromPercentage(); //share of the vote needed, such as 13/400 for 3.25%
+            return Comparison == ElectoralThresholdComparison.MoreThan ? share > needed : share >= needed;
+        }
+
+        /// <summary>
+        /// whether a party's share of the vote passes the electoral threshold, compared as fractions so it's exact, for
+        /// working out which parties pass a threshold applied nationally before the seats are worked out in each
+        /// constituency
+        /// </summary>
+        /// <param name="Votes">the party's votes</param>
+        /// <param name="ElectoralThresholdVotes">the votes the threshold is a percentage of, positive</param>
+        /// <param name="ElectoralThreshold">percentage needed, such as 5/1 for 5%, with a numerator that isn't negative and
+        /// a positive denominator</param>
+        /// <param name="Comparison">whether a party needs at least the threshold or more than it</param>
+        public static bool PassesElectoralThreshold(long Votes, long ElectoralThresholdVotes, SimpleFraction ElectoralThreshold, ElectoralThresholdComparison Comparison)
+        {
+            if (ElectoralThresholdVotes <= 0) throw new ArgumentException("there are no votes", nameof(ElectoralThresholdVotes));
+            CheckThreshold(ElectoralThreshold, nameof(ElectoralThreshold));
+            return IsAtElectoralThreshold(Votes, ElectoralThresholdVotes, ElectoralThreshold, Comparison);
         }
 
         /// <summary>

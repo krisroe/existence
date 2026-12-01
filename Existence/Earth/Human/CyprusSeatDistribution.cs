@@ -221,7 +221,9 @@ namespace Existence.Earth.Human.Politics
         /// and no independents, count toward the quota and win seats from it. The quota has to be rounded down, since
         /// the unused votes the second allocation adds up are whole votes. The second allocation's quota is always
         /// rounded down, as the law says</param>
-        public static CyprusSeatDistribution CalculateCyprusParliamentarySeatDistribution(IReadOnlyList<PoliticalPartyVotes> Parties, IReadOnlyList<CyprusConstituencyVotes> Constituencies, SimpleFraction ElectoralThreshold, SimpleFraction RemainingSeatsElectoralThreshold, IEnumerable<int>? Independents = null, QuotaDefinition? Quota = null)
+        /// <param name="ElectoralThresholdComparison">whether a party needs at least each electoral threshold or more
+        /// than it. Cyprus's law says a party has to have gathered the percentage, so at least</param>
+        public static CyprusSeatDistribution CalculateCyprusParliamentarySeatDistribution(IReadOnlyList<PoliticalPartyVotes> Parties, IReadOnlyList<CyprusConstituencyVotes> Constituencies, SimpleFraction ElectoralThreshold, SimpleFraction RemainingSeatsElectoralThreshold, IEnumerable<int>? Independents = null, QuotaDefinition? Quota = null, ElectoralThresholdComparison ElectoralThresholdComparison = ElectoralThresholdComparison.AtLeast)
         {
             Quota ??= QuotaDefinition.CyprusDefault;
             if (!Quota.RoundDown) throw new ArgumentException("the first allocation quota has to be rounded down, since the unused votes the second allocation adds up are whole votes", nameof(Quota));
@@ -267,7 +269,7 @@ namespace Existence.Earth.Human.Politics
             //the parties that reached the electoral threshold, which with PartyAboveThresholdVotes are the only ones in the
             //first allocation
             List<Party> parties = e.Parties.Where(p => !independents.Contains(p)).ToList();
-            HashSet<Party> aboveThreshold = parties.Where(p => IsAtElectoralThreshold(p.Votes, r.PartyVotes, ElectoralThreshold)).ToHashSet();
+            HashSet<Party> aboveThreshold = parties.Where(p => IsAtElectoralThreshold(p.Votes, r.PartyVotes, ElectoralThreshold, ElectoralThresholdComparison)).ToHashSet();
             bool IsInFirstAllocation(Party p) => Quota.Divides == QuotaVotes.ValidVotes || aboveThreshold.Contains(p);
 
             //first allocation, in each constituency
@@ -338,7 +340,7 @@ namespace Existence.Earth.Human.Politics
             r.UnfilledSeatsAfterSecondAllocation = r.UnfilledSeatsAfterFirstAllocation - secondSeats.Values.Sum();
 
             //third allocation, of what's left, one seat each by the most unused votes left
-            List<Party> eligible = inSecondAllocation.Where(p => IsAtElectoralThreshold(p.Votes, r.PartyVotes, RemainingSeatsElectoralThreshold)).OrderByDescending(p => secondRemainders[p]).ThenBy(p => p.Id).ToList();
+            List<Party> eligible = inSecondAllocation.Where(p => IsAtElectoralThreshold(p.Votes, r.PartyVotes, RemainingSeatsElectoralThreshold, ElectoralThresholdComparison)).OrderByDescending(p => secondRemainders[p]).ThenBy(p => p.Id).ToList();
             if (r.UnfilledSeatsAfterSecondAllocation > 0 && eligible.Count == 0) throw new InvalidOperationException($"{r.UnfilledSeatsAfterSecondAllocation} seats are left after the second allocation, but no party in it reached the {(decimal)RemainingSeatsElectoralThreshold.Numerator / RemainingSeatsElectoralThreshold.Denominator}% needed for them");
             List<Party> thirdSeats = Enumerable.Range(0, r.UnfilledSeatsAfterSecondAllocation).Select(i => eligible[i % eligible.Count]).ToList();
             foreach (Party next in inSecondAllocation) r.ThirdAllocationSeats[next.Name] = thirdSeats.Count(p => p == next);

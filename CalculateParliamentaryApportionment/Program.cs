@@ -42,6 +42,17 @@ namespace CalculateParliamentaryApportionment
     /// the same name with a RelevantToResult attribute saying whether any party's seats change when the seats are worked
     /// out again without those ballots. InvalidAndBlankVotes gets one too, for working them out without any invalid or
     /// blank ballots, when InvalidVotes and BlankVotes are both relevant.
+    /// The ElectoralThreshold element can have a Scope attribute saying where the threshold is applied with constituencies:
+    /// Constituency, the default, applies it to each constituency's own votes, as in Spain, and National, only for D'Hondt
+    /// and Hare (Cyprus), to the votes of each national party in all the constituencies, as in Northern Cyprus, where the
+    /// parties that pass it qualify in every constituency. Hare (Cyprus) is always national. With National, invalid and
+    /// blank votes can't have RelevantToCalculation="true", and each NationalParty element also gets AboveThreshold. It
+    /// can also have a Comparison attribute, AtLeast, the default, or MoreThan, only for D'Hondt and Hare (Cyprus), for a
+    /// threshold a party has to exceed, as in Northern Cyprus, where parties with five percent or less win no seats.
+    /// With D'Hondt a Party element can have an Independent="true" attribute for an independent candidate, whose votes
+    /// are only divided by 1, so it can win at most one seat, who isn't subject to the threshold and gets no AboveThreshold
+    /// attribute, and who can't be in a surplus vote agreement. Ties still go to the party with the lower ID, though
+    /// Northern Cyprus draws lots.
     /// The ElectoralThreshold element can have a Base attribute, an <see cref="ElectoralThresholdBase"/> saying what the
     /// threshold is a percentage of. It explains the RelevantToCalculation attributes rather than replacing them, so
     /// they have to agree.
@@ -227,6 +238,32 @@ namespace CalculateParliamentaryApportionment
         private const string QuotaElement = "Quota";
         private const string DividesAttribute = nameof(QuotaDefinition.Divides);
         private const string RoundDownAttribute = nameof(QuotaDefinition.RoundDown);
+        private const string ScopeAttribute = "Scope";
+        private const string ComparisonAttribute = "Comparison";
+
+        /// <summary>
+        /// where the electoral threshold is applied when there are constituencies
+        /// </summary>
+        private enum ElectoralThresholdScope
+        {
+            /// <summary>
+            /// in each constituency, to its own votes, as in Spain
+            /// </summary>
+            Constituency,
+
+            /// <summary>
+            /// to the national votes, with the parties that pass it qualifying in every constituency, as in Northern Cyprus
+            /// </summary>
+            National,
+        }
+
+        /// <summary>
+        /// the parties that passed an electoral threshold applied nationally
+        /// </summary>
+        /// <param name="Qualifying">the names of the national parties that passed it</param>
+        /// <param name="Independents">the names of the national parties that are independents, who aren't subject to
+        /// it</param>
+        private sealed record NationalThreshold(HashSet<string> Qualifying, HashSet<string> Independents);
         private const string PlacedSeatElement = "PlacedSeat";
         private const string ConstituencyAttribute = "Constituency";
 
@@ -437,17 +474,22 @@ namespace CalculateParliamentaryApportionment
         {
             int rc;
             if (input.Element(RemainingSeatsElectoralThresholdElement) != null) throw new FormatException($"{RemainingSeatsElectoralThresholdElement} is only for {HareCyprusMethod}");
-            if (input.Descendants(PartyElement).Any(p => p.Attribute(IndependentAttribute) != null)) throw new FormatException($"{IndependentAttribute} is only for {HareCyprusMethod}");
+            if (sMethod != DHondtMethod && input.Descendants(PartyElement).Any(p => p.Attribute(IndependentAttribute) != null)) throw new FormatException($"{IndependentAttribute} is only for {DHondtMethod} and {HareCyprusMethod}");
+            if (sMethod != DHondtMethod && ReadElectoralThresholdScope(input) == ElectoralThresholdScope.National) throw new FormatException($"{ScopeAttribute}=\"{ElectoralThresholdScope.National}\" for {ElectoralThresholdElement} is only for {DHondtMethod} and {HareCyprusMethod}");
+            if (sMethod != DHondtMethod && ReadElectoralThresholdComparison(input) != ElectoralThresholdComparison.AtLeast) throw new FormatException($"{ComparisonAttribute}=\"{ReadElectoralThresholdComparison(input)}\" for {ElectoralThresholdElement} is only for {DHondtMethod} and {HareCyprusMethod}");
             List<District> districts;
             List<WinnerTakeAllConstituency> winnerTakeAll = new List<WinnerTakeAllConstituency>();
+            NationalThreshold? nationalThreshold = null;
             if (constituencies == null)
             {
                 if (input.Element(NationalPartiesElement) != null) throw new FormatException($"{NationalPartiesElement} is only for {ConstituenciesElement}");
-                districts = [ReadDistrict(input, input, null, sMethod, 0)];
+                districts = [ReadDistrict(input, input, null, sMethod, 0, null)];
             }
             else
             {
-                districts = ReadConstituencies(input, constituencies, sMethod, winnerTakeAll);
+                //without constituencies the election's own votes are the national votes, so this only matters with them
+                if (ReadElectoralThresholdScope(input) == ElectoralThresholdScope.National) nationalThreshold = ReadNationalThreshold(input, constituencies);
+                districts = ReadConstituencies(input, constituencies, sMethod, winnerTakeAll, nationalThreshold);
             }
             List<string> algorithms = ReadAlgorithms(method, sMethod, districts[0].Available.Keys);
 
@@ -479,6 +521,14 @@ namespace CalculateParliamentaryApportionment
                     }
                     foreach (WinnerTakeAllConstituency w in winnerTakeAll) WriteWinnerTakeAllResults(w);
                     output = WriteNationalResults(input, constituencies, districts, verified.Results, winnerTakeAll, relevance.Cast<IReadOnlyDictionary<string, bool>>().Concat(winnerTakeAll.Select(w => w.RelevantToResult)).ToList());
+                    if (nationalThreshold != null)
+                    {
+                        foreach (XElement next in GetRequiredElement(input, NationalPartiesElement).Elements(NationalPartyElement))
+                        {
+                            string sParty = (string)GetRequiredAttribute(next, NameAttribute);
+                            next.SetAttributeValue(AboveThresholdAttribute, nationalThreshold.Independents.Contains(sParty) ? null : nationalThreshold.Qualifying.Contains(sParty));
+                        }
+                    }
                 }
                 if (performance != null) output.Add(BuildPerformance(performance, results));
                 doc.Root!.Element(OutputElement)?.Remove();
@@ -518,6 +568,9 @@ namespace CalculateParliamentaryApportionment
             XElement? remaining = input.Element(RemainingSeatsElectoralThresholdElement);
             SimpleFraction remainingSeatsElectoralThreshold = remaining == null ? electoralThreshold : SimpleFraction.FromDecimal((decimal)remaining);
             QuotaDefinition quota = ReadQuota(input);
+            ElectoralThresholdComparison comparison = ReadElectoralThresholdComparison(input);
+            if (ReadElectoralThresholdScope(input) != ElectoralThresholdScope.National && GetRequiredElement(input, ElectoralThresholdElement).Attribute(ScopeAttribute) != null)
+                throw new FormatException($"{ScopeAttribute} for {ElectoralThresholdElement} can only be {ElectoralThresholdScope.National} for {HareCyprusMethod}, whose thresholds are national");
 
             List<PoliticalPartyVotes> nationalParties;
             List<CyprusDistrict> districts = new List<CyprusDistrict>();
@@ -550,7 +603,7 @@ namespace CalculateParliamentaryApportionment
             }
             List<int> independents = ReadIndependents(districts, nationalParties);
 
-            CyprusSeatDistribution r = SeatDistributions.CalculateCyprusParliamentarySeatDistribution(nationalParties, districts.Select(d => d.Votes).ToList(), electoralThreshold, remainingSeatsElectoralThreshold, independents, quota);
+            CyprusSeatDistribution r = SeatDistributions.CalculateCyprusParliamentarySeatDistribution(nationalParties, districts.Select(d => d.Votes).ToList(), electoralThreshold, remainingSeatsElectoralThreshold, independents, quota, comparison);
             HashSet<string> independentNames = nationalParties.Where(p => independents.Contains(p.Id)).Select(p => p.Name).ToHashSet();
             XElement output;
             if (constituencies == null)
@@ -722,7 +775,9 @@ namespace CalculateParliamentaryApportionment
         /// <param name="sMethod">the method from the Method element</param>
         /// <param name="iIdOffset">what to take off each party's ID so the district's IDs start from 1, which is 0 for
         /// the whole election</param>
-        private static District ReadDistrict(XElement input, XElement district, string? sName, string sMethod, int iIdOffset)
+        /// <param name="nationalThreshold">the parties that passed an electoral threshold applied nationally, or null to
+        /// apply it to the district's own votes</param>
+        private static District ReadDistrict(XElement input, XElement district, string? sName, string sMethod, int iIdOffset, NationalThreshold? nationalThreshold)
         {
             List<PoliticalPartyVotes> parties = ReadParties(district).Select(p => p with { Id = p.Id - iIdOffset }).ToList();
             List<(int, int)> agreements = ReadSurplusVoteAgreements(district, parties);
@@ -742,9 +797,19 @@ namespace CalculateParliamentaryApportionment
                 if (electorateSeats != null) throw new FormatException($"{ElectorateSeatsAttribute} is only for {SainteLagueMethod}");
                 SimpleFraction? bonus = minorityListQuotientBonus == null ? null : SimpleFraction.FromDecimal((decimal)minorityListQuotientBonus);
                 QuotaDefinition quota = ReadQuota(input);
+                ElectoralThresholdComparison comparison = ReadElectoralThresholdComparison(input);
+                List<(XElement Element, PoliticalPartyVotes Votes)> partyElements = GetRequiredElement(district, PartiesElement).Elements(PartyElement).Zip(parties).ToList();
+                List<int> independents = partyElements.Where(p => (bool?)p.Element.Attribute(IndependentAttribute) == true).Select(p => p.Votes.Id).ToList();
+                List<int>? nationallyQualifying = null;
+                if (nationalThreshold != null)
+                {
+                    //the threshold is a percentage of all the national votes, which the seats would change without
+                    if (relevantVotes.Count > 0) throw new FormatException($"with {ScopeAttribute}=\"{ElectoralThresholdScope.National}\" for {ElectoralThresholdElement}, {RelevantToCalculationAttribute} can't be true");
+                    nationallyQualifying = partyElements.Where(p => nationalThreshold.Qualifying.Contains(GetNationalParty(p.Element))).Select(p => p.Votes.Id).ToList();
+                }
                 available = new Dictionary<string, Func<long, SeatDistributionBase>>
                 {
-                    [BaseAlgorithm] = lInvalidAndBlankVotes => SeatDistributions.CalculateDHondtParliamentarySeatDistributionSingleDistrict(parties, agreements, iNumberOfSeats, electoralThreshold, minorityLists, bonus, lInvalidAndBlankVotes, quota),
+                    [BaseAlgorithm] = lInvalidAndBlankVotes => SeatDistributions.CalculateDHondtParliamentarySeatDistributionSingleDistrict(parties, agreements, iNumberOfSeats, electoralThreshold, minorityLists, bonus, lInvalidAndBlankVotes, quota, comparison, nationallyQualifying, independents),
                 };
             }
             else if (sMethod == SainteLagueMethod)
@@ -780,8 +845,10 @@ namespace CalculateParliamentaryApportionment
         /// </summary>
         /// <param name="sMethod">the method from the Method element</param>
         /// <param name="winnerTakeAll">gets the WinnerTakeAll constituencies, in the order listed</param>
+        /// <param name="nationalThreshold">the parties that passed an electoral threshold applied nationally, or null to
+        /// apply it in each constituency</param>
         /// <returns>the Proportional constituencies, in the order listed</returns>
-        private static List<District> ReadConstituencies(XElement input, XElement constituencies, string sMethod, List<WinnerTakeAllConstituency> winnerTakeAll)
+        private static List<District> ReadConstituencies(XElement input, XElement constituencies, string sMethod, List<WinnerTakeAllConstituency> winnerTakeAll, NationalThreshold? nationalThreshold)
         {
             List<District> ret = new List<District>();
             ReadConstituencies(input, constituencies, (next, sName, parties, iFirstId) =>
@@ -790,7 +857,7 @@ namespace CalculateParliamentaryApportionment
                 switch (calculationMethod)
                 {
                     case ConstituencyCalculationMethod.Proportional:
-                        ret.Add(ReadDistrict(input, next, sName, sMethod, iFirstId - 1));
+                        ret.Add(ReadDistrict(input, next, sName, sMethod, iFirstId - 1, nationalThreshold));
                         break;
                     case ConstituencyCalculationMethod.WinnerTakeAll:
                         winnerTakeAll.Add(ReadWinnerTakeAll(next, parties));
@@ -1033,6 +1100,49 @@ namespace CalculateParliamentaryApportionment
         {
             List<long> values = constituencies.Select(c => c.Element(sName)).OfType<XElement>().Select(e => (long)e).ToList();
             return values.Count == 0 ? null : new XElement(sName, checked(values.Sum()));
+        }
+
+        /// <summary>
+        /// reads the optional Scope attribute of the ElectoralThreshold element, an <see cref="ElectoralThresholdScope"/>,
+        /// which is Constituency without it
+        /// </summary>
+        private static ElectoralThresholdScope ReadElectoralThresholdScope(XElement input)
+        {
+            XElement threshold = GetRequiredElement(input, ElectoralThresholdElement);
+            return threshold.Attribute(ScopeAttribute) == null ? ElectoralThresholdScope.Constituency : ReadEnum<ElectoralThresholdScope>(threshold, ScopeAttribute);
+        }
+
+        /// <summary>
+        /// reads the optional Comparison attribute of the ElectoralThreshold element, an
+        /// <see cref="ElectoralThresholdComparison"/>, which is AtLeast without it
+        /// </summary>
+        private static ElectoralThresholdComparison ReadElectoralThresholdComparison(XElement input)
+        {
+            XElement threshold = GetRequiredElement(input, ElectoralThresholdElement);
+            return threshold.Attribute(ComparisonAttribute) == null ? ElectoralThresholdComparison.AtLeast : ReadEnum<ElectoralThresholdComparison>(threshold, ComparisonAttribute);
+        }
+
+        /// <summary>
+        /// works out which national parties pass an electoral threshold applied nationally: each national party's votes,
+        /// added up over its lists in every constituency, as a percentage of all the votes in every constituency. A
+        /// national party is an independent when its lists have Independent="true", and independents aren't subject to
+        /// the threshold. The national parties' IDs are checked later, along with the rest of the constituencies
+        /// </summary>
+        private static NationalThreshold ReadNationalThreshold(XElement input, XElement constituencies)
+        {
+            SimpleFraction threshold = SimpleFraction.FromDecimal((decimal)GetRequiredElement(input, ElectoralThresholdElement));
+            ElectoralThresholdComparison comparison = ReadElectoralThresholdComparison(input);
+            Dictionary<string, long> votes = new Dictionary<string, long>();
+            HashSet<string> independents = new HashSet<string>();
+            foreach (XElement party in constituencies.Elements(ConstituencyElement).SelectMany(c => GetRequiredElement(c, PartiesElement).Elements(PartyElement)))
+            {
+                string sNationalParty = GetNationalParty(party);
+                votes[sNationalParty] = checked(votes.GetValueOrDefault(sNationalParty) + (long)GetRequiredAttribute(party, VotesAttribute));
+                if ((bool?)party.Attribute(IndependentAttribute) == true) independents.Add(sNationalParty);
+            }
+            long lTotal = votes.Values.Sum();
+            HashSet<string> qualifying = votes.Where(p => !independents.Contains(p.Key) && SeatDistributions.PassesElectoralThreshold(p.Value, lTotal, threshold, comparison)).Select(p => p.Key).ToHashSet();
+            return new NationalThreshold(qualifying, independents);
         }
 
         /// <summary>
@@ -1619,7 +1729,7 @@ namespace CalculateParliamentaryApportionment
                 string sParty = (string)GetRequiredAttribute(next, NameAttribute);
                 bool isAboveThreshold = r.Seats.ContainsKey(sParty);
                 bool isMinorityList = (bool?)next.Attribute(MinorityListAttribute) == true;
-                next.SetAttributeValue(AboveThresholdAttribute, isAboveThreshold);
+                next.SetAttributeValue(AboveThresholdAttribute, (bool?)next.Attribute(IndependentAttribute) == true ? null : isAboveThreshold);
                 next.SetAttributeValue(QuotientBonusAttribute, hasBonus && isMinorityList ? dHondt?.MinorityListsWithQuotientBonus.Contains(sParty) : null);
                 next.SetAttributeValue(nameof(DHondtSeatDistribution.BaseSeats), dHondt?.BaseSeats.GetValueOrDefault(sParty));
                 next.SetAttributeValue(SeatsAttribute, r.Seats.GetValueOrDefault(sParty));

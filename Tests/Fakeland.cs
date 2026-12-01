@@ -147,6 +147,16 @@ namespace Existence.Tests
         public string? ElectoralThresholdBase { get; init; }
 
         /// <summary>
+        /// the ElectoralThreshold element's Scope attribute, Constituency or National, or null to leave it out
+        /// </summary>
+        public string? ElectoralThresholdScope { get; init; }
+
+        /// <summary>
+        /// the ElectoralThreshold element's Comparison attribute, AtLeast or MoreThan, or null to leave it out
+        /// </summary>
+        public string? ElectoralThresholdComparison { get; init; }
+
+        /// <summary>
         /// the issue each single-issue party stands for, by national party
         /// </summary>
         public Dictionary<string, string> SingleIssues { get; init; } = new Dictionary<string, string>();
@@ -213,7 +223,11 @@ namespace Existence.Tests
         private IEnumerable<XElement> BuildMethod()
         {
             yield return new XElement("Method", new XAttribute("Algorithms", Algorithms), Method);
-            yield return new XElement("ElectoralThreshold", ElectoralThresholdBase == null ? null : new XAttribute("Base", ElectoralThresholdBase), ElectoralThreshold);
+            yield return new XElement("ElectoralThreshold",
+                ElectoralThresholdBase == null ? null : new XAttribute("Base", ElectoralThresholdBase),
+                ElectoralThresholdScope == null ? null : new XAttribute("Scope", ElectoralThresholdScope),
+                ElectoralThresholdComparison == null ? null : new XAttribute("Comparison", ElectoralThresholdComparison),
+                ElectoralThreshold);
             if (RemainingSeatsElectoralThreshold != null) yield return new XElement("RemainingSeatsElectoralThreshold", RemainingSeatsElectoralThreshold);
             if (QuotaOrDefault is (string sDivides, bool roundDown)) yield return new XElement("Quota", new XAttribute("Divides", sDivides), new XAttribute("RoundDown", roundDown));
         }

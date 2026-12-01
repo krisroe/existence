@@ -1,0 +1,140 @@
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Xml.Linq;
+using static Existence.Tests.Fakeland;
+
+namespace Existence.Tests
+{
+    /// <summary>
+    /// tests the D'Hondt options Northern Cyprus needs: an electoral threshold applied nationally, one a party has to
+    /// exceed, and independents who can win at most one seat
+    /// </summary>
+    [TestClass]
+    public class NationalThresholdTest
+    {
+        private static FakeParty P(string sName, long lVotes) => new FakeParty(sName, lVotes);
+
+        /// <summary>
+        /// validates where a 10% threshold is applied. In the Highlands the Regionalists have 25% of the votes, so they
+        /// pass a threshold applied there and win a seat, but nationally they have 250 of 3,000 votes, 8.3%, so they fail
+        /// a threshold applied nationally and their seat goes to the Liberals. The Pirates, with 9% everywhere, fail
+        /// either way
+        /// </summary>
+        [TestMethod]
+        [DataRow("Constituency", 3, 1, 1)]
+        [DataRow("National", 3, 2, 0)]
+        public void ValidateThresholdScope(string sScope, int iConservatives, int iLiberals, int iRegionalists)
+        {
+            FakeElection e = new FakeElection
+            {
+                ElectoralThreshold = 10,
+                ElectoralThresholdScope = sScope,
+                Constituencies =
+                {
+                    new FakeConstituency("Capital", 5, P(Liberals, 500), P(Conservatives, 410), P(Pirates, 90)),
+                    new FakeConstituency("Coast", 5, P(Conservatives, 500), P(Liberals, 410), P(Pirates, 90)),
+                    new FakeConstituency("Highlands", 5, P(Conservatives, 400), P(Liberals, 260), P(Regionalists, 250), P(Pirates, 90)),
+                },
+            };
+            FakeElectionResult r = e.Run();
+            Assert.AreEqual(0, r.ExitCode, r.Error);
+            CollectionAssert.AreEquivalent(new Dictionary<string, int> { [Conservatives] = iConservatives, [Liberals] = iLiberals, [Regionalists] = iRegionalists, [Pirates] = 0 }, r.Seats("Highlands"));
+            bool isNational = sScope == "National";
+            Assert.AreEqual(!isNational, (bool?)r.Party("Highlands", Regionalists).Attribute("AboveThreshold"));
+            Assert.AreEqual(isNational ? false : null, (bool?)r.NationalParty(Regionalists).Attribute("AboveThreshold"), "only a national threshold is on the national parties");
+            Assert.AreEqual(isNational ? true : null, (bool?)r.NationalParty(Liberals).Attribute("AboveThreshold"));
+        }
+
+        /// <summary>
+        /// validates that a party with exactly the threshold, the Pirates' 100 of 1,000 votes for 10%, passes when it
+        /// needs at least the threshold and fails when it has to exceed it, as in Northern Cyprus. Failing, their seat
+        /// goes to the Liberals
+        /// </summary>
+        [TestMethod]
+        [DataRow(null, 5, 1)]
+        [DataRow("AtLeast", 5, 1)]
+        [DataRow("MoreThan", 6, 0)]
+        public void ValidateThresholdComparison(string? sComparison, int iLiberals, int iPirates)
+        {
+            FakeElection e = new FakeElection
+            {
+                ElectoralThreshold = 10,
+                ElectoralThresholdComparison = sComparison,
+                Constituencies = { new FakeConstituency("Capital", 10, P(Liberals, 500), P(Conservatives, 400), P(Pirates, 100)) },
+            };
+            FakeElectionResult r = FakeElection.Run(e.ToSingleDistrictXml());
+            Assert.AreEqual(0, r.ExitCode, r.Error);
+            Assert.AreEqual(iPirates == 1, (bool?)r.Party(null, Pirates).Attribute("AboveThreshold"));
+            Assert.AreEqual(iLiberals, (int)r.Party(null, Liberals).Attribute("Seats")!);
+            Assert.AreEqual(4, (int)r.Party(null, Conservatives).Attribute("Seats")!);
+            Assert.AreEqual(iPirates, (int)r.Party(null, Pirates).Attribute("Seats")!);
+        }
+
+        /// <summary>
+        /// validates that an independent's votes are only divided by 1, so the Pacifists' 2,500 votes win them one seat
+        /// rather than two, the second going to the Conservatives, and that the next seat can't go to them either.
+        /// Running for a party, the Pacifists win two
+        /// </summary>
+        [TestMethod]
+        [DataRow(true, 3, 1, 1)]
+        [DataRow(false, 3, 2, 0)]
+        public void ValidateIndependent(bool isIndependent, int iLiberals, int iPacifists, int iConservatives)
+        {
+            FakeElection e = new FakeElection
+            {
+                ElectoralThreshold = 5,
+                Constituencies = { new FakeConstituency("Capital", 5, P(Liberals, 3000), P(Pacifists, 2500) with { Independent = isIndependent }, P(Conservatives, 1000)) },
+            };
+            FakeElectionResult r = FakeElection.Run(e.ToSingleDistrictXml());
+            Assert.AreEqual(0, r.ExitCode, r.Error);
+            Dictionary<string, int> seats = new[] { Liberals, Pacifists, Conservatives }.ToDictionary(p => p, p => (int)r.Party(null, p).Attribute("Seats")!);
+            CollectionAssert.AreEquivalent(new Dictionary<string, int> { [Liberals] = iLiberals, [Pacifists] = iPacifists, [Conservatives] = iConservatives }, seats);
+            Assert.AreEqual(isIndependent ? null : true, (bool?)r.Party(null, Pacifists).Attribute("AboveThreshold"));
+            if (isIndependent)
+            {
+                Assert.AreEqual(1, (int)r.Party(null, Pacifists).Attribute("BaseSeats")!, "one whole quota of 1,300, and no more for an independent");
+                Assert.AreEqual(Liberals, (string)r.Output.Element("NextOrderedSeat")!.Attribute("PoliticalParty")!);
+            }
+        }
+
+        /// <summary>
+        /// validates that the new options are rejected where they don't apply
+        /// </summary>
+        [TestMethod]
+        [DataRow("NationalWithSainteLague", "Scope=\"National\" for ElectoralThreshold is only for D'Hondt and Hare (Cyprus)")]
+        [DataRow("MoreThanWithSainteLague", "Comparison=\"MoreThan\" for ElectoralThreshold is only for D'Hondt and Hare (Cyprus)")]
+        [DataRow("BadScope", "Scope for ElectoralThreshold can only be Constituency, National, not \"Regional\"")]
+        [DataRow("NationalWithRelevantVotes", "Constituency North: with Scope=\"National\" for ElectoralThreshold, RelevantToCalculation can't be true")]
+        [DataRow("IndependentInAgreement", "Pirates + Liberals is a surplus vote agreement with an independent")]
+        public void ValidateBadInputIsRejected(string sCase, string sExpectedError)
+        {
+            FakeElection e = new FakeElection
+            {
+                Method = sCase.EndsWith("WithSainteLague") ? FakeElection.SainteLague : FakeElection.DHondt,
+                ElectoralThreshold = 3,
+                ElectoralThresholdScope = sCase switch
+                {
+                    "NationalWithSainteLague" or "NationalWithRelevantVotes" => "National",
+                    "BadScope" => "Regional",
+                    _ => null,
+                },
+                ElectoralThresholdComparison = sCase == "MoreThanWithSainteLague" ? "MoreThan" : null,
+                Constituencies =
+                {
+                    new FakeConstituency("North", 5, P(Liberals, 500), P(Conservatives, 300), P(Pirates, 200) with { Independent = sCase == "IndependentInAgreement" })
+                    {
+                        BlankVotes = sCase == "NationalWithRelevantVotes" ? new FakeBallots(10, true) : null,
+                        SurplusVoteAgreements = sCase == "IndependentInAgreement" ? new List<(string, string)> { (Pirates, Liberals) } : new List<(string, string)>(),
+                    },
+                    new FakeConstituency("South", 4, P(Conservatives, 450), P(Socialists, 350)),
+                },
+            };
+            FakeElectionResult r = e.Run();
+            Assert.AreEqual(1, r.ExitCode, "the input should have been rejected");
+            StringAssert.Contains(r.Error, sExpectedError);
+            Assert.IsNull(r.Document.Root!.Element("Output"), "the file should be left unchanged");
+        }
+    }
+}
