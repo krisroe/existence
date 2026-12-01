@@ -1,0 +1,281 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Election>
+  <Input>
+    <Method Algorithms="Base">D'Hondt</Method>
+    <ElectoralThreshold Base="PartyVotes" BaseLaw="Kuzey Kıbrıs Türk Cumhuriyeti genelinde kullanılan geçerli oylar (valid votes cast throughout the Turkish Republic of Northern Cyprus)" Scope="National" Comparison="MoreThan">5</ElectoralThreshold>
+    <Quota Divides="PartyAboveThresholdVotes" RoundDown="false" />
+    <NationalParties>
+      <NationalParty Id="1" Name="National Unity Party" Votes="2025768" Seats="24" AboveThreshold="true" />
+      <NationalParty Id="2" Name="Republican Turkish Party" Votes="1632108" Seats="18" AboveThreshold="true" />
+      <NationalParty Id="3" Name="Democratic Party" Votes="379658" Seats="3" AboveThreshold="true" />
+      <NationalParty Id="4" Name="People's Party" Votes="342263" Seats="3" AboveThreshold="true" />
+      <NationalParty Id="5" Name="Rebirth Party" Votes="329447" Seats="2" AboveThreshold="true" />
+      <NationalParty Id="6" Name="Communal Democracy Party" Votes="225218" Seats="0" AboveThreshold="false" />
+      <NationalParty Id="7" Name="Independence Path" Votes="99086" Seats="0" AboveThreshold="false" />
+      <NationalParty Id="8" Name="Communal Liberation Party – New Forces" Votes="79626" Seats="0" AboveThreshold="false" />
+      <NationalParty Id="9" Name="İsmail Yıldız" Votes="313" Seats="0" />
+      <NationalParty Id="10" Name="Adem Yazıcı" Votes="282" Seats="0" />
+      <NationalParty Id="11" Name="Ali Sanatkar" Votes="215" Seats="0" />
+    </NationalParties>
+    <Constituencies>
+      <Constituency Name="Lefkoşa">
+        <NumberOfSeats>16</NumberOfSeats>
+        <TurnoutBase Meaning="RegisteredVoters">65428</TurnoutBase>
+        <TurnoutRaw Meaning="VotersSignedIn">36960</TurnoutRaw>
+        <Parties>
+          <Party Id="12" Name="National Unity Party" Votes="649407" AboveThreshold="true" BaseSeats="6" Seats="7" />
+          <Party Id="13" Name="Republican Turkish Party" Votes="526137" AboveThreshold="true" BaseSeats="5" Seats="6" />
+          <Party Id="14" Name="Democratic Party" Votes="122059" AboveThreshold="true" BaseSeats="1" Seats="1" />
+          <Party Id="15" Name="People's Party" Votes="111188" AboveThreshold="true" BaseSeats="1" Seats="1" />
+          <Party Id="16" Name="Rebirth Party" Votes="105715" AboveThreshold="true" BaseSeats="1" Seats="1" />
+          <Party Id="17" Name="Communal Democracy Party" Votes="72952" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="18" Name="Independence Path" Votes="32865" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="19" Name="Communal Liberation Party – New Forces" Votes="26370" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="20" Name="Adem Yazıcı" Votes="282" Independent="true" BaseSeats="0" Seats="0" />
+        </Parties>
+        <Output>
+          <TurnoutPercentage>56.49</TurnoutPercentage>
+          <PartyVotes>1646975</PartyVotes>
+          <QualifyingVotes>1514788</QualifyingVotes>
+          <Quota>94674.25</Quota>
+          <OrderedSeatsByRecipient>
+            <Recipient Name="National Unity Party" Seats="1" />
+            <Recipient Name="Republican Turkish Party" Seats="1" />
+            <Recipient Name="Democratic Party" Seats="0" />
+            <Recipient Name="People's Party" Seats="0" />
+            <Recipient Name="Rebirth Party" Seats="0" />
+            <Recipient Name="Adem Yazıcı" Seats="0" />
+          </OrderedSeatsByRecipient>
+          <OrderedSeats>
+            <OrderedSeat SeatNumber="15" PoliticalParty="National Unity Party" DivisorCalculation="1*6 + 1" Divisor="7" Quotient="92772.42857142857142857142857">
+              <Recipient Name="National Unity Party" />
+            </OrderedSeat>
+            <OrderedSeat SeatNumber="16" PoliticalParty="Republican Turkish Party" DivisorCalculation="1*5 + 1" Divisor="6" Quotient="87689.5">
+              <Recipient Name="Republican Turkish Party" />
+            </OrderedSeat>
+          </OrderedSeats>
+          <NextOrderedSeat SeatNumber="17" PoliticalParty="National Unity Party" DivisorCalculation="1*7 + 1" Divisor="8" Quotient="81175.875">
+            <Recipient Name="National Unity Party" />
+          </NextOrderedSeat>
+          <VotesNeededForNextOrderedSeat>52109</VotesNeededForNextOrderedSeat>
+        </Output>
+      </Constituency>
+      <Constituency Name="Gazimağusa">
+        <NumberOfSeats>13</NumberOfSeats>
+        <TurnoutBase Meaning="RegisteredVoters">51149</TurnoutBase>
+        <TurnoutRaw Meaning="VotersSignedIn">29869</TurnoutRaw>
+        <Parties>
+          <Party Id="21" Name="National Unity Party" Votes="526485" AboveThreshold="true" BaseSeats="5" Seats="6" />
+          <Party Id="22" Name="Republican Turkish Party" Votes="423685" AboveThreshold="true" BaseSeats="4" Seats="4" />
+          <Party Id="23" Name="Democratic Party" Votes="99699" AboveThreshold="true" BaseSeats="1" Seats="1" />
+          <Party Id="24" Name="People's Party" Votes="88983" AboveThreshold="true" BaseSeats="0" Seats="1" />
+          <Party Id="25" Name="Rebirth Party" Votes="86042" AboveThreshold="true" BaseSeats="0" Seats="1" />
+          <Party Id="26" Name="Communal Democracy Party" Votes="58102" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="27" Name="Independence Path" Votes="25643" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="28" Name="Communal Liberation Party – New Forces" Votes="20719" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="29" Name="İsmail Yıldız" Votes="313" Independent="true" BaseSeats="0" Seats="0" />
+        </Parties>
+        <Output>
+          <TurnoutPercentage>58.40</TurnoutPercentage>
+          <PartyVotes>1329671</PartyVotes>
+          <QualifyingVotes>1225207</QualifyingVotes>
+          <Quota>94246.69230769230769230769231</Quota>
+          <OrderedSeatsByRecipient>
+            <Recipient Name="National Unity Party" Seats="1" />
+            <Recipient Name="Republican Turkish Party" Seats="0" />
+            <Recipient Name="Democratic Party" Seats="0" />
+            <Recipient Name="People's Party" Seats="1" />
+            <Recipient Name="Rebirth Party" Seats="1" />
+            <Recipient Name="İsmail Yıldız" Seats="0" />
+          </OrderedSeatsByRecipient>
+          <OrderedSeats>
+            <OrderedSeat SeatNumber="11" PoliticalParty="People's Party" DivisorCalculation="1*0 + 1" Divisor="1" Quotient="88983">
+              <Recipient Name="People's Party" />
+            </OrderedSeat>
+            <OrderedSeat SeatNumber="12" PoliticalParty="National Unity Party" DivisorCalculation="1*5 + 1" Divisor="6" Quotient="87747.5">
+              <Recipient Name="National Unity Party" />
+            </OrderedSeat>
+            <OrderedSeat SeatNumber="13" PoliticalParty="Rebirth Party" DivisorCalculation="1*0 + 1" Divisor="1" Quotient="86042">
+              <Recipient Name="Rebirth Party" />
+            </OrderedSeat>
+          </OrderedSeats>
+          <NextOrderedSeat SeatNumber="14" PoliticalParty="Republican Turkish Party" DivisorCalculation="1*4 + 1" Divisor="5" Quotient="84737">
+            <Recipient Name="Republican Turkish Party" />
+          </NextOrderedSeat>
+          <VotesNeededForNextOrderedSeat>6525</VotesNeededForNextOrderedSeat>
+        </Output>
+      </Constituency>
+      <Constituency Name="Girne">
+        <NumberOfSeats>11</NumberOfSeats>
+        <TurnoutBase Meaning="RegisteredVoters">44684</TurnoutBase>
+        <TurnoutRaw Meaning="VotersSignedIn">24133</TurnoutRaw>
+        <Parties>
+          <Party Id="30" Name="National Unity Party" Votes="443902" AboveThreshold="true" BaseSeats="4" Seats="5" />
+          <Party Id="31" Name="Republican Turkish Party" Votes="357744" AboveThreshold="true" BaseSeats="3" Seats="4" />
+          <Party Id="32" Name="Democratic Party" Votes="83439" AboveThreshold="true" BaseSeats="0" Seats="1" />
+          <Party Id="33" Name="People's Party" Votes="75669" AboveThreshold="true" BaseSeats="0" Seats="1" />
+          <Party Id="34" Name="Rebirth Party" Votes="72530" AboveThreshold="true" BaseSeats="0" Seats="0" />
+          <Party Id="35" Name="Communal Democracy Party" Votes="50684" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="36" Name="Independence Path" Votes="21319" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="37" Name="Communal Liberation Party – New Forces" Votes="17341" AboveThreshold="false" BaseSeats="0" Seats="0" />
+        </Parties>
+        <Output>
+          <TurnoutPercentage>54.01</TurnoutPercentage>
+          <PartyVotes>1122628</PartyVotes>
+          <QualifyingVotes>1033284</QualifyingVotes>
+          <Quota>93934.90909090909090909090909</Quota>
+          <OrderedSeatsByRecipient>
+            <Recipient Name="National Unity Party" Seats="1" />
+            <Recipient Name="Republican Turkish Party" Seats="1" />
+            <Recipient Name="Democratic Party" Seats="1" />
+            <Recipient Name="People's Party" Seats="1" />
+            <Recipient Name="Rebirth Party" Seats="0" />
+          </OrderedSeatsByRecipient>
+          <OrderedSeats>
+            <OrderedSeat SeatNumber="8" PoliticalParty="Republican Turkish Party" DivisorCalculation="1*3 + 1" Divisor="4" Quotient="89436">
+              <Recipient Name="Republican Turkish Party" />
+            </OrderedSeat>
+            <OrderedSeat SeatNumber="9" PoliticalParty="National Unity Party" DivisorCalculation="1*4 + 1" Divisor="5" Quotient="88780.4">
+              <Recipient Name="National Unity Party" />
+            </OrderedSeat>
+            <OrderedSeat SeatNumber="10" PoliticalParty="Democratic Party" DivisorCalculation="1*0 + 1" Divisor="1" Quotient="83439">
+              <Recipient Name="Democratic Party" />
+            </OrderedSeat>
+            <OrderedSeat SeatNumber="11" PoliticalParty="People's Party" DivisorCalculation="1*0 + 1" Divisor="1" Quotient="75669">
+              <Recipient Name="People's Party" />
+            </OrderedSeat>
+          </OrderedSeats>
+          <NextOrderedSeat SeatNumber="12" PoliticalParty="National Unity Party" DivisorCalculation="1*5 + 1" Divisor="6" Quotient="73983.666666666666666666666667">
+            <Recipient Name="National Unity Party" />
+          </NextOrderedSeat>
+          <VotesNeededForNextOrderedSeat>10112</VotesNeededForNextOrderedSeat>
+        </Output>
+      </Constituency>
+      <Constituency Name="Güzelyurt">
+        <NumberOfSeats>3</NumberOfSeats>
+        <TurnoutBase Meaning="RegisteredVoters">15042</TurnoutBase>
+        <TurnoutRaw Meaning="VotersSignedIn">8993</TurnoutRaw>
+        <Parties>
+          <Party Id="38" Name="National Unity Party" Votes="122736" AboveThreshold="true" BaseSeats="1" Seats="2" />
+          <Party Id="39" Name="Republican Turkish Party" Votes="97685" AboveThreshold="true" BaseSeats="1" Seats="1" />
+          <Party Id="40" Name="Democratic Party" Votes="22247" AboveThreshold="true" BaseSeats="0" Seats="0" />
+          <Party Id="41" Name="People's Party" Votes="19688" AboveThreshold="true" BaseSeats="0" Seats="0" />
+          <Party Id="42" Name="Rebirth Party" Votes="19542" AboveThreshold="true" BaseSeats="0" Seats="0" />
+          <Party Id="43" Name="Communal Democracy Party" Votes="12948" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="44" Name="Independence Path" Votes="5701" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="45" Name="Communal Liberation Party – New Forces" Votes="4581" AboveThreshold="false" BaseSeats="0" Seats="0" />
+        </Parties>
+        <Output>
+          <TurnoutPercentage>59.79</TurnoutPercentage>
+          <PartyVotes>305128</PartyVotes>
+          <QualifyingVotes>281898</QualifyingVotes>
+          <Quota>93966</Quota>
+          <OrderedSeatsByRecipient>
+            <Recipient Name="National Unity Party" Seats="1" />
+            <Recipient Name="Republican Turkish Party" Seats="0" />
+            <Recipient Name="Democratic Party" Seats="0" />
+            <Recipient Name="People's Party" Seats="0" />
+            <Recipient Name="Rebirth Party" Seats="0" />
+          </OrderedSeatsByRecipient>
+          <OrderedSeats>
+            <OrderedSeat SeatNumber="3" PoliticalParty="National Unity Party" DivisorCalculation="1*1 + 1" Divisor="2" Quotient="61368">
+              <Recipient Name="National Unity Party" />
+            </OrderedSeat>
+          </OrderedSeats>
+          <NextOrderedSeat SeatNumber="4" PoliticalParty="Republican Turkish Party" DivisorCalculation="1*1 + 1" Divisor="2" Quotient="48842.5">
+            <Recipient Name="Republican Turkish Party" />
+          </NextOrderedSeat>
+          <VotesNeededForNextOrderedSeat>25052</VotesNeededForNextOrderedSeat>
+        </Output>
+      </Constituency>
+      <Constituency Name="İskele">
+        <NumberOfSeats>5</NumberOfSeats>
+        <TurnoutBase Meaning="RegisteredVoters">20550</TurnoutBase>
+        <TurnoutRaw Meaning="VotersSignedIn">12636</TurnoutRaw>
+        <Parties>
+          <Party Id="46" Name="National Unity Party" Votes="201703" AboveThreshold="true" BaseSeats="2" Seats="3" />
+          <Party Id="47" Name="Republican Turkish Party" Votes="161885" AboveThreshold="true" BaseSeats="1" Seats="2" />
+          <Party Id="48" Name="Democratic Party" Votes="37394" AboveThreshold="true" BaseSeats="0" Seats="0" />
+          <Party Id="49" Name="People's Party" Votes="33454" AboveThreshold="true" BaseSeats="0" Seats="0" />
+          <Party Id="50" Name="Rebirth Party" Votes="32556" AboveThreshold="true" BaseSeats="0" Seats="0" />
+          <Party Id="51" Name="Communal Democracy Party" Votes="21904" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="52" Name="Independence Path" Votes="9651" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="53" Name="Communal Liberation Party – New Forces" Votes="7603" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="54" Name="Ali Sanatkar" Votes="215" Independent="true" BaseSeats="0" Seats="0" />
+        </Parties>
+        <Output>
+          <TurnoutPercentage>61.49</TurnoutPercentage>
+          <PartyVotes>506365</PartyVotes>
+          <QualifyingVotes>467207</QualifyingVotes>
+          <Quota>93441.4</Quota>
+          <OrderedSeatsByRecipient>
+            <Recipient Name="National Unity Party" Seats="1" />
+            <Recipient Name="Republican Turkish Party" Seats="1" />
+            <Recipient Name="Democratic Party" Seats="0" />
+            <Recipient Name="People's Party" Seats="0" />
+            <Recipient Name="Rebirth Party" Seats="0" />
+            <Recipient Name="Ali Sanatkar" Seats="0" />
+          </OrderedSeatsByRecipient>
+          <OrderedSeats>
+            <OrderedSeat SeatNumber="4" PoliticalParty="Republican Turkish Party" DivisorCalculation="1*1 + 1" Divisor="2" Quotient="80942.5">
+              <Recipient Name="Republican Turkish Party" />
+            </OrderedSeat>
+            <OrderedSeat SeatNumber="5" PoliticalParty="National Unity Party" DivisorCalculation="1*2 + 1" Divisor="3" Quotient="67234.333333333333333333333333">
+              <Recipient Name="National Unity Party" />
+            </OrderedSeat>
+          </OrderedSeats>
+          <NextOrderedSeat SeatNumber="6" PoliticalParty="Republican Turkish Party" DivisorCalculation="1*2 + 1" Divisor="3" Quotient="53961.666666666666666666666667">
+            <Recipient Name="Republican Turkish Party" />
+          </NextOrderedSeat>
+          <VotesNeededForNextOrderedSeat>39819</VotesNeededForNextOrderedSeat>
+        </Output>
+      </Constituency>
+      <Constituency Name="Lefke">
+        <NumberOfSeats>2</NumberOfSeats>
+        <TurnoutBase Meaning="RegisteredVoters">6939</TurnoutBase>
+        <TurnoutRaw Meaning="VotersSignedIn">4414</TurnoutRaw>
+        <Parties>
+          <Party Id="55" Name="National Unity Party" Votes="81535" AboveThreshold="true" BaseSeats="0" Seats="1" />
+          <Party Id="56" Name="Republican Turkish Party" Votes="64972" AboveThreshold="true" BaseSeats="0" Seats="1" />
+          <Party Id="57" Name="Democratic Party" Votes="14820" AboveThreshold="true" BaseSeats="0" Seats="0" />
+          <Party Id="58" Name="People's Party" Votes="13281" AboveThreshold="true" BaseSeats="0" Seats="0" />
+          <Party Id="59" Name="Rebirth Party" Votes="13062" AboveThreshold="true" BaseSeats="0" Seats="0" />
+          <Party Id="60" Name="Communal Democracy Party" Votes="8628" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="61" Name="Independence Path" Votes="3907" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="62" Name="Communal Liberation Party – New Forces" Votes="3012" AboveThreshold="false" BaseSeats="0" Seats="0" />
+        </Parties>
+        <Output>
+          <TurnoutPercentage>63.61</TurnoutPercentage>
+          <PartyVotes>203217</PartyVotes>
+          <QualifyingVotes>187670</QualifyingVotes>
+          <Quota>93835</Quota>
+          <OrderedSeatsByRecipient>
+            <Recipient Name="National Unity Party" Seats="1" />
+            <Recipient Name="Republican Turkish Party" Seats="1" />
+            <Recipient Name="Democratic Party" Seats="0" />
+            <Recipient Name="People's Party" Seats="0" />
+            <Recipient Name="Rebirth Party" Seats="0" />
+          </OrderedSeatsByRecipient>
+          <OrderedSeats>
+            <OrderedSeat SeatNumber="1" PoliticalParty="National Unity Party" DivisorCalculation="1*0 + 1" Divisor="1" Quotient="81535">
+              <Recipient Name="National Unity Party" />
+            </OrderedSeat>
+            <OrderedSeat SeatNumber="2" PoliticalParty="Republican Turkish Party" DivisorCalculation="1*0 + 1" Divisor="1" Quotient="64972">
+              <Recipient Name="Republican Turkish Party" />
+            </OrderedSeat>
+          </OrderedSeats>
+          <NextOrderedSeat SeatNumber="3" PoliticalParty="National Unity Party" DivisorCalculation="1*1 + 1" Divisor="2" Quotient="40767.5">
+            <Recipient Name="National Unity Party" />
+          </NextOrderedSeat>
+          <VotesNeededForNextOrderedSeat>48409</VotesNeededForNextOrderedSeat>
+        </Output>
+      </Constituency>
+    </Constituencies>
+  </Input>
+  <Output>
+    <TurnoutBase Meaning="RegisteredVoters">203792</TurnoutBase>
+    <TurnoutRaw Meaning="VotersSignedIn">117005</TurnoutRaw>
+    <TurnoutPercentage>57.41</TurnoutPercentage>
+    <PartyVotes>5113984</PartyVotes>
+  </Output>
+</Election>

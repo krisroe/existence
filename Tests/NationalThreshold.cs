@@ -100,6 +100,40 @@ namespace Existence.Tests
         }
 
         /// <summary>
+        /// validates the 23 January 2022 election to Northern Cyprus's Assembly of the Republic in the Elections folder
+        /// against the official seats in every district. The Communal Democracy Party's 4.4% is below the national 5%
+        /// threshold, so it doesn't qualify anywhere
+        /// </summary>
+        [TestMethod]
+        public void ValidateNorthernCyprus2022()
+        {
+            string? sDirectory = AppContext.BaseDirectory;
+            while (sDirectory != null && !System.IO.Directory.Exists(System.IO.Path.Combine(sDirectory, "CalculateParliamentaryApportionment"))) sDirectory = System.IO.Path.GetDirectoryName(sDirectory);
+            Assert.IsNotNull(sDirectory, "couldn't find the CalculateParliamentaryApportionment folder");
+            FakeElectionResult r = FakeElection.Run(XDocument.Load(System.IO.Path.Combine(sDirectory, "CalculateParliamentaryApportionment", "Elections", "CyprusNorth", "2022-01-23.xml")));
+            Assert.AreEqual(0, r.ExitCode, r.Error);
+
+            string[] parties = { "National Unity Party", "Republican Turkish Party", "Democratic Party", "People's Party", "Rebirth Party" };
+            Dictionary<string, int[]> official = new Dictionary<string, int[]>
+            {
+                ["Lefkoşa"] = new[] { 7, 6, 1, 1, 1 },
+                ["Gazimağusa"] = new[] { 6, 4, 1, 1, 1 },
+                ["Girne"] = new[] { 5, 4, 1, 1, 0 },
+                ["Güzelyurt"] = new[] { 2, 1, 0, 0, 0 },
+                ["İskele"] = new[] { 3, 2, 0, 0, 0 },
+                ["Lefke"] = new[] { 1, 1, 0, 0, 0 },
+            };
+            foreach ((string sDistrict, int[] seats) in official)
+            {
+                Dictionary<string, int> actual = r.Seats(sDistrict);
+                for (int i = 0; i < parties.Length; i++) Assert.AreEqual(seats[i], actual.GetValueOrDefault(parties[i]), $"{sDistrict}, {parties[i]}");
+                Assert.AreEqual(seats.Sum(), actual.Values.Sum(), $"{sDistrict}: only the five parties win seats");
+            }
+            Assert.AreEqual(false, (bool?)r.NationalParty("Communal Democracy Party").Attribute("AboveThreshold"));
+            Assert.AreEqual(5113984L, (long)r.Output.Element("PartyVotes")!, "the six district reports' Geçerli Oy Toplamı added up");
+        }
+
+        /// <summary>
         /// validates that the new options are rejected where they don't apply
         /// </summary>
         [TestMethod]
