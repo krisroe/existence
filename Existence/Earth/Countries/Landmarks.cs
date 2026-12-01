@@ -60,7 +60,7 @@ namespace Existence.Earth.Countries
         /// <summary>
         /// dividing wall and buffer zone separating the Greek Cypriot and Turkish Cypriot communities in Cyprus.
         /// </summary>
-        [Countries(CountryLikeThings.CyprusSouth, CountryLikeThings.CyprusNorth)]
+        [Countries(CountryLikeThings.CyprusSouthGreek, CountryLikeThings.CyprusNorthTurkish)]
         public static class CyprusGreenLine { }
 
         /// <summary>

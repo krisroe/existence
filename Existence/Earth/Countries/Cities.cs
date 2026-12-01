@@ -70,9 +70,13 @@ namespace Existence.Earth.Countries
         CroatiaZagreb,
         CubaHavana,
         /// <summary>
+        /// Lefkoşa 
+        /// </summary>
+        CyprusNorthTurkishNorthNicosia,
+        /// <summary>
         /// Λευκωσία (Lefkosia)
         /// </summary>
-        CyprusSouthNicosia,
+        CyprusSouthGreekNicosia,
         CzechRepublicPrague,
         DenmarkCopenhagen,
         DjiboutiDjiboutiCity,
@@ -210,10 +214,6 @@ namespace Existence.Earth.Countries
         NigerNiamey,
         NigeriaAbuja,
         NigeriaLagos,
-        /// <summary>
-        /// Lefkoşa 
-        /// </summary>
-        NorthernCyprusNorthNicosia,
         NorthernIrelandBelfast,
         NorthKoreaPyongyang,
         NorthMacedoniaSkopje,

@@ -719,20 +719,20 @@ namespace Existence.Earth.Countries
         /// Northern Cyprus relies heavily on Turkey for economic, political, and military support.
         /// It uses the Turkish lira and is economically dependent on Turkey.
         /// </summary>
-        [ClaimedCapital((int)WorldCities.NorthernCyprusNorthNicosia)]
-        [LargestCity((int)WorldCities.NorthernCyprusNorthNicosia)]
+        [ClaimedCapital((int)WorldCities.CyprusNorthTurkishNorthNicosia)]
+        [LargestCity((int)WorldCities.CyprusNorthTurkishNorthNicosia)]
         [NumberOfMembers(480000)] //480,000
         [ExecutivePowerType(ExecutivePowerTypes.ParliamentaryWithNonPaperPresident)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
-        CyprusNorth,
+        CyprusNorthTurkish,
 
         [UnitedNationsMembership(1960, 9, 20)]
-        [Capital((int)WorldCities.CyprusSouthNicosia)]
-        [LargestCity((int)WorldCities.CyprusSouthNicosia)]
+        [Capital((int)WorldCities.CyprusSouthGreekNicosia)]
+        [LargestCity((int)WorldCities.CyprusSouthGreekNicosia)]
         [NumberOfMembers(970000)] //970,000
         [ExecutivePowerType(ExecutivePowerTypes.Presidential)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
-        CyprusSouth,
+        CyprusSouthGreek,
 
         [UnitedNationsMembership(1993, 1, 19)]
         [LocalName("Czechia")]
