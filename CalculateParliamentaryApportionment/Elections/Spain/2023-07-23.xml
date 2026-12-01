@@ -3,6 +3,7 @@
   <Input>
     <Method Algorithms="Base">D'Hondt</Method>
     <ElectoralThreshold Base="PartyVotesAndBlanks" BaseLaw="votos válidos emitidos en la circunscripción (valid votes cast in the constituency), en blanco pero válido (white but valid)">3</ElectoralThreshold>
+    <Quota Divides="PartyAboveThresholdVotes" RoundDown="false" />
     <NationalParties>
       <NationalParty Id="1" Name="People's Party" Votes="8160837" Seats="137" />
       <NationalParty Id="2" Name="Spanish Socialist Workers' Party" Votes="7821718" Seats="121" />

@@ -4,6 +4,7 @@
     <Method Algorithms="Base">D'Hondt</Method>
     <NumberOfSeats>120</NumberOfSeats>
     <ElectoralThreshold Base="PartyVotes">3.25</ElectoralThreshold>
+    <Quota Divides="PartyAboveThresholdVotes" RoundDown="false" />
     <TurnoutBase Meaning="RegisteredVoters">7331981</TurnoutBase>
     <TurnoutRaw Meaning="TotalVotes">5717397</TurnoutRaw>
     <InvalidAndBlankVotes RelevantToCalculation="false">25971</InvalidAndBlankVotes>

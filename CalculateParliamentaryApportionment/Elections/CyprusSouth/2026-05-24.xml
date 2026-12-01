@@ -1,0 +1,334 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Election>
+  <Input>
+    <Method Algorithms="Base">Hare (Cyprus)</Method>
+    <ElectoralThreshold Base="PartyVotes" BaseLaw="έγκυρων ψήφων σε ολόκληρη την επικράτεια (valid votes in the whole territory)">3.6</ElectoralThreshold>
+    <RemainingSeatsElectoralThreshold>7.2</RemainingSeatsElectoralThreshold>
+    <Quota Divides="ValidVotes" RoundDown="true" />
+    <NationalParties>
+      <NationalParty Id="1" Name="Democratic Rally" Votes="101013" Seats="17" AboveThreshold="true" FirstAllocationSeats="13" FirstAllocationRemainder="14232" InSecondAllocation="true" SecondAllocationSeats="3" SecondAllocationRemainder="1623" ThirdAllocationSeats="1" />
+      <NationalParty Id="2" Name="AKEL – Left – Social Alliance" Votes="88777" Seats="15" AboveThreshold="true" FirstAllocationSeats="10" FirstAllocationRemainder="21928" InSecondAllocation="true" SecondAllocationSeats="5" SecondAllocationRemainder="913" ThirdAllocationSeats="0" />
+      <NationalParty Id="3" Name="National Popular Front" Votes="40567" Seats="8" AboveThreshold="true" FirstAllocationSeats="3" FirstAllocationRemainder="20635" InSecondAllocation="true" SecondAllocationSeats="4" SecondAllocationRemainder="3823" ThirdAllocationSeats="1" />
+      <NationalParty Id="4" Name="Democratic Party" Votes="37222" Seats="8" AboveThreshold="true" FirstAllocationSeats="2" FirstAllocationRemainder="24312" InSecondAllocation="true" SecondAllocationSeats="5" SecondAllocationRemainder="3297" ThirdAllocationSeats="1" />
+      <NationalParty Id="5" Name="ALMA – Citizens for Cyprus" Votes="21700" Seats="4" AboveThreshold="true" FirstAllocationSeats="1" FirstAllocationRemainder="14862" InSecondAllocation="true" SecondAllocationSeats="3" SecondAllocationRemainder="2253" ThirdAllocationSeats="0" />
+      <NationalParty Id="6" Name="Direct Democracy Cyprus" Votes="20159" Seats="4" AboveThreshold="true" FirstAllocationSeats="1" FirstAllocationRemainder="13321" InSecondAllocation="true" SecondAllocationSeats="3" SecondAllocationRemainder="712" ThirdAllocationSeats="0" />
+      <NationalParty Id="7" Name="EDEK Socialist Party" Votes="12099" Seats="0" AboveThreshold="false" FirstAllocationSeats="0" FirstAllocationRemainder="12099" InSecondAllocation="false" />
+      <NationalParty Id="8" Name="Active Citizens – Movement of Cypriot United Hunters" Votes="11890" Seats="0" AboveThreshold="false" FirstAllocationSeats="0" FirstAllocationRemainder="11890" InSecondAllocation="false" />
+      <NationalParty Id="9" Name="Democratic Alignment – Cooperation of Democratic Forces" Votes="11693" Seats="0" AboveThreshold="false" FirstAllocationSeats="0" FirstAllocationRemainder="11693" InSecondAllocation="false" />
+      <NationalParty Id="10" Name="Volt Cyprus" Votes="11487" Seats="0" AboveThreshold="false" FirstAllocationSeats="0" FirstAllocationRemainder="11487" InSecondAllocation="false" />
+      <NationalParty Id="11" Name="Movement of Ecologists – Citizens' Cooperation" Votes="7264" Seats="0" AboveThreshold="false" FirstAllocationSeats="0" FirstAllocationRemainder="7264" InSecondAllocation="false" />
+      <NationalParty Id="12" Name="Democratic National Movement" Votes="2628" Seats="0" AboveThreshold="false" FirstAllocationSeats="0" FirstAllocationRemainder="2628" InSecondAllocation="false" />
+      <NationalParty Id="13" Name="Sikou Pano" Votes="1897" Seats="0" AboveThreshold="false" FirstAllocationSeats="0" FirstAllocationRemainder="1897" InSecondAllocation="false" />
+      <NationalParty Id="14" Name="Agronomos Agricultural Workers' Party" Votes="1044" Seats="0" AboveThreshold="false" FirstAllocationSeats="0" FirstAllocationRemainder="1044" InSecondAllocation="false" />
+      <NationalParty Id="15" Name="Democratic Change" Votes="1020" Seats="0" AboveThreshold="false" FirstAllocationSeats="0" FirstAllocationRemainder="1020" InSecondAllocation="false" />
+      <NationalParty Id="16" Name="Green Party of Cyprus" Votes="509" Seats="0" AboveThreshold="false" FirstAllocationSeats="0" FirstAllocationRemainder="509" InSecondAllocation="false" />
+      <NationalParty Id="17" Name="Patriotic Front &quot;Lakedaimonioi&quot;" Votes="494" Seats="0" AboveThreshold="false" FirstAllocationSeats="0" FirstAllocationRemainder="494" InSecondAllocation="false" />
+      <NationalParty Id="18" Name="Kyriakos Savva" Votes="194" Seats="0" FirstAllocationSeats="0" FirstAllocationRemainder="194" InSecondAllocation="false" />
+      <NationalParty Id="19" Name="Ifigeneia Katsii" Votes="74" Seats="0" FirstAllocationSeats="0" FirstAllocationRemainder="74" InSecondAllocation="false" />
+      <NationalParty Id="20" Name="Christodoulos Christodoulou" Votes="64" Seats="0" FirstAllocationSeats="0" FirstAllocationRemainder="64" InSecondAllocation="false" />
+      <NationalParty Id="21" Name="Alexis Makridis" Votes="59" Seats="0" FirstAllocationSeats="0" FirstAllocationRemainder="59" InSecondAllocation="false" />
+      <NationalParty Id="22" Name="Andreas Efstratiou" Votes="45" Seats="0" FirstAllocationSeats="0" FirstAllocationRemainder="45" InSecondAllocation="false" />
+      <NationalParty Id="23" Name="Marios Tenizis" Votes="40" Seats="0" FirstAllocationSeats="0" FirstAllocationRemainder="40" InSecondAllocation="false" />
+      <NationalParty Id="24" Name="AKRO – Left Resistance Communism" Votes="39" Seats="0" AboveThreshold="false" FirstAllocationSeats="0" FirstAllocationRemainder="39" InSecondAllocation="false" />
+      <NationalParty Id="25" Name="People's Struggle Freedom" Votes="33" Seats="0" AboveThreshold="false" FirstAllocationSeats="0" FirstAllocationRemainder="33" InSecondAllocation="false" />
+      <NationalParty Id="26" Name="Christakis Rotsidis" Votes="18" Seats="0" FirstAllocationSeats="0" FirstAllocationRemainder="18" InSecondAllocation="false" />
+      <NationalParty Id="27" Name="Loukas Stavrou" Votes="17" Seats="0" FirstAllocationSeats="0" FirstAllocationRemainder="17" InSecondAllocation="false" />
+      <NationalParty Id="28" Name="Konstantinos Mavrommatis" Votes="14" Seats="0" FirstAllocationSeats="0" FirstAllocationRemainder="14" InSecondAllocation="false" />
+    </NationalParties>
+    <Constituencies>
+      <Constituency Name="Nicosia">
+        <NumberOfSeats>19</NumberOfSeats>
+        <TurnoutBase Meaning="RegisteredVoters">198362</TurnoutBase>
+        <TurnoutRaw Meaning="TotalVotes">132756</TurnoutRaw>
+        <InvalidVotes RelevantToCalculation="false">2169</InvalidVotes>
+        <BlankVotes RelevantToCalculation="false">664</BlankVotes>
+        <Parties>
+          <Party Id="29" Name="Democratic Rally" Votes="35207" AboveThreshold="true" FirstAllocationSeats="5" FirstAllocationRemainder="1017" SecondAllocationSeats="0" ThirdAllocationSeats="0" Seats="5" />
+          <Party Id="30" Name="AKEL – Left – Social Alliance" Votes="28149" AboveThreshold="true" FirstAllocationSeats="4" FirstAllocationRemainder="797" SecondAllocationSeats="1" ThirdAllocationSeats="0" Seats="5" />
+          <Party Id="31" Name="National Popular Front" Votes="13671" AboveThreshold="true" FirstAllocationSeats="1" FirstAllocationRemainder="6833" SecondAllocationSeats="1" ThirdAllocationSeats="1" Seats="3" />
+          <Party Id="32" Name="Democratic Party" Votes="10223" AboveThreshold="true" FirstAllocationSeats="1" FirstAllocationRemainder="3385" SecondAllocationSeats="1" ThirdAllocationSeats="1" Seats="3" />
+          <Party Id="33" Name="ALMA – Citizens for Cyprus" Votes="10119" AboveThreshold="true" FirstAllocationSeats="1" FirstAllocationRemainder="3281" SecondAllocationSeats="1" ThirdAllocationSeats="0" Seats="2" />
+          <Party Id="34" Name="Direct Democracy Cyprus" Votes="7054" AboveThreshold="true" FirstAllocationSeats="1" FirstAllocationRemainder="216" SecondAllocationSeats="0" ThirdAllocationSeats="0" Seats="1" />
+          <Party Id="35" Name="Democratic Alignment – Cooperation of Democratic Forces" Votes="6178" AboveThreshold="false" FirstAllocationSeats="0" FirstAllocationRemainder="6178" Seats="0" />
+          <Party Id="36" Name="Volt Cyprus" Votes="5715" AboveThreshold="false" FirstAllocationSeats="0" FirstAllocationRemainder="5715" Seats="0" />
+          <Party Id="37" Name="EDEK Socialist Party" Votes="5047" AboveThreshold="false" FirstAllocationSeats="0" FirstAllocationRemainder="5047" Seats="0" />
+          <Party Id="38" Name="Movement of Ecologists – Citizens' Cooperation" Votes="3278" AboveThreshold="false" FirstAllocationSeats="0" FirstAllocationRemainder="3278" Seats="0" />
+          <Party Id="39" Name="Active Citizens – Movement of Cypriot United Hunters" Votes="2423" AboveThreshold="false" FirstAllocationSeats="0" FirstAllocationRemainder="2423" Seats="0" />
+          <Party Id="40" Name="Sikou Pano" Votes="765" AboveThreshold="false" FirstAllocationSeats="0" FirstAllocationRemainder="765" Seats="0" />
+          <Party Id="41" Name="Democratic National Movement" Votes="657" AboveThreshold="false" FirstAllocationSeats="0" FirstAllocationRemainder="657" Seats="0" />
+          <Party Id="42" Name="Democratic Change" Votes="469" AboveThreshold="false" FirstAllocationSeats="0" FirstAllocationRemainder="469" Seats="0" />
+          <Party Id="43" Name="Green Party of Cyprus" Votes="311" AboveThreshold="false" FirstAllocationSeats="0" FirstAllocationRemainder="311" Seats="0" />
+          <Party Id="44" Name="Patriotic Front &quot;Lakedaimonioi&quot;" Votes="279" AboveThreshold="false" FirstAllocationSeats="0" FirstAllocationRemainder="279" Seats="0" />
+          <Party Id="45" Name="Agronomos Agricultural Workers' Party" Votes="152" AboveThreshold="false" FirstAllocationSeats="0" FirstAllocationRemainder="152" Seats="0" />
+          <Party Id="46" Name="Ifigeneia Katsii" Votes="74" Independent="true" FirstAllocationSeats="0" FirstAllocationRemainder="74" Seats="0" />
+          <Party Id="47" Name="Alexis Makridis" Votes="59" Independent="true" FirstAllocationSeats="0" FirstAllocationRemainder="59" Seats="0" />
+          <Party Id="48" Name="Marios Tenizis" Votes="40" Independent="true" FirstAllocationSeats="0" FirstAllocationRemainder="40" Seats="0" />
+          <Party Id="49" Name="AKRO – Left Resistance Communism" Votes="39" AboveThreshold="false" FirstAllocationSeats="0" FirstAllocationRemainder="39" Seats="0" />
+          <Party Id="50" Name="Konstantinos Mavrommatis" Votes="14" Independent="true" FirstAllocationSeats="0" FirstAllocationRemainder="14" Seats="0" />
+          <Party Id="51" Name="Andreas Efstratiou" Votes="0" Independent="true" FirstAllocationSeats="0" FirstAllocationRemainder="0" Seats="0" />
+          <Party Id="52" Name="Christakis Rotsidis" Votes="0" Independent="true" FirstAllocationSeats="0" FirstAllocationRemainder="0" Seats="0" />
+          <Party Id="53" Name="Kyriakos Savva" Votes="0" Independent="true" FirstAllocationSeats="0" FirstAllocationRemainder="0" Seats="0" />
+          <Party Id="54" Name="Loukas Stavrou" Votes="0" Independent="true" FirstAllocationSeats="0" FirstAllocationRemainder="0" Seats="0" />
+          <Party Id="55" Name="Christodoulos Christodoulou" Votes="0" Independent="true" FirstAllocationSeats="0" FirstAllocationRemainder="0" Seats="0" />
+        </Parties>
+        <Output>
+          <TurnoutPercentage>66.93</TurnoutPercentage>
+          <TotalVotes>132756</TotalVotes>
+          <PartyVotes>129923</PartyVotes>
+          <Quota>6838</Quota>
+          <UnfilledSeatsAfterFirstAllocation>6</UnfilledSeatsAfterFirstAllocation>
+        </Output>
+      </Constituency>
+      <Constituency Name="Limassol">
+        <NumberOfSeats>12</NumberOfSeats>
+        <TurnoutBase Meaning="RegisteredVoters">117013</TurnoutBase>
+        <TurnoutRaw Meaning="TotalVotes">74571</TurnoutRaw>
+        <InvalidVotes RelevantToCalculation="false">1289</InvalidVotes>
+        <BlankVotes RelevantToCalculation="false">417</BlankVotes>
+        <Parties>
+          <Party Id="56" Name="Democratic Rally" Votes="18434" AboveThreshold="true" FirstAllocationSeats="3" FirstAllocationRemainder="218" SecondAllocationSeats="0" ThirdAllocationSeats="1" Seats="4" />
+          <Party Id="57" Name="AKEL – Left – Social Alliance" Votes="15848" AboveThreshold="true" FirstAllocationSeats="2" FirstAllocationRemainder="3704" SecondAllocationSeats="1" ThirdAllocationSeats="0" Seats="3" />
+          <Party Id="58" Name="National Popular Front" Votes="7811" AboveThreshold="true" FirstAllocationSeats="1" FirstAllocationRemainder="1739" SecondAllocationSeats="1" ThirdAllocationSeats="0" Seats="2" />
+          <Party Id="59" Name="Democratic Party" Votes="7765" AboveThreshold="true" FirstAllocationSeats="1" FirstAllocationRemainder="1693" SecondAllocationSeats="0" ThirdAllocationSeats="0" Seats="1" />
+          <Party Id="60" Name="Direct Democracy Cyprus" Votes="5035" AboveThreshold="true" FirstAllocationSeats="0" FirstAllocationRemainder="5035" SecondAllocationSeats="1" ThirdAllocationSeats="0" Seats="1" />
+          <Party Id="61" Name="ALMA – Citizens for Cyprus" Votes="4621" AboveThreshold="true" FirstAllocationSeats="0" FirstAllocationRemainder="4621" SecondAllocationSeats="1" ThirdAllocationSeats="0" Seats="1" />
+          <Party Id="62" Name="Active Citizens – Movement of Cypriot United Hunters" Votes="2613" AboveThreshold="false" FirstAllocationSeats="0" FirstAllocationRemainder="2613" Seats="0" />
+          <Party Id="63" Name="Movement of Ecologists – Citizens' Cooperation" Votes="2368" AboveThreshold="false" FirstAllocationSeats="0" FirstAllocationRemainder="2368" Seats="0" />
+          <Party Id="64" Name="EDEK Socialist Party" Votes="2159" AboveThreshold="false" FirstAllocationSeats="0" FirstAllocationRemainder="2159" Seats="0" />
+          <Party Id="65" Name="Volt Cyprus" Votes="1736" AboveThreshold="false" FirstAllocationSeats="0" FirstAllocationRemainder="1736" Seats="0" />
+          <Party Id="66" Name="Democratic Alignment – Cooperation of Democratic Forces" Votes="1705" AboveThreshold="false" FirstAllocationSeats="0" FirstAllocationRemainder="1705" Seats="0" />
+          <Party Id="67" Name="Democratic National Movement" Votes="1179" AboveThreshold="false" FirstAllocationSeats="0" FirstAllocationRemainder="1179" Seats="0" />
+          <Party Id="68" Name="Agronomos Agricultural Workers' Party" Votes="589" AboveThreshold="false" FirstAllocationSeats="0" FirstAllocationRemainder="589" Seats="0" />
+          <Party Id="69" Name="Sikou Pano" Votes="494" AboveThreshold="false" FirstAllocationSeats="0" FirstAllocationRemainder="494" Seats="0" />
+          <Party Id="70" Name="Democratic Change" Votes="300" AboveThreshold="false" FirstAllocationSeats="0" FirstAllocationRemainder="300" Seats="0" />
+          <Party Id="71" Name="Patriotic Front &quot;Lakedaimonioi&quot;" Votes="68" AboveThreshold="false" FirstAllocationSeats="0" FirstAllocationRemainder="68" Seats="0" />
+          <Party Id="72" Name="Christodoulos Christodoulou" Votes="64" Independent="true" FirstAllocationSeats="0" FirstAllocationRemainder="64" Seats="0" />
+          <Party Id="73" Name="Green Party of Cyprus" Votes="41" AboveThreshold="false" FirstAllocationSeats="0" FirstAllocationRemainder="41" Seats="0" />
+          <Party Id="74" Name="Christakis Rotsidis" Votes="18" Independent="true" FirstAllocationSeats="0" FirstAllocationRemainder="18" Seats="0" />
+          <Party Id="75" Name="Loukas Stavrou" Votes="17" Independent="true" FirstAllocationSeats="0" FirstAllocationRemainder="17" Seats="0" />
+          <Party Id="76" Name="Andreas Efstratiou" Votes="0" Independent="true" FirstAllocationSeats="0" FirstAllocationRemainder="0" Seats="0" />
+          <Party Id="77" Name="Ifigeneia Katsii" Votes="0" Independent="true" FirstAllocationSeats="0" FirstAllocationRemainder="0" Seats="0" />
+          <Party Id="78" Name="Alexis Makridis" Votes="0" Independent="true" FirstAllocationSeats="0" FirstAllocationRemainder="0" Seats="0" />
+          <Party Id="79" Name="Konstantinos Mavrommatis" Votes="0" Independent="true" FirstAllocationSeats="0" FirstAllocationRemainder="0" Seats="0" />
+          <Party Id="80" Name="Kyriakos Savva" Votes="0" Independent="true" FirstAllocationSeats="0" FirstAllocationRemainder="0" Seats="0" />
+          <Party Id="81" Name="Marios Tenizis" Votes="0" Independent="true" FirstAllocationSeats="0" FirstAllocationRemainder="0" Seats="0" />
+        </Parties>
+        <Output>
+          <TurnoutPercentage>63.73</TurnoutPercentage>
+          <TotalVotes>74571</TotalVotes>
+          <PartyVotes>72865</PartyVotes>
+          <Quota>6072</Quota>
+          <UnfilledSeatsAfterFirstAllocation>5</UnfilledSeatsAfterFirstAllocation>
+        </Output>
+      </Constituency>
+      <Constituency Name="Famagusta">
+        <NumberOfSeats>11</NumberOfSeats>
+        <TurnoutBase Meaning="RegisteredVoters">116664</TurnoutBase>
+        <TurnoutRaw Meaning="TotalVotes">79258</TurnoutRaw>
+        <InvalidVotes RelevantToCalculation="false">1437</InvalidVotes>
+        <BlankVotes RelevantToCalculation="false">570</BlankVotes>
+        <Parties>
+          <Party Id="82" Name="Democratic Rally" Votes="22004" AboveThreshold="true" FirstAllocationSeats="3" FirstAllocationRemainder="938" SecondAllocationSeats="0" ThirdAllocationSeats="0" Seats="3" />
+          <Party Id="83" Name="AKEL – Left – Social Alliance" Votes="20467" AboveThreshold="true" FirstAllocationSeats="2" FirstAllocationRemainder="6423" SecondAllocationSeats="1" ThirdAllocationSeats="0" Seats="3" />
+          <Party Id="84" Name="National Popular Front" Votes="10454" AboveThreshold="true" FirstAllocationSeats="1" FirstAllocationRemainder="3432" SecondAllocationSeats="1" ThirdAllocationSeats="0" Seats="2" />
+          <Party Id="85" Name="Democratic Party" Votes="6100" AboveThreshold="true" FirstAllocationSeats="0" FirstAllocationRemainder="6100" SecondAllocationSeats="1" ThirdAllocationSeats="0" Seats="1" />
+          <Party Id="86" Name="Active Citizens – Movement of Cypriot United Hunters" Votes="4468" AboveThreshold="false" FirstAllocationSeats="0" FirstAllocationRemainder="4468" Seats="0" />
+          <Party Id="87" Name="Direct Democracy Cyprus" Votes="3963" AboveThreshold="true" FirstAllocationSeats="0" FirstAllocationRemainder="3963" SecondAllocationSeats="1" ThirdAllocationSeats="0" Seats="1" />
+          <Party Id="88" Name="ALMA – Citizens for Cyprus" Votes="2992" AboveThreshold="true" FirstAllocationSeats="0" FirstAllocationRemainder="2992" SecondAllocationSeats="1" ThirdAllocationSeats="0" Seats="1" />
+          <Party Id="89" Name="Volt Cyprus" Votes="2227" AboveThreshold="false" FirstAllocationSeats="0" FirstAllocationRemainder="2227" Seats="0" />
+          <Party Id="90" Name="EDEK Socialist Party" Votes="1517" AboveThreshold="false" FirstAllocationSeats="0" FirstAllocationRemainder="1517" Seats="0" />
+          <Party Id="91" Name="Democratic Alignment – Cooperation of Democratic Forces" Votes="1143" AboveThreshold="false" FirstAllocationSeats="0" FirstAllocationRemainder="1143" Seats="0" />
+          <Party Id="92" Name="Movement of Ecologists – Citizens' Cooperation" Votes="780" AboveThreshold="false" FirstAllocationSeats="0" FirstAllocationRemainder="780" Seats="0" />
+          <Party Id="93" Name="Democratic National Movement" Votes="380" AboveThreshold="false" FirstAllocationSeats="0" FirstAllocationRemainder="380" Seats="0" />
+          <Party Id="94" Name="Sikou Pano" Votes="299" AboveThreshold="false" FirstAllocationSeats="0" FirstAllocationRemainder="299" Seats="0" />
+          <Party Id="95" Name="Democratic Change" Votes="194" AboveThreshold="false" FirstAllocationSeats="0" FirstAllocationRemainder="194" Seats="0" />
+          <Party Id="96" Name="Agronomos Agricultural Workers' Party" Votes="119" AboveThreshold="false" FirstAllocationSeats="0" FirstAllocationRemainder="119" Seats="0" />
+          <Party Id="97" Name="Green Party of Cyprus" Votes="61" AboveThreshold="false" FirstAllocationSeats="0" FirstAllocationRemainder="61" Seats="0" />
+          <Party Id="98" Name="Patriotic Front &quot;Lakedaimonioi&quot;" Votes="50" AboveThreshold="false" FirstAllocationSeats="0" FirstAllocationRemainder="50" Seats="0" />
+          <Party Id="99" Name="People's Struggle Freedom" Votes="33" AboveThreshold="false" FirstAllocationSeats="0" FirstAllocationRemainder="33" Seats="0" />
+          <Party Id="100" Name="Andreas Efstratiou" Votes="0" Independent="true" FirstAllocationSeats="0" FirstAllocationRemainder="0" Seats="0" />
+          <Party Id="101" Name="Ifigeneia Katsii" Votes="0" Independent="true" FirstAllocationSeats="0" FirstAllocationRemainder="0" Seats="0" />
+          <Party Id="102" Name="Alexis Makridis" Votes="0" Independent="true" FirstAllocationSeats="0" FirstAllocationRemainder="0" Seats="0" />
+          <Party Id="103" Name="Konstantinos Mavrommatis" Votes="0" Independent="true" FirstAllocationSeats="0" FirstAllocationRemainder="0" Seats="0" />
+          <Party Id="104" Name="Christakis Rotsidis" Votes="0" Independent="true" FirstAllocationSeats="0" FirstAllocationRemainder="0" Seats="0" />
+          <Party Id="105" Name="Kyriakos Savva" Votes="0" Independent="true" FirstAllocationSeats="0" FirstAllocationRemainder="0" Seats="0" />
+          <Party Id="106" Name="Loukas Stavrou" Votes="0" Independent="true" FirstAllocationSeats="0" FirstAllocationRemainder="0" Seats="0" />
+          <Party Id="107" Name="Marios Tenizis" Votes="0" Independent="true" FirstAllocationSeats="0" FirstAllocationRemainder="0" Seats="0" />
+          <Party Id="108" Name="Christodoulos Christodoulou" Votes="0" Independent="true" FirstAllocationSeats="0" FirstAllocationRemainder="0" Seats="0" />
+        </Parties>
+        <Output>
+          <TurnoutPercentage>67.94</TurnoutPercentage>
+          <TotalVotes>79258</TotalVotes>
+          <PartyVotes>77251</PartyVotes>
+          <Quota>7022</Quota>
+          <UnfilledSeatsAfterFirstAllocation>5</UnfilledSeatsAfterFirstAllocation>
+        </Output>
+      </Constituency>
+      <Constituency Name="Larnaca">
+        <NumberOfSeats>6</NumberOfSeats>
+        <TurnoutBase Meaning="RegisteredVoters">60540</TurnoutBase>
+        <TurnoutRaw Meaning="TotalVotes">40484</TurnoutRaw>
+        <InvalidVotes RelevantToCalculation="false">757</InvalidVotes>
+        <BlankVotes RelevantToCalculation="false">212</BlankVotes>
+        <Parties>
+          <Party Id="109" Name="AKEL – Left – Social Alliance" Votes="11623" AboveThreshold="true" FirstAllocationSeats="1" FirstAllocationRemainder="5038" SecondAllocationSeats="1" ThirdAllocationSeats="0" Seats="2" />
+          <Party Id="110" Name="Democratic Rally" Votes="10494" AboveThreshold="true" FirstAllocationSeats="1" FirstAllocationRemainder="3909" SecondAllocationSeats="1" ThirdAllocationSeats="0" Seats="2" />
+          <Party Id="111" Name="Democratic Party" Votes="5521" AboveThreshold="true" FirstAllocationSeats="0" FirstAllocationRemainder="5521" SecondAllocationSeats="1" ThirdAllocationSeats="0" Seats="1" />
+          <Party Id="112" Name="National Popular Front" Votes="4279" AboveThreshold="true" FirstAllocationSeats="0" FirstAllocationRemainder="4279" SecondAllocationSeats="1" ThirdAllocationSeats="0" Seats="1" />
+          <Party Id="113" Name="Direct Democracy Cyprus" Votes="1996" AboveThreshold="true" FirstAllocationSeats="0" FirstAllocationRemainder="1996" SecondAllocationSeats="0" ThirdAllocationSeats="0" Seats="0" />
+          <Party Id="114" Name="ALMA – Citizens for Cyprus" Votes="1413" AboveThreshold="true" FirstAllocationSeats="0" FirstAllocationRemainder="1413" SecondAllocationSeats="0" ThirdAllocationSeats="0" Seats="0" />
+          <Party Id="115" Name="Active Citizens – Movement of Cypriot United Hunters" Votes="1021" AboveThreshold="false" FirstAllocationSeats="0" FirstAllocationRemainder="1021" Seats="0" />
+          <Party Id="116" Name="Democratic Alignment – Cooperation of Democratic Forces" Votes="866" AboveThreshold="false" FirstAllocationSeats="0" FirstAllocationRemainder="866" Seats="0" />
+          <Party Id="117" Name="Volt Cyprus" Votes="834" AboveThreshold="false" FirstAllocationSeats="0" FirstAllocationRemainder="834" Seats="0" />
+          <Party Id="118" Name="EDEK Socialist Party" Votes="809" AboveThreshold="false" FirstAllocationSeats="0" FirstAllocationRemainder="809" Seats="0" />
+          <Party Id="119" Name="Movement of Ecologists – Citizens' Cooperation" Votes="279" AboveThreshold="false" FirstAllocationSeats="0" FirstAllocationRemainder="279" Seats="0" />
+          <Party Id="120" Name="Democratic National Movement" Votes="137" AboveThreshold="false" FirstAllocationSeats="0" FirstAllocationRemainder="137" Seats="0" />
+          <Party Id="121" Name="Sikou Pano" Votes="94" AboveThreshold="false" FirstAllocationSeats="0" FirstAllocationRemainder="94" Seats="0" />
+          <Party Id="122" Name="Agronomos Agricultural Workers' Party" Votes="88" AboveThreshold="false" FirstAllocationSeats="0" FirstAllocationRemainder="88" Seats="0" />
+          <Party Id="123" Name="Green Party of Cyprus" Votes="43" AboveThreshold="false" FirstAllocationSeats="0" FirstAllocationRemainder="43" Seats="0" />
+          <Party Id="124" Name="Patriotic Front &quot;Lakedaimonioi&quot;" Votes="18" AboveThreshold="false" FirstAllocationSeats="0" FirstAllocationRemainder="18" Seats="0" />
+          <Party Id="125" Name="Andreas Efstratiou" Votes="0" Independent="true" FirstAllocationSeats="0" FirstAllocationRemainder="0" Seats="0" />
+          <Party Id="126" Name="Ifigeneia Katsii" Votes="0" Independent="true" FirstAllocationSeats="0" FirstAllocationRemainder="0" Seats="0" />
+          <Party Id="127" Name="Alexis Makridis" Votes="0" Independent="true" FirstAllocationSeats="0" FirstAllocationRemainder="0" Seats="0" />
+          <Party Id="128" Name="Konstantinos Mavrommatis" Votes="0" Independent="true" FirstAllocationSeats="0" FirstAllocationRemainder="0" Seats="0" />
+          <Party Id="129" Name="Christakis Rotsidis" Votes="0" Independent="true" FirstAllocationSeats="0" FirstAllocationRemainder="0" Seats="0" />
+          <Party Id="130" Name="Kyriakos Savva" Votes="0" Independent="true" FirstAllocationSeats="0" FirstAllocationRemainder="0" Seats="0" />
+          <Party Id="131" Name="Loukas Stavrou" Votes="0" Independent="true" FirstAllocationSeats="0" FirstAllocationRemainder="0" Seats="0" />
+          <Party Id="132" Name="Marios Tenizis" Votes="0" Independent="true" FirstAllocationSeats="0" FirstAllocationRemainder="0" Seats="0" />
+          <Party Id="133" Name="Christodoulos Christodoulou" Votes="0" Independent="true" FirstAllocationSeats="0" FirstAllocationRemainder="0" Seats="0" />
+        </Parties>
+        <Output>
+          <TurnoutPercentage>66.87</TurnoutPercentage>
+          <TotalVotes>40484</TotalVotes>
+          <PartyVotes>39515</PartyVotes>
+          <Quota>6585</Quota>
+          <UnfilledSeatsAfterFirstAllocation>4</UnfilledSeatsAfterFirstAllocation>
+        </Output>
+      </Constituency>
+      <Constituency Name="Paphos">
+        <NumberOfSeats>5</NumberOfSeats>
+        <TurnoutBase Meaning="RegisteredVoters">47421</TurnoutBase>
+        <TurnoutRaw Meaning="TotalVotes">34428</TurnoutRaw>
+        <InvalidVotes RelevantToCalculation="false">626</InvalidVotes>
+        <BlankVotes RelevantToCalculation="false">179</BlankVotes>
+        <Parties>
+          <Party Id="134" Name="Democratic Rally" Votes="9906" AboveThreshold="true" FirstAllocationSeats="1" FirstAllocationRemainder="3182" SecondAllocationSeats="1" ThirdAllocationSeats="0" Seats="2" />
+          <Party Id="135" Name="AKEL – Left – Social Alliance" Votes="7444" AboveThreshold="true" FirstAllocationSeats="1" FirstAllocationRemainder="720" SecondAllocationSeats="0" ThirdAllocationSeats="0" Seats="1" />
+          <Party Id="136" Name="Democratic Party" Votes="5662" AboveThreshold="true" FirstAllocationSeats="0" FirstAllocationRemainder="5662" SecondAllocationSeats="1" ThirdAllocationSeats="0" Seats="1" />
+          <Party Id="137" Name="National Popular Front" Votes="2639" AboveThreshold="true" FirstAllocationSeats="0" FirstAllocationRemainder="2639" SecondAllocationSeats="0" ThirdAllocationSeats="0" Seats="0" />
+          <Party Id="138" Name="EDEK Socialist Party" Votes="2068" AboveThreshold="false" FirstAllocationSeats="0" FirstAllocationRemainder="2068" Seats="0" />
+          <Party Id="139" Name="ALMA – Citizens for Cyprus" Votes="1377" AboveThreshold="true" FirstAllocationSeats="0" FirstAllocationRemainder="1377" SecondAllocationSeats="0" ThirdAllocationSeats="0" Seats="0" />
+          <Party Id="140" Name="Direct Democracy Cyprus" Votes="1122" AboveThreshold="true" FirstAllocationSeats="0" FirstAllocationRemainder="1122" SecondAllocationSeats="1" ThirdAllocationSeats="0" Seats="1" />
+          <Party Id="141" Name="Democratic Alignment – Cooperation of Democratic Forces" Votes="1073" AboveThreshold="false" FirstAllocationSeats="0" FirstAllocationRemainder="1073" Seats="0" />
+          <Party Id="142" Name="Active Citizens – Movement of Cypriot United Hunters" Votes="933" AboveThreshold="false" FirstAllocationSeats="0" FirstAllocationRemainder="933" Seats="0" />
+          <Party Id="143" Name="Volt Cyprus" Votes="425" AboveThreshold="false" FirstAllocationSeats="0" FirstAllocationRemainder="425" Seats="0" />
+          <Party Id="144" Name="Movement of Ecologists – Citizens' Cooperation" Votes="310" AboveThreshold="false" FirstAllocationSeats="0" FirstAllocationRemainder="310" Seats="0" />
+          <Party Id="145" Name="Kyriakos Savva" Votes="194" Independent="true" FirstAllocationSeats="0" FirstAllocationRemainder="194" Seats="0" />
+          <Party Id="146" Name="Democratic National Movement" Votes="162" AboveThreshold="false" FirstAllocationSeats="0" FirstAllocationRemainder="162" Seats="0" />
+          <Party Id="147" Name="Sikou Pano" Votes="151" AboveThreshold="false" FirstAllocationSeats="0" FirstAllocationRemainder="151" Seats="0" />
+          <Party Id="148" Name="Agronomos Agricultural Workers' Party" Votes="47" AboveThreshold="false" FirstAllocationSeats="0" FirstAllocationRemainder="47" Seats="0" />
+          <Party Id="149" Name="Patriotic Front &quot;Lakedaimonioi&quot;" Votes="46" AboveThreshold="false" FirstAllocationSeats="0" FirstAllocationRemainder="46" Seats="0" />
+          <Party Id="150" Name="Andreas Efstratiou" Votes="45" Independent="true" FirstAllocationSeats="0" FirstAllocationRemainder="45" Seats="0" />
+          <Party Id="151" Name="Green Party of Cyprus" Votes="19" AboveThreshold="false" FirstAllocationSeats="0" FirstAllocationRemainder="19" Seats="0" />
+          <Party Id="152" Name="Ifigeneia Katsii" Votes="0" Independent="true" FirstAllocationSeats="0" FirstAllocationRemainder="0" Seats="0" />
+          <Party Id="153" Name="Alexis Makridis" Votes="0" Independent="true" FirstAllocationSeats="0" FirstAllocationRemainder="0" Seats="0" />
+          <Party Id="154" Name="Konstantinos Mavrommatis" Votes="0" Independent="true" FirstAllocationSeats="0" FirstAllocationRemainder="0" Seats="0" />
+          <Party Id="155" Name="Christakis Rotsidis" Votes="0" Independent="true" FirstAllocationSeats="0" FirstAllocationRemainder="0" Seats="0" />
+          <Party Id="156" Name="Loukas Stavrou" Votes="0" Independent="true" FirstAllocationSeats="0" FirstAllocationRemainder="0" Seats="0" />
+          <Party Id="157" Name="Marios Tenizis" Votes="0" Independent="true" FirstAllocationSeats="0" FirstAllocationRemainder="0" Seats="0" />
+          <Party Id="158" Name="Christodoulos Christodoulou" Votes="0" Independent="true" FirstAllocationSeats="0" FirstAllocationRemainder="0" Seats="0" />
+        </Parties>
+        <Output>
+          <TurnoutPercentage>72.60</TurnoutPercentage>
+          <TotalVotes>34428</TotalVotes>
+          <PartyVotes>33623</PartyVotes>
+          <Quota>6724</Quota>
+          <UnfilledSeatsAfterFirstAllocation>3</UnfilledSeatsAfterFirstAllocation>
+        </Output>
+      </Constituency>
+      <Constituency Name="Kyrenia">
+        <NumberOfSeats>3</NumberOfSeats>
+        <TurnoutBase Meaning="RegisteredVoters">29182</TurnoutBase>
+        <TurnoutRaw Meaning="TotalVotes">19354</TurnoutRaw>
+        <InvalidVotes RelevantToCalculation="false">343</InvalidVotes>
+        <BlankVotes RelevantToCalculation="false">128</BlankVotes>
+        <Parties>
+          <Party Id="159" Name="AKEL – Left – Social Alliance" Votes="5246" AboveThreshold="true" FirstAllocationSeats="0" FirstAllocationRemainder="5246" SecondAllocationSeats="1" ThirdAllocationSeats="0" Seats="1" />
+          <Party Id="160" Name="Democratic Rally" Votes="4968" AboveThreshold="true" FirstAllocationSeats="0" FirstAllocationRemainder="4968" SecondAllocationSeats="1" ThirdAllocationSeats="0" Seats="1" />
+          <Party Id="161" Name="Democratic Party" Votes="1951" AboveThreshold="true" FirstAllocationSeats="0" FirstAllocationRemainder="1951" SecondAllocationSeats="1" ThirdAllocationSeats="0" Seats="1" />
+          <Party Id="162" Name="National Popular Front" Votes="1713" AboveThreshold="true" FirstAllocationSeats="0" FirstAllocationRemainder="1713" SecondAllocationSeats="0" ThirdAllocationSeats="0" Seats="0" />
+          <Party Id="163" Name="ALMA – Citizens for Cyprus" Votes="1178" AboveThreshold="true" FirstAllocationSeats="0" FirstAllocationRemainder="1178" SecondAllocationSeats="0" ThirdAllocationSeats="0" Seats="0" />
+          <Party Id="164" Name="Direct Democracy Cyprus" Votes="989" AboveThreshold="true" FirstAllocationSeats="0" FirstAllocationRemainder="989" SecondAllocationSeats="0" ThirdAllocationSeats="0" Seats="0" />
+          <Party Id="165" Name="Democratic Alignment – Cooperation of Democratic Forces" Votes="728" AboveThreshold="false" FirstAllocationSeats="0" FirstAllocationRemainder="728" Seats="0" />
+          <Party Id="166" Name="Volt Cyprus" Votes="550" AboveThreshold="false" FirstAllocationSeats="0" FirstAllocationRemainder="550" Seats="0" />
+          <Party Id="167" Name="EDEK Socialist Party" Votes="499" AboveThreshold="false" FirstAllocationSeats="0" FirstAllocationRemainder="499" Seats="0" />
+          <Party Id="168" Name="Active Citizens – Movement of Cypriot United Hunters" Votes="432" AboveThreshold="false" FirstAllocationSeats="0" FirstAllocationRemainder="432" Seats="0" />
+          <Party Id="169" Name="Movement of Ecologists – Citizens' Cooperation" Votes="249" AboveThreshold="false" FirstAllocationSeats="0" FirstAllocationRemainder="249" Seats="0" />
+          <Party Id="170" Name="Democratic National Movement" Votes="113" AboveThreshold="false" FirstAllocationSeats="0" FirstAllocationRemainder="113" Seats="0" />
+          <Party Id="171" Name="Sikou Pano" Votes="94" AboveThreshold="false" FirstAllocationSeats="0" FirstAllocationRemainder="94" Seats="0" />
+          <Party Id="172" Name="Democratic Change" Votes="57" AboveThreshold="false" FirstAllocationSeats="0" FirstAllocationRemainder="57" Seats="0" />
+          <Party Id="173" Name="Agronomos Agricultural Workers' Party" Votes="49" AboveThreshold="false" FirstAllocationSeats="0" FirstAllocationRemainder="49" Seats="0" />
+          <Party Id="174" Name="Green Party of Cyprus" Votes="34" AboveThreshold="false" FirstAllocationSeats="0" FirstAllocationRemainder="34" Seats="0" />
+          <Party Id="175" Name="Patriotic Front &quot;Lakedaimonioi&quot;" Votes="33" AboveThreshold="false" FirstAllocationSeats="0" FirstAllocationRemainder="33" Seats="0" />
+          <Party Id="176" Name="Andreas Efstratiou" Votes="0" Independent="true" FirstAllocationSeats="0" FirstAllocationRemainder="0" Seats="0" />
+          <Party Id="177" Name="Ifigeneia Katsii" Votes="0" Independent="true" FirstAllocationSeats="0" FirstAllocationRemainder="0" Seats="0" />
+          <Party Id="178" Name="Alexis Makridis" Votes="0" Independent="true" FirstAllocationSeats="0" FirstAllocationRemainder="0" Seats="0" />
+          <Party Id="179" Name="Konstantinos Mavrommatis" Votes="0" Independent="true" FirstAllocationSeats="0" FirstAllocationRemainder="0" Seats="0" />
+          <Party Id="180" Name="Christakis Rotsidis" Votes="0" Independent="true" FirstAllocationSeats="0" FirstAllocationRemainder="0" Seats="0" />
+          <Party Id="181" Name="Kyriakos Savva" Votes="0" Independent="true" FirstAllocationSeats="0" FirstAllocationRemainder="0" Seats="0" />
+          <Party Id="182" Name="Loukas Stavrou" Votes="0" Independent="true" FirstAllocationSeats="0" FirstAllocationRemainder="0" Seats="0" />
+          <Party Id="183" Name="Marios Tenizis" Votes="0" Independent="true" FirstAllocationSeats="0" FirstAllocationRemainder="0" Seats="0" />
+          <Party Id="184" Name="Christodoulos Christodoulou" Votes="0" Independent="true" FirstAllocationSeats="0" FirstAllocationRemainder="0" Seats="0" />
+        </Parties>
+        <Output>
+          <TurnoutPercentage>66.32</TurnoutPercentage>
+          <TotalVotes>19354</TotalVotes>
+          <PartyVotes>18883</PartyVotes>
+          <Quota>6294</Quota>
+          <UnfilledSeatsAfterFirstAllocation>3</UnfilledSeatsAfterFirstAllocation>
+        </Output>
+      </Constituency>
+    </Constituencies>
+  </Input>
+  <Output>
+    <TurnoutBase Meaning="RegisteredVoters">569182</TurnoutBase>
+    <TurnoutRaw Meaning="TotalVotes">380851</TurnoutRaw>
+    <TurnoutPercentage>66.91</TurnoutPercentage>
+    <TotalVotes>380851</TotalVotes>
+    <InvalidVotes>6621</InvalidVotes>
+    <BlankVotes>2170</BlankVotes>
+    <PartyVotes>372060</PartyVotes>
+    <UnfilledSeatsAfterFirstAllocation>26</UnfilledSeatsAfterFirstAllocation>
+    <SecondAllocationVotes>109290</SecondAllocationVotes>
+    <SecondAllocationQuota>4203</SecondAllocationQuota>
+    <UnfilledSeatsAfterSecondAllocation>3</UnfilledSeatsAfterSecondAllocation>
+    <PlacedSeats>
+      <PlacedSeat Allocation="Second" PoliticalParty="Democratic Party" Constituency="Famagusta" />
+      <PlacedSeat Allocation="Second" PoliticalParty="AKEL – Left – Social Alliance" Constituency="Famagusta" />
+      <PlacedSeat Allocation="Second" PoliticalParty="National Popular Front" Constituency="Nicosia" />
+      <PlacedSeat Allocation="Second" PoliticalParty="ALMA – Citizens for Cyprus" Constituency="Limassol" />
+      <PlacedSeat Allocation="Second" PoliticalParty="Democratic Rally" Constituency="Kyrenia" />
+      <PlacedSeat Allocation="Second" PoliticalParty="Direct Democracy Cyprus" Constituency="Limassol" />
+      <PlacedSeat Allocation="Second" PoliticalParty="Democratic Party" Constituency="Paphos" />
+      <PlacedSeat Allocation="Second" PoliticalParty="AKEL – Left – Social Alliance" Constituency="Kyrenia" />
+      <PlacedSeat Allocation="Second" PoliticalParty="National Popular Front" Constituency="Larnaca" />
+      <PlacedSeat Allocation="Second" PoliticalParty="ALMA – Citizens for Cyprus" Constituency="Nicosia" />
+      <PlacedSeat Allocation="Second" PoliticalParty="Democratic Rally" Constituency="Larnaca" />
+      <PlacedSeat Allocation="Second" PoliticalParty="Direct Democracy Cyprus" Constituency="Famagusta" />
+      <PlacedSeat Allocation="Second" PoliticalParty="Democratic Party" Constituency="Larnaca" />
+      <PlacedSeat Allocation="Second" PoliticalParty="AKEL – Left – Social Alliance" Constituency="Larnaca" />
+      <PlacedSeat Allocation="Second" PoliticalParty="National Popular Front" Constituency="Famagusta" />
+      <PlacedSeat Allocation="Second" PoliticalParty="ALMA – Citizens for Cyprus" Constituency="Famagusta" />
+      <PlacedSeat Allocation="Second" PoliticalParty="Democratic Rally" Constituency="Paphos" />
+      <PlacedSeat Allocation="Second" PoliticalParty="Direct Democracy Cyprus" Constituency="Paphos" />
+      <PlacedSeat Allocation="Second" PoliticalParty="Democratic Party" Constituency="Nicosia" />
+      <PlacedSeat Allocation="Second" PoliticalParty="AKEL – Left – Social Alliance" Constituency="Limassol" />
+      <PlacedSeat Allocation="Second" PoliticalParty="National Popular Front" Constituency="Limassol" />
+      <PlacedSeat Allocation="Second" PoliticalParty="Democratic Party" Constituency="Kyrenia" />
+      <PlacedSeat Allocation="Second" PoliticalParty="AKEL – Left – Social Alliance" Constituency="Nicosia" />
+      <PlacedSeat Allocation="Third" PoliticalParty="National Popular Front" Constituency="Nicosia" />
+      <PlacedSeat Allocation="Third" PoliticalParty="Democratic Party" Constituency="Nicosia" />
+      <PlacedSeat Allocation="Third" PoliticalParty="Democratic Rally" Constituency="Limassol" />
+    </PlacedSeats>
+  </Output>
+</Election>

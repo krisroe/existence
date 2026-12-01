@@ -59,6 +59,11 @@ namespace Existence.Tests
         public bool MinorityList { get; init; }
 
         public int? ElectorateSeats { get; init; }
+
+        /// <summary>
+        /// whether it's an independent candidate, only for <see cref="FakeElection.HareCyprus"/>
+        /// </summary>
+        public bool Independent { get; init; }
     }
 
     /// <summary>
@@ -112,6 +117,7 @@ namespace Existence.Tests
     {
         public const string DHondt = "D'Hondt";
         public const string SainteLague = "Sainte-Laguë";
+        public const string HareCyprus = "Hare (Cyprus)";
 
         public string Method { get; init; } = DHondt;
 
@@ -119,6 +125,24 @@ namespace Existence.Tests
         /// the electoral threshold, as a percentage
         /// </summary>
         public decimal ElectoralThreshold { get; init; }
+
+        /// <summary>
+        /// the percentage needed for a third allocation seat, only for <see cref="HareCyprus"/>, or null to leave it out
+        /// </summary>
+        public decimal? RemainingSeatsElectoralThreshold { get; init; }
+
+        /// <summary>
+        /// the Quota element's Divides and RoundDown attributes, or null for the method's usual one: none for
+        /// Sainte-Laguë, which has no quota
+        /// </summary>
+        public (string Divides, bool RoundDown)? Quota { get; init; }
+
+        private (string Divides, bool RoundDown)? QuotaOrDefault => Quota ?? Method switch
+        {
+            DHondt => ("PartyAboveThresholdVotes", false),
+            HareCyprus => ("ValidVotes", true),
+            _ => null,
+        };
 
         public string? ElectoralThresholdBase { get; init; }
 
@@ -132,7 +156,7 @@ namespace Existence.Tests
         /// <summary>
         /// every algorithm for the method, so the program also checks they agree
         /// </summary>
-        private string Algorithms => Method == DHondt ? "Base" : "OrderedSeats,QuotientTable,DivisorRounding";
+        private string Algorithms => Method == SainteLague ? "OrderedSeats,QuotientTable,DivisorRounding" : "Base";
 
         /// <summary>
         /// the national parties in ID order: by votes across all constituencies, and for the same votes in the order
@@ -190,6 +214,8 @@ namespace Existence.Tests
         {
             yield return new XElement("Method", new XAttribute("Algorithms", Algorithms), Method);
             yield return new XElement("ElectoralThreshold", ElectoralThresholdBase == null ? null : new XAttribute("Base", ElectoralThresholdBase), ElectoralThreshold);
+            if (RemainingSeatsElectoralThreshold != null) yield return new XElement("RemainingSeatsElectoralThreshold", RemainingSeatsElectoralThreshold);
+            if (QuotaOrDefault is (string sDivides, bool roundDown)) yield return new XElement("Quota", new XAttribute("Divides", sDivides), new XAttribute("RoundDown", roundDown));
         }
 
         /// <summary>
@@ -215,7 +241,8 @@ namespace Existence.Tests
                 p.NationalParty == null ? null : new XAttribute("NationalParty", p.NationalParty),
                 new XAttribute("Votes", p.Votes),
                 p.MinorityList ? new XAttribute("MinorityList", true) : null,
-                p.ElectorateSeats == null ? null : new XAttribute("ElectorateSeats", p.ElectorateSeats))));
+                p.ElectorateSeats == null ? null : new XAttribute("ElectorateSeats", p.ElectorateSeats),
+                p.Independent ? new XAttribute("Independent", true) : null)));
             if (c.SurplusVoteAgreements.Count > 0)
             {
                 yield return new XElement("SurplusVoteAgreements", c.SurplusVoteAgreements.Select(a => new XElement("SurplusVoteAgreement", new XAttribute("Party1", a.Item1), new XAttribute("Party2", a.Item2))));

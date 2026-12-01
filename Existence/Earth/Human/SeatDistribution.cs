@@ -259,7 +259,46 @@ namespace Existence.Earth.Human.Politics
     /// <param name="Votes">votes for the party, not negative</param>
     public sealed record PoliticalPartyVotes(int Id, string Name, long Votes);
 
-    public static class SeatDistributions
+    /// <summary>
+    /// the votes a quota divides by the number of seats
+    /// </summary>
+    public enum QuotaVotes
+    {
+        /// <summary>
+        /// votes for the parties that qualify for seats: those that reached the electoral threshold, plus any exempt
+        /// from it, such as national minority lists. Only they can win seats from whole quotas
+        /// </summary>
+        PartyAboveThresholdVotes,
+
+        /// <summary>
+        /// all the valid votes, including those for parties below the electoral threshold and for independents. Who can
+        /// win seats from whole quotas depends on the method: under D'Hondt only the parties that qualify, and in
+        /// Cyprus's first allocation, which comes before any threshold, every list
+        /// </summary>
+        ValidVotes,
+    }
+
+    /// <summary>
+    /// how a quota is worked out: some votes divided by the number of seats (a Hare quota), giving a party a seat for
+    /// each whole quota of its votes
+    /// </summary>
+    /// <param name="Divides">the votes divided by the number of seats</param>
+    /// <param name="RoundDown">whether the quota leaves out the fraction, as in Cyprus, rather than being exact. A smaller
+    /// quota can give out more seats, which in theory can be more than there are</param>
+    public sealed record QuotaDefinition(QuotaVotes Divides, bool RoundDown)
+    {
+        /// <summary>
+        /// the exact quota of the votes of the parties that qualify, which D'Hondt's base seats have always used
+        /// </summary>
+        public static readonly QuotaDefinition DHondtDefault = new QuotaDefinition(QuotaVotes.PartyAboveThresholdVotes, false);
+
+        /// <summary>
+        /// the quota of all valid votes leaving out the fraction, which Cyprus's law sets for the first allocation
+        /// </summary>
+        public static readonly QuotaDefinition CyprusDefault = new QuotaDefinition(QuotaVotes.ValidVotes, true);
+    }
+
+    public static partial class SeatDistributions
     {
         /// <summary>
         /// gets the parties with IDs from 1 for the most votes, with ties in the order given, for working out a seat
@@ -307,7 +346,7 @@ namespace Existence.Earth.Human.Politics
         }
 
         /// <summary>
-        /// same as <see cref="CalculateDHondtParliamentarySeatDistributionSingleDistrict(IReadOnlyList{PoliticalPartyVotes}, IEnumerable{ValueTuple{int, int}}, int, SimpleFraction, IEnumerable{int}, SimpleFraction, long)"/>,
+        /// same as <see cref="CalculateDHondtParliamentarySeatDistributionSingleDistrict(IReadOnlyList{PoliticalPartyVotes}, IEnumerable{ValueTuple{int, int}}, int, SimpleFraction, IEnumerable{int}, SimpleFraction, long, QuotaDefinition)"/>,
         /// with the parties given by name and their IDs worked out from their votes
         /// </summary>
         /// <param name="NumberOfVotes">votes for each party. Include every party, since the electoral threshold is a
@@ -325,7 +364,12 @@ namespace Existence.Earth.Human.Politics
         /// <param name="InvalidAndBlankVotesInElectoralThreshold">invalid and blank ballots that count toward the electoral
         /// threshold, as in Serbia, where it is a percentage of everyone who voted. 0 where it is a percentage of party votes
         /// only</param>
-        public static DHondtSeatDistribution CalculateDHondtParliamentarySeatDistributionSingleDistrict(IDictionary<string, long> NumberOfVotes, IEnumerable<(string, string)> SurplusVoteAgreements, int NumberOfSeats, SimpleFraction ElectoralThreshold, IEnumerable<string>? MinorityLists = null, SimpleFraction? MinorityListQuotientBonus = null, long InvalidAndBlankVotesInElectoralThreshold = 0)
+        /// <param name="Quota">how the quota for the base seats is worked out, or null for
+        /// <see cref="QuotaDefinition.DHondtDefault"/>. The quota never changes the result, only how much of it comes
+        /// from base seats: D'Hondt gives each party its votes divided by some common divisor, rounded down, so a quota
+        /// above that divisor gives no party more base seats than its seats, and one below it gives every party at least
+        /// as many, which either adds up to too many, which fails, or is the result itself</param>
+        public static DHondtSeatDistribution CalculateDHondtParliamentarySeatDistributionSingleDistrict(IDictionary<string, long> NumberOfVotes, IEnumerable<(string, string)> SurplusVoteAgreements, int NumberOfSeats, SimpleFraction ElectoralThreshold, IEnumerable<string>? MinorityLists = null, SimpleFraction? MinorityListQuotientBonus = null, long InvalidAndBlankVotesInElectoralThreshold = 0, QuotaDefinition? Quota = null)
         {
             List<PoliticalPartyVotes> parties = AssignIds(NumberOfVotes);
             List<int>? minorityListIds = null;
@@ -334,7 +378,7 @@ namespace Existence.Earth.Human.Politics
                 Dictionary<string, int> ids = parties.ToDictionary(p => p.Name, p => p.Id);
                 minorityListIds = MinorityLists.Select(p => ids.TryGetValue(p, out int iId) ? iId : throw new ArgumentException($"minority list {p} has no votes", nameof(MinorityLists))).ToList();
             }
-            return CalculateDHondtParliamentarySeatDistributionSingleDistrict(parties, GetSurplusVoteAgreementIds(parties, SurplusVoteAgreements), NumberOfSeats, ElectoralThreshold, minorityListIds, MinorityListQuotientBonus, InvalidAndBlankVotesInElectoralThreshold);
+            return CalculateDHondtParliamentarySeatDistributionSingleDistrict(parties, GetSurplusVoteAgreementIds(parties, SurplusVoteAgreements), NumberOfSeats, ElectoralThreshold, minorityListIds, MinorityListQuotientBonus, InvalidAndBlankVotesInElectoralThreshold, Quota);
         }
 
         /// <summary>
@@ -343,8 +387,8 @@ namespace Existence.Earth.Human.Politics
         /// cref="UnitedStatesPoliticians.JeffersonThomas"/> in the United States in the 1790s, and also developed by
         /// Hagenbach-Bischoff in Switzerland and Bader-Ofer in Israel. Parties below the electoral threshold (a
         /// percentage of all party votes, plus any invalid and blank ballots that count) get nothing, and surplus vote
-        /// agreements with such a party are annulled. Each remaining party gets a base seat per whole quota of
-        /// qualifying votes. Leftover seats then go one at a time to the party or surplus vote agreement with the most
+        /// agreements with such a party are annulled. Each remaining party gets a base seat per whole quota, by default
+        /// qualifying votes per seat (see the Quota parameter). Leftover seats then go one at a time to the party or surplus vote agreement with the most
         /// votes per seat if it got one more, and within an agreement to the party with the most votes per seat if it
         /// got one more. Ties go to the side with more votes. Surplus vote agreements are an addition to plain D'Hondt,
         /// so pass none to get plain D'Hondt. National minority lists can be exempt from the electoral threshold, as in
@@ -369,7 +413,12 @@ namespace Existence.Earth.Human.Politics
         /// <param name="InvalidAndBlankVotesInElectoralThreshold">invalid and blank ballots that count toward the electoral
         /// threshold, as in Serbia, where it is a percentage of everyone who voted. 0 where it is a percentage of party votes
         /// only</param>
-        public static DHondtSeatDistribution CalculateDHondtParliamentarySeatDistributionSingleDistrict(IReadOnlyList<PoliticalPartyVotes> Parties, IEnumerable<(int, int)> SurplusVoteAgreements, int NumberOfSeats, SimpleFraction ElectoralThreshold, IEnumerable<int>? MinorityLists = null, SimpleFraction? MinorityListQuotientBonus = null, long InvalidAndBlankVotesInElectoralThreshold = 0)
+        /// <param name="Quota">how the quota for the base seats is worked out, or null for
+        /// <see cref="QuotaDefinition.DHondtDefault"/>. The quota never changes the result, only how much of it comes
+        /// from base seats: D'Hondt gives each party its votes divided by some common divisor, rounded down, so a quota
+        /// above that divisor gives no party more base seats than its seats, and one below it gives every party at least
+        /// as many, which either adds up to too many, which fails, or is the result itself</param>
+        public static DHondtSeatDistribution CalculateDHondtParliamentarySeatDistributionSingleDistrict(IReadOnlyList<PoliticalPartyVotes> Parties, IEnumerable<(int, int)> SurplusVoteAgreements, int NumberOfSeats, SimpleFraction ElectoralThreshold, IEnumerable<int>? MinorityLists = null, SimpleFraction? MinorityListQuotientBonus = null, long InvalidAndBlankVotesInElectoralThreshold = 0, QuotaDefinition? Quota = null)
         {
             Election e = new Election(Parties);
             HashSet<Party> minorityLists = new HashSet<Party>();
@@ -390,13 +439,24 @@ namespace Existence.Earth.Human.Politics
                 r.MinorityListsWithQuotientBonus.AddRange(qualifying.Where(withBonus.Contains).Select(p => p.Name));
             }
 
-            long lQualifyingQuotientVotes = qualifying.Sum(p => p.QuotientVotes);
-            r.Quota = (decimal)lQualifyingQuotientVotes / e.QuotientScale / NumberOfSeats;
-            foreach (Party next in qualifying)
+            //the quota's votes are counted the way quotients are, so with any bonus, over the quotient scale
+            Quota ??= QuotaDefinition.DHondtDefault;
+            long lQuotaVotes = (Quota.Divides == QuotaVotes.ValidVotes ? e.Parties : qualifying).Sum(p => p.QuotientVotes);
+            if (Quota.RoundDown)
             {
-                next.Seats = (int)(checked(next.QuotientVotes * NumberOfSeats) / lQualifyingQuotientVotes);
-                r.BaseSeats[next.Name] = next.Seats;
+                long lQuota = lQuotaVotes / e.QuotientScale / NumberOfSeats;
+                if (lQuota == 0) throw new InvalidOperationException($"the quota would be 0, since there are fewer votes than the {NumberOfSeats} seats");
+                r.Quota = lQuota;
+                foreach (Party next in qualifying) next.Seats = (int)(next.QuotientVotes / checked(lQuota * e.QuotientScale));
             }
+            else
+            {
+                r.Quota = (decimal)lQuotaVotes / e.QuotientScale / NumberOfSeats;
+                foreach (Party next in qualifying) next.Seats = (int)(checked(next.QuotientVotes * NumberOfSeats) / lQuotaVotes);
+            }
+            foreach (Party next in qualifying) r.BaseSeats[next.Name] = next.Seats;
+            int iBaseSeats = qualifying.Sum(p => p.Seats);
+            if (iBaseSeats > NumberOfSeats) throw new InvalidOperationException($"the base seats add up to {iBaseSeats}, more than the {NumberOfSeats} there are, which the rounded-down quota allows");
 
             List<Party[]> recipients = GetRecipients(r, e, SurplusVoteAgreements, qualifying);
 

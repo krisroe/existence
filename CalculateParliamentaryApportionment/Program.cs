@@ -1,4 +1,4 @@
-using Existence.Earth.FieldsOfStudy.Mathematics;
+﻿using Existence.Earth.FieldsOfStudy.Mathematics;
 using Existence.Earth.Human.Politics;
 using System;
 using System.Collections.Generic;
@@ -90,7 +90,37 @@ namespace CalculateParliamentaryApportionment
     /// Algorithms run in the order listed, and with more than one they have to give the same results, except
     /// that DivisorRounding doesn't give out seats in order, so OrderedSeats is only compared between the others. The
     /// results written are from the first algorithm listed that gives out seats in order, or the first one if none does.
-    /// 
+    /// Hare (Cyprus): Base (<see cref="SeatDistributions.CalculateCyprusParliamentarySeatDistribution"/>)
+    ///
+    /// D'Hondt and Hare (Cyprus) need a Quota element, which says how the quota for seats from whole quotas is worked
+    /// out: D'Hondt's base seats and Cyprus's first allocation. Its Divides attribute is a <see cref="QuotaVotes"/>
+    /// saying which votes are divided by the seats, and its RoundDown attribute says whether the fraction is left out.
+    /// D'Hondt has always used &lt;Quota Divides="PartyAboveThresholdVotes" RoundDown="false" /&gt;, and Cyprus's law
+    /// sets &lt;Quota Divides="ValidVotes" RoundDown="true" /&gt;. For D'Hondt the quota only changes how many seats are
+    /// base seats, never the result, though a rounded-down one can give out more base seats than there are, which
+    /// fails. Hare (Cyprus) needs RoundDown="true", and with
+    /// PartyAboveThresholdVotes applies the electoral threshold before the first allocation. Sainte-Laguë gives no
+    /// seats from whole quotas, so it can't have one.
+    ///
+    /// Hare (Cyprus) is how Cyprus elects its House of Representatives: each constituency first gives a seat for each
+    /// whole Hare quota (its valid votes divided by its seats, rounded down), then the unused votes are pooled nationally
+    /// for a second allocation, and a third gives out what's left by the largest unused votes. It works with or without
+    /// constituencies, which have to have at least 2 seats. ElectoralThreshold is the percentage of the valid votes needed
+    /// for the second allocation, 3.6 for Cyprus, and an optional RemainingSeatsElectoralThreshold element the percentage
+    /// needed for a third allocation seat, 7.2 for Cyprus, the same as ElectoralThreshold without it. A Party element can
+    /// have an Independent="true" attribute for an independent candidate, who can only win a seat in the first allocation;
+    /// with constituencies, all of a national party's lists have to agree on it. Invalid and blank votes can't have
+    /// RelevantToCalculation="true", since the thresholds are percentages of the valid votes, and FirstDivisor,
+    /// SurplusVoteAgreements, MinorityList, MinorityListQuotientBonus, ElectorateSeats, CalculationMethod and
+    /// IncludePerformance aren't for it. Each Party element gets AboveThreshold (left out for independents),
+    /// FirstAllocationSeats, FirstAllocationRemainder, SecondAllocationSeats and ThirdAllocationSeats (only for parties
+    /// in the second allocation) and Seats attributes, and the Output element for it gets PartyVotes, Quota and
+    /// UnfilledSeatsAfterFirstAllocation. Without constituencies the Party elements also get InSecondAllocation and
+    /// SecondAllocationRemainder and the Output element SecondAllocationVotes, SecondAllocationQuota (only when the first
+    /// allocation left seats unfilled) and UnfilledSeatsAfterSecondAllocation, which with constituencies go on the
+    /// NationalParty elements and the national Output element, along with the national party's first allocation totals
+    /// and a PlacedSeats element listing which constituency each second and third allocation seat was placed in.
+    ///
     /// IncludePerformance element (optional)
     /// 
     /// When specified, adds a Performance element to the Output element with how long each
@@ -185,6 +215,30 @@ namespace CalculateParliamentaryApportionment
         private const string NationalPartyElement = "NationalParty";
         private const string NationalPartyAttribute = "NationalParty";
         private const string CalculationMethodAttribute = "CalculationMethod";
+        private const string HareCyprusMethod = "Hare (Cyprus)";
+        private const string RemainingSeatsElectoralThresholdElement = "RemainingSeatsElectoralThreshold";
+        private const string IndependentAttribute = "Independent";
+        private const string FirstAllocationSeatsAttribute = nameof(CyprusSeatDistribution.FirstAllocationSeats);
+        private const string FirstAllocationRemainderAttribute = "FirstAllocationRemainder";
+        private const string InSecondAllocationAttribute = "InSecondAllocation";
+        private const string SecondAllocationSeatsAttribute = nameof(CyprusSeatDistribution.SecondAllocationSeats);
+        private const string SecondAllocationRemainderAttribute = "SecondAllocationRemainder";
+        private const string ThirdAllocationSeatsAttribute = nameof(CyprusSeatDistribution.ThirdAllocationSeats);
+        private const string QuotaElement = "Quota";
+        private const string DividesAttribute = nameof(QuotaDefinition.Divides);
+        private const string RoundDownAttribute = nameof(QuotaDefinition.RoundDown);
+        private const string PlacedSeatElement = "PlacedSeat";
+        private const string ConstituencyAttribute = "Constituency";
+
+        /// <summary>
+        /// the party attributes only <see cref="HareCyprusMethod"/> writes, which the other methods remove
+        /// </summary>
+        private static readonly string[] CyprusPartyAttributes = new[] { FirstAllocationSeatsAttribute, FirstAllocationRemainderAttribute, InSecondAllocationAttribute, SecondAllocationSeatsAttribute, SecondAllocationRemainderAttribute, ThirdAllocationSeatsAttribute };
+
+        /// <summary>
+        /// the party attributes only D'Hondt or Sainte-Laguë write, which <see cref="HareCyprusMethod"/> removes
+        /// </summary>
+        private static readonly string[] DivisorMethodPartyAttributes = new[] { QuotientBonusAttribute, nameof(DHondtSeatDistribution.BaseSeats), nameof(SainteLagueSeatDistribution.ListSeats), nameof(SainteLagueSeatDistribution.OverhangSeats), nameof(SainteLagueSeatDistribution.TotalSeats) };
 
         /// <summary>
         /// how a constituency's seats are worked out
@@ -345,57 +399,17 @@ namespace CalculateParliamentaryApportionment
                     string sMethod = (string)method;
                     PerformanceRuns? performance = ReadPerformanceRuns(input);
                     XElement? constituencies = input.Element(ConstituenciesElement);
-                    List<District> districts;
-                    List<WinnerTakeAllConstituency> winnerTakeAll = new List<WinnerTakeAllConstituency>();
-                    if (constituencies == null)
+                    if (sMethod == HareCyprusMethod)
                     {
-                        if (input.Element(NationalPartiesElement) != null) throw new FormatException($"{NationalPartiesElement} is only for {ConstituenciesElement}");
-                        districts = [ReadDistrict(input, input, null, sMethod, 0)];
-                    }
-                    else
-                    {
-                        districts = ReadConstituencies(input, constituencies, sMethod, winnerTakeAll);
-                    }
-                    List<string> algorithms = ReadAlgorithms(method, sMethod, districts[0].Available);
-
-                    //the input has been checked by now, so a copy started for the tiered compilation settings only fails
-                    //on something that happens while calculating
-                    int? iCopyExitCode = RelaunchIfNeeded(sPath, performance);
-                    if (iCopyExitCode == null)
-                    {
-                        List<AlgorithmResult> results = RunAlgorithms(algorithms, districts, performance);
-                        AlgorithmResult verified = GetVerifiedResults(districts, results);
-                        List<Dictionary<string, bool>> relevance = districts.Zip(verified.Results).Select(p => FindRelevanceToResult(p.First, verified.Name, p.Second)).ToList();
-                        XElement output;
-                        SeatDistributionBase r;
-                        if (constituencies == null)
-                        {
-                            r = verified.Results[0];
-                            WritePartyResults(input, r);
-                            output = BuildOutput(input, r, districts[0].Turnout, relevance[0]);
-                        }
-                        else
-                        {
-                            for (int i = 0; i < districts.Count; i++)
-                            {
-                                District d = districts[i];
-                                r = verified.Results[i];
-                                WritePartyResults(d.Element, r);
-                                d.Element.Element(OutputElement)?.Remove();
-                                d.Element.Add(BuildOutput(d.Element, r, d.Turnout, relevance[i]));
-                            }
-                            foreach (WinnerTakeAllConstituency w in winnerTakeAll) WriteWinnerTakeAllResults(w);
-                            output = WriteNationalResults(input, constituencies, districts, verified.Results, winnerTakeAll, relevance.Cast<IReadOnlyDictionary<string, bool>>().Concat(winnerTakeAll.Select(w => w.RelevantToResult)).ToList());
-                        }
-                        if (performance != null) output.Add(BuildPerformance(performance, results));
+                        XElement output = RunCyprus(input, method, constituencies, performance);
                         doc.Root!.Element(OutputElement)?.Remove();
                         input.AddAfterSelf(output);
                         doc.Save(sPath);
                         rc = 0;
                     }
-                    else //the copy did the work and wrote any error itself
+                    else
                     {
-                        rc = iCopyExitCode.Value;
+                        rc = RunDivisorMethod(sPath, doc, input, method, sMethod, performance, constituencies);
                     }
                 }
                 catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or XmlException or ArgumentException or InvalidOperationException or FormatException or OverflowException or Win32Exception)
@@ -410,6 +424,291 @@ namespace CalculateParliamentaryApportionment
                 rc = 1;
             }
             return rc;
+        }
+
+        /// <summary>
+        /// works out the seats with D'Hondt or Sainte-Laguë, each district on its own, and writes them to the file
+        /// </summary>
+        /// <param name="sMethod">the method from the Method element</param>
+        /// <param name="performance">how many times to run the algorithms, or null if performance isn't included</param>
+        /// <param name="constituencies">the Constituencies element, or null without constituencies</param>
+        /// <returns>0 on success, or the exit code of a copy started for the tiered compilation settings</returns>
+        private static int RunDivisorMethod(string sPath, XDocument doc, XElement input, XElement method, string sMethod, PerformanceRuns? performance, XElement? constituencies)
+        {
+            int rc;
+            if (input.Element(RemainingSeatsElectoralThresholdElement) != null) throw new FormatException($"{RemainingSeatsElectoralThresholdElement} is only for {HareCyprusMethod}");
+            if (input.Descendants(PartyElement).Any(p => p.Attribute(IndependentAttribute) != null)) throw new FormatException($"{IndependentAttribute} is only for {HareCyprusMethod}");
+            List<District> districts;
+            List<WinnerTakeAllConstituency> winnerTakeAll = new List<WinnerTakeAllConstituency>();
+            if (constituencies == null)
+            {
+                if (input.Element(NationalPartiesElement) != null) throw new FormatException($"{NationalPartiesElement} is only for {ConstituenciesElement}");
+                districts = [ReadDistrict(input, input, null, sMethod, 0)];
+            }
+            else
+            {
+                districts = ReadConstituencies(input, constituencies, sMethod, winnerTakeAll);
+            }
+            List<string> algorithms = ReadAlgorithms(method, sMethod, districts[0].Available.Keys);
+
+            //the input has been checked by now, so a copy started for the tiered compilation settings only fails
+            //on something that happens while calculating
+            int? iCopyExitCode = RelaunchIfNeeded(sPath, performance);
+            if (iCopyExitCode == null)
+            {
+                List<AlgorithmResult> results = RunAlgorithms(algorithms, districts, performance);
+                AlgorithmResult verified = GetVerifiedResults(districts, results);
+                List<Dictionary<string, bool>> relevance = districts.Zip(verified.Results).Select(p => FindRelevanceToResult(p.First, verified.Name, p.Second)).ToList();
+                XElement output;
+                SeatDistributionBase r;
+                if (constituencies == null)
+                {
+                    r = verified.Results[0];
+                    WritePartyResults(input, r);
+                    output = BuildOutput(input, r, districts[0].Turnout, relevance[0]);
+                }
+                else
+                {
+                    for (int i = 0; i < districts.Count; i++)
+                    {
+                        District d = districts[i];
+                        r = verified.Results[i];
+                        WritePartyResults(d.Element, r);
+                        d.Element.Element(OutputElement)?.Remove();
+                        d.Element.Add(BuildOutput(d.Element, r, d.Turnout, relevance[i]));
+                    }
+                    foreach (WinnerTakeAllConstituency w in winnerTakeAll) WriteWinnerTakeAllResults(w);
+                    output = WriteNationalResults(input, constituencies, districts, verified.Results, winnerTakeAll, relevance.Cast<IReadOnlyDictionary<string, bool>>().Concat(winnerTakeAll.Select(w => w.RelevantToResult)).ToList());
+                }
+                if (performance != null) output.Add(BuildPerformance(performance, results));
+                doc.Root!.Element(OutputElement)?.Remove();
+                input.AddAfterSelf(output);
+                doc.Save(sPath);
+                rc = 0;
+            }
+            else //the copy did the work and wrote any error itself
+            {
+                rc = iCopyExitCode.Value;
+            }
+            return rc;
+        }
+
+        /// <summary>
+        /// a constituency, or the whole election without constituencies, read for <see cref="HareCyprusMethod"/>
+        /// </summary>
+        /// <param name="Element">the Constituency element, or the Input element without constituencies</param>
+        /// <param name="Votes">the votes of each list, by national party</param>
+        /// <param name="Parties">the Party elements by national party</param>
+        private sealed record CyprusDistrict(XElement Element, CyprusConstituencyVotes Votes, Dictionary<string, XElement> Parties);
+
+        /// <summary>
+        /// works out the seats with <see cref="HareCyprusMethod"/> and writes them to the party elements, with or without
+        /// constituencies
+        /// </summary>
+        /// <param name="method">the Method element</param>
+        /// <param name="constituencies">the Constituencies element, or null without constituencies</param>
+        /// <param name="performance">from the IncludePerformance element, which isn't for this method, so has to be null</param>
+        /// <returns>the Output element that goes after the Input element</returns>
+        private static XElement RunCyprus(XElement input, XElement method, XElement? constituencies, PerformanceRuns? performance)
+        {
+            ReadAlgorithms(method, HareCyprusMethod, new[] { BaseAlgorithm });
+            if (performance != null) throw new FormatException($"{IncludePerformanceElement} isn't for {HareCyprusMethod}");
+            if (input.Element(FirstDivisorElement) != null) throw new FormatException($"{FirstDivisorElement} isn't for {HareCyprusMethod}");
+            SimpleFraction electoralThreshold = SimpleFraction.FromDecimal((decimal)GetRequiredElement(input, ElectoralThresholdElement));
+            XElement? remaining = input.Element(RemainingSeatsElectoralThresholdElement);
+            SimpleFraction remainingSeatsElectoralThreshold = remaining == null ? electoralThreshold : SimpleFraction.FromDecimal((decimal)remaining);
+            QuotaDefinition quota = ReadQuota(input);
+
+            List<PoliticalPartyVotes> nationalParties;
+            List<CyprusDistrict> districts = new List<CyprusDistrict>();
+            if (constituencies == null)
+            {
+                if (input.Element(NationalPartiesElement) != null) throw new FormatException($"{NationalPartiesElement} is only for {ConstituenciesElement}");
+                nationalParties = ReadParties(input);
+                CheckIds(nationalParties, 1);
+                districts.Add(ReadCyprusDistrict(input, input, "", nationalParties));
+            }
+            else
+            {
+                List<(XElement Element, string Name)> read = new List<(XElement Element, string Name)>();
+                nationalParties = ReadConstituencies(input, constituencies, (next, sName, parties, iFirstId) =>
+                {
+                    if (next.Attribute(CalculationMethodAttribute) != null) throw new FormatException($"{CalculationMethodAttribute} isn't for {HareCyprusMethod}");
+                    read.Add((next, sName));
+                });
+                foreach ((XElement element, string sName) in read)
+                {
+                    try
+                    {
+                        districts.Add(ReadCyprusDistrict(input, element, sName, nationalParties));
+                    }
+                    catch (FormatException ex)
+                    {
+                        throw new FormatException($"{ConstituencyElement} {sName}: {ex.Message}", ex);
+                    }
+                }
+            }
+            List<int> independents = ReadIndependents(districts, nationalParties);
+
+            CyprusSeatDistribution r = SeatDistributions.CalculateCyprusParliamentarySeatDistribution(nationalParties, districts.Select(d => d.Votes).ToList(), electoralThreshold, remainingSeatsElectoralThreshold, independents, quota);
+            HashSet<string> independentNames = nationalParties.Where(p => independents.Contains(p.Id)).Select(p => p.Name).ToHashSet();
+            XElement output;
+            if (constituencies == null)
+            {
+                CyprusDistrict d = districts[0];
+                foreach ((string sParty, XElement party) in d.Parties)
+                {
+                    WriteCyprusPartyResults(party, sParty, r.Constituencies[0], r, independentNames.Contains(sParty));
+                    WriteCyprusNationalPartyResults(party, sParty, r);
+                }
+                output = new XElement(OutputElement,
+                    BuildCyprusConstituencyOutput(input, r.Constituencies[0]).Elements(),
+                    BuildCyprusSecondAllocationOutput(r));
+            }
+            else
+            {
+                foreach ((CyprusDistrict d, CyprusConstituencySeatDistribution cr) in districts.Zip(r.Constituencies))
+                {
+                    foreach ((string sParty, XElement party) in d.Parties) WriteCyprusPartyResults(party, sParty, cr, r, independentNames.Contains(sParty));
+                    d.Element.Element(OutputElement)?.Remove();
+                    d.Element.Add(BuildCyprusConstituencyOutput(d.Element, cr));
+                }
+                foreach (XElement next in GetRequiredElement(input, NationalPartiesElement).Elements(NationalPartyElement))
+                {
+                    string sParty = (string)GetRequiredAttribute(next, NameAttribute);
+                    next.SetAttributeValue(VotesAttribute, nationalParties.Single(p => p.Name == sParty).Votes);
+                    next.SetAttributeValue(SeatsAttribute, r.Seats[sParty]);
+                    next.SetAttributeValue(AboveThresholdAttribute, independentNames.Contains(sParty) ? null : !r.PoliticalPartiesBelowElectoralThreshold.Contains(sParty));
+                    next.SetAttributeValue(FirstAllocationSeatsAttribute, r.FirstAllocationSeats[sParty]);
+                    next.SetAttributeValue(FirstAllocationRemainderAttribute, r.FirstAllocationRemainders[sParty]);
+                    WriteCyprusNationalPartyResults(next, sParty, r);
+                }
+                List<XElement> all = constituencies.Elements(ConstituencyElement).ToList();
+                Turnout? turnout = SumTurnout(all);
+                output = new XElement(OutputElement,
+                    turnout == null ? null : new XElement(TurnoutBaseElement, new XAttribute(MeaningAttribute, turnout.BaseMeaning), turnout.Base),
+                    turnout == null ? null : new XElement(TurnoutRawElement, new XAttribute(MeaningAttribute, turnout.RawMeaning), turnout.Raw),
+                    turnout == null ? null : new XElement(TurnoutPercentageElement, turnout.Percentage),
+                    all.Any(HasInvalidOrBlankVotes) ? new XElement(TotalVotesElement, checked(r.PartyVotes + all.Sum(GetInvalidAndBlankVotes))) : null,
+                    InvalidAndBlankVotesOutputElements.Select(n => SumElement(all, n)),
+                    new XElement(nameof(CyprusSeatDistribution.PartyVotes), r.PartyVotes),
+                    new XElement(nameof(CyprusSeatDistribution.UnfilledSeatsAfterFirstAllocation), r.UnfilledSeatsAfterFirstAllocation),
+                    BuildCyprusSecondAllocationOutput(r),
+                    new XElement(nameof(CyprusSeatDistribution.PlacedSeats), r.PlacedSeats.Select(s => new XElement(PlacedSeatElement,
+                        new XAttribute(nameof(CyprusPlacedSeat.Allocation), s.Allocation),
+                        new XAttribute(nameof(CyprusPlacedSeat.PoliticalParty), s.PoliticalParty),
+                        new XAttribute(ConstituencyAttribute, s.Constituency)))));
+            }
+            return output;
+        }
+
+        /// <summary>
+        /// reads a constituency, or the whole election without constituencies, for <see cref="HareCyprusMethod"/>,
+        /// rejecting what isn't for it. Each list is identified by its national party, which can only have one list in it
+        /// </summary>
+        /// <param name="district">the Constituency element, or the Input element without constituencies</param>
+        /// <param name="sName">the constituency's name, or empty without constituencies</param>
+        /// <param name="nationalParties">the national parties, or the parties without constituencies</param>
+        private static CyprusDistrict ReadCyprusDistrict(XElement input, XElement district, string sName, List<PoliticalPartyVotes> nationalParties)
+        {
+            foreach (string sElement in new[] { SurplusVoteAgreementsElement, MinorityListQuotientBonusElement })
+            {
+                if (district.Element(sElement) != null) throw new FormatException($"{sElement} isn't for {HareCyprusMethod}");
+            }
+            List<XElement> partyElements = GetRequiredElement(district, PartiesElement).Elements(PartyElement).ToList();
+            foreach (string sAttribute in new[] { MinorityListAttribute, ElectorateSeatsAttribute })
+            {
+                if (partyElements.Any(p => p.Attribute(sAttribute) != null)) throw new FormatException($"{sAttribute} isn't for {HareCyprusMethod}");
+            }
+            if (ReadRelevantInvalidAndBlankVotes(district).Count > 0) throw new FormatException($"for {HareCyprusMethod} the electoral thresholds are percentages of the valid votes, so {RelevantToCalculationAttribute} can't be true");
+            CheckElectoralThresholdBase(input, district);
+            ReadTurnout(district);
+
+            Dictionary<string, int> ids = nationalParties.ToDictionary(p => p.Name, p => p.Id);
+            Dictionary<string, XElement> parties = new Dictionary<string, XElement>();
+            List<PoliticalPartyVotes> votes = new List<PoliticalPartyVotes>();
+            foreach (XElement next in partyElements)
+            {
+                //without constituencies a party is its own national party
+                string sParty = district == input ? (string)GetRequiredAttribute(next, NameAttribute) : GetNationalParty(next);
+                if (!parties.TryAdd(sParty, next)) throw new FormatException($"{sParty} has more than one list");
+                votes.Add(new PoliticalPartyVotes(ids[sParty], sParty, (long)GetRequiredAttribute(next, VotesAttribute)));
+            }
+            return new CyprusDistrict(district, new CyprusConstituencyVotes(sName, (int)GetRequiredElement(district, NumberOfSeatsElement), votes), parties);
+        }
+
+        /// <summary>
+        /// reads the Independent attributes of the lists, where every list of a national party has to agree
+        /// </summary>
+        /// <returns>the IDs of the national parties that are independents</returns>
+        private static List<int> ReadIndependents(List<CyprusDistrict> districts, List<PoliticalPartyVotes> nationalParties)
+        {
+            Dictionary<string, bool> independent = new Dictionary<string, bool>();
+            foreach ((string sParty, XElement party) in districts.SelectMany(d => d.Parties))
+            {
+                bool isIndependent = (bool?)party.Attribute(IndependentAttribute) == true;
+                if (independent.TryGetValue(sParty, out bool previous) && previous != isIndependent) throw new FormatException($"some of {sParty}'s lists have {IndependentAttribute}=\"true\" and some don't");
+                independent[sParty] = isIndependent;
+            }
+            return nationalParties.Where(p => independent[p.Name]).Select(p => p.Id).ToList();
+        }
+
+        /// <summary>
+        /// sets a list's <see cref="HareCyprusMethod"/> attributes from its constituency's results, replacing any
+        /// existing ones and removing those only D'Hondt or Sainte-Laguë write
+        /// </summary>
+        /// <param name="sParty">the list's national party</param>
+        /// <param name="isIndependent">whether the list is an independent, which gets no AboveThreshold attribute</param>
+        private static void WriteCyprusPartyResults(XElement party, string sParty, CyprusConstituencySeatDistribution cr, CyprusSeatDistribution r, bool isIndependent)
+        {
+            foreach (string sAttribute in DivisorMethodPartyAttributes) party.SetAttributeValue(sAttribute, null);
+            party.SetAttributeValue(AboveThresholdAttribute, isIndependent ? null : !r.PoliticalPartiesBelowElectoralThreshold.Contains(sParty));
+            party.SetAttributeValue(FirstAllocationSeatsAttribute, cr.FirstAllocationSeats[sParty]);
+            party.SetAttributeValue(FirstAllocationRemainderAttribute, cr.FirstAllocationRemainders[sParty]);
+            party.SetAttributeValue(SecondAllocationSeatsAttribute, cr.SecondAllocationSeats.TryGetValue(sParty, out int iSecond) ? iSecond : null);
+            party.SetAttributeValue(ThirdAllocationSeatsAttribute, cr.ThirdAllocationSeats.TryGetValue(sParty, out int iThird) ? iThird : null);
+            party.SetAttributeValue(SeatsAttribute, cr.Seats[sParty]);
+        }
+
+        /// <summary>
+        /// sets a party's national <see cref="HareCyprusMethod"/> attributes about the second and third allocations,
+        /// replacing any existing ones. The seats from them are only there for a party in the second allocation, and
+        /// the remainder after it too. On a Party element without constituencies these replace the constituency's
+        /// </summary>
+        private static void WriteCyprusNationalPartyResults(XElement party, string sParty, CyprusSeatDistribution r)
+        {
+            bool isInSecondAllocation = r.SecondAllocationParties.Contains(sParty);
+            party.SetAttributeValue(InSecondAllocationAttribute, isInSecondAllocation);
+            party.SetAttributeValue(SecondAllocationSeatsAttribute, isInSecondAllocation ? r.SecondAllocationSeats[sParty] : null);
+            party.SetAttributeValue(SecondAllocationRemainderAttribute, isInSecondAllocation ? r.SecondAllocationRemainders[sParty] : null);
+            party.SetAttributeValue(ThirdAllocationSeatsAttribute, isInSecondAllocation ? r.ThirdAllocationSeats[sParty] : null);
+        }
+
+        /// <summary>
+        /// builds a constituency's Output element for <see cref="HareCyprusMethod"/>, with TurnoutPercentage only when it
+        /// has turnout and TotalVotes only when it has invalid or blank votes
+        /// </summary>
+        /// <param name="district">the Constituency element, or the Input element without constituencies</param>
+        private static XElement BuildCyprusConstituencyOutput(XElement district, CyprusConstituencySeatDistribution cr)
+        {
+            Turnout? turnout = ReadTurnout(district);
+            return new XElement(OutputElement,
+                turnout == null ? null : new XElement(TurnoutPercentageElement, turnout.Percentage),
+                HasInvalidOrBlankVotes(district) ? new XElement(TotalVotesElement, checked(cr.PartyVotes + GetInvalidAndBlankVotes(district))) : null,
+                new XElement(nameof(CyprusConstituencySeatDistribution.PartyVotes), cr.PartyVotes),
+                new XElement(QuotaElement, cr.Quota),
+                new XElement(nameof(CyprusConstituencySeatDistribution.UnfilledSeatsAfterFirstAllocation), cr.UnfilledSeatsAfterFirstAllocation));
+        }
+
+        /// <summary>
+        /// builds the national Output elements about the second allocation for <see cref="HareCyprusMethod"/>, with
+        /// SecondAllocationQuota only when the first allocation left seats unfilled
+        /// </summary>
+        private static IEnumerable<XElement> BuildCyprusSecondAllocationOutput(CyprusSeatDistribution r)
+        {
+            yield return new XElement(nameof(CyprusSeatDistribution.SecondAllocationVotes), r.SecondAllocationVotes);
+            if (r.SecondAllocationQuota != null) yield return new XElement(nameof(CyprusSeatDistribution.SecondAllocationQuota), r.SecondAllocationQuota);
+            yield return new XElement(nameof(CyprusSeatDistribution.UnfilledSeatsAfterSecondAllocation), r.UnfilledSeatsAfterSecondAllocation);
         }
 
         /// <summary>
@@ -442,13 +741,15 @@ namespace CalculateParliamentaryApportionment
                 if (firstDivisor != null) throw new FormatException($"{FirstDivisorElement} is only for {SainteLagueMethod}");
                 if (electorateSeats != null) throw new FormatException($"{ElectorateSeatsAttribute} is only for {SainteLagueMethod}");
                 SimpleFraction? bonus = minorityListQuotientBonus == null ? null : SimpleFraction.FromDecimal((decimal)minorityListQuotientBonus);
+                QuotaDefinition quota = ReadQuota(input);
                 available = new Dictionary<string, Func<long, SeatDistributionBase>>
                 {
-                    [BaseAlgorithm] = lInvalidAndBlankVotes => SeatDistributions.CalculateDHondtParliamentarySeatDistributionSingleDistrict(parties, agreements, iNumberOfSeats, electoralThreshold, minorityLists, bonus, lInvalidAndBlankVotes),
+                    [BaseAlgorithm] = lInvalidAndBlankVotes => SeatDistributions.CalculateDHondtParliamentarySeatDistributionSingleDistrict(parties, agreements, iNumberOfSeats, electoralThreshold, minorityLists, bonus, lInvalidAndBlankVotes, quota),
                 };
             }
             else if (sMethod == SainteLagueMethod)
             {
+                if (input.Element(QuotaElement) != null) throw new FormatException($"{QuotaElement} isn't for {SainteLagueMethod}, which gives no seats from whole quotas");
                 if (minorityLists.Count > 0) throw new FormatException($"{MinorityListAttribute} is only for {DHondtMethod}");
                 if (minorityListQuotientBonus != null) throw new FormatException($"{MinorityListQuotientBonusElement} is only for {DHondtMethod}");
                 SimpleFraction? fraction = firstDivisor == null ? null : new SimpleFraction(
@@ -463,7 +764,7 @@ namespace CalculateParliamentaryApportionment
             }
             else
             {
-                throw new FormatException($"{MethodElement} must be {DHondtMethod} or {SainteLagueMethod}, not {sMethod}");
+                throw new FormatException($"{MethodElement} must be {DHondtMethod}, {SainteLagueMethod} or {HareCyprusMethod}, not {sMethod}");
             }
             return new District(sName, district, available, turnout, relevantVotes, checked(relevantVotes.Values.Sum()));
         }
@@ -482,6 +783,40 @@ namespace CalculateParliamentaryApportionment
         /// <returns>the Proportional constituencies, in the order listed</returns>
         private static List<District> ReadConstituencies(XElement input, XElement constituencies, string sMethod, List<WinnerTakeAllConstituency> winnerTakeAll)
         {
+            List<District> ret = new List<District>();
+            ReadConstituencies(input, constituencies, (next, sName, parties, iFirstId) =>
+            {
+                ConstituencyCalculationMethod calculationMethod = next.Attribute(CalculationMethodAttribute) == null ? ConstituencyCalculationMethod.Proportional : ReadEnum<ConstituencyCalculationMethod>(next, CalculationMethodAttribute);
+                switch (calculationMethod)
+                {
+                    case ConstituencyCalculationMethod.Proportional:
+                        ret.Add(ReadDistrict(input, next, sName, sMethod, iFirstId - 1));
+                        break;
+                    case ConstituencyCalculationMethod.WinnerTakeAll:
+                        winnerTakeAll.Add(ReadWinnerTakeAll(next, parties));
+                        break;
+                    default:
+                        throw new InvalidOperationException($"unexpected {CalculationMethodAttribute} {calculationMethod}");
+                }
+            });
+            if (ret.Count == 0) throw new FormatException($"at least one {ConstituencyElement} has to be {nameof(ConstituencyCalculationMethod.Proportional)}");
+            return ret;
+        }
+
+        /// <summary>
+        /// reads the NationalParties element and checks each Constituency element in the Constituencies element, the
+        /// part that doesn't depend on the method. National party IDs go from 1 for the national party with the most
+        /// votes across all constituencies, and constituency party IDs carry on from there, constituency by constituency
+        /// in the order listed, with a party with more votes in its constituency having a lower ID. Each constituency
+        /// party belongs to the national party named by its NationalParty attribute, or by its own name without one, and
+        /// each national party needs at least one
+        /// </summary>
+        /// <param name="readConstituency">reads the rest of a constituency, given its Constituency element, its name, its
+        /// parties as listed, with their IDs checked, and the ID of its party with the most votes. A FormatException it
+        /// throws gets the constituency's name added</param>
+        /// <returns>the national parties as listed, with their votes across all constituencies</returns>
+        private static List<PoliticalPartyVotes> ReadConstituencies(XElement input, XElement constituencies, Action<XElement, string, List<PoliticalPartyVotes>, int> readConstituency)
+        {
             foreach (string sElement in ConstituencyElements)
             {
                 if (input.Element(sElement) != null) throw new FormatException($"with {ConstituenciesElement}, {sElement} goes in each {ConstituencyElement} rather than in {InputElement}");
@@ -496,7 +831,6 @@ namespace CalculateParliamentaryApportionment
                 nationalParties.Add(new PoliticalPartyVotes((int)GetRequiredAttribute(next, IdAttribute), sParty, 0));
             }
 
-            List<District> ret = new List<District>();
             HashSet<string> names = new HashSet<string>();
             HashSet<string> used = new HashSet<string>();
             int iNextId = nationalParties.Count + 1;
@@ -515,18 +849,7 @@ namespace CalculateParliamentaryApportionment
                         nationalVotes[sNationalParty] = checked(nationalVotes[sNationalParty] + votes.Votes);
                         used.Add(sNationalParty);
                     }
-                    ConstituencyCalculationMethod calculationMethod = next.Attribute(CalculationMethodAttribute) == null ? ConstituencyCalculationMethod.Proportional : ReadEnum<ConstituencyCalculationMethod>(next, CalculationMethodAttribute);
-                    switch (calculationMethod)
-                    {
-                        case ConstituencyCalculationMethod.Proportional:
-                            ret.Add(ReadDistrict(input, next, sName, sMethod, iNextId - 1));
-                            break;
-                        case ConstituencyCalculationMethod.WinnerTakeAll:
-                            winnerTakeAll.Add(ReadWinnerTakeAll(next, parties));
-                            break;
-                        default:
-                            throw new InvalidOperationException($"unexpected {CalculationMethodAttribute} {calculationMethod}");
-                    }
+                    readConstituency(next, sName, parties, iNextId);
                     iNextId += parties.Count;
                 }
                 catch (FormatException ex)
@@ -537,15 +860,15 @@ namespace CalculateParliamentaryApportionment
 
             string? sUnused = nationalParties.Select(p => p.Name).FirstOrDefault(n => !used.Contains(n));
             if (sUnused != null) throw new FormatException($"national party {sUnused} has no party in any {ConstituencyElement}");
+            List<PoliticalPartyVotes> ret = nationalParties.Select(p => p with { Votes = nationalVotes[p.Name] }).ToList();
             try
             {
-                CheckIds(nationalParties.Select(p => p with { Votes = nationalVotes[p.Name] }).ToList(), 1);
+                CheckIds(ret, 1);
             }
             catch (FormatException ex)
             {
                 throw new FormatException($"{NationalPartiesElement}: {ex.Message}", ex);
             }
-            if (ret.Count == 0) throw new FormatException($"at least one {ConstituencyElement} has to be {nameof(ConstituencyCalculationMethod.Proportional)}");
             SumTurnout(constituencies.Elements(ConstituencyElement).ToList()); //checks the constituencies agree on what turnout counts
             return ret;
         }
@@ -664,6 +987,8 @@ namespace CalculateParliamentaryApportionment
                 string sNationalParty = (string)GetRequiredAttribute(next, NameAttribute);
                 next.SetAttributeValue(VotesAttribute, votes[sNationalParty]);
                 next.SetAttributeValue(SeatsAttribute, seats.GetValueOrDefault(sNationalParty));
+                next.SetAttributeValue(AboveThresholdAttribute, null);
+                foreach (string sAttribute in CyprusPartyAttributes) next.SetAttributeValue(sAttribute, null);
             }
 
             Turnout? turnout = SumTurnout(all);
@@ -711,17 +1036,27 @@ namespace CalculateParliamentaryApportionment
         }
 
         /// <summary>
+        /// reads the Quota element, which says how the quota for seats from whole quotas is worked out, with a
+        /// required Divides attribute, a <see cref="QuotaVotes"/>, and a required RoundDown attribute
+        /// </summary>
+        private static QuotaDefinition ReadQuota(XElement input)
+        {
+            XElement quota = GetRequiredElement(input, QuotaElement);
+            return new QuotaDefinition(ReadEnum<QuotaVotes>(quota, DividesAttribute), (bool)GetRequiredAttribute(quota, RoundDownAttribute));
+        }
+
+        /// <summary>
         /// reads the Algorithms attribute of the Method element, a comma-separated list of the algorithms to run in order
         /// </summary>
         /// <param name="sMethod">the method, for error messages</param>
         /// <param name="available">the algorithms the method has</param>
-        private static List<string> ReadAlgorithms(XElement method, string sMethod, Dictionary<string, Func<long, SeatDistributionBase>> available)
+        private static List<string> ReadAlgorithms(XElement method, string sMethod, ICollection<string> available)
         {
             List<string> ret = ((string)GetRequiredAttribute(method, AlgorithmsAttribute)).Split(',', StringSplitOptions.TrimEntries).ToList();
             HashSet<string> seen = new HashSet<string>();
             foreach (string sAlgorithm in ret)
             {
-                if (!available.ContainsKey(sAlgorithm)) throw new FormatException($"{AlgorithmsAttribute} for {sMethod} can only have {string.Join(", ", available.Keys)}, not \"{sAlgorithm}\"");
+                if (!available.Contains(sAlgorithm)) throw new FormatException($"{AlgorithmsAttribute} for {sMethod} can only have {string.Join(", ", available)}, not \"{sAlgorithm}\"");
                 if (!seen.Add(sAlgorithm)) throw new FormatException($"{AlgorithmsAttribute} has {sAlgorithm} more than once");
             }
             return ret;
@@ -1291,6 +1626,7 @@ namespace CalculateParliamentaryApportionment
                 next.SetAttributeValue(nameof(SainteLagueSeatDistribution.ListSeats), mixedMember?.ListSeats.GetValueOrDefault(sParty));
                 next.SetAttributeValue(nameof(SainteLagueSeatDistribution.OverhangSeats), mixedMember?.OverhangSeats.GetValueOrDefault(sParty));
                 next.SetAttributeValue(nameof(SainteLagueSeatDistribution.TotalSeats), mixedMember?.TotalSeats.GetValueOrDefault(sParty));
+                foreach (string sAttribute in CyprusPartyAttributes) next.SetAttributeValue(sAttribute, null);
             }
         }
 
