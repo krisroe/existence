@@ -244,7 +244,6 @@ namespace Existence.Tests
         /// </summary>
         [TestMethod]
         [DataRow("FirstDivisor", "FirstDivisor isn't for Hare (Cyprus)")]
-        [DataRow("IncludePerformance", "IncludePerformance isn't for Hare (Cyprus)")]
         [DataRow("SurplusVoteAgreements", "Constituency North: SurplusVoteAgreements isn't for Hare (Cyprus)")]
         [DataRow("MinorityListQuotientBonus", "Constituency North: MinorityListQuotientBonus isn't for Hare (Cyprus)")]
         [DataRow("MinorityList", "Constituency North: MinorityList isn't for Hare (Cyprus)")]
@@ -291,9 +290,6 @@ namespace Existence.Tests
                 case "FirstDivisor":
                     input.Add(new XElement("FirstDivisor", new XAttribute("Numerator", 7), new XAttribute("Denominator", 5)));
                     break;
-                case "IncludePerformance":
-                    input.Add(new XElement("IncludePerformance", new XAttribute("UntimedRuns", 0), new XAttribute("TimedRuns", 1), new XAttribute("StartupQuietPeriodTicks", 0), new XAttribute("PostUntimedRunsTicks", 0)));
-                    break;
                 case "SurplusVoteAgreements":
                     north.Add(new XElement("SurplusVoteAgreements", new XElement("SurplusVoteAgreement", new XAttribute("Party1", Liberals), new XAttribute("Party2", Socialists))));
                     break;
@@ -324,6 +320,44 @@ namespace Existence.Tests
             Assert.AreEqual(1, r.ExitCode, "the input should have been rejected");
             StringAssert.Contains(r.Error, sExpectedError);
             Assert.IsNull(r.Document.Root!.Element("Output"), "the file should be left unchanged");
+        }
+
+        /// <summary>
+        /// validates that IncludePerformance times the whole Hare (Cyprus) calculation as Base, with a Performance element
+        /// last in the national Output element, and changes nothing else, with and without constituencies
+        /// </summary>
+        [TestMethod]
+        [DataRow(true)]
+        [DataRow(false)]
+        public void ValidatePerformance(bool bConstituencies)
+        {
+            XDocument without = bConstituencies ? HandWorked().ToXml() : new FakeElection
+            {
+                Method = FakeElection.HareCyprus,
+                ElectoralThreshold = 3.6m,
+                RemainingSeatsElectoralThreshold = 7.2m,
+                Constituencies = { new FakeConstituency("Nicosia", 19, P(Conservatives, 40000), P(Liberals, 35000), P(Socialists, 30000), P(Nationalists, 20000), P(Pirates, 15000)) },
+            }.ToSingleDistrictXml();
+            XDocument with = new XDocument(without);
+            with.Root!.Element("Input")!.Element("Method")!.AddAfterSelf(new XElement("IncludePerformance",
+                new XAttribute("StartupQuietPeriodTicks", 0), new XAttribute("UntimedRuns", 2), new XAttribute("PostUntimedRunsTicks", 0), new XAttribute("TimedRuns", 3)));
+            FakeElectionResult r = FakeElection.Run(with);
+            FakeElectionResult plain = FakeElection.Run(without);
+            Assert.AreEqual(0, r.ExitCode, r.Error);
+            Assert.AreEqual(0, plain.ExitCode, plain.Error);
+
+            XElement performance = r.Output.Elements().Last();
+            Assert.AreEqual("Performance", performance.Name.LocalName, "last in the Output element");
+            Assert.AreEqual(2, (int)performance.Attribute("UntimedRuns")!);
+            Assert.AreEqual(3, (int)performance.Attribute("TimedRuns")!);
+            XElement algorithm = performance.Elements("Algorithm").Single();
+            Assert.AreEqual("Base", (string)algorithm.Attribute("Name")!);
+            Assert.IsTrue((double)algorithm.Attribute("MedianMilliseconds")! > 0);
+
+            XDocument stripped = new XDocument(r.Document);
+            stripped.Root!.Element("Input")!.Element("IncludePerformance")!.Remove();
+            stripped.Root!.Element("Output")!.Element("Performance")!.Remove();
+            Assert.AreEqual(plain.Document.ToString(), stripped.ToString());
         }
 
         /// <summary>

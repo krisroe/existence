@@ -136,8 +136,8 @@ namespace CalculateParliamentaryApportionment
     /// have an Independent="true" attribute for an independent candidate, who can only win a seat in the first allocation;
     /// with constituencies, all of a national party's lists have to agree on it. Invalid and blank votes can't have
     /// RelevantToCalculation="true", since the thresholds are percentages of the valid votes, and FirstDivisor,
-    /// SurplusVoteAgreements, MinorityList, MinorityListQuotientBonus, ElectorateSeats, CalculationMethod and
-    /// IncludePerformance aren't for it. Each Party element gets AboveThreshold (left out for independents),
+    /// SurplusVoteAgreements, MinorityList, MinorityListQuotientBonus, ElectorateSeats and CalculationMethod aren't for
+    /// it. With IncludePerformance, the whole calculation, across all the constituencies, is timed as Base. Each Party element gets AboveThreshold (left out for independents),
     /// FirstAllocationSeats, FirstAllocationRemainder, SecondAllocationSeats and ThirdAllocationSeats (only for parties
     /// in the second allocation) and Seats attributes, and the Output element for it gets PartyVotes, Quota and
     /// UnfilledSeatsAfterFirstAllocation. Without constituencies the Party elements also get InSecondAllocation and
@@ -458,18 +458,9 @@ namespace CalculateParliamentaryApportionment
                     PerformanceRuns? performance = ReadPerformanceRuns(input);
                     CheckBallots(input);
                     XElement? constituencies = input.Element(ConstituenciesElement);
-                    if (sMethod == HareCyprusMethod)
-                    {
-                        XElement output = RunCyprus(input, method, constituencies, performance);
-                        doc.Root!.Element(OutputElement)?.Remove();
-                        input.AddAfterSelf(output);
-                        doc.Save(sPath);
-                        rc = 0;
-                    }
-                    else
-                    {
-                        rc = RunDivisorMethod(sPath, doc, input, method, sMethod, performance, constituencies);
-                    }
+                    rc = sMethod == HareCyprusMethod
+                        ? RunCyprus(sPath, doc, input, method, performance, constituencies)
+                        : RunDivisorMethod(sPath, doc, input, method, sMethod, performance, constituencies);
                 }
                 catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or XmlException or ArgumentException or InvalidOperationException or FormatException or OverflowException or Win32Exception)
                 {
@@ -552,7 +543,7 @@ namespace CalculateParliamentaryApportionment
                         }
                     }
                 }
-                if (performance != null) output.Add(BuildPerformance(performance, results));
+                if (performance != null) output.Add(BuildPerformance(performance, results.Select(a => (a.Name, a.Elapsed!.Value))));
                 doc.Root!.Element(OutputElement)?.Remove();
                 input.AddAfterSelf(output);
                 doc.Save(sPath);
@@ -574,17 +565,17 @@ namespace CalculateParliamentaryApportionment
         private sealed record CyprusDistrict(XElement Element, CyprusConstituencyVotes Votes, Dictionary<string, XElement> Parties);
 
         /// <summary>
-        /// works out the seats with <see cref="HareCyprusMethod"/> and writes them to the party elements, with or without
-        /// constituencies
+        /// works out the seats with <see cref="HareCyprusMethod"/>, with or without constituencies, and writes them to the
+        /// file. With performance the whole calculation, across all the constituencies, is timed as its only algorithm,
+        /// Base, the same way as for <see cref="RunDivisorMethod"/>
         /// </summary>
         /// <param name="method">the Method element</param>
+        /// <param name="performance">how many times to run the calculation, or null if performance isn't included</param>
         /// <param name="constituencies">the Constituencies element, or null without constituencies</param>
-        /// <param name="performance">from the IncludePerformance element, which isn't for this method, so has to be null</param>
-        /// <returns>the Output element that goes after the Input element</returns>
-        private static XElement RunCyprus(XElement input, XElement method, XElement? constituencies, PerformanceRuns? performance)
+        /// <returns>0 on success, or the exit code of a copy started for the tiered compilation settings</returns>
+        private static int RunCyprus(string sPath, XDocument doc, XElement input, XElement method, PerformanceRuns? performance, XElement? constituencies)
         {
-            ReadAlgorithms(method, HareCyprusMethod, new[] { BaseAlgorithm });
-            if (performance != null) throw new FormatException($"{IncludePerformanceElement} isn't for {HareCyprusMethod}");
+            List<string> algorithms = ReadAlgorithms(method, HareCyprusMethod, new[] { BaseAlgorithm });
             if (input.Element(FirstDivisorElement) != null) throw new FormatException($"{FirstDivisorElement} isn't for {HareCyprusMethod}");
             SimpleFraction electoralThreshold = SimpleFraction.FromDecimal((decimal)GetRequiredElement(input, ElectoralThresholdElement));
             XElement? remaining = input.Element(RemainingSeatsElectoralThresholdElement);
@@ -624,8 +615,15 @@ namespace CalculateParliamentaryApportionment
                 }
             }
             List<int> independents = ReadIndependents(districts, nationalParties);
+            List<CyprusConstituencyVotes> votes = districts.Select(d => d.Votes).ToList();
 
-            CyprusSeatDistribution r = SeatDistributions.CalculateCyprusParliamentarySeatDistribution(nationalParties, districts.Select(d => d.Votes).ToList(), electoralThreshold, remainingSeatsElectoralThreshold, independents, quota, comparison);
+            //the input has been checked by now, so a copy started for the tiered compilation settings only fails
+            //on something that happens while calculating
+            int? iCopyExitCode = RelaunchIfNeeded(sPath, performance);
+            if (iCopyExitCode != null) return iCopyExitCode.Value; //the copy did the work and wrote any error itself
+
+            List<(CyprusSeatDistribution Result, TimeSpan? Elapsed)> runs = RunTimed(algorithms.Count, i => SeatDistributions.CalculateCyprusParliamentarySeatDistribution(nationalParties, votes, electoralThreshold, remainingSeatsElectoralThreshold, independents, quota, comparison), performance);
+            CyprusSeatDistribution r = runs[0].Result;
             HashSet<string> independentNames = nationalParties.Where(p => independents.Contains(p.Id)).Select(p => p.Name).ToHashSet();
             XElement output;
             if (constituencies == null)
@@ -675,7 +673,11 @@ namespace CalculateParliamentaryApportionment
                         new XAttribute(nameof(CyprusPlacedSeat.PoliticalParty), s.PoliticalParty),
                         new XAttribute(ConstituencyAttribute, s.Constituency)))));
             }
-            return output;
+            if (performance != null) output.Add(BuildPerformance(performance, algorithms.Zip(runs, (a, run) => (a, run.Elapsed!.Value))));
+            doc.Root!.Element(OutputElement)?.Remove();
+            input.AddAfterSelf(output);
+            doc.Save(sPath);
+            return 0;
         }
 
         /// <summary>
@@ -1358,25 +1360,43 @@ namespace CalculateParliamentaryApportionment
         /// <param name="performance">how many times to run the algorithms, or null if performance isn't included</param>
         private static List<AlgorithmResult> RunAlgorithms(List<string> algorithms, List<District> districts, PerformanceRuns? performance)
         {
+            List<(List<SeatDistributionBase> Result, TimeSpan? Elapsed)> runs = RunTimed(algorithms.Count, i =>
+            {
+                List<SeatDistributionBase> result = new List<SeatDistributionBase>(districts.Count);
+                foreach (District d in districts) result.Add(RunAlgorithm(d, algorithms[i]));
+                return result;
+            }, performance);
+            return algorithms.Zip(runs, (a, run) => new AlgorithmResult(a, run.Result, run.Elapsed)).ToList();
+        }
+
+        /// <summary>
+        /// runs each of a number of algorithms in rounds, as described for <see cref="RunAlgorithms"/>, timing them
+        /// </summary>
+        /// <param name="iAlgorithms">how many algorithms there are</param>
+        /// <param name="run">runs the algorithm with the given index, on everything it covers</param>
+        /// <param name="performance">how many times to run the algorithms, or null if performance isn't included</param>
+        /// <returns>each algorithm's result from its first run, and the median of its timed runs, or null if
+        /// performance isn't included</returns>
+        private static List<(T Result, TimeSpan? Elapsed)> RunTimed<T>(int iAlgorithms, Func<int, T> run, PerformanceRuns? performance)
+        {
             int iUntimedRuns = performance?.UntimedRuns ?? 1;
             int iTimedRuns = performance?.TimedRuns ?? 0;
-            List<SeatDistributionBase>?[] results = new List<SeatDistributionBase>?[algorithms.Count];
-            List<TimeSpan>[] elapsed = algorithms.Select(a => new List<TimeSpan>()).ToArray();
+            T[] results = new T[iAlgorithms];
+            List<TimeSpan>[] elapsed = Enumerable.Range(0, iAlgorithms).Select(i => new List<TimeSpan>()).ToArray();
             if (performance != null) Wait(performance.StartupQuietPeriodTicks);
             for (int iRun = 0; iRun < iUntimedRuns + iTimedRuns; iRun++)
             {
                 if (performance != null && iRun == iUntimedRuns) Wait(performance.PostUntimedRunsTicks);
-                for (int i = 0; i < algorithms.Count; i++)
+                for (int i = 0; i < iAlgorithms; i++)
                 {
                     Stopwatch stopwatch = Stopwatch.StartNew();
-                    List<SeatDistributionBase> result = new List<SeatDistributionBase>(districts.Count);
-                    foreach (District d in districts) result.Add(RunAlgorithm(d, algorithms[i]));
+                    T result = run(i);
                     stopwatch.Stop();
-                    results[i] ??= result;
+                    if (iRun == 0) results[i] = result;
                     if (iRun >= iUntimedRuns) elapsed[i].Add(stopwatch.Elapsed);
                 }
             }
-            return algorithms.Select((a, i) => new AlgorithmResult(a, results[i]!, performance == null ? null : GetMedian(elapsed[i]))).ToList();
+            return results.Select((r, i) => (r, performance == null ? (TimeSpan?)null : GetMedian(elapsed[i]))).ToList();
         }
 
         /// <summary>
@@ -1867,7 +1887,7 @@ namespace CalculateParliamentaryApportionment
         /// </summary>
         /// <param name="performance">how many times the algorithms ran</param>
         /// <param name="results">the algorithms with how long each took</param>
-        private static XElement BuildPerformance(PerformanceRuns performance, List<AlgorithmResult> results)
+        private static XElement BuildPerformance(PerformanceRuns performance, IEnumerable<(string Name, TimeSpan Elapsed)> results)
         {
             return new XElement(PerformanceElement,
                 new XAttribute(nameof(PerformanceRuns.UntimedRuns), performance.UntimedRuns),
@@ -1876,7 +1896,7 @@ namespace CalculateParliamentaryApportionment
                 new XAttribute(nameof(PerformanceRuns.PostUntimedRunsTicks), performance.PostUntimedRunsTicks),
                 performance.EnvironmentVariables.Count == 0 ? null : new XElement(EnvironmentVariablesElement,
                     performance.EnvironmentVariables.Select(p => new XAttribute(p.Key, SupportedEnvironmentVariables[p.Key].IsSwitch ? p.Value == 1 : p.Value))),
-                results.Select(a => new XElement(AlgorithmElement, new XAttribute(NameAttribute, a.Name), new XAttribute(MillisecondsAttribute, a.Elapsed!.Value.TotalMilliseconds))));
+                results.Select(a => new XElement(AlgorithmElement, new XAttribute(NameAttribute, a.Name), new XAttribute(MillisecondsAttribute, a.Elapsed.TotalMilliseconds))));
         }
 
         private static XElement BuildOrderedSeat(string sElement, OrderedSeat s)
