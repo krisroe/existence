@@ -544,9 +544,7 @@ namespace CalculateParliamentaryApportionment
                     }
                 }
                 if (performance != null) output.Add(BuildPerformance(performance, results.Select(a => (a.Name, a.Elapsed!.Value))));
-                doc.Root!.Element(OutputElement)?.Remove();
-                input.AddAfterSelf(output);
-                doc.Save(sPath);
+                SaveOutput(sPath, doc, input, output);
                 rc = 0;
             }
             else //the copy did the work and wrote any error itself
@@ -675,9 +673,7 @@ namespace CalculateParliamentaryApportionment
                             new XAttribute(ConstituencyAttribute, s.Constituency)))));
                 }
                 if (performance != null) output.Add(BuildPerformance(performance, algorithms.Zip(runs, (a, run) => (a, run.Elapsed!.Value))));
-                doc.Root!.Element(OutputElement)?.Remove();
-                input.AddAfterSelf(output);
-                doc.Save(sPath);
+                SaveOutput(sPath, doc, input, output);
                 rc = 0;
             }
             else //the copy did the work and wrote any error itself
@@ -1886,6 +1882,17 @@ namespace CalculateParliamentaryApportionment
                 BuildOrderedSeat(nameof(SeatDistributionBase.NextOrderedSeat), r.NextOrderedSeat),
                 new XElement(nameof(SeatDistributionBase.VotesNeededForNextOrderedSeat), r.VotesNeededForNextOrderedSeat),
                 r is SainteLagueSeatDistribution { NextOrderedSeatIrrelevantBecausePartyHasOverhangSeat: true } ? new XElement(nameof(SainteLagueSeatDistribution.NextOrderedSeatIrrelevantBecausePartyHasOverhangSeat)) : null);
+        }
+
+        /// <summary>
+        /// replaces the Output element after the Input element, if there is one, with a new one and saves the file
+        /// </summary>
+        /// <param name="output">the new Output element</param>
+        private static void SaveOutput(string sPath, XDocument doc, XElement input, XElement output)
+        {
+            doc.Root!.Element(OutputElement)?.Remove();
+            input.AddAfterSelf(output);
+            doc.Save(sPath);
         }
 
         /// <summary>
