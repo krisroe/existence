@@ -1,4 +1,4 @@
-using Microsoft.VisualStudio.TestTools.UnitTesting;
+﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -131,6 +131,8 @@ namespace Existence.Tests
             }
             Assert.AreEqual(false, (bool?)r.NationalParty("Communal Democracy Party").Attribute("AboveThreshold"));
             Assert.AreEqual(5113984L, (long)r.Output.Element("PartyVotes")!, "the six district reports' Geçerli Oy Toplamı added up");
+            Assert.AreEqual(105412L, (long)r.Output.Element("ValidBallots")!, "the six district reports' valid ballots added up");
+            Assert.AreEqual(11593L, (long)r.Output.Element("InvalidBallots")!, "the six district reports' invalid ballots added up");
         }
 
         /// <summary>
@@ -166,6 +168,10 @@ namespace Existence.Tests
             Assert.AreEqual(0, with.ExitCode, with.Error);
             Assert.AreEqual(0, without.ExitCode, without.Error);
             Assert.AreEqual(3L, (long)with.Constituency("North").Element("InvalidBallots")!, "left as it is");
+            Assert.AreEqual(70L, (long)with.Output.Element("ValidBallots")!, "added up nationally");
+            Assert.AreEqual(3L, (long)with.Output.Element("InvalidBallots")!, "added up over the constituencies that have it");
+            Assert.AreEqual(false, (bool?)with.Output.Element("ValidBallots")!.Attribute("RelevantToCalculation"));
+            Assert.AreEqual(false, (bool?)with.Output.Element("InvalidBallots")!.Attribute("RelevantToCalculation"));
             Assert.IsFalse(with.Document.Descendants("TotalVotes").Any(), "ballots aren't invalid or blank votes");
             XDocument stripped = new XDocument(with.Document);
             foreach (XElement next in stripped.Descendants().Where(x => x.Name == "ValidBallots" || x.Name == "InvalidBallots").ToList()) next.Remove();

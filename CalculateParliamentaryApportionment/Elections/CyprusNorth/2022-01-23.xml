@@ -288,6 +288,8 @@
     <TurnoutBase Meaning="RegisteredVoters">203792</TurnoutBase>
     <TurnoutRaw Meaning="VotersSignedIn">117005</TurnoutRaw>
     <TurnoutPercentage>57.41</TurnoutPercentage>
+    <ValidBallots RelevantToCalculation="false">105412</ValidBallots>
+    <InvalidBallots RelevantToCalculation="false">11593</InvalidBallots>
     <PartyVotes>5113984</PartyVotes>
   </Output>
 </Election>

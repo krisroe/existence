@@ -66,7 +66,9 @@ namespace CalculateParliamentaryApportionment
     /// valid and invalid ballots, only for information. Each has a required RelevantToCalculation attribute that has to be
     /// false, and they are left as they are and not used, not even in TotalVotes. They are for where votes and ballots
     /// count different things, as in Northern Cyprus, where a ballot can have up to 50 votes, one for each seat in the
-    /// whole Assembly, and a constituency's lists get votes from ballots cast in every constituency.
+    /// whole Assembly, and a constituency's lists get votes from ballots cast in every constituency. With constituencies,
+    /// the national Output element gets each added up over the constituencies that have it, with RelevantToCalculation
+    /// false, after the invalid and blank votes.
     /// An optional RulesChanges element has text explaining changes to the rules since the previous election. It is for
     /// information, so it is left as it is and not used.
     /// An optional empty NoRulesChanges element says there were no changes to the rules since the previous election. It is
@@ -657,6 +659,7 @@ namespace CalculateParliamentaryApportionment
                     turnout == null ? null : new XElement(TurnoutPercentageElement, turnout.Percentage),
                     all.Any(HasInvalidOrBlankVotes) ? new XElement(TotalVotesElement, checked(r.PartyVotes + all.Sum(GetInvalidAndBlankVotes))) : null,
                     InvalidAndBlankVotesOutputElements.Select(n => SumElement(all, n)),
+                    BallotsElements.Select(n => SumBallots(all, n)),
                     new XElement(nameof(CyprusSeatDistribution.PartyVotes), r.PartyVotes),
                     new XElement(nameof(CyprusSeatDistribution.UnfilledSeatsAfterFirstAllocation), r.UnfilledSeatsAfterFirstAllocation),
                     BuildCyprusSecondAllocationOutput(r),
@@ -1027,8 +1030,8 @@ namespace CalculateParliamentaryApportionment
         /// sets the Votes and Seats attributes of each NationalParty element, replacing any existing ones, and builds the
         /// national Output element, with votes and seats across all constituencies. The Output element has TurnoutBase,
         /// TurnoutRaw and TurnoutPercentage, added up over the constituencies, only when every constituency has turnout,
-        /// TotalVotes only when any has invalid or blank votes, and InvalidVotes, BlankVotes and InvalidAndBlankVotes,
-        /// each added up over the constituencies that have it, only when any has it
+        /// TotalVotes only when any has invalid or blank votes, and InvalidVotes, BlankVotes, InvalidAndBlankVotes,
+        /// ValidBallots and InvalidBallots, each added up over the constituencies that have it, only when any has it
         /// </summary>
         /// <param name="districts">the Proportional constituencies</param>
         /// <param name="results">the seat distribution of each of <paramref name="districts"/></param>
@@ -1079,6 +1082,7 @@ namespace CalculateParliamentaryApportionment
                 turnout == null ? null : new XElement(TurnoutPercentageElement, turnout.Percentage),
                 all.Any(HasInvalidOrBlankVotes) ? new XElement(TotalVotesElement, checked(lPartyVotes + all.Sum(GetInvalidAndBlankVotes))) : null,
                 InvalidAndBlankVotesOutputElements.Select(n => BuildNationalInvalidOrBlankVotes(all, n, relevance)),
+                BallotsElements.Select(n => SumBallots(all, n)),
                 new XElement(nameof(SeatDistributionBase.PartyVotes), lPartyVotes));
         }
 
@@ -1113,6 +1117,19 @@ namespace CalculateParliamentaryApportionment
         {
             List<long> values = constituencies.Select(c => c.Element(sName)).OfType<XElement>().Select(e => (long)e).ToList();
             return values.Count == 0 ? null : new XElement(sName, checked(values.Sum()));
+        }
+
+        /// <summary>
+        /// builds a national ValidBallots or InvalidBallots element, with the total from <see cref="SumElement"/> and a
+        /// RelevantToCalculation attribute that is false, as it is in every constituency
+        /// </summary>
+        /// <param name="sName">the element to add up</param>
+        /// <returns>the element, or null if no constituency has it</returns>
+        private static XElement? SumBallots(List<XElement> constituencies, string sName)
+        {
+            XElement? ret = SumElement(constituencies, sName);
+            ret?.Add(new XAttribute(RelevantToCalculationAttribute, false));
+            return ret;
         }
 
         /// <summary>
