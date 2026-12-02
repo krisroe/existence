@@ -485,7 +485,6 @@ namespace CalculateParliamentaryApportionment
         /// <returns>0 on success, or the exit code of a copy started for the tiered compilation settings</returns>
         private static int RunDivisorMethod(string sPath, XDocument doc, XElement input, XElement method, string sMethod, PerformanceRuns? performance, XElement? constituencies)
         {
-            int rc;
             if (input.Element(RemainingSeatsElectoralThresholdElement) != null) throw new FormatException($"{RemainingSeatsElectoralThresholdElement} is only for {HareCyprusMethod}");
             if (sMethod != DHondtMethod && input.Descendants(PartyElement).Any(p => p.Attribute(IndependentAttribute) != null)) throw new FormatException($"{IndependentAttribute} is only for {DHondtMethod} and {HareCyprusMethod}");
             if (sMethod != DHondtMethod && ReadElectoralThresholdScope(input) == ElectoralThresholdScope.National) throw new FormatException($"{ScopeAttribute}=\"{ElectoralThresholdScope.National}\" for {ElectoralThresholdElement} is only for {DHondtMethod} and {HareCyprusMethod}");
@@ -508,8 +507,9 @@ namespace CalculateParliamentaryApportionment
 
             //the input has been checked by now, so a copy started for the tiered compilation settings only fails
             //on something that happens while calculating
-            int? iCopyExitCode = RelaunchIfNeeded(sPath, performance);
-            if (iCopyExitCode == null)
+            int? copyExitCode = RelaunchIfNeeded(sPath, performance);
+            int rc;
+            if (copyExitCode == null)
             {
                 List<AlgorithmResult> results = RunAlgorithms(algorithms, districts, performance);
                 AlgorithmResult verified = GetVerifiedResults(districts, results);
@@ -551,7 +551,7 @@ namespace CalculateParliamentaryApportionment
             }
             else //the copy did the work and wrote any error itself
             {
-                rc = iCopyExitCode.Value;
+                rc = copyExitCode.Value;
             }
             return rc;
         }
@@ -619,65 +619,72 @@ namespace CalculateParliamentaryApportionment
 
             //the input has been checked by now, so a copy started for the tiered compilation settings only fails
             //on something that happens while calculating
-            int? iCopyExitCode = RelaunchIfNeeded(sPath, performance);
-            if (iCopyExitCode != null) return iCopyExitCode.Value; //the copy did the work and wrote any error itself
-
-            List<(CyprusSeatDistribution Result, TimeSpan? Elapsed)> runs = RunTimed(algorithms.Count, i => SeatDistributions.CalculateCyprusParliamentarySeatDistribution(nationalParties, votes, electoralThreshold, remainingSeatsElectoralThreshold, independents, quota, comparison), performance);
-            CyprusSeatDistribution r = runs[0].Result;
-            HashSet<string> independentNames = nationalParties.Where(p => independents.Contains(p.Id)).Select(p => p.Name).ToHashSet();
-            XElement output;
-            if (constituencies == null)
+            int? copyExitCode = RelaunchIfNeeded(sPath, performance);
+            int rc;
+            if (copyExitCode == null)
             {
-                CyprusDistrict d = districts[0];
-                foreach ((string sParty, XElement party) in d.Parties)
+                List<(CyprusSeatDistribution Result, TimeSpan? Elapsed)> runs = RunTimed(algorithms.Count, i => SeatDistributions.CalculateCyprusParliamentarySeatDistribution(nationalParties, votes, electoralThreshold, remainingSeatsElectoralThreshold, independents, quota, comparison), performance);
+                CyprusSeatDistribution r = runs[0].Result;
+                HashSet<string> independentNames = nationalParties.Where(p => independents.Contains(p.Id)).Select(p => p.Name).ToHashSet();
+                XElement output;
+                if (constituencies == null)
                 {
-                    WriteCyprusPartyResults(party, sParty, r.Constituencies[0], r, independentNames.Contains(sParty));
-                    WriteCyprusNationalPartyResults(party, sParty, r);
+                    CyprusDistrict d = districts[0];
+                    foreach ((string sParty, XElement party) in d.Parties)
+                    {
+                        WriteCyprusPartyResults(party, sParty, r.Constituencies[0], r, independentNames.Contains(sParty));
+                        WriteCyprusNationalPartyResults(party, sParty, r);
+                    }
+                    output = new XElement(OutputElement,
+                        BuildCyprusConstituencyOutput(input, r.Constituencies[0]).Elements(),
+                        BuildCyprusSecondAllocationOutput(r));
                 }
-                output = new XElement(OutputElement,
-                    BuildCyprusConstituencyOutput(input, r.Constituencies[0]).Elements(),
-                    BuildCyprusSecondAllocationOutput(r));
+                else
+                {
+                    foreach ((CyprusDistrict d, CyprusConstituencySeatDistribution cr) in districts.Zip(r.Constituencies))
+                    {
+                        foreach ((string sParty, XElement party) in d.Parties) WriteCyprusPartyResults(party, sParty, cr, r, independentNames.Contains(sParty));
+                        d.Element.Element(OutputElement)?.Remove();
+                        d.Element.Add(BuildCyprusConstituencyOutput(d.Element, cr));
+                    }
+                    foreach (XElement next in GetRequiredElement(input, NationalPartiesElement).Elements(NationalPartyElement))
+                    {
+                        string sParty = (string)GetRequiredAttribute(next, NameAttribute);
+                        next.SetAttributeValue(VotesAttribute, nationalParties.Single(p => p.Name == sParty).Votes);
+                        next.SetAttributeValue(SeatsAttribute, r.Seats[sParty]);
+                        next.SetAttributeValue(AboveThresholdAttribute, independentNames.Contains(sParty) ? null : !r.PoliticalPartiesBelowElectoralThreshold.Contains(sParty));
+                        next.SetAttributeValue(FirstAllocationSeatsAttribute, r.FirstAllocationSeats[sParty]);
+                        next.SetAttributeValue(FirstAllocationRemainderAttribute, r.FirstAllocationRemainders[sParty]);
+                        WriteCyprusNationalPartyResults(next, sParty, r);
+                    }
+                    List<XElement> all = constituencies.Elements(ConstituencyElement).ToList();
+                    Turnout? turnout = SumTurnout(all);
+                    output = new XElement(OutputElement,
+                        turnout == null ? null : new XElement(TurnoutBaseElement, new XAttribute(MeaningAttribute, turnout.BaseMeaning), turnout.Base),
+                        turnout == null ? null : new XElement(TurnoutRawElement, new XAttribute(MeaningAttribute, turnout.RawMeaning), turnout.Raw),
+                        turnout == null ? null : new XElement(TurnoutPercentageElement, turnout.Percentage),
+                        all.Any(HasInvalidOrBlankVotes) ? new XElement(TotalVotesElement, checked(r.PartyVotes + all.Sum(GetInvalidAndBlankVotes))) : null,
+                        InvalidAndBlankVotesOutputElements.Select(n => SumElement(all, n)),
+                        BallotsElements.Select(n => SumBallots(all, n)),
+                        new XElement(nameof(CyprusSeatDistribution.PartyVotes), r.PartyVotes),
+                        new XElement(nameof(CyprusSeatDistribution.UnfilledSeatsAfterFirstAllocation), r.UnfilledSeatsAfterFirstAllocation),
+                        BuildCyprusSecondAllocationOutput(r),
+                        new XElement(nameof(CyprusSeatDistribution.PlacedSeats), r.PlacedSeats.Select(s => new XElement(PlacedSeatElement,
+                            new XAttribute(nameof(CyprusPlacedSeat.Allocation), s.Allocation),
+                            new XAttribute(nameof(CyprusPlacedSeat.PoliticalParty), s.PoliticalParty),
+                            new XAttribute(ConstituencyAttribute, s.Constituency)))));
+                }
+                if (performance != null) output.Add(BuildPerformance(performance, algorithms.Zip(runs, (a, run) => (a, run.Elapsed!.Value))));
+                doc.Root!.Element(OutputElement)?.Remove();
+                input.AddAfterSelf(output);
+                doc.Save(sPath);
+                rc = 0;
             }
-            else
+            else //the copy did the work and wrote any error itself
             {
-                foreach ((CyprusDistrict d, CyprusConstituencySeatDistribution cr) in districts.Zip(r.Constituencies))
-                {
-                    foreach ((string sParty, XElement party) in d.Parties) WriteCyprusPartyResults(party, sParty, cr, r, independentNames.Contains(sParty));
-                    d.Element.Element(OutputElement)?.Remove();
-                    d.Element.Add(BuildCyprusConstituencyOutput(d.Element, cr));
-                }
-                foreach (XElement next in GetRequiredElement(input, NationalPartiesElement).Elements(NationalPartyElement))
-                {
-                    string sParty = (string)GetRequiredAttribute(next, NameAttribute);
-                    next.SetAttributeValue(VotesAttribute, nationalParties.Single(p => p.Name == sParty).Votes);
-                    next.SetAttributeValue(SeatsAttribute, r.Seats[sParty]);
-                    next.SetAttributeValue(AboveThresholdAttribute, independentNames.Contains(sParty) ? null : !r.PoliticalPartiesBelowElectoralThreshold.Contains(sParty));
-                    next.SetAttributeValue(FirstAllocationSeatsAttribute, r.FirstAllocationSeats[sParty]);
-                    next.SetAttributeValue(FirstAllocationRemainderAttribute, r.FirstAllocationRemainders[sParty]);
-                    WriteCyprusNationalPartyResults(next, sParty, r);
-                }
-                List<XElement> all = constituencies.Elements(ConstituencyElement).ToList();
-                Turnout? turnout = SumTurnout(all);
-                output = new XElement(OutputElement,
-                    turnout == null ? null : new XElement(TurnoutBaseElement, new XAttribute(MeaningAttribute, turnout.BaseMeaning), turnout.Base),
-                    turnout == null ? null : new XElement(TurnoutRawElement, new XAttribute(MeaningAttribute, turnout.RawMeaning), turnout.Raw),
-                    turnout == null ? null : new XElement(TurnoutPercentageElement, turnout.Percentage),
-                    all.Any(HasInvalidOrBlankVotes) ? new XElement(TotalVotesElement, checked(r.PartyVotes + all.Sum(GetInvalidAndBlankVotes))) : null,
-                    InvalidAndBlankVotesOutputElements.Select(n => SumElement(all, n)),
-                    BallotsElements.Select(n => SumBallots(all, n)),
-                    new XElement(nameof(CyprusSeatDistribution.PartyVotes), r.PartyVotes),
-                    new XElement(nameof(CyprusSeatDistribution.UnfilledSeatsAfterFirstAllocation), r.UnfilledSeatsAfterFirstAllocation),
-                    BuildCyprusSecondAllocationOutput(r),
-                    new XElement(nameof(CyprusSeatDistribution.PlacedSeats), r.PlacedSeats.Select(s => new XElement(PlacedSeatElement,
-                        new XAttribute(nameof(CyprusPlacedSeat.Allocation), s.Allocation),
-                        new XAttribute(nameof(CyprusPlacedSeat.PoliticalParty), s.PoliticalParty),
-                        new XAttribute(ConstituencyAttribute, s.Constituency)))));
+                rc = copyExitCode.Value;
             }
-            if (performance != null) output.Add(BuildPerformance(performance, algorithms.Zip(runs, (a, run) => (a, run.Elapsed!.Value))));
-            doc.Root!.Element(OutputElement)?.Remove();
-            input.AddAfterSelf(output);
-            doc.Save(sPath);
-            return 0;
+            return rc;
         }
 
         /// <summary>
