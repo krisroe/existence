@@ -164,7 +164,25 @@ namespace CalculateParliamentaryApportionment
     ///  DOTNET_ReadyToRun (true/false)
     ///  DOTNET_TC_CallCountingDelayMs (0 or more, converted to hex)
     ///  DOTNET_TC_CallCountThreshold (1 or more, converted to hex)
-    /// 
+    ///
+    /// The file's name says what kind of file it is. Everything above is for an election file, whose name ends in
+    /// <see cref="ElectionFileSuffix"/>. A file whose name ends in <see cref="ConstituencyAllocationFileSuffix"/> is a
+    /// constituency allocation: how the seats are shared out among the constituencies, named for the date it was
+    /// published, which elections until the next one use. Its top element is ConstituencyAllocation, and its Input
+    /// element has a Method element, which can only be Hare
+    /// (<see cref="SeatDistributions.CalculateHareConstituencyAllocation"/>), NumberOfSeats, a Basis element whose
+    /// Meaning attribute is a <see cref="PopulationMeaning"/> saying what the populations count, and a Constituencies
+    /// element with a Constituency element for each, with a Name attribute, a Population element and an optional
+    /// OfficialSeats element with the seats the authorities announced, which the seats worked out have to match. The
+    /// Output element after it gets the total Population, Quota, RemainderSeats, a LastRemainderSeatTie element when
+    /// equal remainders were split by the last remainder seat, and a Constituency element for each with QuotaSeats,
+    /// Remainder, RemainderSeat and Seats attributes. Its other elements, such as Source, LargestRemainders,
+    /// RandomnessRules and Deadline, and the Basis element's text and BaseLaw attribute, are for information and left
+    /// as they are. An election with constituencies can have a ConstituencyAllocation element in its Input element,
+    /// whose Date attribute, written yyyy-MM-dd, names the constituency allocation file in the same folder that its
+    /// constituencies' seats come from. That file is checked, and the election needs the same constituencies with the
+    /// seats it works out.
+    ///
     /// <code>
     /// &lt;Election&gt;
     ///   &lt;Input&gt;
@@ -188,6 +206,18 @@ namespace CalculateParliamentaryApportionment
     /// </summary>
     public class Program
     {
+        /// <summary>
+        /// the end of the name of an election file, such as 2022-01-23.election.xml, whose seats are worked out by
+        /// party
+        /// </summary>
+        public const string ElectionFileSuffix = ".election.xml";
+
+        /// <summary>
+        /// the end of the name of a constituency allocation file, such as 2022-01-23.constituencyallocation.xml, whose
+        /// seats are shared out among the constituencies
+        /// </summary>
+        public const string ConstituencyAllocationFileSuffix = ".constituencyallocation.xml";
+
         private const string InputElement = "Input";
         private const string OutputElement = "Output";
         private const string MethodElement = "Method";
@@ -261,6 +291,34 @@ namespace CalculateParliamentaryApportionment
         private const string RoundDownAttribute = nameof(QuotaDefinition.RoundDown);
         private const string ScopeAttribute = "Scope";
         private const string ComparisonAttribute = "Comparison";
+        private const string ConstituencyAllocationElement = "ConstituencyAllocation";
+        private const string DateAttribute = "Date";
+        private const string DateFormat = "yyyy-MM-dd";
+        private const string HareMethod = "Hare";
+        private const string BasisElement = "Basis";
+        private const string PopulationElement = "Population";
+        private const string OfficialSeatsElement = "OfficialSeats";
+
+        /// <summary>
+        /// what a constituency allocation's populations count, from the Meaning attribute of its Basis element
+        /// </summary>
+        private enum PopulationMeaning
+        {
+            /// <summary>
+            /// everyone living in the constituency
+            /// </summary>
+            Population,
+
+            /// <summary>
+            /// the citizens, of voting age or not, as in Northern Cyprus
+            /// </summary>
+            CitizenPopulation,
+
+            /// <summary>
+            /// the registered voters
+            /// </summary>
+            RegisteredVoters,
+        }
 
         /// <summary>
         /// where the electoral threshold is applied when there are constituencies
@@ -441,7 +499,8 @@ namespace CalculateParliamentaryApportionment
         /// <summary>
         /// entry point
         /// </summary>
-        /// <param name="args">the path of the XML file</param>
+        /// <param name="args">the path of the XML file, whose name says what kind of file it is: ending in
+        /// <see cref="ElectionFileSuffix"/> or <see cref="ConstituencyAllocationFileSuffix"/></param>
         /// <returns>0 on success, 1 on failure, in which case the file is left unchanged</returns>
         public static int Main(string[] args)
         {
@@ -451,16 +510,27 @@ namespace CalculateParliamentaryApportionment
                 string sPath = args[0];
                 try
                 {
+                    bool bAllocation = sPath.EndsWith(ConstituencyAllocationFileSuffix, StringComparison.OrdinalIgnoreCase);
+                    if (!bAllocation && !sPath.EndsWith(ElectionFileSuffix, StringComparison.OrdinalIgnoreCase))
+                        throw new FormatException($"the file name has to end in {ElectionFileSuffix} or {ConstituencyAllocationFileSuffix}");
                     XDocument doc = XDocument.Load(sPath);
                     XElement input = GetRequiredElement(doc.Root!, InputElement);
-                    XElement method = GetRequiredElement(input, MethodElement);
-                    string sMethod = (string)method;
-                    PerformanceRuns? performance = ReadPerformanceRuns(input);
-                    CheckBallots(input);
-                    XElement? constituencies = input.Element(ConstituenciesElement);
-                    rc = sMethod == HareCyprusMethod
-                        ? RunCyprusMethod(sPath, doc, input, method, performance, constituencies)
-                        : RunDivisorMethod(sPath, doc, input, method, sMethod, performance, constituencies);
+                    if (bAllocation)
+                    {
+                        rc = RunConstituencyAllocation(sPath, doc, input);
+                    }
+                    else
+                    {
+                        XElement method = GetRequiredElement(input, MethodElement);
+                        string sMethod = (string)method;
+                        PerformanceRuns? performance = ReadPerformanceRuns(input);
+                        CheckBallots(input);
+                        XElement? constituencies = input.Element(ConstituenciesElement);
+                        CheckConstituencyAllocation(sPath, input, constituencies);
+                        rc = sMethod == HareCyprusMethod
+                            ? RunCyprusMethod(sPath, doc, input, method, performance, constituencies)
+                            : RunDivisorMethod(sPath, doc, input, method, sMethod, performance, constituencies);
+                    }
                 }
                 catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or XmlException or ArgumentException or InvalidOperationException or FormatException or OverflowException or Win32Exception)
                 {
@@ -470,7 +540,7 @@ namespace CalculateParliamentaryApportionment
             }
             else
             {
-                Console.Error.WriteLine("usage: CalculateParliamentaryApportionment <XML file path>");
+                Console.Error.WriteLine($"usage: CalculateParliamentaryApportionment <path of a *{ElectionFileSuffix} or *{ConstituencyAllocationFileSuffix} file>");
                 rc = 1;
             }
             return rc;
@@ -1919,6 +1989,97 @@ namespace CalculateParliamentaryApportionment
                 BuildOrderedSeat(nameof(SeatDistributionBase.NextOrderedSeat), r.NextOrderedSeat),
                 new XElement(nameof(SeatDistributionBase.VotesNeededForNextOrderedSeat), r.VotesNeededForNextOrderedSeat),
                 r is SainteLagueSeatDistribution { NextOrderedSeatIrrelevantBecausePartyHasOverhangSeat: true } ? new XElement(nameof(SainteLagueSeatDistribution.NextOrderedSeatIrrelevantBecausePartyHasOverhangSeat)) : null);
+        }
+
+        /// <summary>
+        /// works out a constituency allocation file's seats and writes them to its Output element
+        /// </summary>
+        /// <returns>0, since a problem is an exception</returns>
+        private static int RunConstituencyAllocation(string sPath, XDocument doc, XElement input)
+        {
+            if (doc.Root!.Name != ConstituencyAllocationElement) throw new FormatException($"a constituency allocation file has to have a {ConstituencyAllocationElement} element at the top, not {doc.Root.Name}");
+            ConstituencyAllocation a = ReadConstituencyAllocation(input);
+            SaveOutput(sPath, doc, input, new XElement(OutputElement,
+                new XElement(PopulationElement, a.Population),
+                new XElement(nameof(ConstituencyAllocation.Quota), a.Quota),
+                new XElement(nameof(ConstituencyAllocation.RemainderSeats), a.RemainderSeats),
+                a.LastRemainderSeatTie.Count == 0 ? null : new XElement(nameof(ConstituencyAllocation.LastRemainderSeatTie),
+                    a.LastRemainderSeatTie.Select(n => new XElement(ConstituencyElement, new XAttribute(NameAttribute, n)))),
+                new XElement(ConstituenciesElement, a.Constituencies.Select(c => new XElement(ConstituencyElement,
+                    new XAttribute(NameAttribute, c.Name),
+                    new XAttribute(nameof(ConstituencySeatAllocation.QuotaSeats), c.QuotaSeats),
+                    new XAttribute(nameof(ConstituencySeatAllocation.Remainder), c.Remainder),
+                    new XAttribute(nameof(ConstituencySeatAllocation.RemainderSeat), c.RemainderSeat),
+                    new XAttribute(SeatsAttribute, c.Seats))))));
+            return 0;
+        }
+
+        /// <summary>
+        /// reads the Input element of a constituency allocation file and works out its seats. Its Method has to be
+        /// <see cref="HareMethod"/>, it needs NumberOfSeats, a Basis element whose Meaning attribute is a
+        /// <see cref="PopulationMeaning"/>, and a Constituencies element with a Constituency element for each, with a Name
+        /// attribute and a Population element. A constituency's optional OfficialSeats element is the seats the
+        /// authorities announced, which have to be what this works out
+        /// </summary>
+        private static ConstituencyAllocation ReadConstituencyAllocation(XElement input)
+        {
+            string sMethod = (string)GetRequiredElement(input, MethodElement);
+            if (sMethod != HareMethod) throw new FormatException($"{MethodElement} for a constituency allocation can only be {HareMethod}, not \"{sMethod}\"");
+            ReadEnum<PopulationMeaning>(GetRequiredElement(input, BasisElement), MeaningAttribute);
+            List<XElement> constituencies = GetRequiredElement(input, ConstituenciesElement).Elements(ConstituencyElement).ToList();
+            ConstituencyAllocation ret = SeatDistributions.CalculateHareConstituencyAllocation(
+                (int)GetRequiredElement(input, NumberOfSeatsElement),
+                constituencies.Select(c => new ConstituencyPopulation((string)GetRequiredAttribute(c, NameAttribute), (long)GetRequiredElement(c, PopulationElement))).ToList());
+            for (int i = 0; i < constituencies.Count; i++)
+            {
+                ConstituencySeatAllocation result = ret.Constituencies[i];
+                int? iOfficial = (int?)constituencies[i].Element(OfficialSeatsElement);
+                if (iOfficial != null && iOfficial != result.Seats)
+                {
+                    string sTie = ret.LastRemainderSeatTie.Contains(result.Name) ? $", having tied for the last remainder seat with {string.Join(", ", ret.LastRemainderSeatTie.Where(n => n != result.Name))}, which the law may decide by drawing lots" : "";
+                    throw new FormatException($"{result.Name} gets {result.Seats} seats, but its {OfficialSeatsElement} is {iOfficial}{sTie}");
+                }
+            }
+            return ret;
+        }
+
+        /// <summary>
+        /// checks an election's constituency seats against the constituency allocation its optional
+        /// ConstituencyAllocation element points to by its Date attribute: the
+        /// <see cref="ConstituencyAllocationFileSuffix"/> file of that date in the election file's folder. The
+        /// allocation needs the same constituencies, by name, each with the election's NumberOfSeats
+        /// </summary>
+        /// <param name="constituencies">the election's Constituencies element, or null without constituencies</param>
+        private static void CheckConstituencyAllocation(string sPath, XElement input, XElement? constituencies)
+        {
+            XElement? reference = input.Element(ConstituencyAllocationElement);
+            if (reference != null)
+            {
+                if (constituencies == null) throw new FormatException($"{ConstituencyAllocationElement} is only for {ConstituenciesElement}");
+                string sDate = (string)GetRequiredAttribute(reference, DateAttribute);
+                if (!DateTime.TryParseExact(sDate, DateFormat, CultureInfo.InvariantCulture, DateTimeStyles.None, out _))
+                    throw new FormatException($"{DateAttribute} for {ConstituencyAllocationElement} has to be a date written {DateFormat}, not \"{sDate}\"");
+                string sAllocationPath = Path.Combine(Path.GetDirectoryName(Path.GetFullPath(sPath))!, sDate + ConstituencyAllocationFileSuffix);
+                XDocument allocation = XDocument.Load(sAllocationPath);
+                ConstituencyAllocation a;
+                try
+                {
+                    a = ReadConstituencyAllocation(GetRequiredElement(allocation.Root!, InputElement));
+                }
+                catch (Exception ex) when (ex is FormatException or ArgumentException or OverflowException)
+                {
+                    throw new FormatException($"{sAllocationPath}: {ex.Message}", ex);
+                }
+                Dictionary<string, int> allocated = a.Constituencies.ToDictionary(c => c.Name, c => c.Seats);
+                foreach (XElement next in constituencies.Elements(ConstituencyElement))
+                {
+                    string sName = (string)GetRequiredAttribute(next, NameAttribute);
+                    int iSeats = (int)GetRequiredElement(next, NumberOfSeatsElement);
+                    if (!allocated.Remove(sName, out int iAllocated)) throw new FormatException($"Constituency {sName} isn't in the constituency allocation of {sDate}");
+                    if (iSeats != iAllocated) throw new FormatException($"Constituency {sName} has {iSeats} seats, but the constituency allocation of {sDate} gives it {iAllocated}");
+                }
+                if (allocated.Count > 0) throw new FormatException($"the constituency allocation of {sDate} has {string.Join(", ", allocated.Keys)}, which the election doesn't");
+            }
         }
 
         /// <summary>

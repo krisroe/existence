@@ -2,6 +2,7 @@
 <Election>
   <Input>
     <Method Algorithms="Base">D'Hondt</Method>
+    <ConstituencyAllocation Date="2021-11-29" />
     <ElectoralThreshold Base="PartyVotes" BaseLaw="Kuzey Kıbrıs Türk Cumhuriyeti genelinde kullanılan geçerli oylar (valid votes cast throughout the Turkish Republic of Northern Cyprus)" Scope="National" Comparison="MoreThan">5</ElectoralThreshold>
     <Quota Divides="PartyAboveThresholdVotes" RoundDown="false" />
     <RandomnessRules>Under article 136 of the Elections and Referendum Law (5/1976), when two lists' D'Hondt quotients are exactly equal for a district's last seat, the seat is decided by drawing lots, not by votes, so a party with more votes can lose the draw. An independent candidate's quotient is their votes divided by 1, so an independent can be in such a tie too. This program instead gives the seat to the party with the lower ID, which has at least as many votes in that district, so its result can differ from the law's only on an exact tie.</RandomnessRules>

@@ -100,8 +100,9 @@ namespace Existence.Tests
         }
 
         /// <summary>
-        /// validates the 23 January 2022 election to Northern Cyprus's Assembly of the Republic in the Elections folder
-        /// against the official seats in every district. The Communal Democracy Party's 4.4% is below the national 5%
+        /// validates the 23 January 2022 election to Northern Cyprus's Assembly of the Republic in the CountryLikeThings folder
+        /// against the official seats in every district, and each district's seats against the constituency allocation of
+        /// 29 November 2021 it points to. The Communal Democracy Party's 4.4% is below the national 5%
         /// threshold, so it doesn't qualify anywhere
         /// </summary>
         [TestMethod]
@@ -110,7 +111,9 @@ namespace Existence.Tests
             string? sDirectory = AppContext.BaseDirectory;
             while (sDirectory != null && !System.IO.Directory.Exists(System.IO.Path.Combine(sDirectory, "CalculateParliamentaryApportionment"))) sDirectory = System.IO.Path.GetDirectoryName(sDirectory);
             Assert.IsNotNull(sDirectory, "couldn't find the CalculateParliamentaryApportionment folder");
-            FakeElectionResult r = FakeElection.Run(XDocument.Load(System.IO.Path.Combine(sDirectory, "CalculateParliamentaryApportionment", "Elections", "CyprusNorth", "2022-01-23.xml")));
+            string sFolder = System.IO.Path.Combine(sDirectory, "CalculateParliamentaryApportionment", "CountryLikeThings", "CyprusNorthTurkish");
+            const string sAllocation = "2021-11-29.constituencyallocation.xml";
+            FakeElectionResult r = FakeElection.Run(XDocument.Load(System.IO.Path.Combine(sFolder, "2022-01-23.election.xml")), (sAllocation, XDocument.Load(System.IO.Path.Combine(sFolder, sAllocation))));
             Assert.AreEqual(0, r.ExitCode, r.Error);
 
             string[] parties = { "National Unity Party", "Republican Turkish Party", "Democratic Party", "People's Party", "Rebirth Party" };

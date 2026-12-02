@@ -1,0 +1,51 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ConstituencyAllocation>
+  <Input>
+    <Source Publisher="Yüksek Seçim Kurulu (Supreme Election Council)" Url="https://ysk.gov.ct.tr/2025/03/17/duyuru-no-5-ilcelerin-cikaracagi-milletvekili-sayisi/">Duyuru No: 5 – İlçelerin Çıkaracağı Milletvekili Sayısı (Notice No. 5 – Number of Deputies Each District Elects), for the early general election of 23 January 2022, issued under article 52 of the Elections and Referendum Law (5/1976) as amended. The notice is dated 29 November 2021; the Supreme Election Council's website archived it on 17 March 2025.</Source>
+    <Method>Hare</Method>
+    <NumberOfSeats>50</NumberOfSeats>
+    <Basis Meaning="CitizenPopulation" BaseLaw="seçmen ve seçmen yaşına ulaşmamış yurttaşların sayım ve yazım işlemi ile belli olan Kuzey Kıbrıs Türk Cumhuriyeti nüfusu (the population of the Turkish Republic of Northern Cyprus established by the count and registration of voters and citizens below voting age)">Under article 52(1)(A) of the Elections and Referendum Law (5/1976), the population is the citizens counted, voters and those below voting age alike, in the last count and registration under article 37(1), with the changes in both up to the end of the last three-month period before the election's start date added in. Non-citizen residents aren't counted. This is more than the registered voters, which only count citizens of voting age.</Basis>
+    <LargestRemainders BaseLaw="artık nüfus bırakan ilçeler, artıkların büyüklüğüne göre sıraya konur (districts leaving a remainder of population are ranked by the size of their remainders)">Each district first gets its population divided by the quota, the total population divided by the seats, with the fraction left out. Seats still not given out go one each to the districts with the largest remainders. There is no minimum number of seats for a district.</LargestRemainders>
+    <RandomnessRules>Under article 52(1)(A) of the Elections and Referendum Law (5/1976), when two or more districts have exactly equal remainders for the last seat, it is decided by drawing lots ("ad çekilir").</RandomnessRules>
+    <Deadline>Under article 52(1)(C) of the Elections and Referendum Law (5/1976), the Supreme Election Council works out each district's population and seats and announces them in the Official Gazette fifteen days before the election's start date, or, when an election is renewed, within three days of the renewal decision being published in the Official Gazette.</Deadline>
+    <Constituencies>
+      <Constituency Name="Lefkoşa">
+        <Population>79189</Population>
+        <OfficialSeats>16</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Gazimağusa">
+        <Population>62237</Population>
+        <OfficialSeats>13</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Girne">
+        <Population>53261</Population>
+        <OfficialSeats>11</OfficialSeats>
+      </Constituency>
+      <Constituency Name="İskele">
+        <Population>25228</Population>
+        <OfficialSeats>5</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Güzelyurt">
+        <Population>17490</Population>
+        <OfficialSeats>3</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Lefke">
+        <Population>8464</Population>
+        <OfficialSeats>2</OfficialSeats>
+      </Constituency>
+    </Constituencies>
+  </Input>
+  <Output>
+    <Population>245869</Population>
+    <Quota>4917.38</Quota>
+    <RemainderSeats>3</RemainderSeats>
+    <Constituencies>
+      <Constituency Name="Lefkoşa" QuotaSeats="16" Remainder="510.92" RemainderSeat="false" Seats="16" />
+      <Constituency Name="Gazimağusa" QuotaSeats="12" Remainder="3228.44" RemainderSeat="true" Seats="13" />
+      <Constituency Name="Girne" QuotaSeats="10" Remainder="4087.2" RemainderSeat="true" Seats="11" />
+      <Constituency Name="İskele" QuotaSeats="5" Remainder="641.1" RemainderSeat="false" Seats="5" />
+      <Constituency Name="Güzelyurt" QuotaSeats="3" Remainder="2737.86" RemainderSeat="false" Seats="3" />
+      <Constituency Name="Lefke" QuotaSeats="1" Remainder="3546.62" RemainderSeat="true" Seats="2" />
+    </Constituencies>
+  </Output>
+</ConstituencyAllocation>

@@ -282,16 +282,21 @@ namespace Existence.Tests
         public FakeElectionResult Run() => Run(ToXml());
 
         /// <summary>
-        /// runs an election file through CalculateParliamentaryApportionment, using a temporary file
+        /// runs an election file through CalculateParliamentaryApportionment, using a new temporary folder
         /// </summary>
-        public static FakeElectionResult Run(XDocument input)
+        /// <param name="siblings">files to save next to the election file, by name, such as the constituency allocation
+        /// it points to</param>
+        public static FakeElectionResult Run(XDocument input, params (string FileName, XDocument Document)[] siblings)
         {
-            string sPath = Path.Combine(Path.GetTempPath(), $"Fakeland-{Guid.NewGuid():N}.xml");
-            input.Save(sPath);
+            string sFolder = Path.Combine(Path.GetTempPath(), $"Fakeland-{Guid.NewGuid():N}");
+            Directory.CreateDirectory(sFolder);
+            string sPath = Path.Combine(sFolder, $"Fakeland{CalculateParliamentaryApportionment.Program.ElectionFileSuffix}");
             TextWriter original = Console.Error;
             StringWriter error = new StringWriter();
             try
             {
+                input.Save(sPath);
+                foreach ((string sFileName, XDocument doc) in siblings) doc.Save(Path.Combine(sFolder, sFileName));
                 Console.SetError(error);
                 int iExitCode = CalculateParliamentaryApportionment.Program.Main(new[] { sPath });
                 return new FakeElectionResult(iExitCode, XDocument.Load(sPath), error.ToString());
@@ -299,7 +304,7 @@ namespace Existence.Tests
             finally
             {
                 Console.SetError(original);
-                File.Delete(sPath);
+                Directory.Delete(sFolder, true);
             }
         }
     }

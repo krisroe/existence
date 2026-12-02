@@ -384,7 +384,7 @@ namespace Existence.Tests
         }
 
         /// <summary>
-        /// validates the 2026 election to the House of Representatives in the Elections folder against the official
+        /// validates the 2026 election to the House of Representatives in the CountryLikeThings folder against the official
         /// result in every constituency, including where the three third allocation seats were placed: the National
         /// Popular Front and the Democratic Party in Nicosia and the Democratic Rally in Limassol
         /// </summary>
@@ -394,7 +394,7 @@ namespace Existence.Tests
             string? sDirectory = AppContext.BaseDirectory;
             while (sDirectory != null && !Directory.Exists(Path.Combine(sDirectory, "CalculateParliamentaryApportionment"))) sDirectory = Path.GetDirectoryName(sDirectory);
             Assert.IsNotNull(sDirectory, "couldn't find the CalculateParliamentaryApportionment folder");
-            FakeElectionResult r = FakeElection.Run(XDocument.Load(Path.Combine(sDirectory, "CalculateParliamentaryApportionment", "Elections", "CyprusSouth", "2026-05-24.xml")));
+            FakeElectionResult r = FakeElection.Run(XDocument.Load(Path.Combine(sDirectory, "CalculateParliamentaryApportionment", "CountryLikeThings", "CyprusSouthGreek", "2026-05-24.election.xml")));
             Assert.AreEqual(0, r.ExitCode, r.Error);
 
             const string DISY = "Democratic Rally", AKEL = "AKEL – Left – Social Alliance", ELAM = "National Popular Front", DIKO = "Democratic Party", ALMA = "ALMA – Citizens for Cyprus", Direct = "Direct Democracy Cyprus";
