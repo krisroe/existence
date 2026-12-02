@@ -65,6 +65,20 @@ namespace Existence.Earth.Human.Politics
         /// New Zealand's law calls the quota for that group
         /// </summary>
         public decimal? PopulationPerSeat { get; set; }
+
+        /// <summary>
+        /// for <see cref="SeatDistributions.CalculateFixedConstituencyQuotaAllocation"/>, how far
+        /// <see cref="Remainder"/> is above half a quota, in population, or below it when less than 0, or null for the
+        /// fixed constituency and for other methods. More than 0 got a remainder seat; 0, exactly half, didn't. Each
+        /// constituency is rounded on its own and the quota comes from the fixed constituency alone, so it's how much
+        /// the constituency's population could fall before losing its remainder seat, or would have to grow to get one
+        /// </summary>
+        public decimal? HalfQuotaMargin { get; set; }
+
+        /// <summary>
+        /// <see cref="HalfQuotaMargin"/> in quotas rather than population: the fraction of the quotient less a half
+        /// </summary>
+        public decimal? HalfQuotaMarginInQuotas { get; set; }
     }
 
     /// <summary>
@@ -110,6 +124,44 @@ namespace Existence.Earth.Human.Politics
         /// otherwise empty
         /// </summary>
         public List<string> LastRemainderSeatTie { get; set; } = new List<string>();
+
+        /// <summary>
+        /// for <see cref="SeatDistributions.CalculateHareConstituencyAllocation"/>, the constituencies without fixed
+        /// seats from the largest remainder to the smallest, with equal ones in the order given, so the first
+        /// <see cref="RemainderSeats"/> got remainder seats; empty for other methods
+        /// </summary>
+        public List<ConstituencySeatAllocation> RemainderOrder { get; set; } = new List<ConstituencySeatAllocation>();
+
+        /// <summary>
+        /// for <see cref="SeatDistributions.CalculateHareConstituencyAllocation"/> with remainder seats, the
+        /// constituency that got the last one, with the smallest remainder that won a seat: the one closest to losing
+        /// a seat. Otherwise null
+        /// </summary>
+        public string? LastRemainderSeat { get; set; }
+
+        /// <summary>
+        /// for <see cref="SeatDistributions.CalculateHareConstituencyAllocation"/> with remainder seats, the
+        /// constituency with the largest remainder that didn't get a seat: the one closest to gaining a seat. This
+        /// isn't the constituency that would get the seat after <see cref="NumberOfSeats"/>, since another seat makes
+        /// the quota smaller, raising large constituencies' remainders more than small ones', which can reorder them or
+        /// even take a seat away (the Alabama paradox). Otherwise null
+        /// </summary>
+        public string? RunnerUp { get; set; }
+
+        /// <summary>
+        /// the <see cref="LastRemainderSeat"/>'s remainder less the <see cref="RunnerUp"/>'s, in population, 0 for a
+        /// tie, or null without them
+        /// </summary>
+        public decimal? RemainderGap { get; set; }
+
+        /// <summary>
+        /// the fewest people who, moving from the <see cref="LastRemainderSeat"/> to the <see cref="RunnerUp"/>,
+        /// would move a seat from the one to the other, or null without them or when the last remainder seat's
+        /// constituency doesn't have that many people. The total population, and so the quota, stays the same, so it's
+        /// exact, though it's only one way the seat could move: when populations grow or shrink unevenly, the quota
+        /// changes and every remainder moves in proportion to its constituency's population (the population paradox)
+        /// </summary>
+        public long? PopulationToMoveForRunnerUp { get; set; }
 
         /// <summary>
         /// each constituency's seats, in the order given
@@ -188,7 +240,22 @@ namespace Existence.Earth.Human.Politics
 
                 //it's only a tie for the last seat when a constituency with the same remainder missed out
                 if (tied.Any(i => !ret.Constituencies[i].RemainderSeat)) ret.LastRemainderSeatTie = tied.OrderBy(i => i).Select(i => ret.Constituencies[i].Name).ToList();
+
+                //there are fewer remainder seats than constituencies sharing them, so there is always a runner-up. x people
+                //moving from the last to the runner-up lower the one's remainder numerator by x * seats and raise the
+                //other's by as much, which overtakes it once 2 * x * seats is more than the gap, or equals it when the
+                //runner-up is given first and so wins a tie
+                int iLast = ranked[ret.RemainderSeats - 1];
+                int iRunnerUp = ranked[ret.RemainderSeats];
+                long lGap = lLastRemainder - remainderNumerators[iRunnerUp];
+                long lStep = checked(2L * iSeatsByPopulation);
+                long lToMove = iRunnerUp < iLast ? (lGap + lStep - 1) / lStep : lGap / lStep + 1;
+                ret.LastRemainderSeat = ret.Constituencies[iLast].Name;
+                ret.RunnerUp = ret.Constituencies[iRunnerUp].Name;
+                ret.RemainderGap = (decimal)lGap / iSeatsByPopulation;
+                ret.PopulationToMoveForRunnerUp = lToMove <= Constituencies[iLast].Population ? lToMove : null;
             }
+            ret.RemainderOrder = ranked.Select(i => ret.Constituencies[i]).ToList();
             SetPopulationPerSeat(ret);
             return ret;
         }
@@ -242,6 +309,8 @@ namespace Existence.Earth.Human.Politics
                         Remainder = (decimal)lFraction / iFixedSeats,
                         RemainderSeat = bRemainderSeat,
                         Seats = bRemainderSeat ? checked(iQuotaSeats + 1) : iQuotaSeats,
+                        HalfQuotaMargin = (decimal)checked(2 * lFraction - lFixedPopulation) / checked(2L * iFixedSeats),
+                        HalfQuotaMarginInQuotas = (decimal)checked(2 * lFraction - lFixedPopulation) / checked(2 * lFixedPopulation),
                     });
                 }
             }

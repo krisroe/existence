@@ -184,7 +184,14 @@ namespace CalculateParliamentaryApportionment
     /// The Output element after it gets the total Population, NumberOfSeats, SeatsByPopulation, Quota, RemainderSeats, a
     /// LastRemainderSeatTie element when equal remainders were split by Hare's last remainder seat, and a Constituency
     /// element for each with InitialSeats when it has some, FixedSeats, or else QuotaSeats, Remainder and
-    /// RemainderSeat, and Seats and, when it has seats, PopulationPerSeat attributes. Its other elements, such as Source,
+    /// RemainderSeat, and Seats and, when it has seats, PopulationPerSeat attributes. For Hare with remainder seats it
+    /// also gets a LastRemainderSeat element, the constituency closest to losing a seat, a RunnerUp element, the one
+    /// closest to gaining one, with the RemainderGap between them and the PopulationToMoveForRunnerUp from the one to the
+    /// other that would move the seat, and a RemainderOrder element ranking the constituencies without fixed seats by
+    /// their remainders. There is no next seat, as an election has, since another seat changes the quota, which can
+    /// reorder the remainders. For FixedConstituencyQuota each constituency without fixed seats also gets
+    /// HalfQuotaMargin and HalfQuotaMarginInQuotas attributes, how far its remainder is above half a quota, or below it
+    /// when negative. Its other elements, such as Source,
     /// LargestRemainders, RemainderRounding, RandomnessRules and Deadline, the Basis element's text and BaseLaw
     /// attribute, and a Constituency element's OfficialName attribute, are for information and left as they are. An
     /// election can have a ConstituencyAllocation element in its Input element, whose Date attribute, written
@@ -240,6 +247,7 @@ namespace CalculateParliamentaryApportionment
         private const string RecipientElement = "Recipient";
         private const string IdAttribute = nameof(PoliticalPartyVotes.Id);
         private const string NameAttribute = "Name";
+        private const string RankAttribute = "Rank";
         private const string VotesAttribute = "Votes";
         private const string AboveThresholdAttribute = "AboveThreshold";
         private const string SeatsAttribute = "Seats";
@@ -2026,6 +2034,19 @@ namespace CalculateParliamentaryApportionment
                 new XElement(nameof(ConstituencyAllocation.RemainderSeats), a.RemainderSeats),
                 a.LastRemainderSeatTie.Count == 0 ? null : new XElement(nameof(ConstituencyAllocation.LastRemainderSeatTie),
                     a.LastRemainderSeatTie.Select(n => new XElement(ConstituencyElement, new XAttribute(NameAttribute, n)))),
+                a.LastRemainderSeat == null ? null : new XElement(nameof(ConstituencyAllocation.LastRemainderSeat),
+                    new XAttribute(NameAttribute, a.LastRemainderSeat),
+                    new XAttribute(nameof(ConstituencySeatAllocation.Remainder), a.Constituencies.Single(c => c.Name == a.LastRemainderSeat).Remainder)),
+                a.RunnerUp == null ? null : new XElement(nameof(ConstituencyAllocation.RunnerUp),
+                    new XAttribute(NameAttribute, a.RunnerUp),
+                    new XAttribute(nameof(ConstituencySeatAllocation.Remainder), a.Constituencies.Single(c => c.Name == a.RunnerUp).Remainder),
+                    new XAttribute(nameof(ConstituencyAllocation.RemainderGap), a.RemainderGap!),
+                    a.PopulationToMoveForRunnerUp == null ? null : new XAttribute(nameof(ConstituencyAllocation.PopulationToMoveForRunnerUp), a.PopulationToMoveForRunnerUp)),
+                a.RemainderOrder.Count == 0 ? null : new XElement(nameof(ConstituencyAllocation.RemainderOrder), a.RemainderOrder.Select((c, i) => new XElement(ConstituencyElement,
+                    new XAttribute(RankAttribute, i + 1),
+                    new XAttribute(NameAttribute, c.Name),
+                    new XAttribute(nameof(ConstituencySeatAllocation.Remainder), c.Remainder),
+                    new XAttribute(nameof(ConstituencySeatAllocation.RemainderSeat), c.RemainderSeat)))),
                 new XElement(ConstituenciesElement, a.Constituencies.Select(c => new XElement(ConstituencyElement,
                     new XAttribute(NameAttribute, c.Name),
                     c.FixedSeats == null ? null : new XAttribute(FixedSeatsElement, c.FixedSeats),
@@ -2034,7 +2055,9 @@ namespace CalculateParliamentaryApportionment
                     c.FixedSeats != null ? null : new XAttribute(nameof(ConstituencySeatAllocation.Remainder), c.Remainder),
                     c.FixedSeats != null ? null : new XAttribute(nameof(ConstituencySeatAllocation.RemainderSeat), c.RemainderSeat),
                     new XAttribute(SeatsAttribute, c.Seats),
-                    c.PopulationPerSeat == null ? null : new XAttribute(nameof(ConstituencySeatAllocation.PopulationPerSeat), c.PopulationPerSeat))))));
+                    c.PopulationPerSeat == null ? null : new XAttribute(nameof(ConstituencySeatAllocation.PopulationPerSeat), c.PopulationPerSeat),
+                    c.HalfQuotaMargin == null ? null : new XAttribute(nameof(ConstituencySeatAllocation.HalfQuotaMargin), c.HalfQuotaMargin),
+                    c.HalfQuotaMarginInQuotas == null ? null : new XAttribute(nameof(ConstituencySeatAllocation.HalfQuotaMarginInQuotas), c.HalfQuotaMarginInQuotas))))));
             return 0;
         }
 

@@ -132,6 +132,53 @@ namespace Existence.Tests
         }
 
         /// <summary>
+        /// validates the remainder order and runner-up: with a quota of 1,000 the Capital's remainder of 600 wins the
+        /// last seat over the Coast's 300, a gap of 300, so moving 151 people from the Capital to the Coast leaves
+        /// remainders of 449 and 451 and moves the seat, while 150 leaves a tie of 450, which the Capital, given first,
+        /// still wins
+        /// </summary>
+        [TestMethod]
+        [DataRow(0L, 5, 3)]
+        [DataRow(150L, 5, 3)]
+        [DataRow(151L, 4, 4)]
+        public void ValidateRunnerUp(long lMoved, int iCapitalSeats, int iCoastSeats)
+        {
+            (int iExitCode, string sError, XDocument doc) = RunAllocation(Allocation(10, ("Capital", 4600 - lMoved, null), ("Coast", 3300 + lMoved, null), ("Highlands", 2100, null)));
+            Assert.AreEqual(0, iExitCode, sError);
+            Assert.AreEqual(iCapitalSeats, (int)OutputConstituency(doc, "Capital").Attribute("Seats")!);
+            Assert.AreEqual(iCoastSeats, (int)OutputConstituency(doc, "Coast").Attribute("Seats")!);
+            if (lMoved != 0) return;
+            XElement output = doc.Root!.Element("Output")!;
+            Assert.AreEqual("Capital", (string)output.Element("LastRemainderSeat")!.Attribute("Name")!);
+            XElement runnerUp = output.Element("RunnerUp")!;
+            Assert.AreEqual("Coast", (string)runnerUp.Attribute("Name")!);
+            Assert.AreEqual(300m, (decimal)runnerUp.Attribute("RemainderGap")!);
+            Assert.AreEqual(151L, (long)runnerUp.Attribute("PopulationToMoveForRunnerUp")!);
+            List<XElement> order = output.Element("RemainderOrder")!.Elements("Constituency").ToList();
+            CollectionAssert.AreEqual(new[] { "Capital", "Coast", "Highlands" }, order.Select(c => (string)c.Attribute("Name")!).ToArray());
+            CollectionAssert.AreEqual(new[] { 1, 2, 3 }, order.Select(c => (int)c.Attribute("Rank")!).ToArray());
+            CollectionAssert.AreEqual(new[] { true, false, false }, order.Select(c => (bool)c.Attribute("RemainderSeat")!).ToArray());
+        }
+
+        /// <summary>
+        /// validates the runner-up given before the last remainder seat's constituency, which wins a tie: the Coast's
+        /// remainder of 600 beats the Capital's 300, so moving 150 people from the Coast to the Capital ties them at
+        /// 450, which the Capital, given first, wins
+        /// </summary>
+        [TestMethod]
+        [DataRow(0L, 4, 4)]
+        [DataRow(149L, 4, 4)]
+        [DataRow(150L, 5, 3)]
+        public void ValidateRunnerUpGivenFirst(long lMoved, int iCapitalSeats, int iCoastSeats)
+        {
+            (int iExitCode, string sError, XDocument doc) = RunAllocation(Allocation(10, ("Capital", 4300 + lMoved, null), ("Coast", 3600 - lMoved, null), ("Highlands", 2100, null)));
+            Assert.AreEqual(0, iExitCode, sError);
+            Assert.AreEqual(iCapitalSeats, (int)OutputConstituency(doc, "Capital").Attribute("Seats")!);
+            Assert.AreEqual(iCoastSeats, (int)OutputConstituency(doc, "Coast").Attribute("Seats")!);
+            if (lMoved == 0) Assert.AreEqual(150L, (long)doc.Root!.Element("Output")!.Element("RunnerUp")!.Attribute("PopulationToMoveForRunnerUp")!);
+        }
+
+        /// <summary>
         /// validates a tie for the last remainder seat: the Capital and the Coast both have remainders of 500, so the
         /// seat goes to the Capital, which is listed first, where Northern Cyprus would draw lots, and both are listed
         /// in LastRemainderSeatTie
@@ -297,6 +344,17 @@ namespace Existence.Tests
                 Assert.AreEqual(next.Value.OfficialQuota, Math.Round((decimal)c.Attribute("PopulationPerSeat")!), next.Key);
             }
 
+            //the North Island's 48th electorate is 0.39 of a quota clear of the half-quota line, and the Māori
+            //electorates are 0.07 of a quota, 4,709 people, short of an 8th
+            XElement north = OutputConstituency(doc, "North Island General");
+            Assert.AreEqual(0.39m, Math.Round((decimal)north.Attribute("HalfQuotaMarginInQuotas")!, 2));
+            XElement maori = OutputConstituency(doc, "Māori");
+            Assert.AreEqual(-0.07m, Math.Round((decimal)maori.Attribute("HalfQuotaMarginInQuotas")!, 2));
+            Assert.AreEqual(-4709m, Math.Round((decimal)maori.Attribute("HalfQuotaMargin")!));
+            Assert.IsNull(OutputConstituency(doc, "South Island General").Attribute("HalfQuotaMargin"));
+            Assert.IsNull(output.Element("RemainderOrder"));
+            Assert.IsNull(output.Element("RunnerUp"));
+
             //the 2026 election's 71 electorate seats come from it
             FakeElectionResult r = FakeElection.Run(XDocument.Load(Path.Combine(sFolder, "2026-11-07.election.xml")), (sAllocation, allocation));
             Assert.AreEqual(0, r.ExitCode, r.Error);
@@ -307,9 +365,9 @@ namespace Existence.Tests
         /// exactly a half is left out, anything more gets a seat, and a constituency below half a quota gets none
         /// </summary>
         [TestMethod]
-        [DataRow(1250L, 2, false)]
-        [DataRow(1251L, 3, true)]
-        public void ValidateFixedConstituencyQuotaRounding(long lNorth, int iNorthSeats, bool bRemainderSeat)
+        [DataRow(1250L, 2, false, 0)]
+        [DataRow(1251L, 3, true, 1)]
+        public void ValidateFixedConstituencyQuotaRounding(long lNorth, int iNorthSeats, bool bRemainderSeat, int iHalfQuotaMargin)
         {
             (int iExitCode, string sError, XDocument doc) = RunAllocation(FixedAllocation("South", 2, ("North", lNorth), ("South", 1000), ("Māori", 240)));
             Assert.AreEqual(0, iExitCode, sError);
@@ -318,6 +376,7 @@ namespace Existence.Tests
             XElement north = OutputConstituency(doc, "North");
             Assert.AreEqual(iNorthSeats, (int)north.Attribute("Seats")!);
             Assert.AreEqual(bRemainderSeat, (bool)north.Attribute("RemainderSeat")!);
+            Assert.AreEqual((decimal)iHalfQuotaMargin, (decimal)north.Attribute("HalfQuotaMargin")!);
             XElement maori = OutputConstituency(doc, "Māori");
             Assert.AreEqual(0, (int)maori.Attribute("Seats")!);
             Assert.IsNull(maori.Attribute("PopulationPerSeat"));
@@ -392,6 +451,44 @@ namespace Existence.Tests
                 //the 2023 election's constituencies match it
                 FakeElectionResult r = FakeElection.Run(XDocument.Load(Path.Combine(sFolder, "2023-07-23.election.xml")), (sAllocation, allocation));
                 Assert.AreEqual(0, r.ExitCode, r.Error);
+            }
+        }
+
+        /// <summary>
+        /// validates Spain's 2023 runner-up: Cádiz got the last remainder seat ahead of Badajoz, and moving the
+        /// PopulationToMoveForRunnerUp from Cádiz to Badajoz moves a seat from the one to the other, while one fewer
+        /// doesn't
+        /// </summary>
+        [TestMethod]
+        public void ValidateSpain2023RunnerUp()
+        {
+            string? sDirectory = AppContext.BaseDirectory;
+            while (sDirectory != null && !Directory.Exists(Path.Combine(sDirectory, "CalculateParliamentaryApportionment"))) sDirectory = Path.GetDirectoryName(sDirectory);
+            Assert.IsNotNull(sDirectory, "couldn't find the CalculateParliamentaryApportionment folder");
+            XDocument allocation = XDocument.Load(Path.Combine(sDirectory, "CalculateParliamentaryApportionment", "CountryLikeThings", "Spain", "2023-05-30.constituencyallocation.xml"));
+            allocation.Root!.Element("Output")?.Remove();
+            foreach (XElement official in allocation.Descendants("OfficialSeats").ToList()) official.Remove();
+            (int iExitCode, string sError, XDocument doc) = RunAllocation(allocation);
+            Assert.AreEqual(0, iExitCode, sError);
+            XElement output = doc.Root!.Element("Output")!;
+            Assert.AreEqual("Cádiz", (string)output.Element("LastRemainderSeat")!.Attribute("Name")!);
+            Assert.AreEqual("Badajoz", (string)output.Element("RunnerUp")!.Attribute("Name")!);
+            long lToMove = (long)output.Element("RunnerUp")!.Attribute("PopulationToMoveForRunnerUp")!;
+            Assert.AreEqual(50, output.Element("RemainderOrder")!.Elements("Constituency").Count());
+            int iCadiz = (int)OutputConstituency(doc, "Cádiz").Attribute("Seats")!;
+            int iBadajoz = (int)OutputConstituency(doc, "Badajoz").Attribute("Seats")!;
+            foreach (long lMoved in new[] { lToMove - 1, lToMove })
+            {
+                XDocument moved = new XDocument(allocation);
+                XElement cadiz = moved.Descendants("Constituency").Single(c => (string)c.Attribute("Name")! == "Cádiz").Element("Population")!;
+                XElement badajoz = moved.Descendants("Constituency").Single(c => (string)c.Attribute("Name")! == "Badajoz").Element("Population")!;
+                cadiz.Value = ((long)cadiz - lMoved).ToString();
+                badajoz.Value = ((long)badajoz + lMoved).ToString();
+                (iExitCode, sError, doc) = RunAllocation(moved);
+                Assert.AreEqual(0, iExitCode, sError);
+                int iShift = lMoved == lToMove ? 1 : 0;
+                Assert.AreEqual(iCadiz - iShift, (int)OutputConstituency(doc, "Cádiz").Attribute("Seats")!, $"moving {lMoved}");
+                Assert.AreEqual(iBadajoz + iShift, (int)OutputConstituency(doc, "Badajoz").Attribute("Seats")!, $"moving {lMoved}");
             }
         }
 

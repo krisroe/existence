@@ -276,6 +276,60 @@
     <SeatsByPopulation>248</SeatsByPopulation>
     <Quota>197355.31854838709677419354839</Quota>
     <RemainderSeats>26</RemainderSeats>
+    <LastRemainderSeat Name="Ciudad Real" Remainder="99696.36290322580645161290323" />
+    <RunnerUp Name="Santa Cruz de Tenerife" Remainder="95644.40725806451612903225806" RemainderGap="4051.9556451612903225806451613" PopulationToMoveForRunnerUp="2026" />
+    <RemainderOrder>
+      <Constituency Rank="1" Name="Albacete" Remainder="193050.68145161290322580645161" RemainderSeat="true" />
+      <Constituency Rank="2" Name="Valencia" Remainder="193013.85887096774193548387097" RemainderSeat="true" />
+      <Constituency Rank="3" Name="Cáceres" Remainder="190396.68145161290322580645161" RemainderSeat="true" />
+      <Constituency Rank="4" Name="Almería" Remainder="181511.04435483870967741935484" RemainderSeat="true" />
+      <Constituency Rank="5" Name="Las Palmas" Remainder="180778.40725806451612903225806" RemainderSeat="true" />
+      <Constituency Rank="6" Name="Córdoba" Remainder="180087.04435483870967741935484" RemainderSeat="true" />
+      <Constituency Rank="7" Name="Biscay" Remainder="180039.40725806451612903225806" RemainderSeat="true" />
+      <Constituency Rank="8" Name="Zamora" Remainder="165275" RemainderSeat="true" />
+      <Constituency Rank="9" Name="Burgos" Remainder="164200.68145161290322580645161" RemainderSeat="true" />
+      <Constituency Rank="10" Name="Ávila" Remainder="159887" RemainderSeat="true" />
+      <Constituency Rank="11" Name="Toledo" Remainder="158749.04435483870967741935484" RemainderSeat="true" />
+      <Constituency Rank="12" Name="Palencia" Remainder="158687" RemainderSeat="true" />
+      <Constituency Rank="13" Name="Segovia" Remainder="158470" RemainderSeat="true" />
+      <Constituency Rank="14" Name="Pontevedra" Remainder="156803.72580645161290322580645" RemainderSeat="true" />
+      <Constituency Rank="15" Name="Granada" Remainder="153196.72580645161290322580645" RemainderSeat="true" />
+      <Constituency Rank="16" Name="A Coruña" Remainder="148835.40725806451612903225806" RemainderSeat="true" />
+      <Constituency Rank="17" Name="Álava" Remainder="144805.68145161290322580645161" RemainderSeat="true" />
+      <Constituency Rank="18" Name="Gipuzkoa" Remainder="141299.04435483870967741935484" RemainderSeat="true" />
+      <Constituency Rank="19" Name="Huelva" Remainder="140992.36290322580645161290323" RemainderSeat="true" />
+      <Constituency Rank="20" Name="Teruel" Remainder="136197" RemainderSeat="true" />
+      <Constituency Rank="21" Name="Valladolid" Remainder="134130.36290322580645161290323" RemainderSeat="true" />
+      <Constituency Rank="22" Name="Salamanca" Remainder="131423.68145161290322580645161" RemainderSeat="true" />
+      <Constituency Rank="23" Name="La Rioja" Remainder="129930.68145161290322580645161" RemainderSeat="true" />
+      <Constituency Rank="24" Name="Lugo" Remainder="128403.68145161290322580645161" RemainderSeat="true" />
+      <Constituency Rank="25" Name="Ourense" Remainder="108217.68145161290322580645161" RemainderSeat="true" />
+      <Constituency Rank="26" Name="Ciudad Real" Remainder="99696.36290322580645161290323" RemainderSeat="true" />
+      <Constituency Rank="27" Name="Santa Cruz de Tenerife" Remainder="95644.40725806451612903225806" RemainderSeat="false" />
+      <Constituency Rank="28" Name="Navarre" Remainder="91434.04435483870967741935484" RemainderSeat="false" />
+      <Constituency Rank="29" Name="Soria" Remainder="90234" RemainderSeat="false" />
+      <Constituency Rank="30" Name="Guadalajara" Remainder="88034.68145161290322580645161" RemainderSeat="false" />
+      <Constituency Rank="31" Name="Tarragona" Remainder="85386.72580645161290322580645" RemainderSeat="false" />
+      <Constituency Rank="32" Name="Cádiz" Remainder="72909.088709677419354838709677" RemainderSeat="false" />
+      <Constituency Rank="33" Name="Badajoz" Remainder="71820.044354838709677419354839" RemainderSeat="false" />
+      <Constituency Rank="34" Name="Barcelona" Remainder="62665.443548387096774193548387" RemainderSeat="false" />
+      <Constituency Rank="35" Name="Lleida" Remainder="61395.362903225806451612903226" RemainderSeat="false" />
+      <Constituency Rank="36" Name="Alicante" Remainder="56483.814516129032258064516129" RemainderSeat="false" />
+      <Constituency Rank="37" Name="Balearic Islands" Remainder="53348.088709677419354838709677" RemainderSeat="false" />
+      <Constituency Rank="38" Name="León" Remainder="52060.362903225806451612903226" RemainderSeat="false" />
+      <Constituency Rank="39" Name="Girona" Remainder="42604.725806451612903225806452" RemainderSeat="false" />
+      <Constituency Rank="40" Name="Castellón" Remainder="35107.044354838709677419354839" RemainderSeat="false" />
+      <Constituency Rank="41" Name="Huesca" Remainder="33268.681451612903225806451613" RemainderSeat="false" />
+      <Constituency Rank="42" Name="Madrid" Remainder="32239.532258064516129032258065" RemainderSeat="false" />
+      <Constituency Rank="43" Name="Asturias" Remainder="26752.407258064516129032258065" RemainderSeat="false" />
+      <Constituency Rank="44" Name="Jaén" Remainder="25538.044354838709677419354839" RemainderSeat="false" />
+      <Constituency Rank="45" Name="Málaga" Remainder="14894.133064516129032258064516" RemainderSeat="false" />
+      <Constituency Rank="46" Name="Murcia" Remainder="10295.451612903225806451612903" RemainderSeat="false" />
+      <Constituency Rank="47" Name="Zaragoza" Remainder="5214.4072580645161290322580645" RemainderSeat="false" />
+      <Constituency Rank="48" Name="Seville" Remainder="3070.814516129032258064516129" RemainderSeat="false" />
+      <Constituency Rank="49" Name="Cantabria" Remainder="1898.0443548387096774193548387" RemainderSeat="false" />
+      <Constituency Rank="50" Name="Cuenca" Remainder="860.6814516129032258064516129" RemainderSeat="false" />
+    </RemainderOrder>
     <Constituencies>
       <Constituency Name="Albacete" InitialSeats="2" QuotaSeats="1" Remainder="193050.68145161290322580645161" RemainderSeat="true" Seats="4" PopulationPerSeat="97601.5" />
       <Constituency Name="Alicante" InitialSeats="2" QuotaSeats="10" Remainder="56483.814516129032258064516129" RemainderSeat="false" Seats="12" PopulationPerSeat="169169.75" />

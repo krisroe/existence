@@ -41,6 +41,16 @@
     <SeatsByPopulation>50</SeatsByPopulation>
     <Quota>5465.42</Quota>
     <RemainderSeats>3</RemainderSeats>
+    <LastRemainderSeat Name="Lefke" Remainder="3264.58" />
+    <RunnerUp Name="Gazimağusa" Remainder="1559.96" RemainderGap="1704.62" PopulationToMoveForRunnerUp="853" />
+    <RemainderOrder>
+      <Constituency Rank="1" Name="İskele" Remainder="5236.32" RemainderSeat="true" />
+      <Constituency Rank="2" Name="Girne" Remainder="3634.38" RemainderSeat="true" />
+      <Constituency Rank="3" Name="Lefke" Remainder="3264.58" RemainderSeat="true" />
+      <Constituency Rank="4" Name="Gazimağusa" Remainder="1559.96" RemainderSeat="false" />
+      <Constituency Rank="5" Name="Güzelyurt" Remainder="1365.74" RemainderSeat="false" />
+      <Constituency Rank="6" Name="Lefkoşa" Remainder="1335.28" RemainderSeat="false" />
+    </RemainderOrder>
     <Constituencies>
       <Constituency Name="Lefkoşa" QuotaSeats="16" Remainder="1335.28" RemainderSeat="false" Seats="16" PopulationPerSeat="5548.875" />
       <Constituency Name="Gazimağusa" QuotaSeats="12" Remainder="1559.96" RemainderSeat="false" Seats="12" PopulationPerSeat="5595.4166666666666666666666667" />

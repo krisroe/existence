@@ -29,9 +29,9 @@
     <Quota>70037.0625</Quota>
     <RemainderSeats>1</RemainderSeats>
     <Constituencies>
-      <Constituency Name="North Island General" QuotaSeats="47" Remainder="62240.0625" RemainderSeat="true" Seats="48" PopulationPerSeat="69874.625" />
+      <Constituency Name="North Island General" QuotaSeats="47" Remainder="62240.0625" RemainderSeat="true" Seats="48" PopulationPerSeat="69874.625" HalfQuotaMargin="27221.53125" HalfQuotaMarginInQuotas="0.3886732292634346279157553188" />
       <Constituency Name="South Island General" FixedSeats="16" Seats="16" PopulationPerSeat="70037.0625" />
-      <Constituency Name="Māori" QuotaSeats="7" Remainder="30309.5625" RemainderSeat="false" Seats="7" PopulationPerSeat="74367" />
+      <Constituency Name="Māori" QuotaSeats="7" Remainder="30309.5625" RemainderSeat="false" Seats="7" PopulationPerSeat="74367" HalfQuotaMargin="-4708.96875" HalfQuotaMarginInQuotas="-0.0672353834086059791556791806" />
     </Constituencies>
   </Output>
 </ConstituencyAllocation>
