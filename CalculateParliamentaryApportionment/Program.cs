@@ -73,6 +73,9 @@ namespace CalculateParliamentaryApportionment
     /// information, so it is left as it is and not used.
     /// An optional empty NoRulesChanges element says there were no changes to the rules since the previous election. It is
     /// for information, so it is left as it is and not used. It shouldn't be used with a RulesChanges element.
+    /// An optional RandomnessRules element has text explaining where the law leaves the result to chance, such as drawing
+    /// lots for a tie, which this program doesn't do: ties always go to the party with the lower ID. It is for
+    /// information, so it is left as it is and not used.
     /// A Party element, or with constituencies a NationalParty element, can have a SingleIssue attribute with the one
     /// issue a single-issue party stands for. It is for information, so it is left as it is and not used.
     /// For an election whose seats are worked out separately in each constituency, as in Spain, the Input element has a
