@@ -165,8 +165,8 @@ namespace Existence.Tests
         /// validates the errors for a constituency allocation that can't be worked out
         /// </summary>
         [TestMethod]
-        [DataRow("Method", "D'Hondt", "Method for a constituency allocation can only be Hare, not \"D'Hondt\"")]
-        [DataRow("Basis", "Voters", "Meaning for Basis can only be Population, CitizenPopulation, RegisteredVoters, not \"Voters\"")]
+        [DataRow("Method", "D'Hondt", "Method for a constituency allocation can only be Hare or FixedConstituencyQuota, not \"D'Hondt\"")]
+        [DataRow("Basis", "Voters", "Meaning for Basis can only be Population, CitizenPopulation, RegisteredVoters, ElectoralPopulation, not \"Voters\"")]
         [DataRow("NumberOfSeats", "0", "there have to be 1 or more seats, not 0")]
         public void ValidateAllocationErrors(string sElement, string sValue, string sExpectedError)
         {
@@ -235,7 +235,8 @@ namespace Existence.Tests
         }
 
         /// <summary>
-        /// validates that an election can only point to a constituency allocation when it has constituencies
+        /// validates that an election can only point to a constituency allocation when it has constituencies or
+        /// electorate seats
         /// </summary>
         [TestMethod]
         public void ValidateConstituencyAllocationNeedsConstituencies()
@@ -245,7 +246,135 @@ namespace Existence.Tests
             election.Root!.Element("Input")!.Add(new XElement("ConstituencyAllocation", new XAttribute("Date", AllocationDate)));
             FakeElectionResult r = FakeElection.Run(election);
             Assert.AreEqual(1, r.ExitCode);
-            StringAssert.Contains(r.Error, "ConstituencyAllocation is only for Constituencies");
+            StringAssert.Contains(r.Error, "ConstituencyAllocation is only for Constituencies or parties with ElectorateSeats");
+        }
+
+        /// <summary>
+        /// a constituency allocation file where one constituency has a fixed number of seats, as in New Zealand
+        /// </summary>
+        /// <param name="sFixed">the constituency with <paramref name="iFixedSeats"/></param>
+        /// <param name="constituencies">each constituency's name and population</param>
+        private static XDocument FixedAllocation(string sFixed, int iFixedSeats, params (string Name, long Population)[] constituencies)
+        {
+            return new XDocument(new XElement("ConstituencyAllocation", new XElement("Input",
+                new XElement("Method", "FixedConstituencyQuota"),
+                new XElement("Basis", new XAttribute("Meaning", "ElectoralPopulation")),
+                new XElement("Constituencies", constituencies.Select(c => new XElement("Constituency",
+                    new XAttribute("Name", c.Name),
+                    new XElement("Population", c.Population),
+                    c.Name == sFixed ? new XElement("FixedSeats", iFixedSeats) : null))))));
+        }
+
+        /// <summary>
+        /// validates the allocation behind New Zealand's electorates since 2024: the South Island's 16 General
+        /// electorates give a quota of 70,037.0625, the North Island's quotient of 47.89 rounds up to 48 and the Māori
+        /// quotient of 7.43 rounds down to 7, for 71 electorates, matching the Government Statistician's quotas
+        /// </summary>
+        [TestMethod]
+        public void ValidateNewZealand2024()
+        {
+            string? sDirectory = AppContext.BaseDirectory;
+            while (sDirectory != null && !Directory.Exists(Path.Combine(sDirectory, "CalculateParliamentaryApportionment"))) sDirectory = Path.GetDirectoryName(sDirectory);
+            Assert.IsNotNull(sDirectory, "couldn't find the CalculateParliamentaryApportionment folder");
+            string sFolder = Path.Combine(sDirectory, "CalculateParliamentaryApportionment", "CountryLikeThings", "NewZealand");
+            const string sAllocation = "2024-10-23.constituencyallocation.xml";
+            XDocument allocation = XDocument.Load(Path.Combine(sFolder, sAllocation));
+            (int iExitCode, string sError, XDocument doc) = RunAllocation(allocation);
+            Assert.AreEqual(0, iExitCode, sError);
+            XElement output = doc.Root!.Element("Output")!;
+            Assert.AreEqual(71, (int)output.Element("NumberOfSeats")!);
+            Assert.AreEqual(70037.0625m, (decimal)output.Element("Quota")!);
+            Dictionary<string, (int Seats, decimal OfficialQuota)> expected = new Dictionary<string, (int Seats, decimal OfficialQuota)>
+            {
+                ["North Island General"] = (48, 69875m),
+                ["South Island General"] = (16, 70037m),
+                ["Māori"] = (7, 74367m),
+            };
+            foreach (KeyValuePair<string, (int Seats, decimal OfficialQuota)> next in expected)
+            {
+                XElement c = OutputConstituency(doc, next.Key);
+                Assert.AreEqual(next.Value.Seats, (int)c.Attribute("Seats")!, next.Key);
+                Assert.AreEqual(next.Value.OfficialQuota, Math.Round((decimal)c.Attribute("PopulationPerSeat")!), next.Key);
+            }
+
+            //the 2026 election's 71 electorate seats come from it
+            FakeElectionResult r = FakeElection.Run(XDocument.Load(Path.Combine(sFolder, "2026-11-07.election.xml")), (sAllocation, allocation));
+            Assert.AreEqual(0, r.ExitCode, r.Error);
+        }
+
+        /// <summary>
+        /// validates the rounding with a quota of 500 from the South's 1,000 people and 2 fixed seats: a fraction of
+        /// exactly a half is left out, anything more gets a seat, and a constituency below half a quota gets none
+        /// </summary>
+        [TestMethod]
+        [DataRow(1250L, 2, false)]
+        [DataRow(1251L, 3, true)]
+        public void ValidateFixedConstituencyQuotaRounding(long lNorth, int iNorthSeats, bool bRemainderSeat)
+        {
+            (int iExitCode, string sError, XDocument doc) = RunAllocation(FixedAllocation("South", 2, ("North", lNorth), ("South", 1000), ("Māori", 240)));
+            Assert.AreEqual(0, iExitCode, sError);
+            Assert.AreEqual(500m, (decimal)doc.Root!.Element("Output")!.Element("Quota")!);
+            Assert.AreEqual(iNorthSeats + 2, (int)doc.Root!.Element("Output")!.Element("NumberOfSeats")!);
+            XElement north = OutputConstituency(doc, "North");
+            Assert.AreEqual(iNorthSeats, (int)north.Attribute("Seats")!);
+            Assert.AreEqual(bRemainderSeat, (bool)north.Attribute("RemainderSeat")!);
+            XElement maori = OutputConstituency(doc, "Māori");
+            Assert.AreEqual(0, (int)maori.Attribute("Seats")!);
+            Assert.IsNull(maori.Attribute("PopulationPerSeat"));
+        }
+
+        /// <summary>
+        /// validates the errors for the elements FixedConstituencyQuota needs and Hare can't have
+        /// </summary>
+        [TestMethod]
+        [DataRow("NumberOfSeats", "NumberOfSeats isn't for FixedConstituencyQuota, which works it out")]
+        [DataRow("NoFixedSeats", "FixedConstituencyQuota needs exactly one Constituency with FixedSeats, not 0")]
+        [DataRow("TwoFixedSeats", "FixedConstituencyQuota needs exactly one Constituency with FixedSeats, not 2")]
+        [DataRow("Hare", "FixedSeats is only for FixedConstituencyQuota")]
+        public void ValidateFixedConstituencyQuotaErrors(string sCase, string sExpectedError)
+        {
+            XDocument allocation = FixedAllocation("South", 2, ("North", 1600), ("South", 1000));
+            XElement input = allocation.Root!.Element("Input")!;
+            List<XElement> constituencies = input.Element("Constituencies")!.Elements("Constituency").ToList();
+            switch (sCase)
+            {
+                case "NumberOfSeats": input.Add(new XElement("NumberOfSeats", 5)); break;
+                case "NoFixedSeats": constituencies[1].Element("FixedSeats")!.Remove(); break;
+                case "TwoFixedSeats": constituencies[0].Add(new XElement("FixedSeats", 3)); break;
+                case "Hare": input.Element("Method")!.Value = "Hare"; input.Add(new XElement("NumberOfSeats", 5)); break;
+            }
+            (int iExitCode, string sError, _) = RunAllocation(allocation);
+            Assert.AreEqual(1, iExitCode);
+            StringAssert.Contains(sError, sExpectedError);
+        }
+
+        /// <summary>
+        /// validates an election without constituencies, as in New Zealand, pointing to a constituency allocation of
+        /// its electorates: 3 in the North (1,600 people at a quota of 500, 3.2 quotas) and 2 fixed in the South, so the
+        /// parties' ElectorateSeats have to add up to 5
+        /// </summary>
+        [TestMethod]
+        [DataRow(3, null)]
+        [DataRow(4, "the parties' ElectorateSeats add up to 6, but the constituency allocation of 2026-01-01 has 5")]
+        public void ValidateElectorateSeatsConstituencyAllocation(int iLiberalElectorates, string? sExpectedError)
+        {
+            FakeElection e = new FakeElection
+            {
+                Method = FakeElection.SainteLague,
+                Constituencies = { new FakeConstituency("New Zealand", 20, new FakeParty(Liberals, 500) { ElectorateSeats = iLiberalElectorates }, new FakeParty(Conservatives, 400) { ElectorateSeats = 2 }) },
+            };
+            XDocument election = e.ToSingleDistrictXml();
+            election.Root!.Element("Input")!.Add(new XElement("ConstituencyAllocation", new XAttribute("Date", AllocationDate)));
+            FakeElectionResult r = FakeElection.Run(election, (AllocationDate + ApportionmentProgram.ConstituencyAllocationFileSuffix, FixedAllocation("South", 2, ("North", 1600), ("South", 1000))));
+            if (sExpectedError == null)
+            {
+                Assert.AreEqual(0, r.ExitCode, r.Error);
+            }
+            else
+            {
+                Assert.AreEqual(1, r.ExitCode);
+                StringAssert.Contains(r.Error, sExpectedError);
+            }
         }
     }
 }

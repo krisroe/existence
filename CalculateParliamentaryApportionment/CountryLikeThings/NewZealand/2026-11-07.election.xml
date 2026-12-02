@@ -2,6 +2,7 @@
 <Election>
   <Input>
     <Method Algorithms="OrderedSeats,QuotientTable,DivisorRounding">Sainte-Laguë</Method>
+    <ConstituencyAllocation Date="2024-10-23" />
     <NumberOfSeats>120</NumberOfSeats>
     <ElectoralThreshold Base="PartyVotes">5</ElectoralThreshold>
     <TurnoutBase Meaning="RegisteredVoters">3796891</TurnoutBase>

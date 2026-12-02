@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ConstituencyAllocation>
+  <Input>
+    <Source Publisher="Stats NZ (Government Statistician)" Url="https://elections.nz/assets/pagecomponent-file-files/SCHEDULE-A-REPORT-OF-THE-GOVERNMENT-STATISTICIAN-TO-THE-REPRESENTATION-COMMISSION.pdf">Report of the Government Statistician to the Representation Commission under section 35(6) of the Electoral Act 1993, from the 7 March 2023 Census and the 2024 Māori Electoral Option, giving the electoral populations as at 23 October 2024, when Stats NZ announced the number of electorates. It is reprinted as Schedule A of the Representation Commission's 2025 report. It gives the New Zealand General electoral population as 4,473,354, which is 1,221 less than its North Island and South Island figures added up; the islands' figures are what the law uses.</Source>
+    <Method>FixedConstituencyQuota</Method>
+    <Basis Meaning="ElectoralPopulation" BaseLaw="General electoral population; Māori electoral population">Under sections 3 and 35(6) of the Electoral Act 1993, the Māori electoral population is worked out by the Government Statistician from the census count of people of Māori descent and the share of Māori electors who chose the Māori roll in the Māori Electoral Option, and the General electoral population is the rest of the census population. Each constituency here is a group of single-seat electorates: the North Island's General electorates, the South Island's General electorates and the Māori electorates, which cover both islands.</Basis>
+    <RemainderRounding BaseLaw="the fraction shall be disregarded unless it exceeds a half">Under sections 35(3)(b) and (c) and 45(3) of the Electoral Act 1993, the South Island has 16 General electorates, and its General electoral population divided by 16 is the quota for the South Island. The North Island's General electoral population and the Māori electoral population are each divided by that quota, and get the whole number of the quotient, plus one when the fraction is more than a half. With exactly a half the fraction is left out. If the Māori quotient comes to no electorates, there are none.</RemainderRounding>
+    <Deadline>Under section 35 of the Electoral Act 1993, the electorates are only worked out again after each five-yearly census, once the Government Statistician has reported the electoral populations to the Representation Commission. The Commission then draws the boundaries, each electorate within 5% of its group's quota, which are used for the general elections until the next report.</Deadline>
+    <Constituencies>
+      <Constituency Name="North Island General">
+        <Population>3353982</Population>
+        <OfficialSeats>48</OfficialSeats>
+      </Constituency>
+      <Constituency Name="South Island General">
+        <Population>1120593</Population>
+        <FixedSeats>16</FixedSeats>
+        <OfficialSeats>16</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Māori">
+        <Population>520569</Population>
+        <OfficialSeats>7</OfficialSeats>
+      </Constituency>
+    </Constituencies>
+  </Input>
+  <Output>
+    <Population>4995144</Population>
+    <NumberOfSeats>71</NumberOfSeats>
+    <Quota>70037.0625</Quota>
+    <RemainderSeats>1</RemainderSeats>
+    <Constituencies>
+      <Constituency Name="North Island General" QuotaSeats="47" Remainder="62240.0625" RemainderSeat="true" Seats="48" PopulationPerSeat="69874.625" />
+      <Constituency Name="South Island General" QuotaSeats="16" Remainder="0" RemainderSeat="false" Seats="16" PopulationPerSeat="70037.0625" />
+      <Constituency Name="Māori" QuotaSeats="7" Remainder="30309.5625" RemainderSeat="false" Seats="7" PopulationPerSeat="74367" />
+    </Constituencies>
+  </Output>
+</ConstituencyAllocation>

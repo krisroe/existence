@@ -37,15 +37,16 @@
   </Input>
   <Output>
     <Population>245869</Population>
+    <NumberOfSeats>50</NumberOfSeats>
     <Quota>4917.38</Quota>
     <RemainderSeats>3</RemainderSeats>
     <Constituencies>
-      <Constituency Name="Lefkoşa" QuotaSeats="16" Remainder="510.92" RemainderSeat="false" Seats="16" />
-      <Constituency Name="Gazimağusa" QuotaSeats="12" Remainder="3228.44" RemainderSeat="true" Seats="13" />
-      <Constituency Name="Girne" QuotaSeats="10" Remainder="4087.2" RemainderSeat="true" Seats="11" />
-      <Constituency Name="İskele" QuotaSeats="5" Remainder="641.1" RemainderSeat="false" Seats="5" />
-      <Constituency Name="Güzelyurt" QuotaSeats="3" Remainder="2737.86" RemainderSeat="false" Seats="3" />
-      <Constituency Name="Lefke" QuotaSeats="1" Remainder="3546.62" RemainderSeat="true" Seats="2" />
+      <Constituency Name="Lefkoşa" QuotaSeats="16" Remainder="510.92" RemainderSeat="false" Seats="16" PopulationPerSeat="4949.3125" />
+      <Constituency Name="Gazimağusa" QuotaSeats="12" Remainder="3228.44" RemainderSeat="true" Seats="13" PopulationPerSeat="4787.4615384615384615384615385" />
+      <Constituency Name="Girne" QuotaSeats="10" Remainder="4087.2" RemainderSeat="true" Seats="11" PopulationPerSeat="4841.9090909090909090909090909" />
+      <Constituency Name="İskele" QuotaSeats="5" Remainder="641.1" RemainderSeat="false" Seats="5" PopulationPerSeat="5045.6" />
+      <Constituency Name="Güzelyurt" QuotaSeats="3" Remainder="2737.86" RemainderSeat="false" Seats="3" PopulationPerSeat="5830" />
+      <Constituency Name="Lefke" QuotaSeats="1" Remainder="3546.62" RemainderSeat="true" Seats="2" PopulationPerSeat="4232" />
     </Constituencies>
   </Output>
 </ConstituencyAllocation>

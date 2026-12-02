@@ -169,19 +169,24 @@ namespace CalculateParliamentaryApportionment
     /// <see cref="ElectionFileSuffix"/>. A file whose name ends in <see cref="ConstituencyAllocationFileSuffix"/> is a
     /// constituency allocation: how the seats are shared out among the constituencies, named for the date it was
     /// published, which elections until the next one use. Its top element is ConstituencyAllocation, and its Input
-    /// element has a Method element, which can only be Hare
-    /// (<see cref="SeatDistributions.CalculateHareConstituencyAllocation"/>), NumberOfSeats, a Basis element whose
-    /// Meaning attribute is a <see cref="PopulationMeaning"/> saying what the populations count, and a Constituencies
-    /// element with a Constituency element for each, with a Name attribute, a Population element and an optional
-    /// OfficialSeats element with the seats the authorities announced, which the seats worked out have to match. The
-    /// Output element after it gets the total Population, Quota, RemainderSeats, a LastRemainderSeatTie element when
-    /// equal remainders were split by the last remainder seat, and a Constituency element for each with QuotaSeats,
-    /// Remainder, RemainderSeat and Seats attributes. Its other elements, such as Source, LargestRemainders,
-    /// RandomnessRules and Deadline, and the Basis element's text and BaseLaw attribute, are for information and left
-    /// as they are. An election with constituencies can have a ConstituencyAllocation element in its Input element,
-    /// whose Date attribute, written yyyy-MM-dd, names the constituency allocation file in the same folder that its
-    /// constituencies' seats come from. That file is checked, and the election needs the same constituencies with the
-    /// seats it works out.
+    /// element has a Method element, a Basis element whose Meaning attribute is a <see cref="PopulationMeaning"/>
+    /// saying what the populations count, and a Constituencies element with a Constituency element for each, with a
+    /// Name attribute, a Population element and an optional OfficialSeats element with the seats the authorities
+    /// announced, which the seats worked out have to match. The Method is one of:
+    /// Hare (<see cref="SeatDistributions.CalculateHareConstituencyAllocation"/>), as in Northern Cyprus, which needs
+    ///  NumberOfSeats, the seats to share out
+    /// FixedConstituencyQuota (<see cref="SeatDistributions.CalculateFixedConstituencyQuotaAllocation"/>), as in New
+    ///  Zealand, where each constituency is a group of single-seat electorates and the total is worked out, so it can't
+    ///  have NumberOfSeats; instead exactly one constituency, the South Island, has a FixedSeats element
+    /// The Output element after it gets the total Population, NumberOfSeats, Quota, RemainderSeats, a
+    /// LastRemainderSeatTie element when equal remainders were split by Hare's last remainder seat, and a Constituency
+    /// element for each with QuotaSeats, Remainder, RemainderSeat, Seats and, when it has seats, PopulationPerSeat
+    /// attributes. Its other elements, such as Source, LargestRemainders, RemainderRounding, RandomnessRules and
+    /// Deadline, and the Basis element's text and BaseLaw attribute, are for information and left as they are. An
+    /// election can have a ConstituencyAllocation element in its Input element, whose Date attribute, written
+    /// yyyy-MM-dd, names the constituency allocation file in the same folder that its seats come from. That file is
+    /// checked, and with constituencies the election needs the same constituencies with the seats it works out, or
+    /// without them, as in New Zealand, the parties' ElectorateSeats have to add up to its NumberOfSeats.
     ///
     /// <code>
     /// &lt;Election&gt;
@@ -295,9 +300,11 @@ namespace CalculateParliamentaryApportionment
         private const string DateAttribute = "Date";
         private const string DateFormat = "yyyy-MM-dd";
         private const string HareMethod = "Hare";
+        private const string FixedConstituencyQuotaMethod = "FixedConstituencyQuota";
         private const string BasisElement = "Basis";
         private const string PopulationElement = "Population";
         private const string OfficialSeatsElement = "OfficialSeats";
+        private const string FixedSeatsElement = "FixedSeats";
 
         /// <summary>
         /// what a constituency allocation's populations count, from the Meaning attribute of its Basis element
@@ -318,6 +325,13 @@ namespace CalculateParliamentaryApportionment
             /// the registered voters
             /// </summary>
             RegisteredVoters,
+
+            /// <summary>
+            /// the population split by which roll its electors chose, as in New Zealand, where the Māori electoral
+            /// population is the people of Māori descent times the share of Māori electors on the Māori roll, and the
+            /// General electoral population is everyone else
+            /// </summary>
+            ElectoralPopulation,
         }
 
         /// <summary>
@@ -2001,6 +2015,7 @@ namespace CalculateParliamentaryApportionment
             ConstituencyAllocation a = ReadConstituencyAllocation(input);
             SaveOutput(sPath, doc, input, new XElement(OutputElement,
                 new XElement(PopulationElement, a.Population),
+                new XElement(NumberOfSeatsElement, a.NumberOfSeats),
                 new XElement(nameof(ConstituencyAllocation.Quota), a.Quota),
                 new XElement(nameof(ConstituencyAllocation.RemainderSeats), a.RemainderSeats),
                 a.LastRemainderSeatTie.Count == 0 ? null : new XElement(nameof(ConstituencyAllocation.LastRemainderSeatTie),
@@ -2010,26 +2025,42 @@ namespace CalculateParliamentaryApportionment
                     new XAttribute(nameof(ConstituencySeatAllocation.QuotaSeats), c.QuotaSeats),
                     new XAttribute(nameof(ConstituencySeatAllocation.Remainder), c.Remainder),
                     new XAttribute(nameof(ConstituencySeatAllocation.RemainderSeat), c.RemainderSeat),
-                    new XAttribute(SeatsAttribute, c.Seats))))));
+                    new XAttribute(SeatsAttribute, c.Seats),
+                    c.PopulationPerSeat == null ? null : new XAttribute(nameof(ConstituencySeatAllocation.PopulationPerSeat), c.PopulationPerSeat))))));
             return 0;
         }
 
         /// <summary>
         /// reads the Input element of a constituency allocation file and works out its seats. Its Method has to be
-        /// <see cref="HareMethod"/>, it needs NumberOfSeats, a Basis element whose Meaning attribute is a
-        /// <see cref="PopulationMeaning"/>, and a Constituencies element with a Constituency element for each, with a Name
-        /// attribute and a Population element. A constituency's optional OfficialSeats element is the seats the
-        /// authorities announced, which have to be what this works out
+        /// <see cref="HareMethod"/>, which needs NumberOfSeats, or <see cref="FixedConstituencyQuotaMethod"/>, which
+        /// can't have it and instead needs exactly one constituency with a FixedSeats element. It needs a Basis element
+        /// whose Meaning attribute is a <see cref="PopulationMeaning"/>, and a Constituencies element with a Constituency
+        /// element for each, with a Name attribute and a Population element. A constituency's optional OfficialSeats
+        /// element is the seats the authorities announced, which have to be what this works out
         /// </summary>
         private static ConstituencyAllocation ReadConstituencyAllocation(XElement input)
         {
             string sMethod = (string)GetRequiredElement(input, MethodElement);
-            if (sMethod != HareMethod) throw new FormatException($"{MethodElement} for a constituency allocation can only be {HareMethod}, not \"{sMethod}\"");
             ReadEnum<PopulationMeaning>(GetRequiredElement(input, BasisElement), MeaningAttribute);
             List<XElement> constituencies = GetRequiredElement(input, ConstituenciesElement).Elements(ConstituencyElement).ToList();
-            ConstituencyAllocation ret = SeatDistributions.CalculateHareConstituencyAllocation(
-                (int)GetRequiredElement(input, NumberOfSeatsElement),
-                constituencies.Select(c => new ConstituencyPopulation((string)GetRequiredAttribute(c, NameAttribute), (long)GetRequiredElement(c, PopulationElement))).ToList());
+            List<ConstituencyPopulation> populations = constituencies.Select(c => new ConstituencyPopulation((string)GetRequiredAttribute(c, NameAttribute), (long)GetRequiredElement(c, PopulationElement))).ToList();
+            List<XElement> fixedConstituencies = constituencies.Where(c => c.Element(FixedSeatsElement) != null).ToList();
+            ConstituencyAllocation ret;
+            if (sMethod == HareMethod)
+            {
+                if (fixedConstituencies.Count > 0) throw new FormatException($"{FixedSeatsElement} is only for {FixedConstituencyQuotaMethod}");
+                ret = SeatDistributions.CalculateHareConstituencyAllocation((int)GetRequiredElement(input, NumberOfSeatsElement), populations);
+            }
+            else if (sMethod == FixedConstituencyQuotaMethod)
+            {
+                if (input.Element(NumberOfSeatsElement) != null) throw new FormatException($"{NumberOfSeatsElement} isn't for {FixedConstituencyQuotaMethod}, which works it out");
+                if (fixedConstituencies.Count != 1) throw new FormatException($"{FixedConstituencyQuotaMethod} needs exactly one Constituency with {FixedSeatsElement}, not {fixedConstituencies.Count}");
+                ret = SeatDistributions.CalculateFixedConstituencyQuotaAllocation((string)GetRequiredAttribute(fixedConstituencies[0], NameAttribute), (int)fixedConstituencies[0].Element(FixedSeatsElement)!, populations);
+            }
+            else
+            {
+                throw new FormatException($"{MethodElement} for a constituency allocation can only be {HareMethod} or {FixedConstituencyQuotaMethod}, not \"{sMethod}\"");
+            }
             for (int i = 0; i < constituencies.Count; i++)
             {
                 ConstituencySeatAllocation result = ret.Constituencies[i];
@@ -2046,8 +2077,10 @@ namespace CalculateParliamentaryApportionment
         /// <summary>
         /// checks an election's constituency seats against the constituency allocation its optional
         /// ConstituencyAllocation element points to by its Date attribute: the
-        /// <see cref="ConstituencyAllocationFileSuffix"/> file of that date in the election file's folder. The
-        /// allocation needs the same constituencies, by name, each with the election's NumberOfSeats
+        /// <see cref="ConstituencyAllocationFileSuffix"/> file of that date in the election file's folder. With
+        /// constituencies, the allocation needs the same constituencies, by name, each with the election's
+        /// NumberOfSeats. Without them, as in New Zealand, where the allocation's constituencies are groups of
+        /// single-seat electorates, the parties' ElectorateSeats have to add up to the allocation's seats
         /// </summary>
         /// <param name="constituencies">the election's Constituencies element, or null without constituencies</param>
         private static void CheckConstituencyAllocation(string sPath, XElement input, XElement? constituencies)
@@ -2055,7 +2088,8 @@ namespace CalculateParliamentaryApportionment
             XElement? reference = input.Element(ConstituencyAllocationElement);
             if (reference != null)
             {
-                if (constituencies == null) throw new FormatException($"{ConstituencyAllocationElement} is only for {ConstituenciesElement}");
+                List<int>? electorateSeats = constituencies != null ? null : input.Element(PartiesElement)?.Elements(PartyElement).Select(p => (int?)p.Attribute(ElectorateSeatsAttribute)).OfType<int>().ToList();
+                if (constituencies == null && (electorateSeats == null || electorateSeats.Count == 0)) throw new FormatException($"{ConstituencyAllocationElement} is only for {ConstituenciesElement} or parties with {ElectorateSeatsAttribute}");
                 string sDate = (string)GetRequiredAttribute(reference, DateAttribute);
                 if (!DateTime.TryParseExact(sDate, DateFormat, CultureInfo.InvariantCulture, DateTimeStyles.None, out _))
                     throw new FormatException($"{DateAttribute} for {ConstituencyAllocationElement} has to be a date written {DateFormat}, not \"{sDate}\"");
@@ -2070,15 +2104,23 @@ namespace CalculateParliamentaryApportionment
                 {
                     throw new FormatException($"{sAllocationPath}: {ex.Message}", ex);
                 }
-                Dictionary<string, int> allocated = a.Constituencies.ToDictionary(c => c.Name, c => c.Seats);
-                foreach (XElement next in constituencies.Elements(ConstituencyElement))
+                if (constituencies == null)
                 {
-                    string sName = (string)GetRequiredAttribute(next, NameAttribute);
-                    int iSeats = (int)GetRequiredElement(next, NumberOfSeatsElement);
-                    if (!allocated.Remove(sName, out int iAllocated)) throw new FormatException($"Constituency {sName} isn't in the constituency allocation of {sDate}");
-                    if (iSeats != iAllocated) throw new FormatException($"Constituency {sName} has {iSeats} seats, but the constituency allocation of {sDate} gives it {iAllocated}");
+                    int iElectorateSeats = electorateSeats!.Sum();
+                    if (iElectorateSeats != a.NumberOfSeats) throw new FormatException($"the parties' {ElectorateSeatsAttribute} add up to {iElectorateSeats}, but the constituency allocation of {sDate} has {a.NumberOfSeats}");
                 }
-                if (allocated.Count > 0) throw new FormatException($"the constituency allocation of {sDate} has {string.Join(", ", allocated.Keys)}, which the election doesn't");
+                else
+                {
+                    Dictionary<string, int> allocated = a.Constituencies.ToDictionary(c => c.Name, c => c.Seats);
+                    foreach (XElement next in constituencies.Elements(ConstituencyElement))
+                    {
+                        string sName = (string)GetRequiredAttribute(next, NameAttribute);
+                        int iSeats = (int)GetRequiredElement(next, NumberOfSeatsElement);
+                        if (!allocated.Remove(sName, out int iAllocated)) throw new FormatException($"Constituency {sName} isn't in the constituency allocation of {sDate}");
+                        if (iSeats != iAllocated) throw new FormatException($"Constituency {sName} has {iSeats} seats, but the constituency allocation of {sDate} gives it {iAllocated}");
+                    }
+                    if (allocated.Count > 0) throw new FormatException($"the constituency allocation of {sDate} has {string.Join(", ", allocated.Keys)}, which the election doesn't");
+                }
             }
         }
 
