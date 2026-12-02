@@ -134,6 +134,78 @@ namespace Existence.Tests
         }
 
         /// <summary>
+        /// validates that ValidBallots and InvalidBallots are only for information: with every method, the file comes out
+        /// the same as without them apart from the elements themselves, which are left as they are, and they aren't in
+        /// TotalVotes, which only comes from invalid and blank votes
+        /// </summary>
+        [TestMethod]
+        [DataRow(FakeElection.DHondt)]
+        [DataRow(FakeElection.SainteLague)]
+        [DataRow(FakeElection.HareCyprus)]
+        public void ValidateBallotsAreOnlyInformation(string sMethod)
+        {
+            FakeElection Make(bool withBallots) => new FakeElection
+            {
+                Method = sMethod,
+                ElectoralThreshold = 5,
+                Constituencies =
+                {
+                    new FakeConstituency("North", 5, P(Liberals, 500), P(Conservatives, 300), P(Socialists, 200))
+                    {
+                        ValidBallots = withBallots ? new FakeBallots(40, false) : null,
+                        InvalidBallots = withBallots ? new FakeBallots(3, false) : null,
+                    },
+                    new FakeConstituency("South", 4, P(Conservatives, 450), P(Socialists, 350), P(Pirates, 100))
+                    {
+                        ValidBallots = withBallots ? new FakeBallots(30, false) : null,
+                    },
+                },
+            };
+            FakeElectionResult with = Make(true).Run();
+            FakeElectionResult without = Make(false).Run();
+            Assert.AreEqual(0, with.ExitCode, with.Error);
+            Assert.AreEqual(0, without.ExitCode, without.Error);
+            Assert.AreEqual(3L, (long)with.Constituency("North").Element("InvalidBallots")!, "left as it is");
+            Assert.IsFalse(with.Document.Descendants("TotalVotes").Any(), "ballots aren't invalid or blank votes");
+            XDocument stripped = new XDocument(with.Document);
+            foreach (XElement next in stripped.Descendants().Where(x => x.Name == "ValidBallots" || x.Name == "InvalidBallots").ToList()) next.Remove();
+            Assert.AreEqual(without.Document.ToString(), stripped.ToString());
+        }
+
+        /// <summary>
+        /// validates that ballots that aren't only for information, or aren't where they belong, are rejected
+        /// </summary>
+        [TestMethod]
+        [DataRow("Relevant", "Constituency North: ValidBallots is only for information, so RelevantToCalculation has to be false")]
+        [DataRow("Negative", "Constituency North: InvalidBallots can't be negative, not -3")]
+        [DataRow("NoRelevantToCalculation", "ValidBallots is missing the RelevantToCalculation attribute")]
+        [DataRow("InInput", "with Constituencies, ValidBallots goes in each Constituency rather than in Input")]
+        public void ValidateBadBallotsAreRejected(string sCase, string sExpectedError)
+        {
+            FakeElection e = new FakeElection
+            {
+                ElectoralThreshold = 5,
+                Constituencies =
+                {
+                    new FakeConstituency("North", 5, P(Liberals, 500), P(Conservatives, 300))
+                    {
+                        ValidBallots = sCase == "Relevant" ? new FakeBallots(40, true) : null,
+                        InvalidBallots = sCase == "Negative" ? new FakeBallots(-3, false) : null,
+                    },
+                    new FakeConstituency("South", 4, P(Conservatives, 450), P(Socialists, 350)),
+                },
+            };
+            XDocument doc = e.ToXml();
+            XElement input = doc.Root!.Element("Input")!;
+            if (sCase == "NoRelevantToCalculation") input.Element("Constituencies")!.Element("Constituency")!.Element("NumberOfSeats")!.AddAfterSelf(new XElement("ValidBallots", 40));
+            if (sCase == "InInput") input.Add(new XElement("ValidBallots", new XAttribute("RelevantToCalculation", false), 70));
+            FakeElectionResult r = FakeElection.Run(doc);
+            Assert.AreEqual(1, r.ExitCode, "the input should have been rejected");
+            StringAssert.Contains(r.Error, sExpectedError);
+            Assert.IsNull(r.Document.Root!.Element("Output"), "the file should be left unchanged");
+        }
+
+        /// <summary>
         /// validates that the new options are rejected where they don't apply
         /// </summary>
         [TestMethod]

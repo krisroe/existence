@@ -104,6 +104,16 @@ namespace Existence.Tests
 
         public FakeTurnout? Turnout { get; init; }
 
+        /// <summary>
+        /// valid ballots, only for information
+        /// </summary>
+        public FakeBallots? ValidBallots { get; init; }
+
+        /// <summary>
+        /// invalid ballots, only for information
+        /// </summary>
+        public FakeBallots? InvalidBallots { get; init; }
+
         public List<(string, string)> SurplusVoteAgreements { get; init; } = new List<(string, string)>();
 
         public decimal? MinorityListQuotientBonus { get; init; }
@@ -246,6 +256,8 @@ namespace Existence.Tests
                 yield return new XElement("TurnoutBase", new XAttribute("Meaning", c.Turnout.BaseMeaning), c.Turnout.Base);
                 yield return new XElement("TurnoutRaw", new XAttribute("Meaning", c.Turnout.RawMeaning), c.Turnout.Raw);
             }
+            yield return Ballots("ValidBallots", c.ValidBallots);
+            yield return Ballots("InvalidBallots", c.InvalidBallots);
             yield return Ballots("InvalidVotes", c.InvalidVotes);
             yield return Ballots("BlankVotes", c.BlankVotes);
             yield return Ballots("InvalidAndBlankVotes", c.InvalidAndBlankVotes);

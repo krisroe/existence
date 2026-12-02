@@ -22,6 +22,8 @@
         <NumberOfSeats>16</NumberOfSeats>
         <TurnoutBase Meaning="RegisteredVoters">65428</TurnoutBase>
         <TurnoutRaw Meaning="VotersSignedIn">36960</TurnoutRaw>
+        <ValidBallots RelevantToCalculation="false">33610</ValidBallots>
+        <InvalidBallots RelevantToCalculation="false">3350</InvalidBallots>
         <Parties>
           <Party Id="12" Name="National Unity Party" Votes="649407" AboveThreshold="true" BaseSeats="6" Seats="7" />
           <Party Id="13" Name="Republican Turkish Party" Votes="526137" AboveThreshold="true" BaseSeats="5" Seats="6" />
@@ -64,6 +66,8 @@
         <NumberOfSeats>13</NumberOfSeats>
         <TurnoutBase Meaning="RegisteredVoters">51149</TurnoutBase>
         <TurnoutRaw Meaning="VotersSignedIn">29869</TurnoutRaw>
+        <ValidBallots RelevantToCalculation="false">26795</ValidBallots>
+        <InvalidBallots RelevantToCalculation="false">3074</InvalidBallots>
         <Parties>
           <Party Id="21" Name="National Unity Party" Votes="526485" AboveThreshold="true" BaseSeats="5" Seats="6" />
           <Party Id="22" Name="Republican Turkish Party" Votes="423685" AboveThreshold="true" BaseSeats="4" Seats="4" />
@@ -109,6 +113,8 @@
         <NumberOfSeats>11</NumberOfSeats>
         <TurnoutBase Meaning="RegisteredVoters">44684</TurnoutBase>
         <TurnoutRaw Meaning="VotersSignedIn">24133</TurnoutRaw>
+        <ValidBallots RelevantToCalculation="false">21526</ValidBallots>
+        <InvalidBallots RelevantToCalculation="false">2607</InvalidBallots>
         <Parties>
           <Party Id="30" Name="National Unity Party" Votes="443902" AboveThreshold="true" BaseSeats="4" Seats="5" />
           <Party Id="31" Name="Republican Turkish Party" Votes="357744" AboveThreshold="true" BaseSeats="3" Seats="4" />
@@ -155,6 +161,8 @@
         <NumberOfSeats>3</NumberOfSeats>
         <TurnoutBase Meaning="RegisteredVoters">15042</TurnoutBase>
         <TurnoutRaw Meaning="VotersSignedIn">8993</TurnoutRaw>
+        <ValidBallots RelevantToCalculation="false">8136</ValidBallots>
+        <InvalidBallots RelevantToCalculation="false">857</InvalidBallots>
         <Parties>
           <Party Id="38" Name="National Unity Party" Votes="122736" AboveThreshold="true" BaseSeats="1" Seats="2" />
           <Party Id="39" Name="Republican Turkish Party" Votes="97685" AboveThreshold="true" BaseSeats="1" Seats="1" />
@@ -192,6 +200,8 @@
         <NumberOfSeats>5</NumberOfSeats>
         <TurnoutBase Meaning="RegisteredVoters">20550</TurnoutBase>
         <TurnoutRaw Meaning="VotersSignedIn">12636</TurnoutRaw>
+        <ValidBallots RelevantToCalculation="false">11268</ValidBallots>
+        <InvalidBallots RelevantToCalculation="false">1368</InvalidBallots>
         <Parties>
           <Party Id="46" Name="National Unity Party" Votes="201703" AboveThreshold="true" BaseSeats="2" Seats="3" />
           <Party Id="47" Name="Republican Turkish Party" Votes="161885" AboveThreshold="true" BaseSeats="1" Seats="2" />
@@ -234,6 +244,8 @@
         <NumberOfSeats>2</NumberOfSeats>
         <TurnoutBase Meaning="RegisteredVoters">6939</TurnoutBase>
         <TurnoutRaw Meaning="VotersSignedIn">4414</TurnoutRaw>
+        <ValidBallots RelevantToCalculation="false">4077</ValidBallots>
+        <InvalidBallots RelevantToCalculation="false">337</InvalidBallots>
         <Parties>
           <Party Id="55" Name="National Unity Party" Votes="81535" AboveThreshold="true" BaseSeats="0" Seats="1" />
           <Party Id="56" Name="Republican Turkish Party" Votes="64972" AboveThreshold="true" BaseSeats="0" Seats="1" />

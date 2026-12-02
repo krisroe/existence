@@ -62,6 +62,11 @@ namespace CalculateParliamentaryApportionment
     /// number included in turnout. Each has a required Meaning attribute saying where the number comes from, which is a
     /// <see cref="TurnoutBaseMeaning"/> or <see cref="TurnoutRawMeaning"/>. They are for information and don't affect the
     /// seats. With them the Output element gets TurnoutPercentage, rounded to 2 decimal places.
+    /// Optional ValidBallots and InvalidBallots elements, which go where the invalid and blank votes do, are the numbers of
+    /// valid and invalid ballots, only for information. Each has a required RelevantToCalculation attribute that has to be
+    /// false, and they are left as they are and not used, not even in TotalVotes. They are for where votes and ballots
+    /// count different things, as in Northern Cyprus, where a ballot can have up to 50 votes, one for each seat in the
+    /// whole Assembly, and a constituency's lists get votes from ballots cast in every constituency.
     /// An optional RulesChanges element has text explaining changes to the rules since the previous election. It is for
     /// information, so it is left as it is and not used.
     /// An optional empty NoRulesChanges element says there were no changes to the rules since the previous election. It is
@@ -206,6 +211,13 @@ namespace CalculateParliamentaryApportionment
         private const string TotalVotesElement = "TotalVotes";
         private const string TurnoutBaseElement = "TurnoutBase";
         private const string TurnoutRawElement = "TurnoutRaw";
+        private const string ValidBallotsElement = "ValidBallots";
+        private const string InvalidBallotsElement = "InvalidBallots";
+
+        /// <summary>
+        /// the elements for numbers of ballots that are only for information, which no calculation uses
+        /// </summary>
+        private static readonly string[] BallotsElements = new[] { ValidBallotsElement, InvalidBallotsElement };
         private const string TurnoutPercentageElement = "TurnoutPercentage";
         private const string MeaningAttribute = "Meaning";
         private const string BaseAttribute = "Base";
@@ -307,7 +319,7 @@ namespace CalculateParliamentaryApportionment
         /// <summary>
         /// the elements that, with constituencies, go in each Constituency element rather than in the Input element
         /// </summary>
-        private static readonly string[] ConstituencyElements = new[] { NumberOfSeatsElement, PartiesElement, SurplusVoteAgreementsElement, MinorityListQuotientBonusElement, InvalidAndBlankVotesElement, InvalidVotesElement, BlankVotesElement, TurnoutBaseElement, TurnoutRawElement };
+        private static readonly string[] ConstituencyElements = new[] { NumberOfSeatsElement, PartiesElement, SurplusVoteAgreementsElement, MinorityListQuotientBonusElement, InvalidAndBlankVotesElement, InvalidVotesElement, BlankVotesElement, TurnoutBaseElement, TurnoutRawElement, ValidBallotsElement, InvalidBallotsElement };
 
         /// <summary>
         /// votes whose seats are worked out on their own: the whole election, or one constituency
@@ -435,6 +447,7 @@ namespace CalculateParliamentaryApportionment
                     XElement method = GetRequiredElement(input, MethodElement);
                     string sMethod = (string)method;
                     PerformanceRuns? performance = ReadPerformanceRuns(input);
+                    CheckBallots(input);
                     XElement? constituencies = input.Element(ConstituenciesElement);
                     if (sMethod == HareCyprusMethod)
                     {
@@ -1100,6 +1113,33 @@ namespace CalculateParliamentaryApportionment
         {
             List<long> values = constituencies.Select(c => c.Element(sName)).OfType<XElement>().Select(e => (long)e).ToList();
             return values.Count == 0 ? null : new XElement(sName, checked(values.Sum()));
+        }
+
+        /// <summary>
+        /// checks the optional ValidBallots and InvalidBallots elements of the whole election, or of each constituency,
+        /// which are only for information. Each needs a RelevantToCalculation attribute that is false and a number that
+        /// isn't negative. With constituencies they go in each Constituency element, and in the Input element they're
+        /// rejected along with the other elements that belong in a constituency
+        /// </summary>
+        /// <param name="input">the Input element</param>
+        private static void CheckBallots(XElement input)
+        {
+            XElement? constituencies = input.Element(ConstituenciesElement);
+            IEnumerable<XElement> districts = constituencies == null ? new[] { input } : constituencies.Elements(ConstituencyElement);
+            foreach (XElement district in districts)
+            {
+                foreach (string sName in BallotsElements)
+                {
+                    XElement? element = district.Element(sName);
+                    if (element != null)
+                    {
+                        string sWhere = district == input ? "" : $"{ConstituencyElement} {(string?)district.Attribute(NameAttribute)}: ";
+                        if ((bool)GetRequiredAttribute(element, RelevantToCalculationAttribute)) throw new FormatException($"{sWhere}{sName} is only for information, so {RelevantToCalculationAttribute} has to be false");
+                        long lBallots = (long)element;
+                        if (lBallots < 0) throw new FormatException($"{sWhere}{sName} can't be negative, not {lBallots}");
+                    }
+                }
+            }
         }
 
         /// <summary>
