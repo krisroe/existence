@@ -324,13 +324,13 @@ namespace Existence.Tests
         }
 
         /// <summary>
-        /// validates the errors for the elements FixedConstituencyQuota needs and Hare can't have
+        /// validates the errors for the elements FixedConstituencyQuota needs and can't have
         /// </summary>
         [TestMethod]
         [DataRow("NumberOfSeats", "NumberOfSeats isn't for FixedConstituencyQuota, which works it out")]
         [DataRow("NoFixedSeats", "FixedConstituencyQuota needs exactly one Constituency with FixedSeats, not 0")]
         [DataRow("TwoFixedSeats", "FixedConstituencyQuota needs exactly one Constituency with FixedSeats, not 2")]
-        [DataRow("Hare", "FixedSeats is only for FixedConstituencyQuota")]
+        [DataRow("InitialSeats", "InitialSeats is only for Hare")]
         public void ValidateFixedConstituencyQuotaErrors(string sCase, string sExpectedError)
         {
             XDocument allocation = FixedAllocation("South", 2, ("North", 1600), ("South", 1000));
@@ -341,7 +341,107 @@ namespace Existence.Tests
                 case "NumberOfSeats": input.Add(new XElement("NumberOfSeats", 5)); break;
                 case "NoFixedSeats": constituencies[1].Element("FixedSeats")!.Remove(); break;
                 case "TwoFixedSeats": constituencies[0].Add(new XElement("FixedSeats", 3)); break;
-                case "Hare": input.Element("Method")!.Value = "Hare"; input.Add(new XElement("NumberOfSeats", 5)); break;
+                case "InitialSeats": constituencies[0].Add(new XElement("InitialSeats", 1)); break;
+            }
+            (int iExitCode, string sError, _) = RunAllocation(allocation);
+            Assert.AreEqual(1, iExitCode);
+            StringAssert.Contains(sError, sExpectedError);
+        }
+
+        /// <summary>
+        /// validates Spain's allocations under article 162 of the LOREG: 350 seats, Ceuta and Melilla fixed at 1, every
+        /// province starting with 2 and the other 248 shared out by the Hare quota and largest remainders. Real Decreto
+        /// 400/2023, on the populations of 1 January 2022, gave Cádiz 9 and Madrid 37; Real Decreto 806/2026, on those
+        /// of 1 January 2025, moves one seat from Cádiz to Madrid. Every province's OfficialSeats is checked too.
+        /// </summary>
+        [TestMethod]
+        [DataRow("2023-05-30", 47475420L, 9, true, 37)]
+        [DataRow("2026-10-06", 49114494L, 8, false, 38)]
+        public void ValidateSpain(string sDate, long lPopulation, int iCadiz, bool bCadizRemainderSeat, int iMadrid)
+        {
+            string? sDirectory = AppContext.BaseDirectory;
+            while (sDirectory != null && !Directory.Exists(Path.Combine(sDirectory, "CalculateParliamentaryApportionment"))) sDirectory = Path.GetDirectoryName(sDirectory);
+            Assert.IsNotNull(sDirectory, "couldn't find the CalculateParliamentaryApportionment folder");
+            string sFolder = Path.Combine(sDirectory, "CalculateParliamentaryApportionment", "CountryLikeThings", "Spain");
+            string sAllocation = sDate + ApportionmentProgram.ConstituencyAllocationFileSuffix;
+            XDocument allocation = XDocument.Load(Path.Combine(sFolder, sAllocation));
+            (int iExitCode, string sError, XDocument doc) = RunAllocation(allocation);
+            Assert.AreEqual(0, iExitCode, sError);
+            XElement output = doc.Root!.Element("Output")!;
+            Assert.AreEqual(lPopulation, (long)output.Element("Population")!);
+            Assert.AreEqual(350, (int)output.Element("NumberOfSeats")!);
+            Assert.AreEqual(248, (int)output.Element("SeatsByPopulation")!);
+            Assert.AreEqual(52, output.Element("Constituencies")!.Elements("Constituency").Count());
+            XElement cadiz = OutputConstituency(doc, "Cádiz");
+            Assert.AreEqual(iCadiz, (int)cadiz.Attribute("Seats")!);
+            Assert.AreEqual(bCadizRemainderSeat, (bool)cadiz.Attribute("RemainderSeat")!);
+            Assert.AreEqual(iMadrid, (int)OutputConstituency(doc, "Madrid").Attribute("Seats")!);
+            XElement soria = OutputConstituency(doc, "Soria");
+            Assert.AreEqual(2, (int)soria.Attribute("Seats")!);
+            Assert.AreEqual(0, (int)soria.Attribute("QuotaSeats")!);
+            foreach (string sCity in new[] { "Ceuta", "Melilla" })
+            {
+                XElement city = OutputConstituency(doc, sCity);
+                Assert.AreEqual(1, (int)city.Attribute("FixedSeats")!, sCity);
+                Assert.AreEqual(1, (int)city.Attribute("Seats")!, sCity);
+                Assert.IsNull(city.Attribute("QuotaSeats"), sCity);
+            }
+
+            if (sDate == "2023-05-30")
+            {
+                //the 2023 election's constituencies match it
+                FakeElectionResult r = FakeElection.Run(XDocument.Load(Path.Combine(sFolder, "2023-07-23.election.xml")), (sAllocation, allocation));
+                Assert.AreEqual(0, r.ExitCode, r.Error);
+            }
+        }
+
+        /// <summary>
+        /// validates initial and fixed seats with the Hare quota: of 10 seats the Islands have 1 fixed, outside the
+        /// population count, and the Capital and the Coast start with 2 each, leaving 5 to share out by the 5,000
+        /// people of the two, a quota of 1,000, so the Capital's 3,600 people give 3 whole quotas and the Coast's 1,400
+        /// give 1, and the last seat goes to the Capital's remainder of 600
+        /// </summary>
+        [TestMethod]
+        public void ValidateInitialAndFixedSeats()
+        {
+            XDocument allocation = Allocation(10, ("Capital", 3600, null), ("Coast", 1400, null), ("Islands", 50000, null));
+            List<XElement> constituencies = allocation.Root!.Element("Input")!.Element("Constituencies")!.Elements("Constituency").ToList();
+            constituencies[0].Add(new XElement("InitialSeats", 2));
+            constituencies[1].Add(new XElement("InitialSeats", 2));
+            constituencies[2].Add(new XElement("FixedSeats", 1));
+            (int iExitCode, string sError, XDocument doc) = RunAllocation(allocation);
+            Assert.AreEqual(0, iExitCode, sError);
+            XElement output = doc.Root!.Element("Output")!;
+            Assert.AreEqual(55000L, (long)output.Element("Population")!);
+            Assert.AreEqual(5, (int)output.Element("SeatsByPopulation")!);
+            Assert.AreEqual(1000m, (decimal)output.Element("Quota")!);
+            XElement capital = OutputConstituency(doc, "Capital");
+            Assert.AreEqual(2, (int)capital.Attribute("InitialSeats")!);
+            Assert.AreEqual(3, (int)capital.Attribute("QuotaSeats")!);
+            Assert.IsTrue((bool)capital.Attribute("RemainderSeat")!);
+            Assert.AreEqual(6, (int)capital.Attribute("Seats")!);
+            Assert.AreEqual(3, (int)OutputConstituency(doc, "Coast").Attribute("Seats")!);
+            XElement islands = OutputConstituency(doc, "Islands");
+            Assert.AreEqual(1, (int)islands.Attribute("Seats")!);
+            Assert.AreEqual(50000m, (decimal)islands.Attribute("PopulationPerSeat")!);
+        }
+
+        /// <summary>
+        /// validates the errors for initial and fixed seats with the Hare quota
+        /// </summary>
+        [TestMethod]
+        [DataRow("Both", "Capital can't have both initial and fixed seats")]
+        [DataRow("NoneLeft", "the 5 seats leave 0 after the initial and fixed seats")]
+        [DataRow("AllFixed", "the constituencies without fixed seats have no population")]
+        public void ValidateInitialAndFixedSeatsErrors(string sCase, string sExpectedError)
+        {
+            XDocument allocation = Allocation(5, ("Capital", 3600, null), ("Coast", 1400, null));
+            List<XElement> constituencies = allocation.Root!.Element("Input")!.Element("Constituencies")!.Elements("Constituency").ToList();
+            switch (sCase)
+            {
+                case "Both": constituencies[0].Add(new XElement("InitialSeats", 2), new XElement("FixedSeats", 1)); break;
+                case "NoneLeft": constituencies[0].Add(new XElement("InitialSeats", 3)); constituencies[1].Add(new XElement("FixedSeats", 2)); break;
+                case "AllFixed": constituencies[0].Add(new XElement("FixedSeats", 3)); constituencies[1].Add(new XElement("FixedSeats", 1)); break;
             }
             (int iExitCode, string sError, _) = RunAllocation(allocation);
             Assert.AreEqual(1, iExitCode);

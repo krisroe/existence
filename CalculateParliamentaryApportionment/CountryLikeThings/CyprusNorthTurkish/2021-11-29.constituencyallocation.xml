@@ -38,6 +38,7 @@
   <Output>
     <Population>245869</Population>
     <NumberOfSeats>50</NumberOfSeats>
+    <SeatsByPopulation>50</SeatsByPopulation>
     <Quota>4917.38</Quota>
     <RemainderSeats>3</RemainderSeats>
     <Constituencies>

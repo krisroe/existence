@@ -25,11 +25,12 @@
   <Output>
     <Population>4995144</Population>
     <NumberOfSeats>71</NumberOfSeats>
+    <SeatsByPopulation>55</SeatsByPopulation>
     <Quota>70037.0625</Quota>
     <RemainderSeats>1</RemainderSeats>
     <Constituencies>
       <Constituency Name="North Island General" QuotaSeats="47" Remainder="62240.0625" RemainderSeat="true" Seats="48" PopulationPerSeat="69874.625" />
-      <Constituency Name="South Island General" QuotaSeats="16" Remainder="0" RemainderSeat="false" Seats="16" PopulationPerSeat="70037.0625" />
+      <Constituency Name="South Island General" FixedSeats="16" Seats="16" PopulationPerSeat="70037.0625" />
       <Constituency Name="Māori" QuotaSeats="7" Remainder="30309.5625" RemainderSeat="false" Seats="7" PopulationPerSeat="74367" />
     </Constituencies>
   </Output>

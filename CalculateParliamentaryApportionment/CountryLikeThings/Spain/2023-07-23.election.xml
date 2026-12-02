@@ -2,6 +2,7 @@
 <Election>
   <Input>
     <Method Algorithms="Base">D'Hondt</Method>
+    <ConstituencyAllocation Date="2023-05-30" />
     <ElectoralThreshold Base="PartyVotesAndBlanks" BaseLaw="votos válidos emitidos en la circunscripción (valid votes cast in the constituency), en blanco pero válido (white but valid)">3</ElectoralThreshold>
     <Quota Divides="PartyAboveThresholdVotes" RoundDown="false" />
     <NationalParties>

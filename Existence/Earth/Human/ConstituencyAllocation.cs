@@ -5,12 +5,18 @@ using System.Linq;
 namespace Existence.Earth.Human.Politics
 {
     /// <summary>
-    /// one constituency's population for <see cref="SeatDistributions.CalculateHareConstituencyAllocation"/>
+    /// one constituency's population for <see cref="SeatDistributions.CalculateHareConstituencyAllocation"/> or
+    /// <see cref="SeatDistributions.CalculateFixedConstituencyQuotaAllocation"/>
     /// </summary>
     /// <param name="Name">the constituency's name, which has to be different from every other's</param>
     /// <param name="Population">what the seats are shared out by, such as the population or the citizen population,
     /// 0 or more</param>
-    public sealed record ConstituencyPopulation(string Name, long Population);
+    /// <param name="InitialSeats">seats the constituency gets before any are shared out by population, 0 or more, as
+    /// with the 2 every Spanish province starts with. Only for
+    /// <see cref="SeatDistributions.CalculateHareConstituencyAllocation"/></param>
+    /// <param name="FixedSeats">the seats the constituency always gets, 0 or more, or null when its seats depend on its
+    /// population. A constituency can't have both these and <paramref name="InitialSeats"/></param>
+    public sealed record ConstituencyPopulation(string Name, long Population, int InitialSeats = 0, int? FixedSeats = null);
 
     /// <summary>
     /// one constituency's part of a constituency allocation
@@ -20,6 +26,17 @@ namespace Existence.Earth.Human.Politics
         public string Name { get; set; } = null!;
 
         public long Population { get; set; }
+
+        /// <summary>
+        /// seats the constituency got before any were shared out by population
+        /// </summary>
+        public int InitialSeats { get; set; }
+
+        /// <summary>
+        /// the seats the constituency always gets, or null when its seats depend on its population. A constituency
+        /// with fixed seats gets no <see cref="QuotaSeats"/>, <see cref="Remainder"/> or <see cref="RemainderSeat"/>
+        /// </summary>
+        public int? FixedSeats { get; set; }
 
         /// <summary>
         /// seats from whole quotas of the population
@@ -37,7 +54,8 @@ namespace Existence.Earth.Human.Politics
         public bool RemainderSeat { get; set; }
 
         /// <summary>
-        /// <see cref="QuotaSeats"/>, plus one with <see cref="RemainderSeat"/>
+        /// <see cref="FixedSeats"/>, or <see cref="InitialSeats"/> plus <see cref="QuotaSeats"/>, plus one with
+        /// <see cref="RemainderSeat"/>
         /// </summary>
         public int Seats { get; set; }
 
@@ -55,20 +73,27 @@ namespace Existence.Earth.Human.Politics
     public class ConstituencyAllocation
     {
         /// <summary>
-        /// the constituencies' populations added up
+        /// the constituencies' populations added up, including those with fixed seats
         /// </summary>
         public long Population { get; set; }
 
         /// <summary>
-        /// the seats shared out, which some methods work out rather than being given
+        /// all the seats, which some methods work out rather than being given
         /// </summary>
         public int NumberOfSeats { get; set; }
 
         /// <summary>
+        /// the seats given out by population: <see cref="NumberOfSeats"/> less the initial and fixed seats, such as
+        /// Spain's 248
+        /// </summary>
+        public int SeatsByPopulation { get; set; }
+
+        /// <summary>
         /// the population each seat is worth, keeping the fraction: for
-        /// <see cref="SeatDistributions.CalculateHareConstituencyAllocation"/> <see cref="Population"/> divided by the
-        /// seats (a Hare quota), and for <see cref="SeatDistributions.CalculateFixedConstituencyQuotaAllocation"/> the
-        /// fixed constituency's population divided by its seats
+        /// <see cref="SeatDistributions.CalculateHareConstituencyAllocation"/> the population of the constituencies
+        /// without fixed seats divided by <see cref="SeatsByPopulation"/> (a Hare quota), and for
+        /// <see cref="SeatDistributions.CalculateFixedConstituencyQuotaAllocation"/> the fixed constituency's population
+        /// divided by its seats
         /// </summary>
         public decimal Quota { get; set; }
 
@@ -95,43 +120,61 @@ namespace Existence.Earth.Human.Politics
     public static partial class SeatDistributions
     {
         /// <summary>
-        /// shares out seats among constituencies by their populations the way Northern Cyprus does under article
-        /// 52(1)(A) of its Elections and Referendum Law (5/1976): the quota is the total population divided by the seats,
-        /// keeping the fraction (a Hare quota), each constituency gets a seat for each whole quota of its population, and
-        /// the seats left go one each to the constituencies with the largest remainders. There is no minimum number of
-        /// seats for a constituency. Remainders are compared exactly, as whole numbers, and a tie for the last remainder
-        /// seat goes to the constituency given first, where Northern Cyprus draws lots
+        /// shares out seats among constituencies by their populations by the Hare quota and largest remainders, the way
+        /// Northern Cyprus does under article 52(1)(A) of its Elections and Referendum Law (5/1976) and Spain under
+        /// article 162 of its electoral law (Ley Orgánica 5/1985). Constituencies with fixed seats, as Ceuta and Melilla
+        /// have 1 each, get them and are otherwise left out, and every other constituency first gets its initial seats,
+        /// as each Spanish province starts with 2. The seats left are shared out by population: the quota is the
+        /// population of the constituencies without fixed seats divided by those seats, keeping the fraction (a Hare
+        /// quota), each such constituency gets a seat for each whole quota of its population, and the seats still left
+        /// go one each to those with the largest remainders. Remainders are compared exactly, as whole numbers, and a tie
+        /// for the last remainder seat goes to the constituency given first, where Northern Cyprus draws lots
         /// </summary>
-        /// <param name="NumberOfSeats">the seats to share out, 1 or more</param>
-        /// <param name="Constituencies">each constituency's population, with at least one more than 0</param>
+        /// <param name="NumberOfSeats">all the seats, including the initial and fixed ones, which have to leave 1 or more
+        /// to share out by population</param>
+        /// <param name="Constituencies">each constituency's population, with at least one without fixed seats more than
+        /// 0</param>
         public static ConstituencyAllocation CalculateHareConstituencyAllocation(int NumberOfSeats, IReadOnlyList<ConstituencyPopulation> Constituencies)
         {
             if (NumberOfSeats < 1) throw new ArgumentException($"there have to be 1 or more seats, not {NumberOfSeats}", nameof(NumberOfSeats));
             long lPopulation = CheckConstituencyPopulations(Constituencies);
+            List<int> shared = Enumerable.Range(0, Constituencies.Count).Where(i => Constituencies[i].FixedSeats == null).ToList();
+            long lSharedPopulation = checked(shared.Sum(i => Constituencies[i].Population));
+            if (lSharedPopulation == 0) throw new ArgumentException("the constituencies without fixed seats have no population", nameof(Constituencies));
+            int iSeatsByPopulation = checked(NumberOfSeats - Constituencies.Sum(c => c.InitialSeats) - Constituencies.Sum(c => c.FixedSeats ?? 0));
+            if (iSeatsByPopulation < 1) throw new ArgumentException($"the {NumberOfSeats} seats leave {iSeatsByPopulation} after the initial and fixed seats, and there have to be 1 or more to share out by population", nameof(NumberOfSeats));
 
             //population / quota = population * seats / total population, so the whole quotas and remainders are worked
             //out exactly in whole numbers, with each remainder as population * seats modulo the total population
-            ConstituencyAllocation ret = new ConstituencyAllocation { Population = lPopulation, NumberOfSeats = NumberOfSeats, Quota = (decimal)lPopulation / NumberOfSeats };
-            List<long> remainderNumerators = new List<long>();
+            ConstituencyAllocation ret = new ConstituencyAllocation { Population = lPopulation, NumberOfSeats = NumberOfSeats, SeatsByPopulation = iSeatsByPopulation, Quota = (decimal)lSharedPopulation / iSeatsByPopulation };
+            long[] remainderNumerators = new long[Constituencies.Count];
             foreach (ConstituencyPopulation next in Constituencies)
             {
-                long lScaled = checked(next.Population * NumberOfSeats);
-                int iQuotaSeats = checked((int)(lScaled / lPopulation));
-                remainderNumerators.Add(lScaled % lPopulation);
-                ret.Constituencies.Add(new ConstituencySeatAllocation
+                if (next.FixedSeats is int iFixedSeats)
                 {
-                    Name = next.Name,
-                    Population = next.Population,
-                    QuotaSeats = iQuotaSeats,
-                    Remainder = (decimal)(lScaled % lPopulation) / NumberOfSeats,
-                    Seats = iQuotaSeats,
-                });
+                    ret.Constituencies.Add(new ConstituencySeatAllocation { Name = next.Name, Population = next.Population, FixedSeats = iFixedSeats, Seats = iFixedSeats });
+                }
+                else
+                {
+                    long lScaled = checked(next.Population * iSeatsByPopulation);
+                    int iQuotaSeats = checked((int)(lScaled / lSharedPopulation));
+                    remainderNumerators[ret.Constituencies.Count] = lScaled % lSharedPopulation;
+                    ret.Constituencies.Add(new ConstituencySeatAllocation
+                    {
+                        Name = next.Name,
+                        Population = next.Population,
+                        InitialSeats = next.InitialSeats,
+                        QuotaSeats = iQuotaSeats,
+                        Remainder = (decimal)(lScaled % lSharedPopulation) / iSeatsByPopulation,
+                        Seats = checked(next.InitialSeats + iQuotaSeats),
+                    });
+                }
             }
-            ret.RemainderSeats = NumberOfSeats - ret.Constituencies.Sum(c => c.QuotaSeats);
+            ret.RemainderSeats = iSeatsByPopulation - ret.Constituencies.Sum(c => c.QuotaSeats);
 
             //largest remainder first, and the constituency given first among equal ones. Each remainder is less than a
-            //quota, so there are fewer remainder seats than constituencies
-            List<int> ranked = Enumerable.Range(0, Constituencies.Count).OrderByDescending(i => remainderNumerators[i]).ThenBy(i => i).ToList();
+            //quota, so there are fewer remainder seats than constituencies sharing them
+            List<int> ranked = shared.OrderByDescending(i => remainderNumerators[i]).ThenBy(i => i).ToList();
             for (int i = 0; i < ret.RemainderSeats; i++)
             {
                 ConstituencySeatAllocation winner = ret.Constituencies[ranked[i]];
@@ -154,53 +197,64 @@ namespace Existence.Earth.Human.Politics
         /// shares out seats among constituencies by their populations the way New Zealand works out how many electorates
         /// there are under sections 35(3) and 45(3) of its Electoral Act 1993, where each constituency is a group of
         /// single-seat electorates: the North Island's General electorates, the South Island's and the Māori electorates.
-        /// One constituency, the South Island, has a fixed number of seats, 16, and its population divided by them,
-        /// keeping the fraction, is the quota. Every other constituency's population is divided by that quota, and it
-        /// gets the whole number of the quotient, plus one when the fraction is more than a half; exactly a half is left
-        /// out. The total number of seats is whatever that adds up to. The fractions are compared exactly, as whole
-        /// numbers, and a constituency can get no seats, as New Zealand's law allows for the Māori electorates
+        /// One constituency, the South Island, has fixed seats, 16, and its population divided by them, keeping the
+        /// fraction, is the quota. Every other constituency's population is divided by that quota, and it gets the
+        /// whole number of the quotient, plus one when the fraction is more than a half; exactly a half is left out. The
+        /// total number of seats is whatever that adds up to. The fractions are compared exactly, as whole numbers, and a
+        /// constituency can get no seats, as New Zealand's law allows for the Māori electorates
         /// </summary>
-        /// <param name="FixedConstituency">the name of the constituency with a fixed number of seats</param>
-        /// <param name="FixedSeats">its seats, 1 or more</param>
-        /// <param name="Constituencies">each constituency's population, including the fixed one's, which has to be more
-        /// than 0</param>
-        public static ConstituencyAllocation CalculateFixedConstituencyQuotaAllocation(string FixedConstituency, int FixedSeats, IReadOnlyList<ConstituencyPopulation> Constituencies)
+        /// <param name="Constituencies">each constituency's population, with exactly one with fixed seats, 1 or more,
+        /// and a population of more than 0, and none with initial seats</param>
+        public static ConstituencyAllocation CalculateFixedConstituencyQuotaAllocation(IReadOnlyList<ConstituencyPopulation> Constituencies)
         {
-            if (FixedSeats < 1) throw new ArgumentException($"the fixed constituency has to have 1 or more seats, not {FixedSeats}", nameof(FixedSeats));
             long lPopulation = CheckConstituencyPopulations(Constituencies);
-            ConstituencyPopulation fixedConstituency = Constituencies.FirstOrDefault(c => c.Name == FixedConstituency) ?? throw new ArgumentException($"the fixed constituency {FixedConstituency} isn't one of the constituencies", nameof(FixedConstituency));
+            List<ConstituencyPopulation> fixedConstituencies = Constituencies.Where(c => c.FixedSeats != null).ToList();
+            if (fixedConstituencies.Count != 1) throw new ArgumentException($"there has to be exactly one constituency with fixed seats, not {fixedConstituencies.Count}", nameof(Constituencies));
+            ConstituencyPopulation fixedConstituency = fixedConstituencies[0];
+            int iFixedSeats = fixedConstituency.FixedSeats!.Value;
+            if (iFixedSeats < 1) throw new ArgumentException($"the fixed constituency {fixedConstituency.Name} has to have 1 or more seats, not {iFixedSeats}", nameof(Constituencies));
             long lFixedPopulation = fixedConstituency.Population;
-            if (lFixedPopulation == 0) throw new ArgumentException($"the fixed constituency {FixedConstituency} has no population, so there is no quota", nameof(Constituencies));
+            if (lFixedPopulation == 0) throw new ArgumentException($"the fixed constituency {fixedConstituency.Name} has no population, so there is no quota", nameof(Constituencies));
+            ConstituencyPopulation? initial = Constituencies.FirstOrDefault(c => c.InitialSeats != 0);
+            if (initial != null) throw new ArgumentException($"{initial.Name} has initial seats, which a fixed constituency quota can't have", nameof(Constituencies));
 
             //population / quota = population * fixed seats / fixed population, so the whole quotas and fractions are
             //worked out exactly in whole numbers, with each fraction as population * fixed seats modulo the fixed
             //population, which is more than a half when twice it is more than the fixed population
-            ConstituencyAllocation ret = new ConstituencyAllocation { Population = lPopulation, Quota = (decimal)lFixedPopulation / FixedSeats };
+            ConstituencyAllocation ret = new ConstituencyAllocation { Population = lPopulation, Quota = (decimal)lFixedPopulation / iFixedSeats };
             foreach (ConstituencyPopulation next in Constituencies)
             {
-                long lScaled = checked(next.Population * FixedSeats);
-                int iQuotaSeats = checked((int)(lScaled / lFixedPopulation));
-                long lFraction = lScaled % lFixedPopulation;
-                bool bRemainderSeat = checked(2 * lFraction) > lFixedPopulation;
-                ret.Constituencies.Add(new ConstituencySeatAllocation
+                if (next == fixedConstituency)
                 {
-                    Name = next.Name,
-                    Population = next.Population,
-                    QuotaSeats = iQuotaSeats,
-                    Remainder = (decimal)lFraction / FixedSeats,
-                    RemainderSeat = bRemainderSeat,
-                    Seats = bRemainderSeat ? checked(iQuotaSeats + 1) : iQuotaSeats,
-                });
+                    ret.Constituencies.Add(new ConstituencySeatAllocation { Name = next.Name, Population = next.Population, FixedSeats = iFixedSeats, Seats = iFixedSeats });
+                }
+                else
+                {
+                    long lScaled = checked(next.Population * iFixedSeats);
+                    int iQuotaSeats = checked((int)(lScaled / lFixedPopulation));
+                    long lFraction = lScaled % lFixedPopulation;
+                    bool bRemainderSeat = checked(2 * lFraction) > lFixedPopulation;
+                    ret.Constituencies.Add(new ConstituencySeatAllocation
+                    {
+                        Name = next.Name,
+                        Population = next.Population,
+                        QuotaSeats = iQuotaSeats,
+                        Remainder = (decimal)lFraction / iFixedSeats,
+                        RemainderSeat = bRemainderSeat,
+                        Seats = bRemainderSeat ? checked(iQuotaSeats + 1) : iQuotaSeats,
+                    });
+                }
             }
             ret.NumberOfSeats = checked(ret.Constituencies.Sum(c => c.Seats));
+            ret.SeatsByPopulation = ret.NumberOfSeats - iFixedSeats;
             ret.RemainderSeats = ret.Constituencies.Count(c => c.RemainderSeat);
             SetPopulationPerSeat(ret);
             return ret;
         }
 
         /// <summary>
-        /// checks there is at least one constituency, each with its own name and a population of 0 or more, and at least
-        /// one with a population of more than 0
+        /// checks there is at least one constituency, each with its own name, a population of 0 or more, initial seats of
+        /// 0 or more, fixed seats of 0 or more if any, and not both initial and fixed seats
         /// </summary>
         /// <returns>the populations added up</returns>
         private static long CheckConstituencyPopulations(IReadOnlyList<ConstituencyPopulation> Constituencies)
@@ -211,10 +265,11 @@ namespace Existence.Earth.Human.Politics
             {
                 if (!names.Add(next.Name)) throw new ArgumentException($"{next.Name} is a constituency more than once", nameof(Constituencies));
                 if (next.Population < 0) throw new ArgumentException($"{next.Name} has a population of {next.Population}, which can't be less than 0", nameof(Constituencies));
+                if (next.InitialSeats < 0) throw new ArgumentException($"{next.Name} has {next.InitialSeats} initial seats, which can't be less than 0", nameof(Constituencies));
+                if (next.FixedSeats < 0) throw new ArgumentException($"{next.Name} has {next.FixedSeats} fixed seats, which can't be less than 0", nameof(Constituencies));
+                if (next.FixedSeats != null && next.InitialSeats != 0) throw new ArgumentException($"{next.Name} can't have both initial and fixed seats", nameof(Constituencies));
             }
-            long ret = checked(Constituencies.Sum(c => c.Population));
-            if (ret == 0) throw new ArgumentException("the constituencies have no population", nameof(Constituencies));
-            return ret;
+            return checked(Constituencies.Sum(c => c.Population));
         }
 
         private static void SetPopulationPerSeat(ConstituencyAllocation allocation)

@@ -173,16 +173,20 @@ namespace CalculateParliamentaryApportionment
     /// saying what the populations count, and a Constituencies element with a Constituency element for each, with a
     /// Name attribute, a Population element and an optional OfficialSeats element with the seats the authorities
     /// announced, which the seats worked out have to match. The Method is one of:
-    /// Hare (<see cref="SeatDistributions.CalculateHareConstituencyAllocation"/>), as in Northern Cyprus, which needs
-    ///  NumberOfSeats, the seats to share out
+    /// Hare (<see cref="SeatDistributions.CalculateHareConstituencyAllocation"/>), as in Northern Cyprus and Spain,
+    ///  which needs NumberOfSeats, all the seats. A constituency can have an InitialSeats element, the seats it gets
+    ///  before any are shared out by population, as each Spanish province starts with 2, or a FixedSeats element, the
+    ///  seats it always gets, which leaves it out of the sharing, as Ceuta and Melilla have 1 each
     /// FixedConstituencyQuota (<see cref="SeatDistributions.CalculateFixedConstituencyQuotaAllocation"/>), as in New
     ///  Zealand, where each constituency is a group of single-seat electorates and the total is worked out, so it can't
-    ///  have NumberOfSeats; instead exactly one constituency, the South Island, has a FixedSeats element
-    /// The Output element after it gets the total Population, NumberOfSeats, Quota, RemainderSeats, a
+    ///  have NumberOfSeats; instead exactly one constituency, the South Island, has a FixedSeats element, and none can
+    ///  have InitialSeats
+    /// The Output element after it gets the total Population, NumberOfSeats, SeatsByPopulation, Quota, RemainderSeats, a
     /// LastRemainderSeatTie element when equal remainders were split by Hare's last remainder seat, and a Constituency
-    /// element for each with QuotaSeats, Remainder, RemainderSeat, Seats and, when it has seats, PopulationPerSeat
-    /// attributes. Its other elements, such as Source, LargestRemainders, RemainderRounding, RandomnessRules and
-    /// Deadline, and the Basis element's text and BaseLaw attribute, are for information and left as they are. An
+    /// element for each with InitialSeats when it has some, FixedSeats, or else QuotaSeats, Remainder and
+    /// RemainderSeat, and Seats and, when it has seats, PopulationPerSeat attributes. Its other elements, such as Source,
+    /// LargestRemainders, RemainderRounding, RandomnessRules and Deadline, the Basis element's text and BaseLaw
+    /// attribute, and a Constituency element's OfficialName attribute, are for information and left as they are. An
     /// election can have a ConstituencyAllocation element in its Input element, whose Date attribute, written
     /// yyyy-MM-dd, names the constituency allocation file in the same folder that its seats come from. That file is
     /// checked, and with constituencies the election needs the same constituencies with the seats it works out, or
@@ -305,6 +309,7 @@ namespace CalculateParliamentaryApportionment
         private const string PopulationElement = "Population";
         private const string OfficialSeatsElement = "OfficialSeats";
         private const string FixedSeatsElement = "FixedSeats";
+        private const string InitialSeatsElement = "InitialSeats";
 
         /// <summary>
         /// what a constituency allocation's populations count, from the Meaning attribute of its Basis element
@@ -2016,15 +2021,18 @@ namespace CalculateParliamentaryApportionment
             SaveOutput(sPath, doc, input, new XElement(OutputElement,
                 new XElement(PopulationElement, a.Population),
                 new XElement(NumberOfSeatsElement, a.NumberOfSeats),
+                new XElement(nameof(ConstituencyAllocation.SeatsByPopulation), a.SeatsByPopulation),
                 new XElement(nameof(ConstituencyAllocation.Quota), a.Quota),
                 new XElement(nameof(ConstituencyAllocation.RemainderSeats), a.RemainderSeats),
                 a.LastRemainderSeatTie.Count == 0 ? null : new XElement(nameof(ConstituencyAllocation.LastRemainderSeatTie),
                     a.LastRemainderSeatTie.Select(n => new XElement(ConstituencyElement, new XAttribute(NameAttribute, n)))),
                 new XElement(ConstituenciesElement, a.Constituencies.Select(c => new XElement(ConstituencyElement,
                     new XAttribute(NameAttribute, c.Name),
-                    new XAttribute(nameof(ConstituencySeatAllocation.QuotaSeats), c.QuotaSeats),
-                    new XAttribute(nameof(ConstituencySeatAllocation.Remainder), c.Remainder),
-                    new XAttribute(nameof(ConstituencySeatAllocation.RemainderSeat), c.RemainderSeat),
+                    c.FixedSeats == null ? null : new XAttribute(FixedSeatsElement, c.FixedSeats),
+                    c.InitialSeats == 0 ? null : new XAttribute(InitialSeatsElement, c.InitialSeats),
+                    c.FixedSeats != null ? null : new XAttribute(nameof(ConstituencySeatAllocation.QuotaSeats), c.QuotaSeats),
+                    c.FixedSeats != null ? null : new XAttribute(nameof(ConstituencySeatAllocation.Remainder), c.Remainder),
+                    c.FixedSeats != null ? null : new XAttribute(nameof(ConstituencySeatAllocation.RemainderSeat), c.RemainderSeat),
                     new XAttribute(SeatsAttribute, c.Seats),
                     c.PopulationPerSeat == null ? null : new XAttribute(nameof(ConstituencySeatAllocation.PopulationPerSeat), c.PopulationPerSeat))))));
             return 0;
@@ -2035,27 +2043,32 @@ namespace CalculateParliamentaryApportionment
         /// <see cref="HareMethod"/>, which needs NumberOfSeats, or <see cref="FixedConstituencyQuotaMethod"/>, which
         /// can't have it and instead needs exactly one constituency with a FixedSeats element. It needs a Basis element
         /// whose Meaning attribute is a <see cref="PopulationMeaning"/>, and a Constituencies element with a Constituency
-        /// element for each, with a Name attribute and a Population element. A constituency's optional OfficialSeats
-        /// element is the seats the authorities announced, which have to be what this works out
+        /// element for each, with a Name attribute and a Population element. A constituency can have an InitialSeats
+        /// element, only for Hare, or a FixedSeats element. Its optional OfficialSeats element is the seats the
+        /// authorities announced, which have to be what this works out
         /// </summary>
         private static ConstituencyAllocation ReadConstituencyAllocation(XElement input)
         {
             string sMethod = (string)GetRequiredElement(input, MethodElement);
             ReadEnum<PopulationMeaning>(GetRequiredElement(input, BasisElement), MeaningAttribute);
             List<XElement> constituencies = GetRequiredElement(input, ConstituenciesElement).Elements(ConstituencyElement).ToList();
-            List<ConstituencyPopulation> populations = constituencies.Select(c => new ConstituencyPopulation((string)GetRequiredAttribute(c, NameAttribute), (long)GetRequiredElement(c, PopulationElement))).ToList();
-            List<XElement> fixedConstituencies = constituencies.Where(c => c.Element(FixedSeatsElement) != null).ToList();
+            List<ConstituencyPopulation> populations = constituencies.Select(c => new ConstituencyPopulation(
+                (string)GetRequiredAttribute(c, NameAttribute),
+                (long)GetRequiredElement(c, PopulationElement),
+                (int?)c.Element(InitialSeatsElement) ?? 0,
+                (int?)c.Element(FixedSeatsElement))).ToList();
             ConstituencyAllocation ret;
             if (sMethod == HareMethod)
             {
-                if (fixedConstituencies.Count > 0) throw new FormatException($"{FixedSeatsElement} is only for {FixedConstituencyQuotaMethod}");
                 ret = SeatDistributions.CalculateHareConstituencyAllocation((int)GetRequiredElement(input, NumberOfSeatsElement), populations);
             }
             else if (sMethod == FixedConstituencyQuotaMethod)
             {
                 if (input.Element(NumberOfSeatsElement) != null) throw new FormatException($"{NumberOfSeatsElement} isn't for {FixedConstituencyQuotaMethod}, which works it out");
-                if (fixedConstituencies.Count != 1) throw new FormatException($"{FixedConstituencyQuotaMethod} needs exactly one Constituency with {FixedSeatsElement}, not {fixedConstituencies.Count}");
-                ret = SeatDistributions.CalculateFixedConstituencyQuotaAllocation((string)GetRequiredAttribute(fixedConstituencies[0], NameAttribute), (int)fixedConstituencies[0].Element(FixedSeatsElement)!, populations);
+                int iFixed = populations.Count(p => p.FixedSeats != null);
+                if (iFixed != 1) throw new FormatException($"{FixedConstituencyQuotaMethod} needs exactly one Constituency with {FixedSeatsElement}, not {iFixed}");
+                if (constituencies.Any(c => c.Element(InitialSeatsElement) != null)) throw new FormatException($"{InitialSeatsElement} is only for {HareMethod}");
+                ret = SeatDistributions.CalculateFixedConstituencyQuotaAllocation(populations);
             }
             else
             {
