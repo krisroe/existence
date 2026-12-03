@@ -2,6 +2,7 @@
 <ConstituencyAllocation>
   <Input>
     <Source Publisher="Boletín Oficial del Estado" Url="https://www.boe.es/eli/es/rd/2026/10/05/806">Real Decreto 806/2026, de 5 de octubre, de disolución del Congreso de los Diputados y del Senado y de convocatoria de elecciones, for the general election of 29 November 2026. Under article 162(4) of the electoral law (Ley Orgánica 5/1985, del Régimen Electoral General), the decree calling an election specifies the deputies for each constituency, which are in its annex; the decree doesn't say which population figures it used.</Source>
+    <PreviousConstituencyAllocation Date="2023-05-30" />
     <Method>Hare</Method>
     <NumberOfSeats>350</NumberOfSeats>
     <Basis Meaning="Population" BaseLaw="población de derecho (legal resident population)">The official population figures from the review of the municipal registers (Padrón municipal) as at 1 January 2025, declared by Real Decreto 1117/2025, de 3 de diciembre (https://www.boe.es/eli/es/rd/2025/12/03/1117), the latest declared when the decree was signed. The decree doesn't cite them, but they reproduce every constituency's seats in its annex.</Basis>
@@ -12,6 +13,7 @@
         <Population>7137031</Population>
         <InitialSeats>2</InitialSeats>
         <OfficialSeats>38</OfficialSeats>
+        <Delta>1</Delta>
       </Constituency>
       <Constituency Name="Barcelona" OfficialName="Barcelona">
         <Population>5983325</Population>
@@ -47,6 +49,7 @@
         <Population>1257041</Population>
         <InitialSeats>2</InitialSeats>
         <OfficialSeats>8</OfficialSeats>
+        <Delta>-1</Delta>
       </Constituency>
       <Constituency Name="Balearic Islands" OfficialName="Balears (Illes)">
         <Population>1237480</Population>

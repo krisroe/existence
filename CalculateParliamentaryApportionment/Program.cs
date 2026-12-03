@@ -174,7 +174,10 @@ namespace CalculateParliamentaryApportionment
     /// Name attribute, a Population element and an optional OfficialSeats element with the seats the authorities
     /// announced, which the seats worked out have to match. The constituencies are sorted by population, largest first,
     /// keeping the order given among equal ones, which decides a tie for the last remainder seat, and the file is saved
-    /// with them in that order. The Method is one of:
+    /// with them in that order. An optional PreviousConstituencyAllocation element, whose Date attribute, written
+    /// yyyy-MM-dd, names an earlier constituency allocation file in the same folder with the same constituencies, gives
+    /// each constituency whose seats changed since then a Delta element after its OfficialSeats element, which the
+    /// program fills in with the seats gained, or lost when negative. The Method is one of:
     /// Hare (<see cref="SeatDistributions.CalculateHareConstituencyAllocation"/>), as in Northern Cyprus and Spain,
     ///  which needs NumberOfSeats, all the seats. A constituency can have an InitialSeats element, the seats it gets
     ///  before any are shared out by population, as each Spanish province starts with 2, or a FixedSeats element, the
@@ -320,6 +323,8 @@ namespace CalculateParliamentaryApportionment
         private const string OfficialSeatsElement = "OfficialSeats";
         private const string FixedSeatsElement = "FixedSeats";
         private const string InitialSeatsElement = "InitialSeats";
+        private const string PreviousConstituencyAllocationElement = "PreviousConstituencyAllocation";
+        private const string DeltaElement = "Delta";
 
         /// <summary>
         /// what a constituency allocation's populations count, from the Meaning attribute of its Basis element
@@ -2028,6 +2033,7 @@ namespace CalculateParliamentaryApportionment
         {
             if (doc.Root!.Name != ConstituencyAllocationElement) throw new FormatException($"a constituency allocation file has to have a {ConstituencyAllocationElement} element at the top, not {doc.Root.Name}");
             ConstituencyAllocation a = ReadConstituencyAllocation(input);
+            WriteDeltas(sPath, input, a);
             SaveOutput(sPath, doc, input, new XElement(OutputElement,
                 new XElement(PopulationElement, a.Population),
                 new XElement(NumberOfSeatsElement, a.NumberOfSeats),
@@ -2134,20 +2140,7 @@ namespace CalculateParliamentaryApportionment
             {
                 List<int>? electorateSeats = constituencies != null ? null : input.Element(PartiesElement)?.Elements(PartyElement).Select(p => (int?)p.Attribute(ElectorateSeatsAttribute)).OfType<int>().ToList();
                 if (constituencies == null && (electorateSeats == null || electorateSeats.Count == 0)) throw new FormatException($"{ConstituencyAllocationElement} is only for {ConstituenciesElement} or parties with {ElectorateSeatsAttribute}");
-                string sDate = (string)GetRequiredAttribute(reference, DateAttribute);
-                if (!DateTime.TryParseExact(sDate, DateFormat, CultureInfo.InvariantCulture, DateTimeStyles.None, out _))
-                    throw new FormatException($"{DateAttribute} for {ConstituencyAllocationElement} has to be a date written {DateFormat}, not \"{sDate}\"");
-                string sAllocationPath = Path.Combine(Path.GetDirectoryName(Path.GetFullPath(sPath))!, sDate + ConstituencyAllocationFileSuffix);
-                XDocument allocation = XDocument.Load(sAllocationPath);
-                ConstituencyAllocation a;
-                try
-                {
-                    a = ReadConstituencyAllocation(GetRequiredElement(allocation.Root!, InputElement));
-                }
-                catch (Exception ex) when (ex is FormatException or ArgumentException or OverflowException)
-                {
-                    throw new FormatException($"{sAllocationPath}: {ex.Message}", ex);
-                }
+                (string sDate, _, ConstituencyAllocation a) = ReadReferencedConstituencyAllocation(sPath, reference);
                 if (constituencies == null)
                 {
                     int iElectorateSeats = electorateSeats!.Sum();
@@ -2165,6 +2158,71 @@ namespace CalculateParliamentaryApportionment
                     }
                     if (allocated.Count > 0) throw new FormatException($"the constituency allocation of {sDate} has {string.Join(", ", allocated.Keys)}, which the election doesn't");
                 }
+            }
+        }
+
+        /// <summary>
+        /// reads and works out the constituency allocation an element points to by its Date attribute: the
+        /// <see cref="ConstituencyAllocationFileSuffix"/> file of that date in the folder of the file at sPath
+        /// </summary>
+        /// <param name="sPath">the path of the file with the element</param>
+        /// <param name="reference">the element with the Date attribute, written <see cref="DateFormat"/></param>
+        /// <returns>the date as written and parsed, and the allocation</returns>
+        private static (string DateText, DateTime Date, ConstituencyAllocation Allocation) ReadReferencedConstituencyAllocation(string sPath, XElement reference)
+        {
+            string sDate = (string)GetRequiredAttribute(reference, DateAttribute);
+            if (!DateTime.TryParseExact(sDate, DateFormat, CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime date))
+                throw new FormatException($"{DateAttribute} for {reference.Name} has to be a date written {DateFormat}, not \"{sDate}\"");
+            string sAllocationPath = Path.Combine(Path.GetDirectoryName(Path.GetFullPath(sPath))!, sDate + ConstituencyAllocationFileSuffix);
+            XDocument allocation = XDocument.Load(sAllocationPath);
+            try
+            {
+                return (sDate, date, ReadConstituencyAllocation(GetRequiredElement(allocation.Root!, InputElement)));
+            }
+            catch (Exception ex) when (ex is FormatException or ArgumentException or OverflowException)
+            {
+                throw new FormatException($"{sAllocationPath}: {ex.Message}", ex);
+            }
+        }
+
+        /// <summary>
+        /// fills in a Delta element in each of a constituency allocation file's input constituencies, after its
+        /// OfficialSeats element or at its end without one, with the seats it gained, or lost when negative, since the
+        /// previous constituency allocation that the optional PreviousConstituencyAllocation element points to by its
+        /// Date attribute. The previous one has to be dated before this file, when its name starts with a date, and
+        /// have the same constituencies, by name. A constituency whose seats didn't change gets no Delta, and none do
+        /// without a previous allocation
+        /// </summary>
+        /// <param name="sPath">the path of the constituency allocation file</param>
+        /// <param name="input">its Input element</param>
+        /// <param name="a">its seats, worked out</param>
+        private static void WriteDeltas(string sPath, XElement input, ConstituencyAllocation a)
+        {
+            List<XElement> constituencies = GetRequiredElement(input, ConstituenciesElement).Elements(ConstituencyElement).ToList();
+            constituencies.Elements(DeltaElement).Remove();
+            XElement? reference = input.Element(PreviousConstituencyAllocationElement);
+            if (reference != null)
+            {
+                (string sDate, DateTime date, ConstituencyAllocation previous) = ReadReferencedConstituencyAllocation(sPath, reference);
+                string sFileName = Path.GetFileName(sPath);
+                if (DateTime.TryParseExact(sFileName[..^ConstituencyAllocationFileSuffix.Length], DateFormat, CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime fileDate) && date >= fileDate)
+                    throw new FormatException($"{PreviousConstituencyAllocationElement} has to be before this constituency allocation, not {sDate}");
+                Dictionary<string, int> previousSeats = previous.Constituencies.ToDictionary(c => c.Name, c => c.Seats);
+                Dictionary<string, int> seats = a.Constituencies.ToDictionary(c => c.Name, c => c.Seats);
+                foreach (XElement next in constituencies)
+                {
+                    string sName = (string)GetRequiredAttribute(next, NameAttribute);
+                    if (!previousSeats.Remove(sName, out int iPrevious)) throw new FormatException($"Constituency {sName} isn't in the previous constituency allocation of {sDate}");
+                    int iDelta = seats[sName] - iPrevious;
+                    if (iDelta != 0)
+                    {
+                        XElement delta = new XElement(DeltaElement, iDelta);
+                        XElement? official = next.Element(OfficialSeatsElement);
+                        if (official != null) official.AddAfterSelf(delta);
+                        else next.Add(delta);
+                    }
+                }
+                if (previousSeats.Count > 0) throw new FormatException($"the previous constituency allocation of {sDate} has {string.Join(", ", previousSeats.Keys)}, which this one doesn't");
             }
         }
 
