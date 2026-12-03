@@ -5,7 +5,8 @@ using System.Linq;
 namespace Existence.Earth.Human.Politics
 {
     /// <summary>
-    /// one constituency's population for <see cref="SeatDistributions.CalculateHareConstituencyAllocation"/> or
+    /// one constituency's population for <see cref="SeatDistributions.CalculateHareConstituencyAllocation"/>,
+    /// <see cref="SeatDistributions.CalculateHuntingtonHillConstituencyAllocation"/> or
     /// <see cref="SeatDistributions.CalculateFixedConstituencyQuotaAllocation"/>
     /// </summary>
     /// <param name="Name">the constituency's name, which has to be different from every other's</param>
@@ -79,7 +80,32 @@ namespace Existence.Earth.Human.Politics
         /// <see cref="HalfQuotaMargin"/> in quotas rather than population: the fraction of the quotient less a half
         /// </summary>
         public decimal? HalfQuotaMarginInQuotas { get; set; }
+
+        /// <summary>
+        /// for <see cref="SeatDistributions.CalculateHuntingtonHillConstituencyAllocation"/>, the priority value of the
+        /// last seat the constituency got by priority, rounded to 2 decimal places, or null when it only has the seat
+        /// every constituency gets first, or for other methods
+        /// </summary>
+        public decimal? PriorityValue { get; set; }
+
+        /// <summary>
+        /// for <see cref="SeatDistributions.CalculateHuntingtonHillConstituencyAllocation"/>, the priority value of the
+        /// constituency's next seat, which it would get with more seats in all, rounded to 2 decimal places, or null for
+        /// other methods
+        /// </summary>
+        public decimal? NextPriorityValue { get; set; }
     }
+
+    /// <summary>
+    /// one seat given out by priority, for <see cref="SeatDistributions.CalculateHuntingtonHillConstituencyAllocation"/>
+    /// </summary>
+    /// <param name="SeatNumber">which seat it is of all the seats, counting the first seat each constituency gets, so
+    /// the first given out by priority is the one after those</param>
+    /// <param name="Name">the constituency that got it</param>
+    /// <param name="ConstituencySeat">which of the constituency's seats it is, 2 or more</param>
+    /// <param name="PriorityValue">the constituency's population divided by the square root of n(n + 1), where n is
+    /// <paramref name="ConstituencySeat"/> less 1, rounded to 2 decimal places</param>
+    public sealed record PrioritySeat(int SeatNumber, string Name, int ConstituencySeat, decimal PriorityValue);
 
     /// <summary>
     /// result of sharing out seats among constituencies
@@ -162,6 +188,47 @@ namespace Existence.Earth.Human.Politics
         /// changes and every remainder moves in proportion to its constituency's population (the population paradox)
         /// </summary>
         public long? PopulationToMoveForRunnerUp { get; set; }
+
+        /// <summary>
+        /// for <see cref="SeatDistributions.CalculateHuntingtonHillConstituencyAllocation"/>, the seats given out by
+        /// priority, highest priority value first; empty for other methods
+        /// </summary>
+        public List<PrioritySeat> PriorityOrder { get; set; } = new List<PrioritySeat>();
+
+        /// <summary>
+        /// for <see cref="SeatDistributions.CalculateHuntingtonHillConstituencyAllocation"/> with seats given out by
+        /// priority, the last of them, with the lowest priority value that won a seat. Otherwise null
+        /// </summary>
+        public PrioritySeat? LastPrioritySeat { get; set; }
+
+        /// <summary>
+        /// for <see cref="SeatDistributions.CalculateHuntingtonHillConstituencyAllocation"/>, the seat that would be
+        /// given out after <see cref="NumberOfSeats"/>, with the highest priority value that didn't win one. Unlike the
+        /// Hare method, adding a seat doesn't change any priority value, so this is the seat another one would go to.
+        /// Its <see cref="PrioritySeat.SeatNumber"/> is <see cref="NumberOfSeats"/> plus 1. Otherwise null
+        /// </summary>
+        public PrioritySeat? NextPrioritySeat { get; set; }
+
+        /// <summary>
+        /// when the <see cref="LastPrioritySeat"/> and <see cref="NextPrioritySeat"/> have exactly equal priority
+        /// values, every constituency whose last seat or next seat has that value, in the order given, with the seats
+        /// going to those given first; otherwise empty
+        /// </summary>
+        public List<string> LastPrioritySeatTie { get; set; } = new List<string>();
+
+        /// <summary>
+        /// the fewest people fewer the <see cref="LastPrioritySeat"/>'s constituency could have had, with every other
+        /// population the same, for its last seat to go to the <see cref="NextPrioritySeat"/>'s constituency instead,
+        /// or null without them
+        /// </summary>
+        public long? PopulationToLoseLastSeat { get; set; }
+
+        /// <summary>
+        /// the fewest people more the <see cref="NextPrioritySeat"/>'s constituency would have needed, with every
+        /// other population the same, to take the <see cref="LastPrioritySeat"/> from its constituency, or null
+        /// without them
+        /// </summary>
+        public long? PopulationToGainNextSeat { get; set; }
 
         /// <summary>
         /// each constituency's seats, in the order given
@@ -319,6 +386,130 @@ namespace Existence.Earth.Human.Politics
             ret.RemainderSeats = ret.Constituencies.Count(c => c.RemainderSeat);
             SetPopulationPerSeat(ret);
             return ret;
+        }
+
+        /// <summary>
+        /// shares out seats among constituencies by their populations by the Huntington-Hill method, the method of equal
+        /// proportions, the way the United States House of Representatives has been apportioned among the states since
+        /// the 1940 census under 2 U.S.C. 2a. Every constituency first gets 1 seat, as the Constitution gives every state
+        /// at least one, and each seat after that goes to the constituency with the highest priority value: its
+        /// population divided by the square root of n(n + 1), where n is the seats it has so far. That rounds each
+        /// quotient at the geometric mean of the two whole numbers around it. Priority values are compared exactly, by
+        /// comparing their squares as whole numbers, and a tie goes to the constituency given first; the law doesn't say
+        /// how to break one
+        /// </summary>
+        /// <param name="NumberOfSeats">all the seats, at least one for each constituency</param>
+        /// <param name="Constituencies">each constituency's population, more than 0, with no initial or fixed
+        /// seats</param>
+        public static ConstituencyAllocation CalculateHuntingtonHillConstituencyAllocation(int NumberOfSeats, IReadOnlyList<ConstituencyPopulation> Constituencies)
+        {
+            long lPopulation = CheckConstituencyPopulations(Constituencies);
+            foreach (ConstituencyPopulation next in Constituencies)
+            {
+                if (next.Population == 0) throw new ArgumentException($"{next.Name} has no population, and every constituency needs some for the Huntington-Hill method", nameof(Constituencies));
+                if (next.InitialSeats != 0 || next.FixedSeats != null) throw new ArgumentException($"{next.Name} has initial or fixed seats, which the Huntington-Hill method can't have", nameof(Constituencies));
+            }
+            if (NumberOfSeats < Constituencies.Count) throw new ArgumentException($"there have to be at least as many seats as constituencies, {Constituencies.Count}, not {NumberOfSeats}", nameof(NumberOfSeats));
+
+            int[] seats = Enumerable.Repeat(1, Constituencies.Count).ToArray();
+            ConstituencyAllocation ret = new ConstituencyAllocation { Population = lPopulation, NumberOfSeats = NumberOfSeats, SeatsByPopulation = NumberOfSeats - Constituencies.Count };
+            for (int iSeat = Constituencies.Count + 1; iSeat <= NumberOfSeats; iSeat++)
+            {
+                int i = HighestPriority(Constituencies, seats);
+                ret.PriorityOrder.Add(new PrioritySeat(iSeat, Constituencies[i].Name, seats[i] + 1, PriorityValue(Constituencies[i].Population, seats[i])));
+                seats[i]++;
+            }
+            int iNext = HighestPriority(Constituencies, seats);
+            ret.NextPrioritySeat = new PrioritySeat(NumberOfSeats + 1, Constituencies[iNext].Name, seats[iNext] + 1, PriorityValue(Constituencies[iNext].Population, seats[iNext]));
+            for (int i = 0; i < Constituencies.Count; i++)
+            {
+                ret.Constituencies.Add(new ConstituencySeatAllocation
+                {
+                    Name = Constituencies[i].Name,
+                    Population = Constituencies[i].Population,
+                    Seats = seats[i],
+                    PriorityValue = seats[i] == 1 ? null : PriorityValue(Constituencies[i].Population, seats[i] - 1),
+                    NextPriorityValue = PriorityValue(Constituencies[i].Population, seats[i]),
+                });
+            }
+            if (ret.PriorityOrder.Count > 0)
+            {
+                ret.LastPrioritySeat = ret.PriorityOrder[^1];
+                int iLast = Enumerable.Range(0, Constituencies.Count).Single(i => Constituencies[i].Name == ret.LastPrioritySeat.Name);
+                long lLast = Constituencies[iLast].Population;
+                long lNext = Constituencies[iNext].Population;
+                int iLastHeld = seats[iLast] - 1;
+                int iNextHeld = seats[iNext];
+                if (ComparePriority(lLast, iLastHeld, lNext, iNextHeld) == 0)
+                {
+                    ret.LastPrioritySeatTie = Enumerable.Range(0, Constituencies.Count)
+                        .Where(i => (seats[i] > 1 && ComparePriority(Constituencies[i].Population, seats[i] - 1, lLast, iLastHeld) == 0) || ComparePriority(Constituencies[i].Population, seats[i], lLast, iLastHeld) == 0)
+                        .Select(i => Constituencies[i].Name).ToList();
+                }
+
+                //the next seat's constituency takes the last seat when its priority value is higher, or equal when it's
+                //given first, and a constituency's other priority values don't matter, since the last seat had the lowest
+                //of those that won and the next seat the highest of those that didn't
+                bool NextWins(long lLastPopulation, long lNextPopulation)
+                {
+                    int iCompare = ComparePriority(lNextPopulation, iNextHeld, lLastPopulation, iLastHeld);
+                    return iCompare > 0 || (iCompare == 0 && iNext < iLast);
+                }
+                ret.PopulationToLoseLastSeat = SmallestTrue(0, lLast, x => NextWins(lLast - x, lNext));
+                ret.PopulationToGainNextSeat = SmallestTrue(0, checked(lLast * (iNextHeld + 1)), x => NextWins(lLast, checked(lNext + x)));
+            }
+            SetPopulationPerSeat(ret);
+            return ret;
+        }
+
+        /// <summary>
+        /// the constituency whose next seat has the highest priority value, the one given first among equal ones
+        /// </summary>
+        private static int HighestPriority(IReadOnlyList<ConstituencyPopulation> Constituencies, int[] seats)
+        {
+            int iBest = 0;
+            for (int i = 1; i < Constituencies.Count; i++)
+            {
+                if (ComparePriority(Constituencies[i].Population, seats[i], Constituencies[iBest].Population, seats[iBest]) > 0) iBest = i;
+            }
+            return iBest;
+        }
+
+        /// <summary>
+        /// compares the Huntington-Hill priority values of two constituencies' next seats exactly: population a divided
+        /// by the square root of a(a + 1) seats held against the same for b, by comparing a's population squared times
+        /// b's held seats times one more with the same for b
+        /// </summary>
+        /// <returns>less than 0 when a's is lower, 0 when equal and more than 0 when higher</returns>
+        private static int ComparePriority(long lPopulationA, int iHeldA, long lPopulationB, int iHeldB)
+        {
+            Int128 a = (Int128)lPopulationA * lPopulationA * iHeldB * (iHeldB + 1);
+            Int128 b = (Int128)lPopulationB * lPopulationB * iHeldA * (iHeldA + 1);
+            return a.CompareTo(b);
+        }
+
+        /// <summary>
+        /// a Huntington-Hill priority value, for display, rounded to 2 decimal places
+        /// </summary>
+        private static decimal PriorityValue(long lPopulation, int iHeld)
+        {
+            return Math.Round((decimal)(lPopulation / Math.Sqrt((double)iHeld * (iHeld + 1))), 2);
+        }
+
+        /// <summary>
+        /// the smallest whole number from lLow to lHigh for which a test that is false and then true is true, or null
+        /// when it's false all the way to lHigh
+        /// </summary>
+        private static long? SmallestTrue(long lLow, long lHigh, Func<long, bool> test)
+        {
+            if (!test(lHigh)) return null;
+            while (lLow < lHigh)
+            {
+                long lMiddle = lLow + (lHigh - lLow) / 2;
+                if (test(lMiddle)) lHigh = lMiddle;
+                else lLow = lMiddle + 1;
+            }
+            return lLow;
         }
 
         /// <summary>

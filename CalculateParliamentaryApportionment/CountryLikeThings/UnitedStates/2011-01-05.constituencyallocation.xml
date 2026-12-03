@@ -1,0 +1,679 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ConstituencyAllocation>
+  <Input>
+    <Source Publisher="U.S. Census Bureau" Url="https://www2.census.gov/programs-surveys/decennial/2010/data/apportionment/apport2010-table1.pdf">President Obama's message to Congress of 5 January 2011 (House Document 112-5) transmitting the statement of each state's apportionment population as of 1 April 2010 and the number of Representatives it is entitled to, under 2 U.S.C. 2a(a). The populations and seats are from the Census Bureau's Table 1, Apportionment Population and Number of Representatives, by State: 2010 Census.</Source>
+    <PreviousConstituencyAllocation Date="2001-01-04" />
+    <Method>Huntington-Hill</Method>
+    <NumberOfSeats>435</NumberOfSeats>
+    <Basis Meaning="ApportionmentPopulation" BaseLaw="whole number of persons in each State (Fourteenth Amendment, section 2)">The resident population of the 50 states counted by the 2010 census, the twenty-third decennial census under Title 13 of the United States Code, with the counts of U.S. military and federal civilian employees living overseas, and their dependents living with them, allocated to their home states as the employing federal agencies reported them. The District of Columbia isn't included.</Basis>
+    <EqualProportions BaseLaw="method of equal proportions">Under 2 U.S.C. 2a(a), the House has 435 seats, shared out among the states by the method of equal proportions, no state getting less than one. Every state first gets 1 seat, and each seat after that goes to the state with the highest priority value, its population divided by the square root of n(n + 1), where n is the seats it has so far.</EqualProportions>
+    <RandomnessRules>2 U.S.C. 2a doesn't say what happens when two states' priority values are exactly equal for the last seat.</RandomnessRules>
+    <Deadline>Under 2 U.S.C. 2a(a), the President transmits the statement to Congress on the first day, or within one week, of the first regular session of the Congress after the census, and under 2 U.S.C. 2a(b) the Clerk of the House sends each state's governor a certificate of its seats within fifteen calendar days of receiving it.</Deadline>
+    <Constituencies>
+      <Constituency Name="California">
+        <Population>37341989</Population>
+        <OfficialSeats>53</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Texas">
+        <Population>25268418</Population>
+        <OfficialSeats>36</OfficialSeats>
+        <Delta>4</Delta>
+      </Constituency>
+      <Constituency Name="New York">
+        <Population>19421055</Population>
+        <OfficialSeats>27</OfficialSeats>
+        <Delta>-2</Delta>
+      </Constituency>
+      <Constituency Name="Florida">
+        <Population>18900773</Population>
+        <OfficialSeats>27</OfficialSeats>
+        <Delta>2</Delta>
+      </Constituency>
+      <Constituency Name="Illinois">
+        <Population>12864380</Population>
+        <OfficialSeats>18</OfficialSeats>
+        <Delta>-1</Delta>
+      </Constituency>
+      <Constituency Name="Pennsylvania">
+        <Population>12734905</Population>
+        <OfficialSeats>18</OfficialSeats>
+        <Delta>-1</Delta>
+      </Constituency>
+      <Constituency Name="Ohio">
+        <Population>11568495</Population>
+        <OfficialSeats>16</OfficialSeats>
+        <Delta>-2</Delta>
+      </Constituency>
+      <Constituency Name="Michigan">
+        <Population>9911626</Population>
+        <OfficialSeats>14</OfficialSeats>
+        <Delta>-1</Delta>
+      </Constituency>
+      <Constituency Name="Georgia">
+        <Population>9727566</Population>
+        <OfficialSeats>14</OfficialSeats>
+        <Delta>1</Delta>
+      </Constituency>
+      <Constituency Name="North Carolina">
+        <Population>9565781</Population>
+        <OfficialSeats>13</OfficialSeats>
+      </Constituency>
+      <Constituency Name="New Jersey">
+        <Population>8807501</Population>
+        <OfficialSeats>12</OfficialSeats>
+        <Delta>-1</Delta>
+      </Constituency>
+      <Constituency Name="Virginia">
+        <Population>8037736</Population>
+        <OfficialSeats>11</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Washington">
+        <Population>6753369</Population>
+        <OfficialSeats>10</OfficialSeats>
+        <Delta>1</Delta>
+      </Constituency>
+      <Constituency Name="Massachusetts">
+        <Population>6559644</Population>
+        <OfficialSeats>9</OfficialSeats>
+        <Delta>-1</Delta>
+      </Constituency>
+      <Constituency Name="Indiana">
+        <Population>6501582</Population>
+        <OfficialSeats>9</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Arizona">
+        <Population>6412700</Population>
+        <OfficialSeats>9</OfficialSeats>
+        <Delta>1</Delta>
+      </Constituency>
+      <Constituency Name="Tennessee">
+        <Population>6375431</Population>
+        <OfficialSeats>9</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Missouri">
+        <Population>6011478</Population>
+        <OfficialSeats>8</OfficialSeats>
+        <Delta>-1</Delta>
+      </Constituency>
+      <Constituency Name="Maryland">
+        <Population>5789929</Population>
+        <OfficialSeats>8</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Wisconsin">
+        <Population>5698230</Population>
+        <OfficialSeats>8</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Minnesota">
+        <Population>5314879</Population>
+        <OfficialSeats>8</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Colorado">
+        <Population>5044930</Population>
+        <OfficialSeats>7</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Alabama">
+        <Population>4802982</Population>
+        <OfficialSeats>7</OfficialSeats>
+      </Constituency>
+      <Constituency Name="South Carolina">
+        <Population>4645975</Population>
+        <OfficialSeats>7</OfficialSeats>
+        <Delta>1</Delta>
+      </Constituency>
+      <Constituency Name="Louisiana">
+        <Population>4553962</Population>
+        <OfficialSeats>6</OfficialSeats>
+        <Delta>-1</Delta>
+      </Constituency>
+      <Constituency Name="Kentucky">
+        <Population>4350606</Population>
+        <OfficialSeats>6</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Oregon">
+        <Population>3848606</Population>
+        <OfficialSeats>5</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Oklahoma">
+        <Population>3764882</Population>
+        <OfficialSeats>5</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Connecticut">
+        <Population>3581628</Population>
+        <OfficialSeats>5</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Iowa">
+        <Population>3053787</Population>
+        <OfficialSeats>4</OfficialSeats>
+        <Delta>-1</Delta>
+      </Constituency>
+      <Constituency Name="Mississippi">
+        <Population>2978240</Population>
+        <OfficialSeats>4</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Arkansas">
+        <Population>2926229</Population>
+        <OfficialSeats>4</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Kansas">
+        <Population>2863813</Population>
+        <OfficialSeats>4</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Utah">
+        <Population>2770765</Population>
+        <OfficialSeats>4</OfficialSeats>
+        <Delta>1</Delta>
+      </Constituency>
+      <Constituency Name="Nevada">
+        <Population>2709432</Population>
+        <OfficialSeats>4</OfficialSeats>
+        <Delta>1</Delta>
+      </Constituency>
+      <Constituency Name="New Mexico">
+        <Population>2067273</Population>
+        <OfficialSeats>3</OfficialSeats>
+      </Constituency>
+      <Constituency Name="West Virginia">
+        <Population>1859815</Population>
+        <OfficialSeats>3</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Nebraska">
+        <Population>1831825</Population>
+        <OfficialSeats>3</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Idaho">
+        <Population>1573499</Population>
+        <OfficialSeats>2</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Hawaii">
+        <Population>1366862</Population>
+        <OfficialSeats>2</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Maine">
+        <Population>1333074</Population>
+        <OfficialSeats>2</OfficialSeats>
+      </Constituency>
+      <Constituency Name="New Hampshire">
+        <Population>1321445</Population>
+        <OfficialSeats>2</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Rhode Island">
+        <Population>1055247</Population>
+        <OfficialSeats>2</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Montana">
+        <Population>994416</Population>
+        <OfficialSeats>1</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Delaware">
+        <Population>900877</Population>
+        <OfficialSeats>1</OfficialSeats>
+      </Constituency>
+      <Constituency Name="South Dakota">
+        <Population>819761</Population>
+        <OfficialSeats>1</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Alaska">
+        <Population>721523</Population>
+        <OfficialSeats>1</OfficialSeats>
+      </Constituency>
+      <Constituency Name="North Dakota">
+        <Population>675905</Population>
+        <OfficialSeats>1</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Vermont">
+        <Population>630337</Population>
+        <OfficialSeats>1</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Wyoming">
+        <Population>568300</Population>
+        <OfficialSeats>1</OfficialSeats>
+      </Constituency>
+    </Constituencies>
+  </Input>
+  <Output>
+    <Population>309183463</Population>
+    <NumberOfSeats>435</NumberOfSeats>
+    <SeatsByPopulation>385</SeatsByPopulation>
+    <LastPrioritySeat SeatNumber="435" Name="Minnesota" ConstituencySeat="8" PriorityValue="710230.58" PopulationToLoseLastSeat="8739" />
+    <NextPrioritySeat SeatNumber="436" Name="North Carolina" ConstituencySeat="14" PriorityValue="709062.86" PopulationToGainNextSeat="15754" />
+    <PriorityOrder>
+      <Seat SeatNumber="51" Name="California" ConstituencySeat="2" PriorityValue="26404773.64" />
+      <Seat SeatNumber="52" Name="Texas" ConstituencySeat="2" PriorityValue="17867469.72" />
+      <Seat SeatNumber="53" Name="California" ConstituencySeat="3" PriorityValue="15244803.17" />
+      <Seat SeatNumber="54" Name="New York" ConstituencySeat="2" PriorityValue="13732759.69" />
+      <Seat SeatNumber="55" Name="Florida" ConstituencySeat="2" PriorityValue="13364864.76" />
+      <Seat SeatNumber="56" Name="California" ConstituencySeat="4" PriorityValue="10779703.70" />
+      <Seat SeatNumber="57" Name="Texas" ConstituencySeat="3" PriorityValue="10315788.45" />
+      <Seat SeatNumber="58" Name="Illinois" ConstituencySeat="2" PriorityValue="9096490.33" />
+      <Seat SeatNumber="59" Name="Pennsylvania" ConstituencySeat="2" PriorityValue="9004937.68" />
+      <Seat SeatNumber="60" Name="California" ConstituencySeat="5" PriorityValue="8349922.58" />
+      <Seat SeatNumber="61" Name="Ohio" ConstituencySeat="2" PriorityValue="8180161.26" />
+      <Seat SeatNumber="62" Name="New York" ConstituencySeat="3" PriorityValue="7928612.50" />
+      <Seat SeatNumber="63" Name="Florida" ConstituencySeat="3" PriorityValue="7716208.27" />
+      <Seat SeatNumber="64" Name="Texas" ConstituencySeat="4" PriorityValue="7294363.97" />
+      <Seat SeatNumber="65" Name="Michigan" ConstituencySeat="2" PriorityValue="7008577.96" />
+      <Seat SeatNumber="66" Name="Georgia" ConstituencySeat="2" PriorityValue="6878427.88" />
+      <Seat SeatNumber="67" Name="California" ConstituencySeat="6" PriorityValue="6817683.24" />
+      <Seat SeatNumber="68" Name="North Carolina" ConstituencySeat="2" PriorityValue="6764028.61" />
+      <Seat SeatNumber="69" Name="New Jersey" ConstituencySeat="2" PriorityValue="6227843.68" />
+      <Seat SeatNumber="70" Name="California" ConstituencySeat="7" PriorityValue="5761994.00" />
+      <Seat SeatNumber="71" Name="Virginia" ConstituencySeat="2" PriorityValue="5683537.63" />
+      <Seat SeatNumber="72" Name="Texas" ConstituencySeat="5" PriorityValue="5650190.03" />
+      <Seat SeatNumber="73" Name="New York" ConstituencySeat="4" PriorityValue="5606375.67" />
+      <Seat SeatNumber="74" Name="Florida" ConstituencySeat="4" PriorityValue="5456183.19" />
+      <Seat SeatNumber="75" Name="Illinois" ConstituencySeat="3" PriorityValue="5251861.14" />
+      <Seat SeatNumber="76" Name="Pennsylvania" ConstituencySeat="3" PriorityValue="5199003.20" />
+      <Seat SeatNumber="77" Name="California" ConstituencySeat="8" PriorityValue="4990033.18" />
+      <Seat SeatNumber="78" Name="Washington" ConstituencySeat="2" PriorityValue="4775353.02" />
+      <Seat SeatNumber="79" Name="Ohio" ConstituencySeat="3" PriorityValue="4722818.31" />
+      <Seat SeatNumber="80" Name="Massachusetts" ConstituencySeat="2" PriorityValue="4638368.75" />
+      <Seat SeatNumber="81" Name="Texas" ConstituencySeat="6" PriorityValue="4613360.84" />
+      <Seat SeatNumber="82" Name="Indiana" ConstituencySeat="2" PriorityValue="4597312.72" />
+      <Seat SeatNumber="83" Name="Arizona" ConstituencySeat="2" PriorityValue="4534463.66" />
+      <Seat SeatNumber="84" Name="Tennessee" ConstituencySeat="2" PriorityValue="4508110.49" />
+      <Seat SeatNumber="85" Name="California" ConstituencySeat="9" PriorityValue="4400795.61" />
+      <Seat SeatNumber="86" Name="New York" ConstituencySeat="5" PriorityValue="4342679.92" />
+      <Seat SeatNumber="87" Name="Missouri" ConstituencySeat="2" PriorityValue="4250756.86" />
+      <Seat SeatNumber="88" Name="Florida" ConstituencySeat="5" PriorityValue="4226341.33" />
+      <Seat SeatNumber="89" Name="Maryland" ConstituencySeat="2" PriorityValue="4094098.06" />
+      <Seat SeatNumber="90" Name="Michigan" ConstituencySeat="3" PriorityValue="4046404.37" />
+      <Seat SeatNumber="91" Name="Wisconsin" ConstituencySeat="2" PriorityValue="4029257.07" />
+      <Seat SeatNumber="92" Name="Georgia" ConstituencySeat="3" PriorityValue="3971262.19" />
+      <Seat SeatNumber="93" Name="California" ConstituencySeat="10" PriorityValue="3936191.25" />
+      <Seat SeatNumber="94" Name="North Carolina" ConstituencySeat="3" PriorityValue="3905213.74" />
+      <Seat SeatNumber="95" Name="Texas" ConstituencySeat="7" PriorityValue="3899001.55" />
+      <Seat SeatNumber="96" Name="Minnesota" ConstituencySeat="2" PriorityValue="3758186.98" />
+      <Seat SeatNumber="97" Name="Illinois" ConstituencySeat="4" PriorityValue="3713626.63" />
+      <Seat SeatNumber="98" Name="Pennsylvania" ConstituencySeat="4" PriorityValue="3676250.41" />
+      <Seat SeatNumber="99" Name="New Jersey" ConstituencySeat="3" PriorityValue="3595647.23" />
+      <Seat SeatNumber="100" Name="Colorado" ConstituencySeat="2" PriorityValue="3567304.21" />
+      <Seat SeatNumber="101" Name="California" ConstituencySeat="11" PriorityValue="3560418.95" />
+      <Seat SeatNumber="102" Name="New York" ConstituencySeat="6" PriorityValue="3545783.30" />
+      <Seat SeatNumber="103" Name="Florida" ConstituencySeat="6" PriorityValue="3450793.24" />
+      <Seat SeatNumber="104" Name="Alabama" ConstituencySeat="2" PriorityValue="3396221.14" />
+      <Seat SeatNumber="105" Name="Texas" ConstituencySeat="8" PriorityValue="3376634.39" />
+      <Seat SeatNumber="106" Name="Ohio" ConstituencySeat="4" PriorityValue="3339536.85" />
+      <Seat SeatNumber="107" Name="South Carolina" ConstituencySeat="2" PriorityValue="3285200.43" />
+      <Seat SeatNumber="108" Name="Virginia" ConstituencySeat="3" PriorityValue="3281391.98" />
+      <Seat SeatNumber="109" Name="California" ConstituencySeat="12" PriorityValue="3250202.96" />
+      <Seat SeatNumber="110" Name="Louisiana" ConstituencySeat="2" PriorityValue="3220137.41" />
+      <Seat SeatNumber="111" Name="Kentucky" ConstituencySeat="2" PriorityValue="3076343.00" />
+      <Seat SeatNumber="112" Name="New York" ConstituencySeat="7" PriorityValue="2996733.85" />
+      <Seat SeatNumber="113" Name="California" ConstituencySeat="13" PriorityValue="2989751.88" />
+      <Seat SeatNumber="114" Name="Texas" ConstituencySeat="9" PriorityValue="2977911.62" />
+      <Seat SeatNumber="115" Name="Florida" ConstituencySeat="7" PriorityValue="2916452.59" />
+      <Seat SeatNumber="116" Name="Illinois" ConstituencySeat="5" PriorityValue="2876562.82" />
+      <Seat SeatNumber="117" Name="Michigan" ConstituencySeat="4" PriorityValue="2861239.97" />
+      <Seat SeatNumber="118" Name="Pennsylvania" ConstituencySeat="5" PriorityValue="2847611.33" />
+      <Seat SeatNumber="119" Name="Georgia" ConstituencySeat="4" PriorityValue="2808106.42" />
+      <Seat SeatNumber="120" Name="California" ConstituencySeat="14" PriorityValue="2767972.38" />
+      <Seat SeatNumber="121" Name="North Carolina" ConstituencySeat="4" PriorityValue="2761403.12" />
+      <Seat SeatNumber="122" Name="Washington" ConstituencySeat="3" PriorityValue="2757051.35" />
+      <Seat SeatNumber="123" Name="Oregon" ConstituencySeat="2" PriorityValue="2721375.40" />
+      <Seat SeatNumber="124" Name="Massachusetts" ConstituencySeat="3" PriorityValue="2677963.45" />
+      <Seat SeatNumber="125" Name="Texas" ConstituencySeat="10" PriorityValue="2663525.12" />
+      <Seat SeatNumber="126" Name="Oklahoma" ConstituencySeat="2" PriorityValue="2662173.59" />
+      <Seat SeatNumber="127" Name="Indiana" ConstituencySeat="3" PriorityValue="2654259.74" />
+      <Seat SeatNumber="128" Name="Arizona" ConstituencySeat="3" PriorityValue="2617973.81" />
+      <Seat SeatNumber="129" Name="Tennessee" ConstituencySeat="3" PriorityValue="2602758.81" />
+      <Seat SeatNumber="130" Name="New York" ConstituencySeat="8" PriorityValue="2595247.64" />
+      <Seat SeatNumber="131" Name="Ohio" ConstituencySeat="5" PriorityValue="2586794.12" />
+      <Seat SeatNumber="132" Name="California" ConstituencySeat="15" PriorityValue="2576842.05" />
+      <Seat SeatNumber="133" Name="New Jersey" ConstituencySeat="4" PriorityValue="2542506.54" />
+      <Seat SeatNumber="134" Name="Connecticut" ConstituencySeat="2" PriorityValue="2532593.45" />
+      <Seat SeatNumber="135" Name="Florida" ConstituencySeat="8" PriorityValue="2525722.03" />
+      <Seat SeatNumber="136" Name="Missouri" ConstituencySeat="3" PriorityValue="2454175.62" />
+      <Seat SeatNumber="137" Name="California" ConstituencySeat="16" PriorityValue="2410415.03" />
+      <Seat SeatNumber="138" Name="Texas" ConstituencySeat="11" PriorityValue="2409249.13" />
+      <Seat SeatNumber="139" Name="Maryland" ConstituencySeat="3" PriorityValue="2363728.62" />
+      <Seat SeatNumber="140" Name="Illinois" ConstituencySeat="6" PriorityValue="2348703.70" />
+      <Seat SeatNumber="141" Name="Wisconsin" ConstituencySeat="3" PriorityValue="2326292.66" />
+      <Seat SeatNumber="142" Name="Pennsylvania" ConstituencySeat="6" PriorityValue="2325064.91" />
+      <Seat SeatNumber="143" Name="Virginia" ConstituencySeat="4" PriorityValue="2320294.52" />
+      <Seat SeatNumber="144" Name="New York" ConstituencySeat="9" PriorityValue="2288793.28" />
+      <Seat SeatNumber="145" Name="California" ConstituencySeat="17" PriorityValue="2264190.66" />
+      <Seat SeatNumber="146" Name="Florida" ConstituencySeat="9" PriorityValue="2227477.46" />
+      <Seat SeatNumber="147" Name="Michigan" ConstituencySeat="5" PriorityValue="2216306.95" />
+      <Seat SeatNumber="148" Name="Texas" ConstituencySeat="12" PriorityValue="2199333.49" />
+      <Seat SeatNumber="149" Name="Georgia" ConstituencySeat="5" PriorityValue="2175149.88" />
+      <Seat SeatNumber="150" Name="Minnesota" ConstituencySeat="3" PriorityValue="2169790.27" />
+      <Seat SeatNumber="151" Name="Iowa" ConstituencySeat="2" PriorityValue="2159353.50" />
+      <Seat SeatNumber="152" Name="North Carolina" ConstituencySeat="5" PriorityValue="2138973.66" />
+      <Seat SeatNumber="153" Name="California" ConstituencySeat="18" PriorityValue="2134699.43" />
+      <Seat SeatNumber="154" Name="Ohio" ConstituencySeat="6" PriorityValue="2112108.56" />
+      <Seat SeatNumber="155" Name="Mississippi" ConstituencySeat="2" PriorityValue="2105933.70" />
+      <Seat SeatNumber="156" Name="Arkansas" ConstituencySeat="2" PriorityValue="2069156.37" />
+      <Seat SeatNumber="157" Name="Colorado" ConstituencySeat="3" PriorityValue="2059584.05" />
+      <Seat SeatNumber="158" Name="New York" ConstituencySeat="10" PriorityValue="2047158.95" />
+      <Seat SeatNumber="159" Name="Kansas" ConstituencySeat="2" PriorityValue="2025021.59" />
+      <Seat SeatNumber="160" Name="Texas" ConstituencySeat="13" PriorityValue="2023092.56" />
+      <Seat SeatNumber="161" Name="California" ConstituencySeat="19" PriorityValue="2019223.51" />
+      <Seat SeatNumber="162" Name="Florida" ConstituencySeat="10" PriorityValue="1992316.41" />
+      <Seat SeatNumber="163" Name="Illinois" ConstituencySeat="7" PriorityValue="1985016.93" />
+      <Seat SeatNumber="164" Name="New Jersey" ConstituencySeat="5" PriorityValue="1969417.09" />
+      <Seat SeatNumber="165" Name="Pennsylvania" ConstituencySeat="7" PriorityValue="1965038.50" />
+      <Seat SeatNumber="166" Name="Alabama" ConstituencySeat="3" PriorityValue="1960809.19" />
+      <Seat SeatNumber="167" Name="Utah" ConstituencySeat="2" PriorityValue="1959226.72" />
+      <Seat SeatNumber="168" Name="Washington" ConstituencySeat="4" PriorityValue="1949529.71" />
+      <Seat SeatNumber="169" Name="Nevada" ConstituencySeat="2" PriorityValue="1915857.74" />
+      <Seat SeatNumber="170" Name="California" ConstituencySeat="20" PriorityValue="1915603.62" />
+      <Seat SeatNumber="171" Name="South Carolina" ConstituencySeat="3" PriorityValue="1896711.35" />
+      <Seat SeatNumber="172" Name="Massachusetts" ConstituencySeat="4" PriorityValue="1893606.11" />
+      <Seat SeatNumber="173" Name="Indiana" ConstituencySeat="4" PriorityValue="1876845.06" />
+      <Seat SeatNumber="174" Name="Texas" ConstituencySeat="14" PriorityValue="1873019.76" />
+      <Seat SeatNumber="175" Name="Louisiana" ConstituencySeat="3" PriorityValue="1859147.20" />
+      <Seat SeatNumber="176" Name="New York" ConstituencySeat="11" PriorityValue="1851724.94" />
+      <Seat SeatNumber="177" Name="Arizona" ConstituencySeat="4" PriorityValue="1851187.04" />
+      <Seat SeatNumber="178" Name="Tennessee" ConstituencySeat="4" PriorityValue="1840428.40" />
+      <Seat SeatNumber="179" Name="California" ConstituencySeat="21" PriorityValue="1822102.49" />
+      <Seat SeatNumber="180" Name="Michigan" ConstituencySeat="6" PriorityValue="1809607.05" />
+      <Seat SeatNumber="181" Name="Florida" ConstituencySeat="11" PriorityValue="1802118.00" />
+      <Seat SeatNumber="182" Name="Virginia" ConstituencySeat="5" PriorityValue="1797292.41" />
+      <Seat SeatNumber="183" Name="Ohio" ConstituencySeat="7" PriorityValue="1785057.53" />
+      <Seat SeatNumber="184" Name="Kentucky" ConstituencySeat="3" PriorityValue="1776127.46" />
+      <Seat SeatNumber="185" Name="Georgia" ConstituencySeat="6" PriorityValue="1776002.44" />
+      <Seat SeatNumber="186" Name="North Carolina" ConstituencySeat="6" PriorityValue="1746464.68" />
+      <Seat SeatNumber="187" Name="Texas" ConstituencySeat="15" PriorityValue="1743686.50" />
+      <Seat SeatNumber="188" Name="California" ConstituencySeat="22" PriorityValue="1737306.56" />
+      <Seat SeatNumber="189" Name="Missouri" ConstituencySeat="4" PriorityValue="1735364.22" />
+      <Seat SeatNumber="190" Name="Illinois" ConstituencySeat="8" PriorityValue="1719075.09" />
+      <Seat SeatNumber="191" Name="Pennsylvania" ConstituencySeat="8" PriorityValue="1701773.26" />
+      <Seat SeatNumber="192" Name="New York" ConstituencySeat="12" PriorityValue="1690385.87" />
+      <Seat SeatNumber="193" Name="Maryland" ConstituencySeat="4" PriorityValue="1671408.53" />
+      <Seat SeatNumber="194" Name="California" ConstituencySeat="23" PriorityValue="1660053.90" />
+      <Seat SeatNumber="195" Name="Florida" ConstituencySeat="12" PriorityValue="1645101.13" />
+      <Seat SeatNumber="196" Name="Wisconsin" ConstituencySeat="4" PriorityValue="1644937.31" />
+      <Seat SeatNumber="197" Name="Texas" ConstituencySeat="16" PriorityValue="1631069.37" />
+      <Seat SeatNumber="198" Name="New Jersey" ConstituencySeat="6" PriorityValue="1608022.32" />
+      <Seat SeatNumber="199" Name="California" ConstituencySeat="24" PriorityValue="1589380.60" />
+      <Seat SeatNumber="200" Name="Oregon" ConstituencySeat="3" PriorityValue="1571186.82" />
+      <Seat SeatNumber="201" Name="New York" ConstituencySeat="13" PriorityValue="1554928.84" />
+      <Seat SeatNumber="202" Name="Ohio" ConstituencySeat="8" PriorityValue="1545905.17" />
+      <Seat SeatNumber="203" Name="Oklahoma" ConstituencySeat="3" PriorityValue="1537006.64" />
+      <Seat SeatNumber="204" Name="Minnesota" ConstituencySeat="4" PriorityValue="1534273.41" />
+      <Seat SeatNumber="205" Name="Texas" ConstituencySeat="17" PriorityValue="1532122.89" />
+      <Seat SeatNumber="206" Name="Michigan" ConstituencySeat="7" PriorityValue="1529397.10" />
+      <Seat SeatNumber="207" Name="California" ConstituencySeat="25" PriorityValue="1524480.32" />
+      <Seat SeatNumber="208" Name="Illinois" ConstituencySeat="9" PriorityValue="1516081.72" />
+      <Seat SeatNumber="209" Name="Florida" ConstituencySeat="13" PriorityValue="1513272.94" />
+      <Seat SeatNumber="210" Name="Washington" ConstituencySeat="5" PriorityValue="1510099.22" />
+      <Seat SeatNumber="211" Name="Georgia" ConstituencySeat="7" PriorityValue="1500996.02" />
+      <Seat SeatNumber="212" Name="Pennsylvania" ConstituencySeat="9" PriorityValue="1500822.95" />
+      <Seat SeatNumber="213" Name="North Carolina" ConstituencySeat="7" PriorityValue="1476032.05" />
+      <Seat SeatNumber="214" Name="Virginia" ConstituencySeat="6" PriorityValue="1467483.11" />
+      <Seat SeatNumber="215" Name="Massachusetts" ConstituencySeat="5" PriorityValue="1466780.99" />
+      <Seat SeatNumber="216" Name="California" ConstituencySeat="26" PriorityValue="1464673.31" />
+      <Seat SeatNumber="217" Name="Connecticut" ConstituencySeat="3" PriorityValue="1462193.51" />
+      <Seat SeatNumber="218" Name="New Mexico" ConstituencySeat="2" PriorityValue="1461782.76" />
+      <Seat SeatNumber="219" Name="Colorado" ConstituencySeat="4" PriorityValue="1456345.85" />
+      <Seat SeatNumber="220" Name="Indiana" ConstituencySeat="5" PriorityValue="1453797.93" />
+      <Seat SeatNumber="221" Name="Texas" ConstituencySeat="18" PriorityValue="1444499.31" />
+      <Seat SeatNumber="222" Name="New York" ConstituencySeat="14" PriorityValue="1439584.37" />
+      <Seat SeatNumber="223" Name="Arizona" ConstituencySeat="5" PriorityValue="1433923.31" />
+      <Seat SeatNumber="224" Name="Tennessee" ConstituencySeat="5" PriorityValue="1425589.71" />
+      <Seat SeatNumber="225" Name="California" ConstituencySeat="27" PriorityValue="1409382.55" />
+      <Seat SeatNumber="226" Name="Florida" ConstituencySeat="14" PriorityValue="1401018.51" />
+      <Seat SeatNumber="227" Name="Alabama" ConstituencySeat="4" PriorityValue="1386501.48" />
+      <Seat SeatNumber="228" Name="Texas" ConstituencySeat="19" PriorityValue="1366359.56" />
+      <Seat SeatNumber="229" Name="Ohio" ConstituencySeat="9" PriorityValue="1363360.21" />
+      <Seat SeatNumber="230" Name="New Jersey" ConstituencySeat="7" PriorityValue="1359026.91" />
+      <Seat SeatNumber="231" Name="California" ConstituencySeat="28" PriorityValue="1358115.01" />
+      <Seat SeatNumber="232" Name="Illinois" ConstituencySeat="10" PriorityValue="1356024.72" />
+      <Seat SeatNumber="233" Name="Missouri" ConstituencySeat="5" PriorityValue="1344207.35" />
+      <Seat SeatNumber="234" Name="Pennsylvania" ConstituencySeat="10" PriorityValue="1342376.85" />
+      <Seat SeatNumber="235" Name="South Carolina" ConstituencySeat="4" PriorityValue="1341177.46" />
+      <Seat SeatNumber="236" Name="New York" ConstituencySeat="15" PriorityValue="1340180.12" />
+      <Seat SeatNumber="237" Name="Michigan" ConstituencySeat="8" PriorityValue="1324496.74" />
+      <Seat SeatNumber="238" Name="West Virginia" ConstituencySeat="2" PriorityValue="1315087.80" />
+      <Seat SeatNumber="239" Name="Louisiana" ConstituencySeat="4" PriorityValue="1314615.59" />
+      <Seat SeatNumber="240" Name="California" ConstituencySeat="29" PriorityValue="1310446.91" />
+      <Seat SeatNumber="241" Name="Florida" ConstituencySeat="15" PriorityValue="1304277.25" />
+      <Seat SeatNumber="242" Name="Georgia" ConstituencySeat="8" PriorityValue="1299900.68" />
+      <Seat SeatNumber="243" Name="Texas" ConstituencySeat="20" PriorityValue="1296242.49" />
+      <Seat SeatNumber="244" Name="Nebraska" ConstituencySeat="2" PriorityValue="1295295.88" />
+      <Seat SeatNumber="245" Name="Maryland" ConstituencySeat="5" PriorityValue="1294667.48" />
+      <Seat SeatNumber="246" Name="North Carolina" ConstituencySeat="8" PriorityValue="1278281.25" />
+      <Seat SeatNumber="247" Name="Wisconsin" ConstituencySeat="5" PriorityValue="1274162.96" />
+      <Seat SeatNumber="248" Name="California" ConstituencySeat="30" PriorityValue="1266011.99" />
+      <Seat SeatNumber="249" Name="Kentucky" ConstituencySeat="4" PriorityValue="1255911.77" />
+      <Seat SeatNumber="250" Name="New York" ConstituencySeat="16" PriorityValue="1253623.71" />
+      <Seat SeatNumber="251" Name="Iowa" ConstituencySeat="3" PriorityValue="1246703.32" />
+      <Seat SeatNumber="252" Name="Virginia" ConstituencySeat="7" PriorityValue="1240249.59" />
+      <Seat SeatNumber="253" Name="Washington" ConstituencySeat="6" PriorityValue="1232990.85" />
+      <Seat SeatNumber="254" Name="Texas" ConstituencySeat="21" PriorityValue="1232972.55" />
+      <Seat SeatNumber="255" Name="Illinois" ConstituencySeat="11" PriorityValue="1226570.51" />
+      <Seat SeatNumber="256" Name="California" ConstituencySeat="31" PriorityValue="1224492.06" />
+      <Seat SeatNumber="257" Name="Florida" ConstituencySeat="16" PriorityValue="1220039.65" />
+      <Seat SeatNumber="258" Name="Ohio" ConstituencySeat="10" PriorityValue="1219426.44" />
+      <Seat SeatNumber="259" Name="Mississippi" ConstituencySeat="3" PriorityValue="1215861.39" />
+      <Seat SeatNumber="260" Name="Pennsylvania" ConstituencySeat="11" PriorityValue="1214225.55" />
+      <Seat SeatNumber="261" Name="Massachusetts" ConstituencySeat="6" PriorityValue="1197621.66" />
+      <Seat SeatNumber="262" Name="Arkansas" ConstituencySeat="3" PriorityValue="1194627.99" />
+      <Seat SeatNumber="263" Name="Minnesota" ConstituencySeat="5" PriorityValue="1188443.07" />
+      <Seat SeatNumber="264" Name="Indiana" ConstituencySeat="6" PriorityValue="1187021.04" />
+      <Seat SeatNumber="265" Name="California" ConstituencySeat="32" PriorityValue="1185609.34" />
+      <Seat SeatNumber="266" Name="New York" ConstituencySeat="17" PriorityValue="1177574.43" />
+      <Seat SeatNumber="267" Name="New Jersey" ConstituencySeat="8" PriorityValue="1176951.83" />
+      <Seat SeatNumber="268" Name="Texas" ConstituencySeat="22" PriorityValue="1175593.20" />
+      <Seat SeatNumber="269" Name="Arizona" ConstituencySeat="6" PriorityValue="1170793.48" />
+      <Seat SeatNumber="270" Name="Kansas" ConstituencySeat="3" PriorityValue="1169146.76" />
+      <Seat SeatNumber="271" Name="Michigan" ConstituencySeat="9" PriorityValue="1168096.33" />
+      <Seat SeatNumber="272" Name="Tennessee" ConstituencySeat="6" PriorityValue="1163989.12" />
+      <Seat SeatNumber="273" Name="California" ConstituencySeat="33" PriorityValue="1149120.28" />
+      <Seat SeatNumber="274" Name="Georgia" ConstituencySeat="9" PriorityValue="1146404.65" />
+      <Seat SeatNumber="275" Name="Florida" ConstituencySeat="17" PriorityValue="1146027.70" />
+      <Seat SeatNumber="276" Name="Utah" ConstituencySeat="3" PriorityValue="1131160.07" />
+      <Seat SeatNumber="277" Name="Colorado" ConstituencySeat="5" PriorityValue="1128080.64" />
+      <Seat SeatNumber="278" Name="North Carolina" ConstituencySeat="9" PriorityValue="1127338.10" />
+      <Seat SeatNumber="279" Name="Texas" ConstituencySeat="23" PriorityValue="1123318.20" />
+      <Seat SeatNumber="280" Name="Illinois" ConstituencySeat="12" PriorityValue="1119700.56" />
+      <Seat SeatNumber="281" Name="California" ConstituencySeat="34" PriorityValue="1114810.42" />
+      <Seat SeatNumber="282" Name="Idaho" ConstituencySeat="2" PriorityValue="1112631.81" />
+      <Seat SeatNumber="283" Name="Oregon" ConstituencySeat="4" PriorityValue="1110996.86" />
+      <Seat SeatNumber="284" Name="New York" ConstituencySeat="18" PriorityValue="1110227.82" />
+      <Seat SeatNumber="285" Name="Pennsylvania" ConstituencySeat="12" PriorityValue="1108431.21" />
+      <Seat SeatNumber="286" Name="Nevada" ConstituencySeat="3" PriorityValue="1106120.98" />
+      <Seat SeatNumber="287" Name="Ohio" ConstituencySeat="11" PriorityValue="1103012.72" />
+      <Seat SeatNumber="288" Name="Missouri" ConstituencySeat="6" PriorityValue="1097540.70" />
+      <Seat SeatNumber="289" Name="Oklahoma" ConstituencySeat="4" PriorityValue="1086827.82" />
+      <Seat SeatNumber="290" Name="California" ConstituencySeat="35" PriorityValue="1082490.18" />
+      <Seat SeatNumber="291" Name="Florida" ConstituencySeat="18" PriorityValue="1080485.28" />
+      <Seat SeatNumber="292" Name="Texas" ConstituencySeat="24" PriorityValue="1075495.29" />
+      <Seat SeatNumber="293" Name="Virginia" ConstituencySeat="8" PriorityValue="1074087.65" />
+      <Seat SeatNumber="294" Name="Alabama" ConstituencySeat="5" PriorityValue="1073979.42" />
+      <Seat SeatNumber="295" Name="Maryland" ConstituencySeat="6" PriorityValue="1057091.57" />
+      <Seat SeatNumber="296" Name="California" ConstituencySeat="36" PriorityValue="1051991.36" />
+      <Seat SeatNumber="297" Name="New York" ConstituencySeat="19" PriorityValue="1050170.38" />
+      <Seat SeatNumber="298" Name="Michigan" ConstituencySeat="10" PriorityValue="1044777.12" />
+      <Seat SeatNumber="299" Name="Washington" ConstituencySeat="7" PriorityValue="1042067.46" />
+      <Seat SeatNumber="300" Name="Wisconsin" ConstituencySeat="6" PriorityValue="1040349.70" />
+      <Seat SeatNumber="301" Name="South Carolina" ConstituencySeat="5" PriorityValue="1038871.59" />
+      <Seat SeatNumber="302" Name="New Jersey" ConstituencySeat="9" PriorityValue="1037973.95" />
+      <Seat SeatNumber="303" Name="Connecticut" ConstituencySeat="4" PriorityValue="1033926.94" />
+      <Seat SeatNumber="304" Name="Texas" ConstituencySeat="25" PriorityValue="1031578.85" />
+      <Seat SeatNumber="305" Name="Illinois" ConstituencySeat="13" PriorityValue="1029974.71" />
+      <Seat SeatNumber="306" Name="Georgia" ConstituencySeat="10" PriorityValue="1025375.49" />
+      <Seat SeatNumber="307" Name="California" ConstituencySeat="37" PriorityValue="1023164.20" />
+      <Seat SeatNumber="308" Name="Florida" ConstituencySeat="19" PriorityValue="1022036.75" />
+      <Seat SeatNumber="309" Name="Pennsylvania" ConstituencySeat="13" PriorityValue="1019608.41" />
+      <Seat SeatNumber="310" Name="Louisiana" ConstituencySeat="5" PriorityValue="1018296.86" />
+      <Seat SeatNumber="311" Name="Massachusetts" ConstituencySeat="7" PriorityValue="1012175.04" />
+      <Seat SeatNumber="312" Name="North Carolina" ConstituencySeat="10" PriorityValue="1008321.85" />
+      <Seat SeatNumber="313" Name="Ohio" ConstituencySeat="12" PriorityValue="1006908.25" />
+      <Seat SeatNumber="314" Name="Indiana" ConstituencySeat="7" PriorityValue="1003215.88" />
+      <Seat SeatNumber="315" Name="New York" ConstituencySeat="20" PriorityValue="996279.10" />
+      <Seat SeatNumber="316" Name="California" ConstituencySeat="38" PriorityValue="995874.90" />
+      <Seat SeatNumber="317" Name="Texas" ConstituencySeat="26" PriorityValue="991108.90" />
+      <Seat SeatNumber="318" Name="Arizona" ConstituencySeat="7" PriorityValue="989501.09" />
+      <Seat SeatNumber="319" Name="Tennessee" ConstituencySeat="7" PriorityValue="983750.36" />
+      <Seat SeatNumber="320" Name="Kentucky" ConstituencySeat="5" PriorityValue="972825.08" />
+      <Seat SeatNumber="321" Name="Minnesota" ConstituencySeat="6" PriorityValue="970359.71" />
+      <Seat SeatNumber="322" Name="California" ConstituencySeat="39" PriorityValue="970003.60" />
+      <Seat SeatNumber="323" Name="Florida" ConstituencySeat="20" PriorityValue="969589.20" />
+      <Seat SeatNumber="324" Name="Hawaii" ConstituencySeat="2" PriorityValue="966517.39" />
+      <Seat SeatNumber="325" Name="Texas" ConstituencySeat="27" PriorityValue="953694.98" />
+      <Seat SeatNumber="326" Name="Illinois" ConstituencySeat="14" PriorityValue="953571.29" />
+      <Seat SeatNumber="327" Name="New York" ConstituencySeat="21" PriorityValue="947650.45" />
+      <Seat SeatNumber="328" Name="Virginia" ConstituencySeat="9" PriorityValue="947256.27" />
+      <Seat SeatNumber="329" Name="California" ConstituencySeat="40" PriorityValue="945442.56" />
+      <Seat SeatNumber="330" Name="Michigan" ConstituencySeat="11" PriorityValue="945036.46" />
+      <Seat SeatNumber="331" Name="Pennsylvania" ConstituencySeat="14" PriorityValue="943973.96" />
+      <Seat SeatNumber="332" Name="Maine" ConstituencySeat="2" PriorityValue="942625.67" />
+      <Seat SeatNumber="333" Name="New Hampshire" ConstituencySeat="2" PriorityValue="934402.72" />
+      <Seat SeatNumber="334" Name="New Jersey" ConstituencySeat="10" PriorityValue="928392.12" />
+      <Seat SeatNumber="335" Name="Missouri" ConstituencySeat="7" PriorityValue="927591.19" />
+      <Seat SeatNumber="336" Name="Georgia" ConstituencySeat="11" PriorityValue="927487.03" />
+      <Seat SeatNumber="337" Name="Ohio" ConstituencySeat="13" PriorityValue="926220.87" />
+      <Seat SeatNumber="338" Name="Florida" ConstituencySeat="21" PriorityValue="922263.29" />
+      <Seat SeatNumber="339" Name="California" ConstituencySeat="41" PriorityValue="922094.69" />
+      <Seat SeatNumber="340" Name="Colorado" ConstituencySeat="6" PriorityValue="921073.99" />
+      <Seat SeatNumber="341" Name="Texas" ConstituencySeat="28" PriorityValue="919003.48" />
+      <Seat SeatNumber="342" Name="North Carolina" ConstituencySeat="11" PriorityValue="912061.43" />
+      <Seat SeatNumber="343" Name="New York" ConstituencySeat="22" PriorityValue="903549.25" />
+      <Seat SeatNumber="344" Name="Washington" ConstituencySeat="8" PriorityValue="902456.89" />
+      <Seat SeatNumber="345" Name="California" ConstituencySeat="42" PriorityValue="899872.28" />
+      <Seat SeatNumber="346" Name="Maryland" ConstituencySeat="7" PriorityValue="893405.44" />
+      <Seat SeatNumber="347" Name="Illinois" ConstituencySeat="15" PriorityValue="887726.56" />
+      <Seat SeatNumber="348" Name="Texas" ConstituencySeat="29" PriorityValue="886747.63" />
+      <Seat SeatNumber="349" Name="Iowa" ConstituencySeat="4" PriorityValue="881552.37" />
+      <Seat SeatNumber="350" Name="Florida" ConstituencySeat="22" PriorityValue="879343.54" />
+      <Seat SeatNumber="351" Name="Wisconsin" ConstituencySeat="7" PriorityValue="879255.98" />
+      <Seat SeatNumber="352" Name="Pennsylvania" ConstituencySeat="15" PriorityValue="878791.93" />
+      <Seat SeatNumber="353" Name="California" ConstituencySeat="43" PriorityValue="878695.85" />
+      <Seat SeatNumber="354" Name="Alabama" ConstituencySeat="6" PriorityValue="876900.53" />
+      <Seat SeatNumber="355" Name="Massachusetts" ConstituencySeat="8" PriorityValue="876569.30" />
+      <Seat SeatNumber="356" Name="Indiana" ConstituencySeat="8" PriorityValue="868810.44" />
+      <Seat SeatNumber="357" Name="New York" ConstituencySeat="23" PriorityValue="863371.20" />
+      <Seat SeatNumber="358" Name="Michigan" ConstituencySeat="12" PriorityValue="862696.31" />
+      <Seat SeatNumber="359" Name="Oregon" ConstituencySeat="5" PriorityValue="860574.46" />
+      <Seat SeatNumber="360" Name="Mississippi" ConstituencySeat="4" PriorityValue="859743.83" />
+      <Seat SeatNumber="361" Name="California" ConstituencySeat="44" PriorityValue="858493.24" />
+      <Seat SeatNumber="362" Name="Ohio" ConstituencySeat="14" PriorityValue="857513.90" />
+      <Seat SeatNumber="363" Name="Arizona" ConstituencySeat="8" PriorityValue="856933.08" />
+      <Seat SeatNumber="364" Name="Texas" ConstituencySeat="30" PriorityValue="856679.60" />
+      <Seat SeatNumber="365" Name="Tennessee" ConstituencySeat="8" PriorityValue="851952.80" />
+      <Seat SeatNumber="366" Name="South Carolina" ConstituencySeat="6" PriorityValue="848235.10" />
+      <Seat SeatNumber="367" Name="Virginia" ConstituencySeat="10" PriorityValue="847251.77" />
+      <Seat SeatNumber="368" Name="Georgia" ConstituencySeat="12" PriorityValue="846675.94" />
+      <Seat SeatNumber="369" Name="Arkansas" ConstituencySeat="4" PriorityValue="844729.55" />
+      <Seat SeatNumber="370" Name="New Mexico" ConstituencySeat="3" PriorityValue="843960.67" />
+      <Seat SeatNumber="371" Name="Oklahoma" ConstituencySeat="5" PriorityValue="841853.21" />
+      <Seat SeatNumber="372" Name="Florida" ConstituencySeat="23" PriorityValue="840241.85" />
+      <Seat SeatNumber="373" Name="New Jersey" ConstituencySeat="11" PriorityValue="839762.27" />
+      <Seat SeatNumber="374" Name="California" ConstituencySeat="45" PriorityValue="839198.79" />
+      <Seat SeatNumber="375" Name="North Carolina" ConstituencySeat="12" PriorityValue="832594.37" />
+      <Seat SeatNumber="376" Name="Louisiana" ConstituencySeat="6" PriorityValue="831435.90" />
+      <Seat SeatNumber="377" Name="Illinois" ConstituencySeat="16" PriorityValue="830392.16" />
+      <Seat SeatNumber="378" Name="Texas" ConstituencySeat="31" PriorityValue="828584.07" />
+      <Seat SeatNumber="379" Name="Kansas" ConstituencySeat="4" PriorityValue="826711.60" />
+      <Seat SeatNumber="380" Name="New York" ConstituencySeat="24" PriorityValue="826615.00" />
+      <Seat SeatNumber="381" Name="Pennsylvania" ConstituencySeat="16" PriorityValue="822034.58" />
+      <Seat SeatNumber="382" Name="California" ConstituencySeat="46" PriorityValue="820752.61" />
+      <Seat SeatNumber="383" Name="Minnesota" ConstituencySeat="7" PriorityValue="820103.63" />
+      <Seat SeatNumber="384" Name="Florida" ConstituencySeat="24" PriorityValue="804470.32" />
+      <Seat SeatNumber="385" Name="Missouri" ConstituencySeat="8" PriorityValue="803317.54" />
+      <Seat SeatNumber="386" Name="California" ConstituencySeat="47" PriorityValue="803099.96" />
+      <Seat SeatNumber="387" Name="Texas" ConstituencySeat="32" PriorityValue="802273.07" />
+      <Seat SeatNumber="388" Name="Connecticut" ConstituencySeat="5" PriorityValue="800876.37" />
+      <Seat SeatNumber="389" Name="Utah" ConstituencySeat="4" PriorityValue="799850.96" />
+      <Seat SeatNumber="390" Name="Ohio" ConstituencySeat="15" PriorityValue="798302.00" />
+      <Seat SeatNumber="391" Name="Washington" ConstituencySeat="9" PriorityValue="795892.17" />
+      <Seat SeatNumber="392" Name="Kentucky" ConstituencySeat="6" PriorityValue="794308.35" />
+      <Seat SeatNumber="393" Name="Michigan" ConstituencySeat="13" PriorityValue="793565.19" />
+      <Seat SeatNumber="394" Name="New York" ConstituencySeat="25" PriorityValue="792861.25" />
+      <Seat SeatNumber="395" Name="California" ConstituencySeat="48" PriorityValue="786190.69" />
+      <Seat SeatNumber="396" Name="Nevada" ConstituencySeat="4" PriorityValue="782145.65" />
+      <Seat SeatNumber="397" Name="Illinois" ConstituencySeat="17" PriorityValue="780017.61" />
+      <Seat SeatNumber="398" Name="Georgia" ConstituencySeat="13" PriorityValue="778828.59" />
+      <Seat SeatNumber="399" Name="Colorado" ConstituencySeat="7" PriorityValue="778449.60" />
+      <Seat SeatNumber="400" Name="Texas" ConstituencySeat="33" PriorityValue="777581.81" />
+      <Seat SeatNumber="401" Name="Maryland" ConstituencySeat="8" PriorityValue="773711.81" />
+      <Seat SeatNumber="402" Name="Massachusetts" ConstituencySeat="9" PriorityValue="773061.46" />
+      <Seat SeatNumber="403" Name="Pennsylvania" ConstituencySeat="17" PriorityValue="772167.04" />
+      <Seat SeatNumber="404" Name="Florida" ConstituencySeat="25" PriorityValue="771620.83" />
+      <Seat SeatNumber="405" Name="California" ConstituencySeat="49" PriorityValue="769978.84" />
+      <Seat SeatNumber="406" Name="New Jersey" ConstituencySeat="12" PriorityValue="766594.56" />
+      <Seat SeatNumber="407" Name="Virginia" ConstituencySeat="11" PriorityValue="766368.06" />
+      <Seat SeatNumber="408" Name="Indiana" ConstituencySeat="9" PriorityValue="766218.79" />
+      <Seat SeatNumber="409" Name="North Carolina" ConstituencySeat="13" PriorityValue="765875.43" />
+      <Seat SeatNumber="410" Name="New York" ConstituencySeat="26" PriorityValue="761756.45" />
+      <Seat SeatNumber="411" Name="Wisconsin" ConstituencySeat="8" PriorityValue="761458.01" />
+      <Seat SeatNumber="412" Name="West Virginia" ConstituencySeat="3" PriorityValue="759266.29" />
+      <Seat SeatNumber="413" Name="Arizona" ConstituencySeat="9" PriorityValue="755743.94" />
+      <Seat SeatNumber="414" Name="California" ConstituencySeat="50" PriorityValue="754422.10" />
+      <Seat SeatNumber="415" Name="Texas" ConstituencySeat="34" PriorityValue="754365.16" />
+      <Seat SeatNumber="416" Name="Tennessee" ConstituencySeat="9" PriorityValue="751351.75" />
+      <Seat SeatNumber="417" Name="Nebraska" ConstituencySeat="3" PriorityValue="747839.42" />
+      <Seat SeatNumber="418" Name="Ohio" ConstituencySeat="16" PriorityValue="746743.14" />
+      <Seat SeatNumber="419" Name="Rhode Island" ConstituencySeat="2" PriorityValue="746172.31" />
+      <Seat SeatNumber="420" Name="Florida" ConstituencySeat="26" PriorityValue="741349.31" />
+      <Seat SeatNumber="421" Name="Alabama" ConstituencySeat="7" PriorityValue="741116.21" />
+      <Seat SeatNumber="422" Name="California" ConstituencySeat="51" PriorityValue="739481.57" />
+      <Seat SeatNumber="423" Name="Illinois" ConstituencySeat="18" PriorityValue="735407.66" />
+      <Seat SeatNumber="424" Name="Michigan" ConstituencySeat="14" PriorityValue="734698.60" />
+      <Seat SeatNumber="425" Name="New York" ConstituencySeat="27" PriorityValue="733000.49" />
+      <Seat SeatNumber="426" Name="Texas" ConstituencySeat="35" PriorityValue="732494.84" />
+      <Seat SeatNumber="427" Name="Pennsylvania" ConstituencySeat="18" PriorityValue="728006.06" />
+      <Seat SeatNumber="428" Name="California" ConstituencySeat="52" PriorityValue="725121.34" />
+      <Seat SeatNumber="429" Name="Georgia" ConstituencySeat="14" PriorityValue="721055.17" />
+      <Seat SeatNumber="430" Name="South Carolina" ConstituencySeat="7" PriorityValue="716889.51" />
+      <Seat SeatNumber="431" Name="Florida" ConstituencySeat="27" PriorityValue="713363.71" />
+      <Seat SeatNumber="432" Name="Washington" ConstituencySeat="10" PriorityValue="711867.60" />
+      <Seat SeatNumber="433" Name="Texas" ConstituencySeat="36" PriorityValue="711857.03" />
+      <Seat SeatNumber="434" Name="California" ConstituencySeat="53" PriorityValue="711308.24" />
+      <Seat SeatNumber="435" Name="Minnesota" ConstituencySeat="8" PriorityValue="710230.58" />
+    </PriorityOrder>
+    <Constituencies>
+      <Constituency Name="California" Seats="53" PopulationPerSeat="704565.83018867924528301886792" PriorityValue="711308.24" NextPriorityValue="698011.59" />
+      <Constituency Name="Texas" Seats="36" PopulationPerSeat="701900.5" PriorityValue="711857.03" NextPriorityValue="692350.39" />
+      <Constituency Name="Florida" Seats="27" PopulationPerSeat="700028.62962962962962962962963" PriorityValue="713363.71" NextPriorityValue="687414.47" />
+      <Constituency Name="New York" Seats="27" PopulationPerSeat="719298.33333333333333333333333" PriorityValue="733000.49" NextPriorityValue="706336.94" />
+      <Constituency Name="Illinois" Seats="18" PopulationPerSeat="714687.77777777777777777777778" PriorityValue="735407.66" NextPriorityValue="695626.00" />
+      <Constituency Name="Pennsylvania" Seats="18" PopulationPerSeat="707494.72222222222222222222222" PriorityValue="728006.06" NextPriorityValue="688624.80" />
+      <Constituency Name="Ohio" Seats="16" PopulationPerSeat="723030.9375" PriorityValue="746743.14" NextPriorityValue="701443.04" />
+      <Constituency Name="Georgia" Seats="14" PopulationPerSeat="694826.14285714285714285714286" PriorityValue="721055.17" NextPriorityValue="671265.83" />
+      <Constituency Name="Michigan" Seats="14" PopulationPerSeat="707973.28571428571428571428571" PriorityValue="734698.60" NextPriorityValue="683967.17" />
+      <Constituency Name="North Carolina" Seats="13" PopulationPerSeat="735829.30769230769230769230769" PriorityValue="765875.43" NextPriorityValue="709062.86" />
+      <Constituency Name="New Jersey" Seats="12" PopulationPerSeat="733958.41666666666666666666667" PriorityValue="766594.56" NextPriorityValue="705164.44" />
+      <Constituency Name="Virginia" Seats="11" PopulationPerSeat="730703.27272727272727272727273" PriorityValue="766368.06" NextPriorityValue="699595.12" />
+      <Constituency Name="Washington" Seats="10" PopulationPerSeat="675336.9" PriorityValue="711867.60" NextPriorityValue="643908.47" />
+      <Constituency Name="Arizona" Seats="9" PopulationPerSeat="712522.22222222222222222222222" PriorityValue="755743.94" NextPriorityValue="675957.93" />
+      <Constituency Name="Indiana" Seats="9" PopulationPerSeat="722398" PriorityValue="766218.79" NextPriorityValue="685326.92" />
+      <Constituency Name="Massachusetts" Seats="9" PopulationPerSeat="728849.33333333333333333333333" PriorityValue="773061.46" NextPriorityValue="691447.19" />
+      <Constituency Name="Tennessee" Seats="9" PopulationPerSeat="708381.22222222222222222222222" PriorityValue="751351.75" NextPriorityValue="672029.43" />
+      <Constituency Name="Maryland" Seats="8" PopulationPerSeat="723741.125" PriorityValue="773711.81" NextPriorityValue="682349.68" />
+      <Constituency Name="Minnesota" Seats="8" PopulationPerSeat="664359.875" PriorityValue="710230.58" NextPriorityValue="626364.50" />
+      <Constituency Name="Missouri" Seats="8" PopulationPerSeat="751434.75" PriorityValue="803317.54" NextPriorityValue="708459.48" />
+      <Constituency Name="Wisconsin" Seats="8" PopulationPerSeat="712278.75" PriorityValue="761458.01" NextPriorityValue="671542.85" />
+      <Constituency Name="Alabama" Seats="7" PopulationPerSeat="686140.28571428571428571428571" PriorityValue="741116.21" NextPriorityValue="641825.47" />
+      <Constituency Name="Colorado" Seats="7" PopulationPerSeat="720704.28571428571428571428571" PriorityValue="778449.60" NextPriorityValue="674157.13" />
+      <Constituency Name="South Carolina" Seats="7" PopulationPerSeat="663710.71428571428571428571429" PriorityValue="716889.51" NextPriorityValue="620844.52" />
+      <Constituency Name="Kentucky" Seats="6" PopulationPerSeat="725101" PriorityValue="794308.35" NextPriorityValue="671313.08" />
+      <Constituency Name="Louisiana" Seats="6" PopulationPerSeat="758993.66666666666666666666667" PriorityValue="831435.90" NextPriorityValue="702691.59" />
+      <Constituency Name="Connecticut" Seats="5" PopulationPerSeat="716325.6" PriorityValue="800876.37" NextPriorityValue="653912.82" />
+      <Constituency Name="Oklahoma" Seats="5" PopulationPerSeat="752976.4" PriorityValue="841853.21" NextPriorityValue="687370.27" />
+      <Constituency Name="Oregon" Seats="5" PopulationPerSeat="769721.2" PriorityValue="860574.46" NextPriorityValue="702656.11" />
+      <Constituency Name="Arkansas" Seats="4" PopulationPerSeat="731557.25" PriorityValue="844729.55" NextPriorityValue="654324.70" />
+      <Constituency Name="Iowa" Seats="4" PopulationPerSeat="763446.75" PriorityValue="881552.37" NextPriorityValue="682847.53" />
+      <Constituency Name="Kansas" Seats="4" PopulationPerSeat="715953.25" PriorityValue="826711.60" NextPriorityValue="640368.05" />
+      <Constituency Name="Mississippi" Seats="4" PopulationPerSeat="744560" PriorityValue="859743.83" NextPriorityValue="665954.71" />
+      <Constituency Name="Nevada" Seats="4" PopulationPerSeat="677358" PriorityValue="782145.65" NextPriorityValue="605847.41" />
+      <Constituency Name="Utah" Seats="4" PopulationPerSeat="692691.25" PriorityValue="799850.96" NextPriorityValue="619561.89" />
+      <Constituency Name="Nebraska" Seats="3" PopulationPerSeat="610608.33333333333333333333333" PriorityValue="747839.42" NextPriorityValue="528802.33" />
+      <Constituency Name="New Mexico" Seats="3" PopulationPerSeat="689091" PriorityValue="843960.67" NextPriorityValue="596770.31" />
+      <Constituency Name="West Virginia" Seats="3" PopulationPerSeat="619938.33333333333333333333333" PriorityValue="759266.29" NextPriorityValue="536882.35" />
+      <Constituency Name="Hawaii" Seats="2" PopulationPerSeat="683431" PriorityValue="966517.39" NextPriorityValue="558019.07" />
+      <Constituency Name="Idaho" Seats="2" PopulationPerSeat="786749.5" PriorityValue="1112631.81" NextPriorityValue="642378.28" />
+      <Constituency Name="Maine" Seats="2" PopulationPerSeat="666537" PriorityValue="942625.67" NextPriorityValue="544225.18" />
+      <Constituency Name="New Hampshire" Seats="2" PopulationPerSeat="660722.5" PriorityValue="934402.72" NextPriorityValue="539477.66" />
+      <Constituency Name="Rhode Island" Seats="2" PopulationPerSeat="527623.5" PriorityValue="746172.31" NextPriorityValue="430802.78" />
+      <Constituency Name="Alaska" Seats="1" PopulationPerSeat="721523" NextPriorityValue="510193.81" />
+      <Constituency Name="Delaware" Seats="1" PopulationPerSeat="900877" NextPriorityValue="637016.24" />
+      <Constituency Name="Montana" Seats="1" PopulationPerSeat="994416" NextPriorityValue="703158.30" />
+      <Constituency Name="North Dakota" Seats="1" PopulationPerSeat="675905" NextPriorityValue="477937.01" />
+      <Constituency Name="South Dakota" Seats="1" PopulationPerSeat="819761" NextPriorityValue="579658.56" />
+      <Constituency Name="Vermont" Seats="1" PopulationPerSeat="630337" NextPriorityValue="445715.57" />
+      <Constituency Name="Wyoming" Seats="1" PopulationPerSeat="568300" NextPriorityValue="401848.78" />
+    </Constituencies>
+  </Output>
+</ConstituencyAllocation>

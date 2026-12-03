@@ -175,9 +175,10 @@ namespace CalculateParliamentaryApportionment
     /// announced, which the seats worked out have to match. The constituencies are sorted by population, largest first,
     /// keeping the order given among equal ones, which decides a tie for the last remainder seat, and the file is saved
     /// with them in that order. An optional PreviousConstituencyAllocation element, whose Date attribute, written
-    /// yyyy-MM-dd, names an earlier constituency allocation file in the same folder with the same constituencies, gives
-    /// each constituency whose seats changed since then a Delta element after its OfficialSeats element, which the
-    /// program fills in with the seats gained, or lost when negative. The Method is one of:
+    /// yyyy-MM-dd, names an earlier constituency allocation file in the same folder, which can't have a constituency this
+    /// one doesn't, gives each constituency whose seats changed since then a Delta element after its OfficialSeats
+    /// element, which the program fills in with the seats gained, or lost when negative, counting a constituency new
+    /// since then, as a state admitted since, as having had none. The Method is one of:
     /// Hare (<see cref="SeatDistributions.CalculateHareConstituencyAllocation"/>), as in Northern Cyprus and Spain,
     ///  which needs NumberOfSeats, all the seats. A constituency can have an InitialSeats element, the seats it gets
     ///  before any are shared out by population, as each Spanish province starts with 2, or a FixedSeats element, the
@@ -186,6 +187,10 @@ namespace CalculateParliamentaryApportionment
     ///  Zealand, where each constituency is a group of single-seat electorates and the total is worked out, so it can't
     ///  have NumberOfSeats; instead exactly one constituency, the South Island, has a FixedSeats element, and none can
     ///  have InitialSeats
+    /// Huntington-Hill (<see cref="SeatDistributions.CalculateHuntingtonHillConstituencyAllocation"/>), the method of
+    ///  equal proportions, as in the United States House of Representatives since the 1940 census, which needs
+    ///  NumberOfSeats and can't have InitialSeats or FixedSeats, since every constituency gets its first seat and each
+    ///  seat after that goes by priority value
     /// The Output element after it gets the total Population, NumberOfSeats, SeatsByPopulation, Quota, RemainderSeats, a
     /// LastRemainderSeatTie element when equal remainders were split by Hare's last remainder seat, and a Constituency
     /// element for each, most seats first and then by name, with InitialSeats when it has some, FixedSeats, or else QuotaSeats, Remainder and
@@ -196,7 +201,13 @@ namespace CalculateParliamentaryApportionment
     /// their remainders. There is no next seat, as an election has, since another seat changes the quota, which can
     /// reorder the remainders. For FixedConstituencyQuota each constituency without fixed seats also gets
     /// HalfQuotaMargin and HalfQuotaMarginInQuotas attributes, how far its remainder is above half a quota, or below it
-    /// when negative. Its other elements, such as Source,
+    /// when negative. Huntington-Hill has no Quota, RemainderSeats or remainders. Instead it gets a LastPrioritySeat
+    /// element, the last seat given out, with the PopulationToLoseLastSeat its state could have had fewer to lose it, a
+    /// NextPrioritySeat element, the seat another one would go to, with the PopulationToGainNextSeat its state would
+    /// have needed more to take the last seat, a LastPrioritySeatTie element when they have exactly equal priority
+    /// values, and a PriorityOrder element with a Seat element for each seat given out by priority, and each
+    /// constituency gets the PriorityValue of its last seat given by priority and the NextPriorityValue of its next
+    /// one. Its other elements, such as Source,
     /// LargestRemainders, RemainderRounding, RandomnessRules and Deadline, the Basis element's text and BaseLaw
     /// attribute, and a Constituency element's OfficialName attribute, are for information and left as they are. An
     /// election can have a ConstituencyAllocation element in its Input element, whose Date attribute, written
@@ -318,6 +329,9 @@ namespace CalculateParliamentaryApportionment
         private const string DateFormat = "yyyy-MM-dd";
         private const string HareMethod = "Hare";
         private const string FixedConstituencyQuotaMethod = "FixedConstituencyQuota";
+        private const string HuntingtonHillMethod = "Huntington-Hill";
+        private const string PriorityOrderElement = "PriorityOrder";
+        private const string SeatElement = "Seat";
         private const string BasisElement = "Basis";
         private const string PopulationElement = "Population";
         private const string OfficialSeatsElement = "OfficialSeats";
@@ -352,6 +366,13 @@ namespace CalculateParliamentaryApportionment
             /// General electoral population is everyone else
             /// </summary>
             ElectoralPopulation,
+
+            /// <summary>
+            /// the population the United States House of Representatives is apportioned by: each state's residents, and
+            /// in some censuses the federal employees living overseas, with their dependents, counted in their home
+            /// states. The District of Columbia and the territories aren't included
+            /// </summary>
+            ApportionmentPopulation,
         }
 
         /// <summary>
@@ -2034,12 +2055,22 @@ namespace CalculateParliamentaryApportionment
             if (doc.Root!.Name != ConstituencyAllocationElement) throw new FormatException($"a constituency allocation file has to have a {ConstituencyAllocationElement} element at the top, not {doc.Root.Name}");
             ConstituencyAllocation a = ReadConstituencyAllocation(input);
             WriteDeltas(sPath, input, a);
+
+            //Huntington-Hill gives seats out by priority, with no quota or remainders
+            bool bPriority = (string)GetRequiredElement(input, MethodElement) == HuntingtonHillMethod;
             SaveOutput(sPath, doc, input, new XElement(OutputElement,
                 new XElement(PopulationElement, a.Population),
                 new XElement(NumberOfSeatsElement, a.NumberOfSeats),
                 new XElement(nameof(ConstituencyAllocation.SeatsByPopulation), a.SeatsByPopulation),
-                new XElement(nameof(ConstituencyAllocation.Quota), a.Quota),
-                new XElement(nameof(ConstituencyAllocation.RemainderSeats), a.RemainderSeats),
+                bPriority ? null : new XElement(nameof(ConstituencyAllocation.Quota), a.Quota),
+                bPriority ? null : new XElement(nameof(ConstituencyAllocation.RemainderSeats), a.RemainderSeats),
+                a.LastPrioritySeatTie.Count == 0 ? null : new XElement(nameof(ConstituencyAllocation.LastPrioritySeatTie),
+                    a.LastPrioritySeatTie.Select(n => new XElement(ConstituencyElement, new XAttribute(NameAttribute, n)))),
+                a.LastPrioritySeat == null ? null : BuildPrioritySeat(nameof(ConstituencyAllocation.LastPrioritySeat), a.LastPrioritySeat,
+                    new XAttribute(nameof(ConstituencyAllocation.PopulationToLoseLastSeat), a.PopulationToLoseLastSeat!)),
+                a.NextPrioritySeat == null ? null : BuildPrioritySeat(nameof(ConstituencyAllocation.NextPrioritySeat), a.NextPrioritySeat,
+                    a.PopulationToGainNextSeat == null ? null : new XAttribute(nameof(ConstituencyAllocation.PopulationToGainNextSeat), a.PopulationToGainNextSeat)),
+                a.PriorityOrder.Count == 0 ? null : new XElement(PriorityOrderElement, a.PriorityOrder.Select(s => BuildPrioritySeat(SeatElement, s))),
                 a.LastRemainderSeatTie.Count == 0 ? null : new XElement(nameof(ConstituencyAllocation.LastRemainderSeatTie),
                     a.LastRemainderSeatTie.Select(n => new XElement(ConstituencyElement, new XAttribute(NameAttribute, n)))),
                 a.LastRemainderSeat == null ? null : new XElement(nameof(ConstituencyAllocation.LastRemainderSeat),
@@ -2060,19 +2091,38 @@ namespace CalculateParliamentaryApportionment
                     new XAttribute(NameAttribute, c.Name),
                     c.FixedSeats == null ? null : new XAttribute(FixedSeatsElement, c.FixedSeats),
                     c.InitialSeats == 0 ? null : new XAttribute(InitialSeatsElement, c.InitialSeats),
-                    c.FixedSeats != null ? null : new XAttribute(nameof(ConstituencySeatAllocation.QuotaSeats), c.QuotaSeats),
-                    c.FixedSeats != null ? null : new XAttribute(nameof(ConstituencySeatAllocation.Remainder), c.Remainder),
-                    c.FixedSeats != null ? null : new XAttribute(nameof(ConstituencySeatAllocation.RemainderSeat), c.RemainderSeat),
+                    c.FixedSeats != null || bPriority ? null : new XAttribute(nameof(ConstituencySeatAllocation.QuotaSeats), c.QuotaSeats),
+                    c.FixedSeats != null || bPriority ? null : new XAttribute(nameof(ConstituencySeatAllocation.Remainder), c.Remainder),
+                    c.FixedSeats != null || bPriority ? null : new XAttribute(nameof(ConstituencySeatAllocation.RemainderSeat), c.RemainderSeat),
                     new XAttribute(SeatsAttribute, c.Seats),
                     c.PopulationPerSeat == null ? null : new XAttribute(nameof(ConstituencySeatAllocation.PopulationPerSeat), c.PopulationPerSeat),
+                    c.PriorityValue == null ? null : new XAttribute(nameof(ConstituencySeatAllocation.PriorityValue), c.PriorityValue),
+                    c.NextPriorityValue == null ? null : new XAttribute(nameof(ConstituencySeatAllocation.NextPriorityValue), c.NextPriorityValue),
                     c.HalfQuotaMargin == null ? null : new XAttribute(nameof(ConstituencySeatAllocation.HalfQuotaMargin), c.HalfQuotaMargin),
                     c.HalfQuotaMarginInQuotas == null ? null : new XAttribute(nameof(ConstituencySeatAllocation.HalfQuotaMarginInQuotas), c.HalfQuotaMarginInQuotas))))));
             return 0;
         }
 
         /// <summary>
+        /// builds an element for a seat given out by priority
+        /// </summary>
+        /// <param name="sElement">the element's name</param>
+        /// <param name="s">the seat</param>
+        /// <param name="extra">another attribute to add, if not null</param>
+        private static XElement BuildPrioritySeat(string sElement, PrioritySeat s, XAttribute? extra = null)
+        {
+            return new XElement(sElement,
+                new XAttribute(nameof(PrioritySeat.SeatNumber), s.SeatNumber),
+                new XAttribute(NameAttribute, s.Name),
+                new XAttribute(nameof(PrioritySeat.ConstituencySeat), s.ConstituencySeat),
+                new XAttribute(nameof(PrioritySeat.PriorityValue), s.PriorityValue),
+                extra);
+        }
+
+        /// <summary>
         /// reads the Input element of a constituency allocation file and works out its seats. Its Method has to be
-        /// <see cref="HareMethod"/>, which needs NumberOfSeats, or <see cref="FixedConstituencyQuotaMethod"/>, which
+        /// <see cref="HareMethod"/>, which needs NumberOfSeats, <see cref="HuntingtonHillMethod"/>, which needs it and
+        /// can't have InitialSeats or FixedSeats, or <see cref="FixedConstituencyQuotaMethod"/>, which
         /// can't have it and instead needs exactly one constituency with a FixedSeats element. It needs a Basis element
         /// whose Meaning attribute is a <see cref="PopulationMeaning"/>, and a Constituencies element with a Constituency
         /// element for each, with a Name attribute and a Population element. A constituency can have an InitialSeats
@@ -2107,9 +2157,15 @@ namespace CalculateParliamentaryApportionment
                 if (constituencies.Any(c => c.Element(InitialSeatsElement) != null)) throw new FormatException($"{InitialSeatsElement} is only for {HareMethod}");
                 ret = SeatDistributions.CalculateFixedConstituencyQuotaAllocation(populations);
             }
+            else if (sMethod == HuntingtonHillMethod)
+            {
+                XElement? seatsElement = constituencies.Select(c => c.Element(InitialSeatsElement) ?? c.Element(FixedSeatsElement)).FirstOrDefault(e => e != null);
+                if (seatsElement != null) throw new FormatException($"{seatsElement.Name} isn't for {HuntingtonHillMethod}, which gives every constituency its first seat");
+                ret = SeatDistributions.CalculateHuntingtonHillConstituencyAllocation((int)GetRequiredElement(input, NumberOfSeatsElement), populations);
+            }
             else
             {
-                throw new FormatException($"{MethodElement} for a constituency allocation can only be {HareMethod} or {FixedConstituencyQuotaMethod}, not \"{sMethod}\"");
+                throw new FormatException($"{MethodElement} for a constituency allocation can only be {HareMethod}, {FixedConstituencyQuotaMethod} or {HuntingtonHillMethod}, not \"{sMethod}\"");
             }
             for (int i = 0; i < constituencies.Count; i++)
             {
@@ -2190,7 +2246,8 @@ namespace CalculateParliamentaryApportionment
         /// OfficialSeats element or at its end without one, with the seats it gained, or lost when negative, since the
         /// previous constituency allocation that the optional PreviousConstituencyAllocation element points to by its
         /// Date attribute. The previous one has to be dated before this file, when its name starts with a date, and
-        /// have the same constituencies, by name. A constituency whose seats didn't change gets no Delta, and none do
+        /// can't have a constituency this one doesn't, by name. A constituency it doesn't have, as a state admitted
+        /// since, counts as having had none. A constituency whose seats didn't change gets no Delta, and none do
         /// without a previous allocation
         /// </summary>
         /// <param name="sPath">the path of the constituency allocation file</param>
@@ -2212,7 +2269,9 @@ namespace CalculateParliamentaryApportionment
                 foreach (XElement next in constituencies)
                 {
                     string sName = (string)GetRequiredAttribute(next, NameAttribute);
-                    if (!previousSeats.Remove(sName, out int iPrevious)) throw new FormatException($"Constituency {sName} isn't in the previous constituency allocation of {sDate}");
+                    //a constituency that is new since the previous allocation, as a state admitted since, had no seats in
+                    //it, so the deltas add up to the change in all the seats
+                    previousSeats.Remove(sName, out int iPrevious);
                     int iDelta = seats[sName] - iPrevious;
                     if (iDelta != 0)
                     {
