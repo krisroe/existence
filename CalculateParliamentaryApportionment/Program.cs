@@ -172,7 +172,9 @@ namespace CalculateParliamentaryApportionment
     /// element has a Method element, a Basis element whose Meaning attribute is a <see cref="PopulationMeaning"/>
     /// saying what the populations count, and a Constituencies element with a Constituency element for each, with a
     /// Name attribute, a Population element and an optional OfficialSeats element with the seats the authorities
-    /// announced, which the seats worked out have to match. The Method is one of:
+    /// announced, which the seats worked out have to match. The constituencies are sorted by population, largest first,
+    /// keeping the order given among equal ones, which decides a tie for the last remainder seat, and the file is saved
+    /// with them in that order. The Method is one of:
     /// Hare (<see cref="SeatDistributions.CalculateHareConstituencyAllocation"/>), as in Northern Cyprus and Spain,
     ///  which needs NumberOfSeats, all the seats. A constituency can have an InitialSeats element, the seats it gets
     ///  before any are shared out by population, as each Spanish province starts with 2, or a FixedSeats element, the
@@ -183,7 +185,7 @@ namespace CalculateParliamentaryApportionment
     ///  have InitialSeats
     /// The Output element after it gets the total Population, NumberOfSeats, SeatsByPopulation, Quota, RemainderSeats, a
     /// LastRemainderSeatTie element when equal remainders were split by Hare's last remainder seat, and a Constituency
-    /// element for each with InitialSeats when it has some, FixedSeats, or else QuotaSeats, Remainder and
+    /// element for each, most seats first and then by name, with InitialSeats when it has some, FixedSeats, or else QuotaSeats, Remainder and
     /// RemainderSeat, and Seats and, when it has seats, PopulationPerSeat attributes. For Hare with remainder seats it
     /// also gets a LastRemainderSeat element, the constituency closest to losing a seat, a RunnerUp element, the one
     /// closest to gaining one, with the RemainderGap between them and the PopulationToMoveForRunnerUp from the one to the
@@ -2047,7 +2049,8 @@ namespace CalculateParliamentaryApportionment
                     new XAttribute(NameAttribute, c.Name),
                     new XAttribute(nameof(ConstituencySeatAllocation.Remainder), c.Remainder),
                     new XAttribute(nameof(ConstituencySeatAllocation.RemainderSeat), c.RemainderSeat)))),
-                new XElement(ConstituenciesElement, a.Constituencies.Select(c => new XElement(ConstituencyElement,
+                //most seats first, then by name, compared by culture so accented names such as Ávila go with their letter
+                new XElement(ConstituenciesElement, a.Constituencies.OrderByDescending(c => c.Seats).ThenBy(c => c.Name, StringComparer.InvariantCulture).Select(c => new XElement(ConstituencyElement,
                     new XAttribute(NameAttribute, c.Name),
                     c.FixedSeats == null ? null : new XAttribute(FixedSeatsElement, c.FixedSeats),
                     c.InitialSeats == 0 ? null : new XAttribute(InitialSeatsElement, c.InitialSeats),
@@ -2074,7 +2077,12 @@ namespace CalculateParliamentaryApportionment
         {
             string sMethod = (string)GetRequiredElement(input, MethodElement);
             ReadEnum<PopulationMeaning>(GetRequiredElement(input, BasisElement), MeaningAttribute);
-            List<XElement> constituencies = GetRequiredElement(input, ConstituenciesElement).Elements(ConstituencyElement).ToList();
+            //the constituencies go largest population first, keeping the order given among equal ones, and are put back
+            //in that order so a saved file has them sorted. The order decides a tie for Hare's last remainder seat
+            XElement constituenciesElement = GetRequiredElement(input, ConstituenciesElement);
+            List<XElement> constituencies = constituenciesElement.Elements(ConstituencyElement).OrderByDescending(c => (long)GetRequiredElement(c, PopulationElement)).ToList();
+            constituenciesElement.Elements(ConstituencyElement).Remove();
+            constituenciesElement.Add(constituencies);
             List<ConstituencyPopulation> populations = constituencies.Select(c => new ConstituencyPopulation(
                 (string)GetRequiredAttribute(c, NameAttribute),
                 (long)GetRequiredElement(c, PopulationElement),

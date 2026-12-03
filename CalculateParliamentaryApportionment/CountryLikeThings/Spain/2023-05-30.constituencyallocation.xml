@@ -8,103 +8,93 @@
     <LargestRemainders BaseLaw="cuyo cociente ... tenga una fracción decimal mayor (whose quotient has the largest decimal fraction)">Under article 162 of the electoral law, the Congress has 350 deputies. Each province starts with 2, and Ceuta and Melilla are represented by 1 each. The remaining 248 are shared out among the provinces in proportion to their population: the quota is the total population of the provinces divided by 248, each province gets the whole number of its population divided by the quota, and the deputies left go one each to the provinces whose quotients have the largest fractions.</LargestRemainders>
     <RandomnessRules>Article 162 of the electoral law doesn't say what happens when two provinces' fractions are exactly equal for the last deputy.</RandomnessRules>
     <Constituencies>
-      <Constituency Name="Albacete" OfficialName="Albacete">
-        <Population>385727</Population>
+      <Constituency Name="Madrid" OfficialName="Madrid">
+        <Population>6750336</Population>
         <InitialSeats>2</InitialSeats>
-        <OfficialSeats>4</OfficialSeats>
-      </Constituency>
-      <Constituency Name="Alicante" OfficialName="Alicante/Alacant">
-        <Population>1901594</Population>
-        <InitialSeats>2</InitialSeats>
-        <OfficialSeats>12</OfficialSeats>
-      </Constituency>
-      <Constituency Name="Almería" OfficialName="Almería">
-        <Population>740534</Population>
-        <InitialSeats>2</InitialSeats>
-        <OfficialSeats>6</OfficialSeats>
-      </Constituency>
-      <Constituency Name="Álava" OfficialName="Araba/Álava">
-        <Population>334412</Population>
-        <InitialSeats>2</InitialSeats>
-        <OfficialSeats>4</OfficialSeats>
-      </Constituency>
-      <Constituency Name="Asturias" OfficialName="Asturias">
-        <Population>1004686</Population>
-        <InitialSeats>2</InitialSeats>
-        <OfficialSeats>7</OfficialSeats>
-      </Constituency>
-      <Constituency Name="Ávila" OfficialName="Ávila">
-        <Population>158140</Population>
-        <InitialSeats>2</InitialSeats>
-        <OfficialSeats>3</OfficialSeats>
-      </Constituency>
-      <Constituency Name="Badajoz" OfficialName="Badajoz">
-        <Population>666971</Population>
-        <InitialSeats>2</InitialSeats>
-        <OfficialSeats>5</OfficialSeats>
-      </Constituency>
-      <Constituency Name="Balearic Islands" OfficialName="Balears (Illes)">
-        <Population>1176659</Population>
-        <InitialSeats>2</InitialSeats>
-        <OfficialSeats>8</OfficialSeats>
+        <OfficialSeats>37</OfficialSeats>
       </Constituency>
       <Constituency Name="Barcelona" OfficialName="Barcelona">
         <Population>5727615</Population>
         <InitialSeats>2</InitialSeats>
         <OfficialSeats>32</OfficialSeats>
       </Constituency>
-      <Constituency Name="Biscay" OfficialName="Bizkaia">
-        <Population>1149344</Population>
+      <Constituency Name="Valencia" OfficialName="Valencia/València">
+        <Population>2605757</Population>
         <InitialSeats>2</InitialSeats>
-        <OfficialSeats>8</OfficialSeats>
+        <OfficialSeats>16</OfficialSeats>
       </Constituency>
-      <Constituency Name="Burgos" OfficialName="Burgos">
-        <Population>355045</Population>
+      <Constituency Name="Seville" OfficialName="Sevilla">
+        <Population>1948393</Population>
         <InitialSeats>2</InitialSeats>
-        <OfficialSeats>4</OfficialSeats>
+        <OfficialSeats>12</OfficialSeats>
       </Constituency>
-      <Constituency Name="Cáceres" OfficialName="Cáceres">
-        <Population>387805</Population>
+      <Constituency Name="Alicante" OfficialName="Alicante/Alacant">
+        <Population>1901594</Population>
         <InitialSeats>2</InitialSeats>
-        <OfficialSeats>4</OfficialSeats>
+        <OfficialSeats>12</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Málaga" OfficialName="Málaga">
+        <Population>1717504</Population>
+        <InitialSeats>2</InitialSeats>
+        <OfficialSeats>11</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Murcia" OfficialName="Murcia">
+        <Population>1531878</Population>
+        <InitialSeats>2</InitialSeats>
+        <OfficialSeats>10</OfficialSeats>
       </Constituency>
       <Constituency Name="Cádiz" OfficialName="Cádiz">
         <Population>1246781</Population>
         <InitialSeats>2</InitialSeats>
         <OfficialSeats>9</OfficialSeats>
       </Constituency>
-      <Constituency Name="Cantabria" OfficialName="Cantabria">
-        <Population>585402</Population>
+      <Constituency Name="Balearic Islands" OfficialName="Balears (Illes)">
+        <Population>1176659</Population>
         <InitialSeats>2</InitialSeats>
-        <OfficialSeats>5</OfficialSeats>
+        <OfficialSeats>8</OfficialSeats>
       </Constituency>
-      <Constituency Name="Castellón" OfficialName="Castellón/Castelló">
-        <Population>590616</Population>
+      <Constituency Name="Biscay" OfficialName="Bizkaia">
+        <Population>1149344</Population>
         <InitialSeats>2</InitialSeats>
-        <OfficialSeats>5</OfficialSeats>
+        <OfficialSeats>8</OfficialSeats>
       </Constituency>
-      <Constituency Name="Ciudad Real" OfficialName="Ciudad Real">
-        <Population>490806</Population>
+      <Constituency Name="Las Palmas" OfficialName="Palmas (Las)">
+        <Population>1129395</Population>
         <InitialSeats>2</InitialSeats>
-        <OfficialSeats>5</OfficialSeats>
-      </Constituency>
-      <Constituency Name="Córdoba" OfficialName="Córdoba">
-        <Population>772464</Population>
-        <InitialSeats>2</InitialSeats>
-        <OfficialSeats>6</OfficialSeats>
+        <OfficialSeats>8</OfficialSeats>
       </Constituency>
       <Constituency Name="A Coruña" OfficialName="Coruña (A)">
         <Population>1119180</Population>
         <InitialSeats>2</InitialSeats>
         <OfficialSeats>8</OfficialSeats>
       </Constituency>
-      <Constituency Name="Cuenca" OfficialName="Cuenca">
-        <Population>195215</Population>
+      <Constituency Name="Santa Cruz de Tenerife" OfficialName="Santa Cruz de Tenerife">
+        <Population>1048306</Population>
         <InitialSeats>2</InitialSeats>
-        <OfficialSeats>3</OfficialSeats>
+        <OfficialSeats>7</OfficialSeats>
       </Constituency>
-      <Constituency Name="Gipuzkoa" OfficialName="Gipuzkoa">
-        <Population>724418</Population>
+      <Constituency Name="Asturias" OfficialName="Asturias">
+        <Population>1004686</Population>
+        <InitialSeats>2</InitialSeats>
+        <OfficialSeats>7</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Zaragoza" OfficialName="Zaragoza">
+        <Population>966438</Population>
+        <InitialSeats>2</InitialSeats>
+        <OfficialSeats>7</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Pontevedra" OfficialName="Pontevedra">
+        <Population>943015</Population>
+        <InitialSeats>2</InitialSeats>
+        <OfficialSeats>7</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Granada" OfficialName="Granada">
+        <Population>921987</Population>
+        <InitialSeats>2</InitialSeats>
+        <OfficialSeats>7</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Tarragona" OfficialName="Tarragona">
+        <Population>830075</Population>
         <InitialSeats>2</InitialSeats>
         <OfficialSeats>6</OfficialSeats>
       </Constituency>
@@ -113,28 +103,63 @@
         <InitialSeats>2</InitialSeats>
         <OfficialSeats>6</OfficialSeats>
       </Constituency>
-      <Constituency Name="Granada" OfficialName="Granada">
-        <Population>921987</Population>
+      <Constituency Name="Córdoba" OfficialName="Córdoba">
+        <Population>772464</Population>
         <InitialSeats>2</InitialSeats>
-        <OfficialSeats>7</OfficialSeats>
+        <OfficialSeats>6</OfficialSeats>
       </Constituency>
-      <Constituency Name="Guadalajara" OfficialName="Guadalajara">
-        <Population>268127</Population>
+      <Constituency Name="Almería" OfficialName="Almería">
+        <Population>740534</Population>
         <InitialSeats>2</InitialSeats>
-        <OfficialSeats>3</OfficialSeats>
+        <OfficialSeats>6</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Gipuzkoa" OfficialName="Gipuzkoa">
+        <Population>724418</Population>
+        <InitialSeats>2</InitialSeats>
+        <OfficialSeats>6</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Toledo" OfficialName="Toledo">
+        <Population>713453</Population>
+        <InitialSeats>2</InitialSeats>
+        <OfficialSeats>6</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Badajoz" OfficialName="Badajoz">
+        <Population>666971</Population>
+        <InitialSeats>2</InitialSeats>
+        <OfficialSeats>5</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Navarre" OfficialName="Navarra">
+        <Population>664117</Population>
+        <InitialSeats>2</InitialSeats>
+        <OfficialSeats>5</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Jaén" OfficialName="Jaén">
+        <Population>623761</Population>
+        <InitialSeats>2</InitialSeats>
+        <OfficialSeats>5</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Castellón" OfficialName="Castellón/Castelló">
+        <Population>590616</Population>
+        <InitialSeats>2</InitialSeats>
+        <OfficialSeats>5</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Cantabria" OfficialName="Cantabria">
+        <Population>585402</Population>
+        <InitialSeats>2</InitialSeats>
+        <OfficialSeats>5</OfficialSeats>
       </Constituency>
       <Constituency Name="Huelva" OfficialName="Huelva">
         <Population>528763</Population>
         <InitialSeats>2</InitialSeats>
         <OfficialSeats>5</OfficialSeats>
       </Constituency>
-      <Constituency Name="Huesca" OfficialName="Huesca">
-        <Population>225456</Population>
+      <Constituency Name="Valladolid" OfficialName="Valladolid">
+        <Population>517975</Population>
         <InitialSeats>2</InitialSeats>
-        <OfficialSeats>3</OfficialSeats>
+        <OfficialSeats>5</OfficialSeats>
       </Constituency>
-      <Constituency Name="Jaén" OfficialName="Jaén">
-        <Population>623761</Population>
+      <Constituency Name="Ciudad Real" OfficialName="Ciudad Real">
+        <Population>490806</Population>
         <InitialSeats>2</InitialSeats>
         <OfficialSeats>5</OfficialSeats>
       </Constituency>
@@ -148,53 +173,23 @@
         <InitialSeats>2</InitialSeats>
         <OfficialSeats>4</OfficialSeats>
       </Constituency>
-      <Constituency Name="Lugo" OfficialName="Lugo">
-        <Population>323989</Population>
+      <Constituency Name="Cáceres" OfficialName="Cáceres">
+        <Population>387805</Population>
         <InitialSeats>2</InitialSeats>
         <OfficialSeats>4</OfficialSeats>
       </Constituency>
-      <Constituency Name="Madrid" OfficialName="Madrid">
-        <Population>6750336</Population>
-        <InitialSeats>2</InitialSeats>
-        <OfficialSeats>37</OfficialSeats>
-      </Constituency>
-      <Constituency Name="Málaga" OfficialName="Málaga">
-        <Population>1717504</Population>
-        <InitialSeats>2</InitialSeats>
-        <OfficialSeats>11</OfficialSeats>
-      </Constituency>
-      <Constituency Name="Murcia" OfficialName="Murcia">
-        <Population>1531878</Population>
-        <InitialSeats>2</InitialSeats>
-        <OfficialSeats>10</OfficialSeats>
-      </Constituency>
-      <Constituency Name="Navarre" OfficialName="Navarra">
-        <Population>664117</Population>
-        <InitialSeats>2</InitialSeats>
-        <OfficialSeats>5</OfficialSeats>
-      </Constituency>
-      <Constituency Name="Ourense" OfficialName="Ourense">
-        <Population>304280</Population>
+      <Constituency Name="Albacete" OfficialName="Albacete">
+        <Population>385727</Population>
         <InitialSeats>2</InitialSeats>
         <OfficialSeats>4</OfficialSeats>
       </Constituency>
-      <Constituency Name="Palencia" OfficialName="Palencia">
-        <Population>158008</Population>
+      <Constituency Name="Burgos" OfficialName="Burgos">
+        <Population>355045</Population>
         <InitialSeats>2</InitialSeats>
-        <OfficialSeats>3</OfficialSeats>
+        <OfficialSeats>4</OfficialSeats>
       </Constituency>
-      <Constituency Name="Las Palmas" OfficialName="Palmas (Las)">
-        <Population>1129395</Population>
-        <InitialSeats>2</InitialSeats>
-        <OfficialSeats>8</OfficialSeats>
-      </Constituency>
-      <Constituency Name="Pontevedra" OfficialName="Pontevedra">
-        <Population>943015</Population>
-        <InitialSeats>2</InitialSeats>
-        <OfficialSeats>7</OfficialSeats>
-      </Constituency>
-      <Constituency Name="La Rioja" OfficialName="Rioja (La)">
-        <Population>319892</Population>
+      <Constituency Name="Álava" OfficialName="Araba/Álava">
+        <Population>334412</Population>
         <InitialSeats>2</InitialSeats>
         <OfficialSeats>4</OfficialSeats>
       </Constituency>
@@ -203,68 +198,73 @@
         <InitialSeats>2</InitialSeats>
         <OfficialSeats>4</OfficialSeats>
       </Constituency>
-      <Constituency Name="Santa Cruz de Tenerife" OfficialName="Santa Cruz de Tenerife">
-        <Population>1048306</Population>
+      <Constituency Name="Lugo" OfficialName="Lugo">
+        <Population>323989</Population>
         <InitialSeats>2</InitialSeats>
-        <OfficialSeats>7</OfficialSeats>
+        <OfficialSeats>4</OfficialSeats>
       </Constituency>
-      <Constituency Name="Segovia" OfficialName="Segovia">
-        <Population>153803</Population>
+      <Constituency Name="La Rioja" OfficialName="Rioja (La)">
+        <Population>319892</Population>
+        <InitialSeats>2</InitialSeats>
+        <OfficialSeats>4</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Ourense" OfficialName="Ourense">
+        <Population>304280</Population>
+        <InitialSeats>2</InitialSeats>
+        <OfficialSeats>4</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Guadalajara" OfficialName="Guadalajara">
+        <Population>268127</Population>
         <InitialSeats>2</InitialSeats>
         <OfficialSeats>3</OfficialSeats>
       </Constituency>
-      <Constituency Name="Seville" OfficialName="Sevilla">
-        <Population>1948393</Population>
-        <InitialSeats>2</InitialSeats>
-        <OfficialSeats>12</OfficialSeats>
-      </Constituency>
-      <Constituency Name="Soria" OfficialName="Soria">
-        <Population>88377</Population>
-        <InitialSeats>2</InitialSeats>
-        <OfficialSeats>2</OfficialSeats>
-      </Constituency>
-      <Constituency Name="Tarragona" OfficialName="Tarragona">
-        <Population>830075</Population>
-        <InitialSeats>2</InitialSeats>
-        <OfficialSeats>6</OfficialSeats>
-      </Constituency>
-      <Constituency Name="Teruel" OfficialName="Teruel">
-        <Population>134421</Population>
+      <Constituency Name="Huesca" OfficialName="Huesca">
+        <Population>225456</Population>
         <InitialSeats>2</InitialSeats>
         <OfficialSeats>3</OfficialSeats>
       </Constituency>
-      <Constituency Name="Toledo" OfficialName="Toledo">
-        <Population>713453</Population>
+      <Constituency Name="Cuenca" OfficialName="Cuenca">
+        <Population>195215</Population>
         <InitialSeats>2</InitialSeats>
-        <OfficialSeats>6</OfficialSeats>
-      </Constituency>
-      <Constituency Name="Valencia" OfficialName="Valencia/València">
-        <Population>2605757</Population>
-        <InitialSeats>2</InitialSeats>
-        <OfficialSeats>16</OfficialSeats>
-      </Constituency>
-      <Constituency Name="Valladolid" OfficialName="Valladolid">
-        <Population>517975</Population>
-        <InitialSeats>2</InitialSeats>
-        <OfficialSeats>5</OfficialSeats>
+        <OfficialSeats>3</OfficialSeats>
       </Constituency>
       <Constituency Name="Zamora" OfficialName="Zamora">
         <Population>167215</Population>
         <InitialSeats>2</InitialSeats>
         <OfficialSeats>3</OfficialSeats>
       </Constituency>
-      <Constituency Name="Zaragoza" OfficialName="Zaragoza">
-        <Population>966438</Population>
+      <Constituency Name="Ávila" OfficialName="Ávila">
+        <Population>158140</Population>
         <InitialSeats>2</InitialSeats>
-        <OfficialSeats>7</OfficialSeats>
+        <OfficialSeats>3</OfficialSeats>
       </Constituency>
-      <Constituency Name="Ceuta" OfficialName="Ceuta">
-        <Population>83117</Population>
-        <FixedSeats>1</FixedSeats>
-        <OfficialSeats>1</OfficialSeats>
+      <Constituency Name="Palencia" OfficialName="Palencia">
+        <Population>158008</Population>
+        <InitialSeats>2</InitialSeats>
+        <OfficialSeats>3</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Segovia" OfficialName="Segovia">
+        <Population>153803</Population>
+        <InitialSeats>2</InitialSeats>
+        <OfficialSeats>3</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Teruel" OfficialName="Teruel">
+        <Population>134421</Population>
+        <InitialSeats>2</InitialSeats>
+        <OfficialSeats>3</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Soria" OfficialName="Soria">
+        <Population>88377</Population>
+        <InitialSeats>2</InitialSeats>
+        <OfficialSeats>2</OfficialSeats>
       </Constituency>
       <Constituency Name="Melilla" OfficialName="Melilla">
         <Population>85170</Population>
+        <FixedSeats>1</FixedSeats>
+        <OfficialSeats>1</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Ceuta" OfficialName="Ceuta">
+        <Population>83117</Population>
         <FixedSeats>1</FixedSeats>
         <OfficialSeats>1</OfficialSeats>
       </Constituency>
@@ -331,56 +331,56 @@
       <Constituency Rank="50" Name="Málaga" Remainder="712.88306451612903225806451613" RemainderSeat="false" />
     </RemainderOrder>
     <Constituencies>
-      <Constituency Name="Albacete" InitialSeats="2" QuotaSeats="2" Remainder="4217.8629032258064516129032258" RemainderSeat="false" Seats="4" PopulationPerSeat="96431.75" />
-      <Constituency Name="Alicante" InitialSeats="2" QuotaSeats="9" Remainder="184802.88306451612903225806452" RemainderSeat="true" Seats="12" PopulationPerSeat="158466.16666666666666666666667" />
-      <Constituency Name="Almería" InitialSeats="2" QuotaSeats="3" Remainder="168270.29435483870967741935484" RemainderSeat="true" Seats="6" PopulationPerSeat="123422.33333333333333333333333" />
-      <Constituency Name="Álava" InitialSeats="2" QuotaSeats="1" Remainder="143657.43145161290322580645161" RemainderSeat="true" Seats="4" PopulationPerSeat="83603" />
-      <Constituency Name="Asturias" InitialSeats="2" QuotaSeats="5" Remainder="50913.157258064516129032258065" RemainderSeat="false" Seats="7" PopulationPerSeat="143526.57142857142857142857143" />
-      <Constituency Name="Ávila" InitialSeats="2" QuotaSeats="0" Remainder="158140" RemainderSeat="true" Seats="3" PopulationPerSeat="52713.333333333333333333333333" />
-      <Constituency Name="Badajoz" InitialSeats="2" QuotaSeats="3" Remainder="94707.29435483870967741935484" RemainderSeat="false" Seats="5" PopulationPerSeat="133394.2" />
-      <Constituency Name="Balearic Islands" InitialSeats="2" QuotaSeats="6" Remainder="32131.588709677419354838709677" RemainderSeat="false" Seats="8" PopulationPerSeat="147082.375" />
+      <Constituency Name="Madrid" InitialSeats="2" QuotaSeats="35" Remainder="73926.100806451612903225806452" RemainderSeat="false" Seats="37" PopulationPerSeat="182441.51351351351351351351351" />
       <Constituency Name="Barcelona" InitialSeats="2" QuotaSeats="30" Remainder="4977.9435483870967741935483871" RemainderSeat="false" Seats="32" PopulationPerSeat="178987.96875" />
-      <Constituency Name="Biscay" InitialSeats="2" QuotaSeats="6" Remainder="4816.5887096774193548387096774" RemainderSeat="false" Seats="8" PopulationPerSeat="143668" />
-      <Constituency Name="Burgos" InitialSeats="2" QuotaSeats="1" Remainder="164290.43145161290322580645161" RemainderSeat="true" Seats="4" PopulationPerSeat="88761.25" />
-      <Constituency Name="Cáceres" InitialSeats="2" QuotaSeats="2" Remainder="6295.8629032258064516129032258" RemainderSeat="false" Seats="4" PopulationPerSeat="96951.25" />
+      <Constituency Name="Valencia" InitialSeats="2" QuotaSeats="13" Remainder="125947.60887096774193548387097" RemainderSeat="true" Seats="16" PopulationPerSeat="162859.8125" />
+      <Constituency Name="Alicante" InitialSeats="2" QuotaSeats="9" Remainder="184802.88306451612903225806452" RemainderSeat="true" Seats="12" PopulationPerSeat="158466.16666666666666666666667" />
+      <Constituency Name="Seville" InitialSeats="2" QuotaSeats="10" Remainder="40847.314516129032258064516129" RemainderSeat="false" Seats="12" PopulationPerSeat="162366.08333333333333333333333" />
+      <Constituency Name="Málaga" InitialSeats="2" QuotaSeats="9" Remainder="712.88306451612903225806451613" RemainderSeat="false" Seats="11" PopulationPerSeat="156136.72727272727272727272727" />
+      <Constituency Name="Murcia" InitialSeats="2" QuotaSeats="8" Remainder="5841.4516129032258064516129032" RemainderSeat="false" Seats="10" PopulationPerSeat="153187.8" />
       <Constituency Name="Cádiz" InitialSeats="2" QuotaSeats="6" Remainder="102253.58870967741935483870968" RemainderSeat="true" Seats="9" PopulationPerSeat="138531.22222222222222222222222" />
+      <Constituency Name="A Coruña" InitialSeats="2" QuotaSeats="5" Remainder="165407.15725806451612903225806" RemainderSeat="true" Seats="8" PopulationPerSeat="139897.5" />
+      <Constituency Name="Balearic Islands" InitialSeats="2" QuotaSeats="6" Remainder="32131.588709677419354838709677" RemainderSeat="false" Seats="8" PopulationPerSeat="147082.375" />
+      <Constituency Name="Biscay" InitialSeats="2" QuotaSeats="6" Remainder="4816.5887096774193548387096774" RemainderSeat="false" Seats="8" PopulationPerSeat="143668" />
+      <Constituency Name="Las Palmas" InitialSeats="2" QuotaSeats="5" Remainder="175622.15725806451612903225806" RemainderSeat="true" Seats="8" PopulationPerSeat="141174.375" />
+      <Constituency Name="Asturias" InitialSeats="2" QuotaSeats="5" Remainder="50913.157258064516129032258065" RemainderSeat="false" Seats="7" PopulationPerSeat="143526.57142857142857142857143" />
+      <Constituency Name="Granada" InitialSeats="2" QuotaSeats="4" Remainder="158968.72580645161290322580645" RemainderSeat="true" Seats="7" PopulationPerSeat="131712.42857142857142857142857" />
+      <Constituency Name="Pontevedra" InitialSeats="2" QuotaSeats="4" Remainder="179996.72580645161290322580645" RemainderSeat="true" Seats="7" PopulationPerSeat="134716.42857142857142857142857" />
+      <Constituency Name="Santa Cruz de Tenerife" InitialSeats="2" QuotaSeats="5" Remainder="94533.15725806451612903225806" RemainderSeat="false" Seats="7" PopulationPerSeat="149758" />
+      <Constituency Name="Zaragoza" InitialSeats="2" QuotaSeats="5" Remainder="12665.157258064516129032258065" RemainderSeat="false" Seats="7" PopulationPerSeat="138062.57142857142857142857143" />
+      <Constituency Name="Almería" InitialSeats="2" QuotaSeats="3" Remainder="168270.29435483870967741935484" RemainderSeat="true" Seats="6" PopulationPerSeat="123422.33333333333333333333333" />
+      <Constituency Name="Córdoba" InitialSeats="2" QuotaSeats="4" Remainder="9445.725806451612903225806452" RemainderSeat="false" Seats="6" PopulationPerSeat="128744" />
+      <Constituency Name="Gipuzkoa" InitialSeats="2" QuotaSeats="3" Remainder="152154.29435483870967741935484" RemainderSeat="true" Seats="6" PopulationPerSeat="120736.33333333333333333333333" />
+      <Constituency Name="Girona" InitialSeats="2" QuotaSeats="4" Remainder="30459.725806451612903225806452" RemainderSeat="false" Seats="6" PopulationPerSeat="132246.33333333333333333333333" />
+      <Constituency Name="Tarragona" InitialSeats="2" QuotaSeats="4" Remainder="67056.725806451612903225806452" RemainderSeat="false" Seats="6" PopulationPerSeat="138345.83333333333333333333333" />
+      <Constituency Name="Toledo" InitialSeats="2" QuotaSeats="3" Remainder="141189.29435483870967741935484" RemainderSeat="true" Seats="6" PopulationPerSeat="118908.83333333333333333333333" />
+      <Constituency Name="Badajoz" InitialSeats="2" QuotaSeats="3" Remainder="94707.29435483870967741935484" RemainderSeat="false" Seats="5" PopulationPerSeat="133394.2" />
       <Constituency Name="Cantabria" InitialSeats="2" QuotaSeats="3" Remainder="13138.294354838709677419354839" RemainderSeat="false" Seats="5" PopulationPerSeat="117080.4" />
       <Constituency Name="Castellón" InitialSeats="2" QuotaSeats="3" Remainder="18352.294354838709677419354839" RemainderSeat="false" Seats="5" PopulationPerSeat="118123.2" />
       <Constituency Name="Ciudad Real" InitialSeats="2" QuotaSeats="2" Remainder="109296.86290322580645161290323" RemainderSeat="true" Seats="5" PopulationPerSeat="98161.2" />
-      <Constituency Name="Córdoba" InitialSeats="2" QuotaSeats="4" Remainder="9445.725806451612903225806452" RemainderSeat="false" Seats="6" PopulationPerSeat="128744" />
-      <Constituency Name="A Coruña" InitialSeats="2" QuotaSeats="5" Remainder="165407.15725806451612903225806" RemainderSeat="true" Seats="8" PopulationPerSeat="139897.5" />
-      <Constituency Name="Cuenca" InitialSeats="2" QuotaSeats="1" Remainder="4460.4314516129032258064516129" RemainderSeat="false" Seats="3" PopulationPerSeat="65071.666666666666666666666667" />
-      <Constituency Name="Gipuzkoa" InitialSeats="2" QuotaSeats="3" Remainder="152154.29435483870967741935484" RemainderSeat="true" Seats="6" PopulationPerSeat="120736.33333333333333333333333" />
-      <Constituency Name="Girona" InitialSeats="2" QuotaSeats="4" Remainder="30459.725806451612903225806452" RemainderSeat="false" Seats="6" PopulationPerSeat="132246.33333333333333333333333" />
-      <Constituency Name="Granada" InitialSeats="2" QuotaSeats="4" Remainder="158968.72580645161290322580645" RemainderSeat="true" Seats="7" PopulationPerSeat="131712.42857142857142857142857" />
-      <Constituency Name="Guadalajara" InitialSeats="2" QuotaSeats="1" Remainder="77372.431451612903225806451613" RemainderSeat="false" Seats="3" PopulationPerSeat="89375.66666666666666666666667" />
       <Constituency Name="Huelva" InitialSeats="2" QuotaSeats="2" Remainder="147253.86290322580645161290323" RemainderSeat="true" Seats="5" PopulationPerSeat="105752.6" />
-      <Constituency Name="Huesca" InitialSeats="2" QuotaSeats="1" Remainder="34701.431451612903225806451613" RemainderSeat="false" Seats="3" PopulationPerSeat="75152" />
       <Constituency Name="Jaén" InitialSeats="2" QuotaSeats="3" Remainder="51497.294354838709677419354839" RemainderSeat="false" Seats="5" PopulationPerSeat="124752.2" />
+      <Constituency Name="Navarre" InitialSeats="2" QuotaSeats="3" Remainder="91853.29435483870967741935484" RemainderSeat="false" Seats="5" PopulationPerSeat="132823.4" />
+      <Constituency Name="Valladolid" InitialSeats="2" QuotaSeats="2" Remainder="136465.86290322580645161290323" RemainderSeat="true" Seats="5" PopulationPerSeat="103595" />
+      <Constituency Name="Álava" InitialSeats="2" QuotaSeats="1" Remainder="143657.43145161290322580645161" RemainderSeat="true" Seats="4" PopulationPerSeat="83603" />
+      <Constituency Name="Albacete" InitialSeats="2" QuotaSeats="2" Remainder="4217.8629032258064516129032258" RemainderSeat="false" Seats="4" PopulationPerSeat="96431.75" />
+      <Constituency Name="Burgos" InitialSeats="2" QuotaSeats="1" Remainder="164290.43145161290322580645161" RemainderSeat="true" Seats="4" PopulationPerSeat="88761.25" />
+      <Constituency Name="Cáceres" InitialSeats="2" QuotaSeats="2" Remainder="6295.8629032258064516129032258" RemainderSeat="false" Seats="4" PopulationPerSeat="96951.25" />
+      <Constituency Name="La Rioja" InitialSeats="2" QuotaSeats="1" Remainder="129137.43145161290322580645161" RemainderSeat="true" Seats="4" PopulationPerSeat="79973" />
       <Constituency Name="León" InitialSeats="2" QuotaSeats="2" Remainder="66669.862903225806451612903226" RemainderSeat="false" Seats="4" PopulationPerSeat="112044.75" />
       <Constituency Name="Lleida" InitialSeats="2" QuotaSeats="2" Remainder="59933.862903225806451612903226" RemainderSeat="false" Seats="4" PopulationPerSeat="110360.75" />
       <Constituency Name="Lugo" InitialSeats="2" QuotaSeats="1" Remainder="133234.43145161290322580645161" RemainderSeat="true" Seats="4" PopulationPerSeat="80997.25" />
-      <Constituency Name="Madrid" InitialSeats="2" QuotaSeats="35" Remainder="73926.100806451612903225806452" RemainderSeat="false" Seats="37" PopulationPerSeat="182441.51351351351351351351351" />
-      <Constituency Name="Málaga" InitialSeats="2" QuotaSeats="9" Remainder="712.88306451612903225806451613" RemainderSeat="false" Seats="11" PopulationPerSeat="156136.72727272727272727272727" />
-      <Constituency Name="Murcia" InitialSeats="2" QuotaSeats="8" Remainder="5841.4516129032258064516129032" RemainderSeat="false" Seats="10" PopulationPerSeat="153187.8" />
-      <Constituency Name="Navarre" InitialSeats="2" QuotaSeats="3" Remainder="91853.29435483870967741935484" RemainderSeat="false" Seats="5" PopulationPerSeat="132823.4" />
       <Constituency Name="Ourense" InitialSeats="2" QuotaSeats="1" Remainder="113525.43145161290322580645161" RemainderSeat="true" Seats="4" PopulationPerSeat="76070" />
-      <Constituency Name="Palencia" InitialSeats="2" QuotaSeats="0" Remainder="158008" RemainderSeat="true" Seats="3" PopulationPerSeat="52669.333333333333333333333333" />
-      <Constituency Name="Las Palmas" InitialSeats="2" QuotaSeats="5" Remainder="175622.15725806451612903225806" RemainderSeat="true" Seats="8" PopulationPerSeat="141174.375" />
-      <Constituency Name="Pontevedra" InitialSeats="2" QuotaSeats="4" Remainder="179996.72580645161290322580645" RemainderSeat="true" Seats="7" PopulationPerSeat="134716.42857142857142857142857" />
-      <Constituency Name="La Rioja" InitialSeats="2" QuotaSeats="1" Remainder="129137.43145161290322580645161" RemainderSeat="true" Seats="4" PopulationPerSeat="79973" />
       <Constituency Name="Salamanca" InitialSeats="2" QuotaSeats="1" Remainder="135143.43145161290322580645161" RemainderSeat="true" Seats="4" PopulationPerSeat="81474.5" />
-      <Constituency Name="Santa Cruz de Tenerife" InitialSeats="2" QuotaSeats="5" Remainder="94533.15725806451612903225806" RemainderSeat="false" Seats="7" PopulationPerSeat="149758" />
+      <Constituency Name="Ávila" InitialSeats="2" QuotaSeats="0" Remainder="158140" RemainderSeat="true" Seats="3" PopulationPerSeat="52713.333333333333333333333333" />
+      <Constituency Name="Cuenca" InitialSeats="2" QuotaSeats="1" Remainder="4460.4314516129032258064516129" RemainderSeat="false" Seats="3" PopulationPerSeat="65071.666666666666666666666667" />
+      <Constituency Name="Guadalajara" InitialSeats="2" QuotaSeats="1" Remainder="77372.431451612903225806451613" RemainderSeat="false" Seats="3" PopulationPerSeat="89375.66666666666666666666667" />
+      <Constituency Name="Huesca" InitialSeats="2" QuotaSeats="1" Remainder="34701.431451612903225806451613" RemainderSeat="false" Seats="3" PopulationPerSeat="75152" />
+      <Constituency Name="Palencia" InitialSeats="2" QuotaSeats="0" Remainder="158008" RemainderSeat="true" Seats="3" PopulationPerSeat="52669.333333333333333333333333" />
       <Constituency Name="Segovia" InitialSeats="2" QuotaSeats="0" Remainder="153803" RemainderSeat="true" Seats="3" PopulationPerSeat="51267.666666666666666666666667" />
-      <Constituency Name="Seville" InitialSeats="2" QuotaSeats="10" Remainder="40847.314516129032258064516129" RemainderSeat="false" Seats="12" PopulationPerSeat="162366.08333333333333333333333" />
-      <Constituency Name="Soria" InitialSeats="2" QuotaSeats="0" Remainder="88377" RemainderSeat="false" Seats="2" PopulationPerSeat="44188.5" />
-      <Constituency Name="Tarragona" InitialSeats="2" QuotaSeats="4" Remainder="67056.725806451612903225806452" RemainderSeat="false" Seats="6" PopulationPerSeat="138345.83333333333333333333333" />
       <Constituency Name="Teruel" InitialSeats="2" QuotaSeats="0" Remainder="134421" RemainderSeat="true" Seats="3" PopulationPerSeat="44807" />
-      <Constituency Name="Toledo" InitialSeats="2" QuotaSeats="3" Remainder="141189.29435483870967741935484" RemainderSeat="true" Seats="6" PopulationPerSeat="118908.83333333333333333333333" />
-      <Constituency Name="Valencia" InitialSeats="2" QuotaSeats="13" Remainder="125947.60887096774193548387097" RemainderSeat="true" Seats="16" PopulationPerSeat="162859.8125" />
-      <Constituency Name="Valladolid" InitialSeats="2" QuotaSeats="2" Remainder="136465.86290322580645161290323" RemainderSeat="true" Seats="5" PopulationPerSeat="103595" />
       <Constituency Name="Zamora" InitialSeats="2" QuotaSeats="0" Remainder="167215" RemainderSeat="true" Seats="3" PopulationPerSeat="55738.333333333333333333333333" />
-      <Constituency Name="Zaragoza" InitialSeats="2" QuotaSeats="5" Remainder="12665.157258064516129032258065" RemainderSeat="false" Seats="7" PopulationPerSeat="138062.57142857142857142857143" />
+      <Constituency Name="Soria" InitialSeats="2" QuotaSeats="0" Remainder="88377" RemainderSeat="false" Seats="2" PopulationPerSeat="44188.5" />
       <Constituency Name="Ceuta" FixedSeats="1" Seats="1" PopulationPerSeat="83117" />
       <Constituency Name="Melilla" FixedSeats="1" Seats="1" PopulationPerSeat="85170" />
     </Constituencies>
