@@ -198,6 +198,9 @@ namespace CalculateParliamentaryApportionment
     /// Webster (<see cref="SeatDistributions.CalculateWebsterConstituencyAllocation"/>), the method of major fractions,
     ///  as in the United States House of Representatives after the 1910 and 1930 censuses, which is the same as
     ///  Huntington-Hill but for its priority values
+    /// Hamilton (<see cref="SeatDistributions.CalculateHamiltonAllocation"/>), as in the United States House of
+    ///  Representatives from 1850 to 1890, which needs NumberOfSeats and can't have InitialSeats or FixedSeats; a
+    ///  constituency with less than a quota gets 1 seat out of the remainder seats, and a MinimumSeat attribute
     /// Hamilton with majority fractions (<see cref="SeatDistributions.CalculateHamiltonWithMajorityFractionsAllocation"/>),
     ///  the way the House minority in 1900 got to the 386 Representatives of 1901, which needs NumberOfSeats, the seats
     ///  shared out before a seat is added for each remainder of more than half a quota that got no remainder seat, and
@@ -359,6 +362,7 @@ namespace CalculateParliamentaryApportionment
         private const string FixedConstituencyQuotaMethod = "FixedConstituencyQuota";
         private const string HuntingtonHillMethod = "Huntington-Hill";
         private const string WebsterMethod = "Webster";
+        private const string HamiltonMethod = "Hamilton";
         private const string HamiltonWithMajorityFractionsMethod = "Hamilton with majority fractions";
         private const string PriorityOrderElement = "PriorityOrder";
         private const string SeatElement = "Seat";
@@ -2158,7 +2162,7 @@ namespace CalculateParliamentaryApportionment
         /// reads the Input element of a constituency allocation file and works out its seats. Its Method has to be
         /// <see cref="HareMethod"/>, which needs NumberOfSeats, <see cref="HuntingtonHillMethod"/> or
         /// <see cref="WebsterMethod"/>, which need it and can't have InitialSeats or FixedSeats,
-        /// <see cref="HamiltonWithMajorityFractionsMethod"/>, which needs it and can't have them either, or <see cref="FixedConstituencyQuotaMethod"/>, which
+        /// <see cref="HamiltonMethod"/> and <see cref="HamiltonWithMajorityFractionsMethod"/>, which need it and can't have them either, or <see cref="FixedConstituencyQuotaMethod"/>, which
         /// can't have it and instead needs exactly one constituency with a FixedSeats element. It needs a Basis element
         /// whose Meaning attribute is a <see cref="PopulationMeaning"/>, and a Constituencies element with a Constituency
         /// element for each, with a Name attribute and a Population element. A constituency can have an InitialSeats
@@ -2193,11 +2197,13 @@ namespace CalculateParliamentaryApportionment
                 if (constituencies.Any(c => c.Element(InitialSeatsElement) != null)) throw new FormatException($"{InitialSeatsElement} is only for {HareMethod}");
                 ret = SeatDistributions.CalculateFixedConstituencyQuotaAllocation(populations);
             }
-            else if (sMethod == HamiltonWithMajorityFractionsMethod)
+            else if (sMethod == HamiltonMethod || sMethod == HamiltonWithMajorityFractionsMethod)
             {
                 XElement? seatsElement = constituencies.Select(c => c.Element(InitialSeatsElement) ?? c.Element(FixedSeatsElement)).FirstOrDefault(e => e != null);
-                if (seatsElement != null) throw new FormatException($"{seatsElement.Name} isn't for {HamiltonWithMajorityFractionsMethod}, which gives a constituency with less than a quota its seat");
-                ret = SeatDistributions.CalculateHamiltonWithMajorityFractionsAllocation((int)GetRequiredElement(input, NumberOfSeatsElement), populations);
+                if (seatsElement != null) throw new FormatException($"{seatsElement.Name} isn't for {sMethod}, which gives a constituency with less than a quota its seat");
+                int iSeats = (int)GetRequiredElement(input, NumberOfSeatsElement);
+                bool addMajorityFractions = sMethod == HamiltonWithMajorityFractionsMethod;
+                ret = SeatDistributions.CalculateHamiltonAllocation(iSeats, populations, addMajorityFractions);
             }
             else if (sMethod == HuntingtonHillMethod || sMethod == WebsterMethod)
             {
@@ -2210,7 +2216,7 @@ namespace CalculateParliamentaryApportionment
             }
             else
             {
-                throw new FormatException($"{MethodElement} for a constituency allocation can only be {HareMethod}, {HamiltonWithMajorityFractionsMethod}, {FixedConstituencyQuotaMethod}, {HuntingtonHillMethod} or {WebsterMethod}, not \"{sMethod}\"");
+                throw new FormatException($"{MethodElement} for a constituency allocation can only be {HareMethod}, {HamiltonMethod}, {HamiltonWithMajorityFractionsMethod}, {FixedConstituencyQuotaMethod}, {HuntingtonHillMethod} or {WebsterMethod}, not \"{sMethod}\"");
             }
             for (int i = 0; i < constituencies.Count; i++)
             {

@@ -78,6 +78,24 @@ namespace Existence.Tests
 
         private static (int ExitCode, string Error, XDocument Document) RunAllocation(XDocument allocation) => RunInFolder((AllocationDate + ApportionmentProgram.ConstituencyAllocationFileSuffix, allocation));
 
+        /// <summary>
+        /// runs the program on a constituency allocation file of a folder under its own name, with the earlier
+        /// constituency allocations its PreviousConstituencyAllocation elements lead to, which it needs for its deltas
+        /// </summary>
+        /// <returns>the exit code, what was written to standard error, and the file afterwards</returns>
+        private static (int ExitCode, string Error, XDocument Document) RunCountryAllocation(string sFolder, string sFileName)
+        {
+            List<(string FileName, XDocument Document)> files = new List<(string FileName, XDocument Document)>();
+            for (string? sNext = sFileName; sNext != null;)
+            {
+                XDocument doc = XDocument.Load(Path.Combine(sFolder, sNext));
+                files.Add((sNext, doc));
+                string? sPrevious = (string?)doc.Root!.Element("Input")!.Element("PreviousConstituencyAllocation")?.Attribute("Date");
+                sNext = sPrevious == null ? null : sPrevious + ApportionmentProgram.ConstituencyAllocationFileSuffix;
+            }
+            return RunInFolder(files.ToArray());
+        }
+
         private static XElement OutputConstituency(XDocument doc, string sName) => doc.Root!.Element("Output")!.Element("Constituencies")!.Elements("Constituency").Single(c => (string)c.Attribute("Name")! == sName);
 
         /// <summary>
@@ -91,8 +109,7 @@ namespace Existence.Tests
             string? sDirectory = AppContext.BaseDirectory;
             while (sDirectory != null && !Directory.Exists(Path.Combine(sDirectory, "CalculateParliamentaryApportionment"))) sDirectory = Path.GetDirectoryName(sDirectory);
             Assert.IsNotNull(sDirectory, "couldn't find the CalculateParliamentaryApportionment folder");
-            XDocument allocation = XDocument.Load(Path.Combine(sDirectory, "CalculateParliamentaryApportionment", "CountryLikeThings", "CyprusNorthTurkish", "2026-10-10.constituencyallocation.xml"));
-            (int iExitCode, string sError, XDocument doc) = RunAllocation(allocation);
+            (int iExitCode, string sError, XDocument doc) = RunCountryAllocation(Path.Combine(sDirectory, "CalculateParliamentaryApportionment", "CountryLikeThings", "CyprusNorthTurkish"), "2026-10-10" + ApportionmentProgram.ConstituencyAllocationFileSuffix);
             Assert.AreEqual(0, iExitCode, sError);
             XElement output = doc.Root!.Element("Output")!;
             Assert.AreEqual(273271L, (long)output.Element("Population")!);
@@ -212,8 +229,8 @@ namespace Existence.Tests
         /// validates the errors for a constituency allocation that can't be worked out
         /// </summary>
         [TestMethod]
-        [DataRow("Method", "D'Hondt", "Method for a constituency allocation can only be Hare or FixedConstituencyQuota, not \"D'Hondt\"")]
-        [DataRow("Basis", "Voters", "Meaning for Basis can only be Population, CitizenPopulation, RegisteredVoters, ElectoralPopulation, not \"Voters\"")]
+        [DataRow("Method", "D'Hondt", "Method for a constituency allocation can only be Hare, Hamilton, Hamilton with majority fractions, FixedConstituencyQuota, Huntington-Hill or Webster, not \"D'Hondt\"")]
+        [DataRow("Basis", "Voters", "Meaning for Basis can only be Population, CitizenPopulation, RegisteredVoters, ElectoralPopulation, ApportionmentPopulation, not \"Voters\"")]
         [DataRow("NumberOfSeats", "0", "there have to be 1 or more seats, not 0")]
         public void ValidateAllocationErrors(string sElement, string sValue, string sExpectedError)
         {
@@ -424,7 +441,7 @@ namespace Existence.Tests
             string sFolder = Path.Combine(sDirectory, "CalculateParliamentaryApportionment", "CountryLikeThings", "Spain");
             string sAllocation = sDate + ApportionmentProgram.ConstituencyAllocationFileSuffix;
             XDocument allocation = XDocument.Load(Path.Combine(sFolder, sAllocation));
-            (int iExitCode, string sError, XDocument doc) = RunAllocation(allocation);
+            (int iExitCode, string sError, XDocument doc) = RunCountryAllocation(sFolder, sAllocation);
             Assert.AreEqual(0, iExitCode, sError);
             XElement output = doc.Root!.Element("Output")!;
             Assert.AreEqual(lPopulation, (long)output.Element("Population")!);

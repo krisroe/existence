@@ -2,6 +2,7 @@
 <ConstituencyAllocation>
   <Input>
     <Source Publisher="United States Congress" Url="https://www.govinfo.gov/content/pkg/SERIALSET-04212_00_00-124-2130-0000/pdf/SERIALSET-04212_00_00-124-2130-0000.pdf">The Act of January 16, 1901 (ch. 93, 31 Stat. 733), which apportioned 386 Representatives among the 45 states under the twelfth census, from the 58th Congress. The act lists each state's seats without naming a method; the House adopted the 386 proposed by the minority views in the report of 20 December 1900 of the House Select Committee on the Twelfth Census (House Report No. 2130, 56th Congress, 2nd session), which described them as the Census Office's apportionment of 384 by Hamilton's method, used from 1850 to 1890, with a seat added each for Nebraska and Virginia for their majority fractions, and this works them out that way. The method of major fractions with 386 seats gives the same seats; the equivalent file for this date named webster.386seats works them out that way. The populations are from Table 1, Constitutional population, June 1, 1900, for purposes of apportionment, which the Director of the Census sent the committee, and the seats from the act as the Census Office's Twelfth Census, Volume I, Population, part 1, gives them.</Source>
+    <PreviousConstituencyAllocation Date="1891-02-07" />
     <Method>Hamilton with majority fractions</Method>
     <NumberOfSeats>384</NumberOfSeats>
     <Basis Meaning="ApportionmentPopulation" BaseLaw="whole number of persons in each State, excluding Indians not taxed (Fourteenth Amendment, section 2)">The population of the 45 states counted by the 1900 census, the twelfth decennial census, less the Indians not taxed, whom section 2 of the Fourteenth Amendment leaves out, as the Census Office gave it to Congress in December 1900, adding up to 74,565,906. The territories and the District of Columbia aren't included. The final figures the Census Office published in 1901 add up to 74,562,608, 3,298 fewer, and differ for Connecticut, Maryland, Nebraska and New York; with them this method would add a seat only for Virginia, making 385 with Nebraska 5, and the method of major fractions with 386 would give Iowa 12 seats and Nebraska 5, as the alternate files for this date named with-final-numbers work out.</Basis>
@@ -10,14 +11,17 @@
       <Constituency Name="New York">
         <Population>7263301</Population>
         <OfficialSeats>37</OfficialSeats>
+        <Delta>3</Delta>
       </Constituency>
       <Constituency Name="Pennsylvania">
         <Population>6302115</Population>
         <OfficialSeats>32</OfficialSeats>
+        <Delta>2</Delta>
       </Constituency>
       <Constituency Name="Illinois">
         <Population>4821550</Population>
         <OfficialSeats>25</OfficialSeats>
+        <Delta>3</Delta>
       </Constituency>
       <Constituency Name="Ohio">
         <Population>4157545</Population>
@@ -26,14 +30,17 @@
       <Constituency Name="Missouri">
         <Population>3106665</Population>
         <OfficialSeats>16</OfficialSeats>
+        <Delta>1</Delta>
       </Constituency>
       <Constituency Name="Texas">
         <Population>3048710</Population>
         <OfficialSeats>16</OfficialSeats>
+        <Delta>3</Delta>
       </Constituency>
       <Constituency Name="Massachusetts">
         <Population>2805346</Population>
         <OfficialSeats>14</OfficialSeats>
+        <Delta>1</Delta>
       </Constituency>
       <Constituency Name="Indiana">
         <Population>2516462</Population>
@@ -58,6 +65,7 @@
       <Constituency Name="Wisconsin">
         <Population>2067385</Population>
         <OfficialSeats>11</OfficialSeats>
+        <Delta>1</Delta>
       </Constituency>
       <Constituency Name="Tennessee">
         <Population>2020616</Population>
@@ -66,10 +74,12 @@
       <Constituency Name="North Carolina">
         <Population>1893810</Population>
         <OfficialSeats>10</OfficialSeats>
+        <Delta>1</Delta>
       </Constituency>
       <Constituency Name="New Jersey">
         <Population>1883669</Population>
         <OfficialSeats>10</OfficialSeats>
+        <Delta>2</Delta>
       </Constituency>
       <Constituency Name="Virginia">
         <Population>1854184</Population>
@@ -82,14 +92,17 @@
       <Constituency Name="Minnesota">
         <Population>1749626</Population>
         <OfficialSeats>9</OfficialSeats>
+        <Delta>2</Delta>
       </Constituency>
       <Constituency Name="Mississippi">
         <Population>1551270</Population>
         <OfficialSeats>8</OfficialSeats>
+        <Delta>1</Delta>
       </Constituency>
       <Constituency Name="California">
         <Population>1483504</Population>
         <OfficialSeats>8</OfficialSeats>
+        <Delta>1</Delta>
       </Constituency>
       <Constituency Name="Kansas">
         <Population>1470495</Population>
@@ -98,6 +111,7 @@
       <Constituency Name="Louisiana">
         <Population>1381625</Population>
         <OfficialSeats>7</OfficialSeats>
+        <Delta>1</Delta>
       </Constituency>
       <Constituency Name="South Carolina">
         <Population>1340316</Population>
@@ -106,6 +120,7 @@
       <Constituency Name="Arkansas">
         <Population>1311564</Population>
         <OfficialSeats>7</OfficialSeats>
+        <Delta>1</Delta>
       </Constituency>
       <Constituency Name="Maryland">
         <Population>1190050</Population>
@@ -118,10 +133,12 @@
       <Constituency Name="West Virginia">
         <Population>958800</Population>
         <OfficialSeats>5</OfficialSeats>
+        <Delta>1</Delta>
       </Constituency>
       <Constituency Name="Connecticut">
         <Population>908355</Population>
         <OfficialSeats>5</OfficialSeats>
+        <Delta>1</Delta>
       </Constituency>
       <Constituency Name="Maine">
         <Population>694466</Population>
@@ -130,14 +147,17 @@
       <Constituency Name="Colorado">
         <Population>539103</Population>
         <OfficialSeats>3</OfficialSeats>
+        <Delta>1</Delta>
       </Constituency>
       <Constituency Name="Florida">
         <Population>528542</Population>
         <OfficialSeats>3</OfficialSeats>
+        <Delta>1</Delta>
       </Constituency>
       <Constituency Name="Washington">
         <Population>515572</Population>
         <OfficialSeats>3</OfficialSeats>
+        <Delta>1</Delta>
       </Constituency>
       <Constituency Name="Rhode Island">
         <Population>428556</Population>
@@ -162,10 +182,12 @@
       <Constituency Name="North Dakota">
         <Population>314454</Population>
         <OfficialSeats>2</OfficialSeats>
+        <Delta>1</Delta>
       </Constituency>
       <Constituency Name="Utah">
         <Population>275277</Population>
         <OfficialSeats>1</OfficialSeats>
+        <Delta>1</Delta>
       </Constituency>
       <Constituency Name="Montana">
         <Population>232583</Population>

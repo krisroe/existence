@@ -55,7 +55,8 @@ namespace Existence.Earth.Human.Politics
         public bool RemainderSeat { get; set; }
 
         /// <summary>
-        /// for <see cref="SeatDistributions.CalculateHamiltonWithMajorityFractionsAllocation"/>, whether the
+        /// for <see cref="SeatDistributions.CalculateHamiltonAllocation"/> and
+        /// <see cref="SeatDistributions.CalculateHamiltonWithMajorityFractionsAllocation"/>, whether the
         /// constituency got a seat because its population was less than a quota, as every state gets at least one,
         /// instead of by its remainder
         /// </summary>
@@ -349,27 +350,25 @@ namespace Existence.Earth.Human.Politics
         }
 
         /// <summary>
-        /// shares out seats among constituencies the way the minority of the House Select Committee on the Twelfth
-        /// Census proposed the 386 Representatives that the Act of January 16, 1901 gave the states, as described in
-        /// House Report No. 2130 (56th Congress): the Census Office's Hamilton (Vinton) method, followed from 1850 to
-        /// 1890, with seats added for majority fractions. The quota is the whole population divided by the seats, keeping
-        /// the fraction, and each constituency gets a seat for each whole quota of its population. One with less than a
-        /// quota gets 1 seat anyway, as every state gets at least one, and those minimum seats come out of the seats left,
-        /// which then go one each to the other constituencies with the largest remainders. Last, every constituency
-        /// whose remainder is more than half a quota and got no remainder seat gets one more, as the House did for New
-        /// Hampshire and Florida in 1872, so the total is the seats given plus those. Remainders are compared exactly, as
-        /// whole numbers, and a tie for the last remainder seat goes to the constituency given first
+        /// shares out seats among constituencies by their populations by the Hamilton method. The quota is the whole population
+        /// divided by the seats, keeping the fraction, and each constituency gets a seat for each whole quota of its population.
+        /// One with less than a quota gets one seat anyway (all constituencies get at least one seat). Those minimum seats
+        /// come out of the seats left, which then go one each to the other constituencies with the largest remainders. Remainders
+        /// are compared exactly, as whole numbers, and a tie for the last remainder seat goes to the constituency given first.
+        /// 
+        /// If the majority fraction extension is used, after the remainder seats are given out, every constituency whose remainder
+        /// is more than half a quota and got no remainder seat gets one more.
         /// </summary>
-        /// <param name="NumberOfSeats">the seats to share out before the majority fraction seats are added, at least as
-        /// many as the whole quotas and minimum seats</param>
-        /// <param name="Constituencies">each constituency's population, with no initial or fixed seats</param>
-        public static ConstituencyAllocation CalculateHamiltonWithMajorityFractionsAllocation(int NumberOfSeats, IReadOnlyList<ConstituencyPopulation> Constituencies)
+        /// <param name="NumberOfSeats">number of seats</param>
+        /// <param name="Constituencies">list of constituencies</param>
+        /// <param name="addMajorityFractions">whether to extend the algorithm to include majority fractions</param>
+        public static ConstituencyAllocation CalculateHamiltonAllocation(int NumberOfSeats, IReadOnlyList<ConstituencyPopulation> Constituencies, bool addMajorityFractions)
         {
             if (NumberOfSeats < 1) throw new ArgumentException($"there have to be 1 or more seats, not {NumberOfSeats}", nameof(NumberOfSeats));
             long lPopulation = CheckConstituencyPopulations(Constituencies);
             foreach (ConstituencyPopulation next in Constituencies)
             {
-                if (next.InitialSeats != 0 || next.FixedSeats != null) throw new ArgumentException($"{next.Name} has initial or fixed seats, which Hamilton with majority fractions can't have", nameof(Constituencies));
+                if (next.InitialSeats != 0 || next.FixedSeats != null) throw new ArgumentException($"{next.Name} has initial or fixed seats, which Hamilton can't have", nameof(Constituencies));
             }
             if (lPopulation == 0) throw new ArgumentException("the constituencies have no population", nameof(Constituencies));
 
@@ -380,15 +379,17 @@ namespace Existence.Earth.Human.Politics
             long[] remainderNumerators = new long[Constituencies.Count];
             for (int i = 0; i < Constituencies.Count; i++)
             {
-                long lScaled = checked(Constituencies[i].Population * NumberOfSeats);
+                ConstituencyPopulation constituencyPop = Constituencies[i];
+                long lScaled = checked(constituencyPop.Population * NumberOfSeats);
                 int iQuotaSeats = checked((int)(lScaled / lPopulation));
-                remainderNumerators[i] = lScaled % lPopulation;
+                long remainderNumerator = lScaled % lPopulation;
+                remainderNumerators[i] = remainderNumerator;
                 ret.Constituencies.Add(new ConstituencySeatAllocation
                 {
-                    Name = Constituencies[i].Name,
-                    Population = Constituencies[i].Population,
+                    Name = constituencyPop.Name,
+                    Population = constituencyPop.Population,
                     QuotaSeats = iQuotaSeats,
-                    Remainder = (decimal)remainderNumerators[i] / NumberOfSeats,
+                    Remainder = (decimal)remainderNumerator / NumberOfSeats,
                     MinimumSeat = iQuotaSeats == 0,
                     Seats = Math.Max(iQuotaSeats, 1),
                 });
@@ -402,8 +403,10 @@ namespace Existence.Earth.Human.Politics
             if (ret.RemainderSeats > ranked.Count) throw new ArgumentException($"the {NumberOfSeats} seats leave more remainder seats than constituencies to get them", nameof(NumberOfSeats));
             for (int i = 0; i < ret.RemainderSeats; i++)
             {
-                ret.Constituencies[ranked[i]].RemainderSeat = true;
-                ret.Constituencies[ranked[i]].Seats++;
+                int rankIndex = ranked[i];
+                ConstituencySeatAllocation constituencySeatAllocation = ret.Constituencies[rankIndex];
+                constituencySeatAllocation.RemainderSeat = true;
+                constituencySeatAllocation.Seats++;
             }
             if (ret.RemainderSeats > 0)
             {
@@ -420,7 +423,8 @@ namespace Existence.Earth.Human.Politics
             foreach (int i in ranked)
             {
                 ConstituencySeatAllocation next = ret.Constituencies[i];
-                if (!next.RemainderSeat && remainderNumerators[i] > lPopulation - remainderNumerators[i])
+                long remainderNumerator = remainderNumerators[i];
+                if (addMajorityFractions && !next.RemainderSeat && remainderNumerator > lPopulation - remainderNumerator)
                 {
                     next.MajorityFractionSeat = true;
                     next.Seats++;
