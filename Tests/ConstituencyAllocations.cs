@@ -425,6 +425,100 @@ namespace Existence.Tests
         }
 
         /// <summary>
+        /// a constituency allocation file by a method that needs only NumberOfSeats, such as Hamilton or Webster
+        /// </summary>
+        private static XDocument MethodAllocation(string sMethod, int iNumberOfSeats, params (string Name, long Population)[] constituencies)
+        {
+            XDocument ret = Allocation(iNumberOfSeats, constituencies.Select(c => (c.Name, c.Population, (int?)null)).ToArray());
+            ret.Root!.Element("Input")!.Element("Method")!.Value = sMethod;
+            return ret;
+        }
+
+        /// <summary>
+        /// validates where Hamilton, Hamilton with majority fractions, Webster and Huntington-Hill agree and disagree,
+        /// with three constituencies whose populations divide evenly by the seats:
+        /// 5000, 4950 and 3550 for 10 seats have a quota of 1350, and Hamilton gives the 2 seats left after the whole
+        /// quotas, 3, 3 and 2, to the remainders of 0.70 and 0.67 quotas over 0.63, where Webster, rounding at a half
+        /// with a divisor of 1415, gives 4, 3 and 3;
+        /// 5000, 4950 and 4150 have a quota of 1410, and Hamilton gives the 2 seats left to the remainders of 0.94 and
+        /// 0.55 quotas, so the second's 0.51, more than half, gets a seat added, making 11, as many as Webster gives;
+        /// 5000, 4950 and 1650 have a quota of 1160, and Hamilton gives the 1 seat left to the third's remainder of 0.42
+        /// quotas, less than half, which Webster doesn't, giving the first 5, but Huntington-Hill, kinder to small
+        /// constituencies, does;
+        /// 4650, 4600 and 750 have a quota of 1000, and the third gets a minimum seat, without its remainder of 0.75
+        /// quotas, the largest, being ranked, so the 1 seat left goes to the first's 0.65, and the second's 0.60, more
+        /// than half, gets a seat added
+        /// </summary>
+        [TestMethod]
+        [DataRow("Hamilton", 10, 5000L, 4950L, 3550L, 4, 4, 2)]
+        [DataRow("Webster", 10, 5000L, 4950L, 3550L, 4, 3, 3)]
+        [DataRow("Hamilton", 10, 5000L, 4950L, 4150L, 4, 3, 3)]
+        [DataRow("Hamilton with majority fractions", 10, 5000L, 4950L, 4150L, 4, 4, 3)]
+        [DataRow("Webster", 11, 5000L, 4950L, 4150L, 4, 4, 3)]
+        [DataRow("Hamilton", 10, 5000L, 4950L, 1650L, 4, 4, 2)]
+        [DataRow("Hamilton with majority fractions", 10, 5000L, 4950L, 1650L, 4, 4, 2)]
+        [DataRow("Webster", 10, 5000L, 4950L, 1650L, 5, 4, 1)]
+        [DataRow("Huntington-Hill", 10, 5000L, 4950L, 1650L, 4, 4, 2)]
+        [DataRow("Hamilton", 10, 4650L, 4600L, 750L, 5, 4, 1)]
+        [DataRow("Hamilton with majority fractions", 10, 4650L, 4600L, 750L, 5, 5, 1)]
+        public void ValidateApportionmentMethods(string sMethod, int iNumberOfSeats, long lA, long lB, long lC, int iA, int iB, int iC)
+        {
+            (int iExitCode, string sError, XDocument doc) = RunAllocation(MethodAllocation(sMethod, iNumberOfSeats, ("A", lA), ("B", lB), ("C", lC)));
+            Assert.AreEqual(0, iExitCode, sError);
+            Assert.AreEqual(iA, (int)OutputConstituency(doc, "A").Attribute("Seats")!, "A");
+            Assert.AreEqual(iB, (int)OutputConstituency(doc, "B").Attribute("Seats")!, "B");
+            Assert.AreEqual(iC, (int)OutputConstituency(doc, "C").Attribute("Seats")!, "C");
+            Assert.AreEqual(iA + iB + iC, (int)doc.Root!.Element("Output")!.Element("NumberOfSeats")!);
+        }
+
+        /// <summary>
+        /// validates how Hamilton and Hamilton with majority fractions mark their seats, with 4650, 4600 and 750 for 10
+        /// seats, a quota of 1000: C gets a minimum seat and no remainder seat although its remainder is the largest, A
+        /// gets the 1 remainder seat, and with majority fractions B gets a seat added for its remainder of 0.60 quotas,
+        /// but C doesn't for its 0.75, as its minimum seat already counts
+        /// </summary>
+        [TestMethod]
+        [DataRow("Hamilton", 0)]
+        [DataRow("Hamilton with majority fractions", 1)]
+        public void ValidateHamiltonSeatKinds(string sMethod, int iMajorityFractionSeats)
+        {
+            (int iExitCode, string sError, XDocument doc) = RunAllocation(MethodAllocation(sMethod, 10, ("A", 4650), ("B", 4600), ("C", 750)));
+            Assert.AreEqual(0, iExitCode, sError);
+            XElement output = doc.Root!.Element("Output")!;
+            Assert.AreEqual(1000m, (decimal)output.Element("Quota")!);
+            Assert.AreEqual(1, (int)output.Element("RemainderSeats")!);
+            Assert.AreEqual(10 + iMajorityFractionSeats, (int)output.Element("NumberOfSeats")!);
+            Assert.AreEqual(sMethod == "Hamilton" ? null : iMajorityFractionSeats, (int?)output.Element("MajorityFractionSeats"));
+            Assert.AreEqual("A", (string)output.Element("LastRemainderSeat")!.Attribute("Name")!);
+            Assert.AreEqual("B", (string)output.Element("RunnerUp")!.Attribute("Name")!);
+            XElement a = OutputConstituency(doc, "A"), b = OutputConstituency(doc, "B"), c = OutputConstituency(doc, "C");
+            Assert.IsTrue((bool)a.Attribute("RemainderSeat")!);
+            Assert.IsFalse((bool)b.Attribute("RemainderSeat")!);
+            Assert.AreEqual(iMajorityFractionSeats == 1, (bool?)b.Attribute("MajorityFractionSeat") ?? false);
+            Assert.IsTrue((bool)c.Attribute("MinimumSeat")!);
+            Assert.IsFalse((bool)c.Attribute("RemainderSeat")!);
+            Assert.IsNull(c.Attribute("MajorityFractionSeat"));
+            Assert.IsNull(a.Attribute("MinimumSeat"));
+        }
+
+        /// <summary>
+        /// validates Webster's tie for the last seat: 2000, 1000 and 1000 for 6 seats, where after A's third seat B and
+        /// C have equal priority values of 666.67, and B, given first, gets the sixth seat
+        /// </summary>
+        [TestMethod]
+        public void ValidateWebsterTie()
+        {
+            (int iExitCode, string sError, XDocument doc) = RunAllocation(MethodAllocation("Webster", 6, ("A", 2000), ("B", 1000), ("C", 1000)));
+            Assert.AreEqual(0, iExitCode, sError);
+            Assert.AreEqual(3, (int)OutputConstituency(doc, "A").Attribute("Seats")!);
+            Assert.AreEqual(2, (int)OutputConstituency(doc, "B").Attribute("Seats")!);
+            Assert.AreEqual(1, (int)OutputConstituency(doc, "C").Attribute("Seats")!);
+            XElement output = doc.Root!.Element("Output")!;
+            Assert.AreEqual("B", (string)output.Element("LastPrioritySeat")!.Attribute("Name")!);
+            CollectionAssert.AreEqual(new[] { "B", "C" }, output.Element("LastPrioritySeatTie")!.Elements("Constituency").Select(e => (string)e.Attribute("Name")!).ToArray());
+        }
+
+        /// <summary>
         /// validates Spain's allocations under article 162 of the LOREG: 350 seats, Ceuta and Melilla fixed at 1, every
         /// province starting with 2 and the other 248 shared out by the Hare quota and largest remainders. Real Decreto
         /// 400/2023, on the populations of 1 January 2022, gave Cádiz 9 and Madrid 37; Real Decreto 806/2026, on those
