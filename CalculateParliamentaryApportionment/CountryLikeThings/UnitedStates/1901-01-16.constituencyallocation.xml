@@ -1,0 +1,292 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ConstituencyAllocation>
+  <Input>
+    <Source Publisher="United States Congress" Url="https://www.govinfo.gov/content/pkg/SERIALSET-04212_00_00-124-2130-0000/pdf/SERIALSET-04212_00_00-124-2130-0000.pdf">The Act of January 16, 1901 (ch. 93, 31 Stat. 733), which apportioned 386 Representatives among the 45 states under the twelfth census, from the 58th Congress. The act lists each state's seats without naming a method; the House adopted the 386 proposed by the minority views in the report of 20 December 1900 of the House Select Committee on the Twelfth Census (House Report No. 2130, 56th Congress, 2nd session), which described them as the Census Office's apportionment of 384 by Hamilton's method, used from 1850 to 1890, with a seat added each for Nebraska and Virginia for their majority fractions, and this works them out that way. The method of major fractions with 386 seats gives the same seats; the equivalent file for this date named webster.386seats works them out that way. The populations are from Table 1, Constitutional population, June 1, 1900, for purposes of apportionment, which the Director of the Census sent the committee, and the seats from the act as the Census Office's Twelfth Census, Volume I, Population, part 1, gives them.</Source>
+    <Method>Hamilton with majority fractions</Method>
+    <NumberOfSeats>384</NumberOfSeats>
+    <Basis Meaning="ApportionmentPopulation" BaseLaw="whole number of persons in each State, excluding Indians not taxed (Fourteenth Amendment, section 2)">The population of the 45 states counted by the 1900 census, the twelfth decennial census, less the Indians not taxed, whom section 2 of the Fourteenth Amendment leaves out, as the Census Office gave it to Congress in December 1900, adding up to 74,565,906. The territories and the District of Columbia aren't included. The final figures the Census Office published in 1901 add up to 74,562,608, 3,298 fewer, and differ for Connecticut, Maryland, Nebraska and New York; with them this method would add a seat only for Virginia, making 385 with Nebraska 5, and the method of major fractions with 386 would give Iowa 12 seats and Nebraska 5, as the alternate files for this date named with-final-numbers work out.</Basis>
+    <MajorityFractions>The House Select Committee's minority took the Census Office's apportionment of 384 by the method followed from 1850 to 1890 (Hamilton's, or Vinton's): a ratio of the whole population divided by 384, a seat for each whole ratio, 1 seat for each of the four states with less than one, Delaware, Idaho, Nevada and Wyoming, out of the seats left, and those left after that to the largest fractions. Nebraska and Virginia then had majority fractions, of more than half the ratio, with no seat for them, so, following the House's addition of a seat each for New Hampshire and Florida in 1872, the minority added one for each, making 386.</MajorityFractions>
+    <Constituencies>
+      <Constituency Name="New York">
+        <Population>7263301</Population>
+        <OfficialSeats>37</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Pennsylvania">
+        <Population>6302115</Population>
+        <OfficialSeats>32</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Illinois">
+        <Population>4821550</Population>
+        <OfficialSeats>25</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Ohio">
+        <Population>4157545</Population>
+        <OfficialSeats>21</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Missouri">
+        <Population>3106665</Population>
+        <OfficialSeats>16</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Texas">
+        <Population>3048710</Population>
+        <OfficialSeats>16</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Massachusetts">
+        <Population>2805346</Population>
+        <OfficialSeats>14</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Indiana">
+        <Population>2516462</Population>
+        <OfficialSeats>13</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Michigan">
+        <Population>2420982</Population>
+        <OfficialSeats>12</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Iowa">
+        <Population>2231853</Population>
+        <OfficialSeats>11</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Georgia">
+        <Population>2216331</Population>
+        <OfficialSeats>11</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Kentucky">
+        <Population>2147174</Population>
+        <OfficialSeats>11</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Wisconsin">
+        <Population>2067385</Population>
+        <OfficialSeats>11</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Tennessee">
+        <Population>2020616</Population>
+        <OfficialSeats>10</OfficialSeats>
+      </Constituency>
+      <Constituency Name="North Carolina">
+        <Population>1893810</Population>
+        <OfficialSeats>10</OfficialSeats>
+      </Constituency>
+      <Constituency Name="New Jersey">
+        <Population>1883669</Population>
+        <OfficialSeats>10</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Virginia">
+        <Population>1854184</Population>
+        <OfficialSeats>10</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Alabama">
+        <Population>1828697</Population>
+        <OfficialSeats>9</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Minnesota">
+        <Population>1749626</Population>
+        <OfficialSeats>9</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Mississippi">
+        <Population>1551270</Population>
+        <OfficialSeats>8</OfficialSeats>
+      </Constituency>
+      <Constituency Name="California">
+        <Population>1483504</Population>
+        <OfficialSeats>8</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Kansas">
+        <Population>1470495</Population>
+        <OfficialSeats>8</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Louisiana">
+        <Population>1381625</Population>
+        <OfficialSeats>7</OfficialSeats>
+      </Constituency>
+      <Constituency Name="South Carolina">
+        <Population>1340316</Population>
+        <OfficialSeats>7</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Arkansas">
+        <Population>1311564</Population>
+        <OfficialSeats>7</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Maryland">
+        <Population>1190050</Population>
+        <OfficialSeats>6</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Nebraska">
+        <Population>1068539</Population>
+        <OfficialSeats>6</OfficialSeats>
+      </Constituency>
+      <Constituency Name="West Virginia">
+        <Population>958800</Population>
+        <OfficialSeats>5</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Connecticut">
+        <Population>908355</Population>
+        <OfficialSeats>5</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Maine">
+        <Population>694466</Population>
+        <OfficialSeats>4</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Colorado">
+        <Population>539103</Population>
+        <OfficialSeats>3</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Florida">
+        <Population>528542</Population>
+        <OfficialSeats>3</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Washington">
+        <Population>515572</Population>
+        <OfficialSeats>3</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Rhode Island">
+        <Population>428556</Population>
+        <OfficialSeats>2</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Oregon">
+        <Population>413536</Population>
+        <OfficialSeats>2</OfficialSeats>
+      </Constituency>
+      <Constituency Name="New Hampshire">
+        <Population>411588</Population>
+        <OfficialSeats>2</OfficialSeats>
+      </Constituency>
+      <Constituency Name="South Dakota">
+        <Population>390638</Population>
+        <OfficialSeats>2</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Vermont">
+        <Population>343641</Population>
+        <OfficialSeats>2</OfficialSeats>
+      </Constituency>
+      <Constituency Name="North Dakota">
+        <Population>314454</Population>
+        <OfficialSeats>2</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Utah">
+        <Population>275277</Population>
+        <OfficialSeats>1</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Montana">
+        <Population>232583</Population>
+        <OfficialSeats>1</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Delaware">
+        <Population>184735</Population>
+        <OfficialSeats>1</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Idaho">
+        <Population>159475</Population>
+        <OfficialSeats>1</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Wyoming">
+        <Population>92531</Population>
+        <OfficialSeats>1</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Nevada">
+        <Population>40670</Population>
+        <OfficialSeats>1</OfficialSeats>
+      </Constituency>
+    </Constituencies>
+  </Input>
+  <Output>
+    <Population>74565906</Population>
+    <NumberOfSeats>386</NumberOfSeats>
+    <SeatsByPopulation>384</SeatsByPopulation>
+    <Quota>194182.046875</Quota>
+    <RemainderSeats>20</RemainderSeats>
+    <MajorityFractionSeats>2</MajorityFractionSeats>
+    <LastRemainderSeat Name="Kansas" Remainder="111220.671875" />
+    <RunnerUp Name="Virginia" Remainder="106545.578125" RemainderGap="4675.09375" />
+    <RemainderOrder>
+      <Constituency Rank="1" Name="Missouri" Remainder="193934.296875" RemainderSeat="true" />
+      <Constituency Rank="2" Name="Mississippi" Remainder="191995.671875" RemainderSeat="true" />
+      <Constituency Rank="3" Name="Indiana" Remainder="186277.4375" RemainderSeat="true" />
+      <Constituency Rank="4" Name="West Virginia" Remainder="182071.8125" RemainderSeat="true" />
+      <Constituency Rank="5" Name="South Carolina" Remainder="175223.71875" RemainderSeat="true" />
+      <Constituency Rank="6" Name="Illinois" Remainder="161180.875" RemainderSeat="true" />
+      <Constituency Rank="7" Name="Colorado" Remainder="150738.90625" RemainderSeat="true" />
+      <Constituency Rank="8" Name="Vermont" Remainder="149458.953125" RemainderSeat="true" />
+      <Constituency Rank="9" Name="Arkansas" Remainder="146471.71875" RemainderSeat="true" />
+      <Constituency Rank="10" Name="North Carolina" Remainder="146171.578125" RemainderSeat="true" />
+      <Constituency Rank="11" Name="Florida" Remainder="140177.90625" RemainderSeat="true" />
+      <Constituency Rank="12" Name="New Jersey" Remainder="136030.578125" RemainderSeat="true" />
+      <Constituency Rank="13" Name="Texas" Remainder="135979.296875" RemainderSeat="true" />
+      <Constituency Rank="14" Name="Connecticut" Remainder="131626.8125" RemainderSeat="true" />
+      <Constituency Rank="15" Name="Washington" Remainder="127207.90625" RemainderSeat="true" />
+      <Constituency Rank="16" Name="Wisconsin" Remainder="125564.53125" RemainderSeat="true" />
+      <Constituency Rank="17" Name="California" Remainder="124229.671875" RemainderSeat="true" />
+      <Constituency Rank="18" Name="North Dakota" Remainder="120271.953125" RemainderSeat="true" />
+      <Constituency Rank="19" Name="Maine" Remainder="111919.859375" RemainderSeat="true" />
+      <Constituency Rank="20" Name="Kansas" Remainder="111220.671875" RemainderSeat="true" />
+      <Constituency Rank="21" Name="Virginia" Remainder="106545.578125" RemainderSeat="false" />
+      <Constituency Rank="22" Name="Nebraska" Remainder="97628.765625" RemainderSeat="false" />
+      <Constituency Rank="23" Name="Iowa" Remainder="95850.484375" RemainderSeat="false" />
+      <Constituency Rank="24" Name="Michigan" Remainder="90797.4375" RemainderSeat="false" />
+      <Constituency Rank="25" Name="Pennsylvania" Remainder="88289.5" RemainderSeat="false" />
+      <Constituency Rank="26" Name="Massachusetts" Remainder="86797.34375" RemainderSeat="false" />
+      <Constituency Rank="27" Name="Utah" Remainder="81094.953125" RemainderSeat="false" />
+      <Constituency Rank="28" Name="Alabama" Remainder="81058.578125" RemainderSeat="false" />
+      <Constituency Rank="29" Name="Georgia" Remainder="80328.484375" RemainderSeat="false" />
+      <Constituency Rank="30" Name="Ohio" Remainder="79722.015625" RemainderSeat="false" />
+      <Constituency Rank="31" Name="Tennessee" Remainder="78795.53125" RemainderSeat="false" />
+      <Constituency Rank="32" Name="New York" Remainder="78565.265625" RemainderSeat="false" />
+      <Constituency Rank="33" Name="Rhode Island" Remainder="40191.90625" RemainderSeat="false" />
+      <Constituency Rank="34" Name="Montana" Remainder="38400.953125" RemainderSeat="false" />
+      <Constituency Rank="35" Name="Oregon" Remainder="25171.90625" RemainderSeat="false" />
+      <Constituency Rank="36" Name="Maryland" Remainder="24957.71875" RemainderSeat="false" />
+      <Constituency Rank="37" Name="New Hampshire" Remainder="23223.90625" RemainderSeat="false" />
+      <Constituency Rank="38" Name="Louisiana" Remainder="22350.671875" RemainderSeat="false" />
+      <Constituency Rank="39" Name="Kentucky" Remainder="11171.484375" RemainderSeat="false" />
+      <Constituency Rank="40" Name="South Dakota" Remainder="2273.90625" RemainderSeat="false" />
+      <Constituency Rank="41" Name="Minnesota" Remainder="1987.578125" RemainderSeat="false" />
+    </RemainderOrder>
+    <Constituencies>
+      <Constituency Name="New York" QuotaSeats="37" Remainder="78565.265625" RemainderSeat="false" Seats="37" PopulationPerSeat="196305.43243243243243243243243" />
+      <Constituency Name="Pennsylvania" QuotaSeats="32" Remainder="88289.5" RemainderSeat="false" Seats="32" PopulationPerSeat="196941.09375" />
+      <Constituency Name="Illinois" QuotaSeats="24" Remainder="161180.875" RemainderSeat="true" Seats="25" PopulationPerSeat="192862" />
+      <Constituency Name="Ohio" QuotaSeats="21" Remainder="79722.015625" RemainderSeat="false" Seats="21" PopulationPerSeat="197978.33333333333333333333333" />
+      <Constituency Name="Missouri" QuotaSeats="15" Remainder="193934.296875" RemainderSeat="true" Seats="16" PopulationPerSeat="194166.5625" />
+      <Constituency Name="Texas" QuotaSeats="15" Remainder="135979.296875" RemainderSeat="true" Seats="16" PopulationPerSeat="190544.375" />
+      <Constituency Name="Massachusetts" QuotaSeats="14" Remainder="86797.34375" RemainderSeat="false" Seats="14" PopulationPerSeat="200381.85714285714285714285714" />
+      <Constituency Name="Indiana" QuotaSeats="12" Remainder="186277.4375" RemainderSeat="true" Seats="13" PopulationPerSeat="193574" />
+      <Constituency Name="Michigan" QuotaSeats="12" Remainder="90797.4375" RemainderSeat="false" Seats="12" PopulationPerSeat="201748.5" />
+      <Constituency Name="Georgia" QuotaSeats="11" Remainder="80328.484375" RemainderSeat="false" Seats="11" PopulationPerSeat="201484.63636363636363636363636" />
+      <Constituency Name="Iowa" QuotaSeats="11" Remainder="95850.484375" RemainderSeat="false" Seats="11" PopulationPerSeat="202895.72727272727272727272727" />
+      <Constituency Name="Kentucky" QuotaSeats="11" Remainder="11171.484375" RemainderSeat="false" Seats="11" PopulationPerSeat="195197.63636363636363636363636" />
+      <Constituency Name="Wisconsin" QuotaSeats="10" Remainder="125564.53125" RemainderSeat="true" Seats="11" PopulationPerSeat="187944.09090909090909090909091" />
+      <Constituency Name="New Jersey" QuotaSeats="9" Remainder="136030.578125" RemainderSeat="true" Seats="10" PopulationPerSeat="188366.9" />
+      <Constituency Name="North Carolina" QuotaSeats="9" Remainder="146171.578125" RemainderSeat="true" Seats="10" PopulationPerSeat="189381" />
+      <Constituency Name="Tennessee" QuotaSeats="10" Remainder="78795.53125" RemainderSeat="false" Seats="10" PopulationPerSeat="202061.6" />
+      <Constituency Name="Virginia" QuotaSeats="9" Remainder="106545.578125" RemainderSeat="false" MajorityFractionSeat="true" Seats="10" PopulationPerSeat="185418.4" />
+      <Constituency Name="Alabama" QuotaSeats="9" Remainder="81058.578125" RemainderSeat="false" Seats="9" PopulationPerSeat="203188.55555555555555555555556" />
+      <Constituency Name="Minnesota" QuotaSeats="9" Remainder="1987.578125" RemainderSeat="false" Seats="9" PopulationPerSeat="194402.88888888888888888888889" />
+      <Constituency Name="California" QuotaSeats="7" Remainder="124229.671875" RemainderSeat="true" Seats="8" PopulationPerSeat="185438" />
+      <Constituency Name="Kansas" QuotaSeats="7" Remainder="111220.671875" RemainderSeat="true" Seats="8" PopulationPerSeat="183811.875" />
+      <Constituency Name="Mississippi" QuotaSeats="7" Remainder="191995.671875" RemainderSeat="true" Seats="8" PopulationPerSeat="193908.75" />
+      <Constituency Name="Arkansas" QuotaSeats="6" Remainder="146471.71875" RemainderSeat="true" Seats="7" PopulationPerSeat="187366.28571428571428571428571" />
+      <Constituency Name="Louisiana" QuotaSeats="7" Remainder="22350.671875" RemainderSeat="false" Seats="7" PopulationPerSeat="197375" />
+      <Constituency Name="South Carolina" QuotaSeats="6" Remainder="175223.71875" RemainderSeat="true" Seats="7" PopulationPerSeat="191473.71428571428571428571429" />
+      <Constituency Name="Maryland" QuotaSeats="6" Remainder="24957.71875" RemainderSeat="false" Seats="6" PopulationPerSeat="198341.66666666666666666666667" />
+      <Constituency Name="Nebraska" QuotaSeats="5" Remainder="97628.765625" RemainderSeat="false" MajorityFractionSeat="true" Seats="6" PopulationPerSeat="178089.83333333333333333333333" />
+      <Constituency Name="Connecticut" QuotaSeats="4" Remainder="131626.8125" RemainderSeat="true" Seats="5" PopulationPerSeat="181671" />
+      <Constituency Name="West Virginia" QuotaSeats="4" Remainder="182071.8125" RemainderSeat="true" Seats="5" PopulationPerSeat="191760" />
+      <Constituency Name="Maine" QuotaSeats="3" Remainder="111919.859375" RemainderSeat="true" Seats="4" PopulationPerSeat="173616.5" />
+      <Constituency Name="Colorado" QuotaSeats="2" Remainder="150738.90625" RemainderSeat="true" Seats="3" PopulationPerSeat="179701" />
+      <Constituency Name="Florida" QuotaSeats="2" Remainder="140177.90625" RemainderSeat="true" Seats="3" PopulationPerSeat="176180.66666666666666666666667" />
+      <Constituency Name="Washington" QuotaSeats="2" Remainder="127207.90625" RemainderSeat="true" Seats="3" PopulationPerSeat="171857.33333333333333333333333" />
+      <Constituency Name="New Hampshire" QuotaSeats="2" Remainder="23223.90625" RemainderSeat="false" Seats="2" PopulationPerSeat="205794" />
+      <Constituency Name="North Dakota" QuotaSeats="1" Remainder="120271.953125" RemainderSeat="true" Seats="2" PopulationPerSeat="157227" />
+      <Constituency Name="Oregon" QuotaSeats="2" Remainder="25171.90625" RemainderSeat="false" Seats="2" PopulationPerSeat="206768" />
+      <Constituency Name="Rhode Island" QuotaSeats="2" Remainder="40191.90625" RemainderSeat="false" Seats="2" PopulationPerSeat="214278" />
+      <Constituency Name="South Dakota" QuotaSeats="2" Remainder="2273.90625" RemainderSeat="false" Seats="2" PopulationPerSeat="195319" />
+      <Constituency Name="Vermont" QuotaSeats="1" Remainder="149458.953125" RemainderSeat="true" Seats="2" PopulationPerSeat="171820.5" />
+      <Constituency Name="Delaware" QuotaSeats="0" Remainder="184735" RemainderSeat="false" MinimumSeat="true" Seats="1" PopulationPerSeat="184735" />
+      <Constituency Name="Idaho" QuotaSeats="0" Remainder="159475" RemainderSeat="false" MinimumSeat="true" Seats="1" PopulationPerSeat="159475" />
+      <Constituency Name="Montana" QuotaSeats="1" Remainder="38400.953125" RemainderSeat="false" Seats="1" PopulationPerSeat="232583" />
+      <Constituency Name="Nevada" QuotaSeats="0" Remainder="40670" RemainderSeat="false" MinimumSeat="true" Seats="1" PopulationPerSeat="40670" />
+      <Constituency Name="Utah" QuotaSeats="1" Remainder="81094.953125" RemainderSeat="false" Seats="1" PopulationPerSeat="275277" />
+      <Constituency Name="Wyoming" QuotaSeats="0" Remainder="92531" RemainderSeat="false" MinimumSeat="true" Seats="1" PopulationPerSeat="92531" />
+    </Constituencies>
+  </Output>
+</ConstituencyAllocation>

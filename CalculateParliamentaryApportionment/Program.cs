@@ -168,7 +168,11 @@ namespace CalculateParliamentaryApportionment
     /// The file's name says what kind of file it is. Everything above is for an election file, whose name ends in
     /// <see cref="ElectionFileSuffix"/>. A file whose name ends in <see cref="ConstituencyAllocationFileSuffix"/> is a
     /// constituency allocation: how the seats are shared out among the constituencies, named for the date it was
-    /// published, which elections until the next one use. Its top element is ConstituencyAllocation, and its Input
+    /// published, which elections until the next one use. A file named for the same date with
+    /// <see cref="ConstituencyAllocationEquivalentInfix"/> and ending in .xml works out the same seats another way, and
+    /// one with <see cref="ConstituencyAllocationAlternateInfix"/> and ending in .xml is what would have happened another
+    /// way or with other populations, whose official seats are the ones it would have had; nothing refers to either.
+    /// Its top element is ConstituencyAllocation, and its Input
     /// element has a Method element, a Basis element whose Meaning attribute is a <see cref="PopulationMeaning"/>
     /// saying what the populations count, and a Constituencies element with a Constituency element for each, with a
     /// Name attribute, a Population element and an optional OfficialSeats element with the seats the authorities
@@ -191,6 +195,15 @@ namespace CalculateParliamentaryApportionment
     ///  equal proportions, as in the United States House of Representatives since the 1940 census, which needs
     ///  NumberOfSeats and can't have InitialSeats or FixedSeats, since every constituency gets its first seat and each
     ///  seat after that goes by priority value
+    /// Webster (<see cref="SeatDistributions.CalculateWebsterConstituencyAllocation"/>), the method of major fractions,
+    ///  as in the United States House of Representatives after the 1910 and 1930 censuses, which is the same as
+    ///  Huntington-Hill but for its priority values
+    /// Hamilton with majority fractions (<see cref="SeatDistributions.CalculateHamiltonWithMajorityFractionsAllocation"/>),
+    ///  the way the House minority in 1900 got to the 386 Representatives of 1901, which needs NumberOfSeats, the seats
+    ///  shared out before a seat is added for each remainder of more than half a quota that got no remainder seat, and
+    ///  can't have InitialSeats or FixedSeats. A constituency with less than a quota gets 1 seat out of the remainder
+    ///  seats, and the Output's NumberOfSeats includes the added seats, with MajorityFractionSeats saying how many, and
+    ///  a constituency gets MinimumSeat and MajorityFractionSeat attributes when it got such a seat
     /// The Output element after it gets the total Population, NumberOfSeats, SeatsByPopulation, Quota, RemainderSeats, a
     /// LastRemainderSeatTie element when equal remainders were split by Hare's last remainder seat, and a Constituency
     /// element for each, most seats first and then by name, with InitialSeats when it has some, FixedSeats, or else QuotaSeats, Remainder and
@@ -201,8 +214,8 @@ namespace CalculateParliamentaryApportionment
     /// their remainders. There is no next seat, as an election has, since another seat changes the quota, which can
     /// reorder the remainders. For FixedConstituencyQuota each constituency without fixed seats also gets
     /// HalfQuotaMargin and HalfQuotaMarginInQuotas attributes, how far its remainder is above half a quota, or below it
-    /// when negative. Huntington-Hill has no Quota, RemainderSeats or remainders. Instead it gets a LastPrioritySeat
-    /// element, the last seat given out, with the PopulationToLoseLastSeat its state could have had fewer to lose it, a
+    /// when negative. Huntington-Hill and Webster have no Quota, RemainderSeats or remainders. Instead they get a
+    /// LastPrioritySeat element, the last seat given out, with the PopulationToLoseLastSeat its state could have had fewer to lose it, a
     /// NextPrioritySeat element, the seat another one would go to, with the PopulationToGainNextSeat its state would
     /// have needed more to take the last seat, a LastPrioritySeatTie element when they have exactly equal priority
     /// values, and a PriorityOrder element with a Seat element for each seat given out by priority, and each
@@ -249,6 +262,21 @@ namespace CalculateParliamentaryApportionment
         /// seats are shared out among the constituencies
         /// </summary>
         public const string ConstituencyAllocationFileSuffix = ".constituencyallocation.xml";
+
+        /// <summary>
+        /// in the name of a constituency allocation file that is an alternate version of the one of the same date, such
+        /// as 1901-01-16.constituencyallocation.alternate.webster.386seats-with-final-numbers.xml, what would have
+        /// happened another way or with other populations, so its official seats are the ones it would have had, not
+        /// the actual ones, which no election or other constituency allocation refers to; the name ends in .xml
+        /// </summary>
+        public const string ConstituencyAllocationAlternateInfix = ".constituencyallocation.alternate.";
+
+        /// <summary>
+        /// in the name of a constituency allocation file that works out the same seats as the one of the same date
+        /// another way, such as 1901-01-16.constituencyallocation.equivalent.webster.386seats.xml, so its official seats
+        /// are the actual ones, which no election or other constituency allocation refers to; the name ends in .xml
+        /// </summary>
+        public const string ConstituencyAllocationEquivalentInfix = ".constituencyallocation.equivalent.";
 
         private const string InputElement = "Input";
         private const string OutputElement = "Output";
@@ -330,6 +358,8 @@ namespace CalculateParliamentaryApportionment
         private const string HareMethod = "Hare";
         private const string FixedConstituencyQuotaMethod = "FixedConstituencyQuota";
         private const string HuntingtonHillMethod = "Huntington-Hill";
+        private const string WebsterMethod = "Webster";
+        private const string HamiltonWithMajorityFractionsMethod = "Hamilton with majority fractions";
         private const string PriorityOrderElement = "PriorityOrder";
         private const string SeatElement = "Seat";
         private const string BasisElement = "Basis";
@@ -370,7 +400,8 @@ namespace CalculateParliamentaryApportionment
             /// <summary>
             /// the population the United States House of Representatives is apportioned by: each state's residents, and
             /// in some censuses the federal employees living overseas, with their dependents, counted in their home
-            /// states. The District of Columbia and the territories aren't included
+            /// states, and up to the 1930 census less the Indians not taxed. The District of Columbia and the territories
+            /// aren't included
             /// </summary>
             ApportionmentPopulation,
         }
@@ -565,9 +596,9 @@ namespace CalculateParliamentaryApportionment
                 string sPath = args[0];
                 try
                 {
-                    bool bAllocation = sPath.EndsWith(ConstituencyAllocationFileSuffix, StringComparison.OrdinalIgnoreCase);
+                    bool bAllocation = IsConstituencyAllocationFile(sPath);
                     if (!bAllocation && !sPath.EndsWith(ElectionFileSuffix, StringComparison.OrdinalIgnoreCase))
-                        throw new FormatException($"the file name has to end in {ElectionFileSuffix} or {ConstituencyAllocationFileSuffix}");
+                        throw new FormatException($"the file name has to end in {ElectionFileSuffix} or {ConstituencyAllocationFileSuffix}, or have {ConstituencyAllocationEquivalentInfix} or {ConstituencyAllocationAlternateInfix} and end in .xml");
                     XDocument doc = XDocument.Load(sPath);
                     XElement input = GetRequiredElement(doc.Root!, InputElement);
                     if (bAllocation)
@@ -595,7 +626,7 @@ namespace CalculateParliamentaryApportionment
             }
             else
             {
-                Console.Error.WriteLine($"usage: CalculateParliamentaryApportionment <path of a *{ElectionFileSuffix} or *{ConstituencyAllocationFileSuffix} file>");
+                Console.Error.WriteLine($"usage: CalculateParliamentaryApportionment <path of a *{ElectionFileSuffix}, *{ConstituencyAllocationFileSuffix}, *{ConstituencyAllocationEquivalentInfix}*.xml or *{ConstituencyAllocationAlternateInfix}*.xml file>");
                 rc = 1;
             }
             return rc;
@@ -2056,14 +2087,16 @@ namespace CalculateParliamentaryApportionment
             ConstituencyAllocation a = ReadConstituencyAllocation(input);
             WriteDeltas(sPath, input, a);
 
-            //Huntington-Hill gives seats out by priority, with no quota or remainders
-            bool bPriority = (string)GetRequiredElement(input, MethodElement) == HuntingtonHillMethod;
+            //Huntington-Hill and Webster give seats out by priority, with no quota or remainders
+            string sMethod = (string)GetRequiredElement(input, MethodElement);
+            bool bPriority = sMethod == HuntingtonHillMethod || sMethod == WebsterMethod;
             SaveOutput(sPath, doc, input, new XElement(OutputElement,
                 new XElement(PopulationElement, a.Population),
                 new XElement(NumberOfSeatsElement, a.NumberOfSeats),
                 new XElement(nameof(ConstituencyAllocation.SeatsByPopulation), a.SeatsByPopulation),
                 bPriority ? null : new XElement(nameof(ConstituencyAllocation.Quota), a.Quota),
                 bPriority ? null : new XElement(nameof(ConstituencyAllocation.RemainderSeats), a.RemainderSeats),
+                sMethod != HamiltonWithMajorityFractionsMethod ? null : new XElement(nameof(ConstituencyAllocation.MajorityFractionSeats), a.MajorityFractionSeats),
                 a.LastPrioritySeatTie.Count == 0 ? null : new XElement(nameof(ConstituencyAllocation.LastPrioritySeatTie),
                     a.LastPrioritySeatTie.Select(n => new XElement(ConstituencyElement, new XAttribute(NameAttribute, n)))),
                 a.LastPrioritySeat == null ? null : BuildPrioritySeat(nameof(ConstituencyAllocation.LastPrioritySeat), a.LastPrioritySeat,
@@ -2094,6 +2127,8 @@ namespace CalculateParliamentaryApportionment
                     c.FixedSeats != null || bPriority ? null : new XAttribute(nameof(ConstituencySeatAllocation.QuotaSeats), c.QuotaSeats),
                     c.FixedSeats != null || bPriority ? null : new XAttribute(nameof(ConstituencySeatAllocation.Remainder), c.Remainder),
                     c.FixedSeats != null || bPriority ? null : new XAttribute(nameof(ConstituencySeatAllocation.RemainderSeat), c.RemainderSeat),
+                    !c.MinimumSeat ? null : new XAttribute(nameof(ConstituencySeatAllocation.MinimumSeat), c.MinimumSeat),
+                    !c.MajorityFractionSeat ? null : new XAttribute(nameof(ConstituencySeatAllocation.MajorityFractionSeat), c.MajorityFractionSeat),
                     new XAttribute(SeatsAttribute, c.Seats),
                     c.PopulationPerSeat == null ? null : new XAttribute(nameof(ConstituencySeatAllocation.PopulationPerSeat), c.PopulationPerSeat),
                     c.PriorityValue == null ? null : new XAttribute(nameof(ConstituencySeatAllocation.PriorityValue), c.PriorityValue),
@@ -2121,8 +2156,9 @@ namespace CalculateParliamentaryApportionment
 
         /// <summary>
         /// reads the Input element of a constituency allocation file and works out its seats. Its Method has to be
-        /// <see cref="HareMethod"/>, which needs NumberOfSeats, <see cref="HuntingtonHillMethod"/>, which needs it and
-        /// can't have InitialSeats or FixedSeats, or <see cref="FixedConstituencyQuotaMethod"/>, which
+        /// <see cref="HareMethod"/>, which needs NumberOfSeats, <see cref="HuntingtonHillMethod"/> or
+        /// <see cref="WebsterMethod"/>, which need it and can't have InitialSeats or FixedSeats,
+        /// <see cref="HamiltonWithMajorityFractionsMethod"/>, which needs it and can't have them either, or <see cref="FixedConstituencyQuotaMethod"/>, which
         /// can't have it and instead needs exactly one constituency with a FixedSeats element. It needs a Basis element
         /// whose Meaning attribute is a <see cref="PopulationMeaning"/>, and a Constituencies element with a Constituency
         /// element for each, with a Name attribute and a Population element. A constituency can have an InitialSeats
@@ -2157,15 +2193,24 @@ namespace CalculateParliamentaryApportionment
                 if (constituencies.Any(c => c.Element(InitialSeatsElement) != null)) throw new FormatException($"{InitialSeatsElement} is only for {HareMethod}");
                 ret = SeatDistributions.CalculateFixedConstituencyQuotaAllocation(populations);
             }
-            else if (sMethod == HuntingtonHillMethod)
+            else if (sMethod == HamiltonWithMajorityFractionsMethod)
             {
                 XElement? seatsElement = constituencies.Select(c => c.Element(InitialSeatsElement) ?? c.Element(FixedSeatsElement)).FirstOrDefault(e => e != null);
-                if (seatsElement != null) throw new FormatException($"{seatsElement.Name} isn't for {HuntingtonHillMethod}, which gives every constituency its first seat");
-                ret = SeatDistributions.CalculateHuntingtonHillConstituencyAllocation((int)GetRequiredElement(input, NumberOfSeatsElement), populations);
+                if (seatsElement != null) throw new FormatException($"{seatsElement.Name} isn't for {HamiltonWithMajorityFractionsMethod}, which gives a constituency with less than a quota its seat");
+                ret = SeatDistributions.CalculateHamiltonWithMajorityFractionsAllocation((int)GetRequiredElement(input, NumberOfSeatsElement), populations);
+            }
+            else if (sMethod == HuntingtonHillMethod || sMethod == WebsterMethod)
+            {
+                XElement? seatsElement = constituencies.Select(c => c.Element(InitialSeatsElement) ?? c.Element(FixedSeatsElement)).FirstOrDefault(e => e != null);
+                if (seatsElement != null) throw new FormatException($"{seatsElement.Name} isn't for {sMethod}, which gives every constituency its first seat");
+                int iSeats = (int)GetRequiredElement(input, NumberOfSeatsElement);
+                ret = sMethod == WebsterMethod
+                    ? SeatDistributions.CalculateWebsterConstituencyAllocation(iSeats, populations)
+                    : SeatDistributions.CalculateHuntingtonHillConstituencyAllocation(iSeats, populations);
             }
             else
             {
-                throw new FormatException($"{MethodElement} for a constituency allocation can only be {HareMethod}, {FixedConstituencyQuotaMethod} or {HuntingtonHillMethod}, not \"{sMethod}\"");
+                throw new FormatException($"{MethodElement} for a constituency allocation can only be {HareMethod}, {HamiltonWithMajorityFractionsMethod}, {FixedConstituencyQuotaMethod}, {HuntingtonHillMethod} or {WebsterMethod}, not \"{sMethod}\"");
             }
             for (int i = 0; i < constituencies.Count; i++)
             {
@@ -2261,8 +2306,9 @@ namespace CalculateParliamentaryApportionment
             if (reference != null)
             {
                 (string sDate, DateTime date, ConstituencyAllocation previous) = ReadReferencedConstituencyAllocation(sPath, reference);
+                //the file's date is the part of its name before the first dot
                 string sFileName = Path.GetFileName(sPath);
-                if (DateTime.TryParseExact(sFileName[..^ConstituencyAllocationFileSuffix.Length], DateFormat, CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime fileDate) && date >= fileDate)
+                if (DateTime.TryParseExact(sFileName[..sFileName.IndexOf('.')], DateFormat, CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime fileDate) && date >= fileDate)
                     throw new FormatException($"{PreviousConstituencyAllocationElement} has to be before this constituency allocation, not {sDate}");
                 Dictionary<string, int> previousSeats = previous.Constituencies.ToDictionary(c => c.Name, c => c.Seats);
                 Dictionary<string, int> seats = a.Constituencies.ToDictionary(c => c.Name, c => c.Seats);
@@ -2283,6 +2329,20 @@ namespace CalculateParliamentaryApportionment
                 }
                 if (previousSeats.Count > 0) throw new FormatException($"the previous constituency allocation of {sDate} has {string.Join(", ", previousSeats.Keys)}, which this one doesn't");
             }
+        }
+
+        /// <summary>
+        /// whether a file is a constituency allocation, by its name: ending in
+        /// <see cref="ConstituencyAllocationFileSuffix"/>, or an equivalent or alternate one with
+        /// <see cref="ConstituencyAllocationEquivalentInfix"/> or <see cref="ConstituencyAllocationAlternateInfix"/> and
+        /// ending in .xml
+        /// </summary>
+        private static bool IsConstituencyAllocationFile(string sPath)
+        {
+            string sFileName = Path.GetFileName(sPath);
+            return sFileName.EndsWith(ConstituencyAllocationFileSuffix, StringComparison.OrdinalIgnoreCase)
+                || ((sFileName.Contains(ConstituencyAllocationEquivalentInfix, StringComparison.OrdinalIgnoreCase) || sFileName.Contains(ConstituencyAllocationAlternateInfix, StringComparison.OrdinalIgnoreCase))
+                    && sFileName.EndsWith(".xml", StringComparison.OrdinalIgnoreCase));
         }
 
         /// <summary>
