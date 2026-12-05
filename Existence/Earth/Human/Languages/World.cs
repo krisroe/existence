@@ -616,6 +616,7 @@ namespace Existence.Earth.Languages
         /// </summary>
         [NumberOfFluentSpeakers(150000, 190000)]
         [NumberOfNativeSpeakers(20000, 50000)]
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.MaoriCookIslands)]
         [WrittenInScripts(WritingScripts.Latin)]
         Maori,
 
@@ -639,6 +640,16 @@ namespace Existence.Earth.Languages
         [NumberOfNativeSpeakers(1000, 2000)]
         [WrittenInScripts(WritingScripts.Latin)]
         Esperanto,
+
+        /// <summary>
+        /// cook islands (rarotongan), also spoken in new zealand and australia by the diaspora, ISO 639-3 rar
+        /// closely related to new zealand <see cref="Maori"/> but a separate language
+        /// </summary>
+        [NumberOfFluentSpeakers(15000, 22000)]
+        [NumberOfNativeSpeakers(10000, 15000)]
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.Maori)]
+        [WrittenInScripts(WritingScripts.Latin)]
+        MaoriCookIslands,
 
         /// <summary>
         /// Alaska Native language, spoken mainly in western Alaska.

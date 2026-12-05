@@ -107,6 +107,30 @@ namespace Existence.Earth.Countries
         }
     }
 
+    /// <summary>
+    /// self-governing in free association with another country, which keeps some responsibilities (such as defence)
+    /// and whose citizenship the people hold. Either side can end the arrangement only with the other's agreement or by constitutional process
+    /// </summary>
+    public class FreeAssociationAttribute : YearDateAttribute
+    {
+        public CountryLikeThings With { get; set; }
+        public FreeAssociationAttribute(CountryLikeThings With, int Year, int Month, int Day) : base(Year, Month, Day)
+        {
+            this.With = With;
+        }
+    }
+
+    /// <summary>
+    /// not a member or observer of the United Nations, but the UN Secretariat recognizes full treaty-making capacity,
+    /// so it can join UN treaties and specialized agencies in its own right
+    /// </summary>
+    public class UnitedNationsTreatyMakingCapacityAttribute : YearDateAttribute
+    {
+        public UnitedNationsTreatyMakingCapacityAttribute(int Year) : base(Year)
+        {
+        }
+    }
+
     public class LargestCityAttribute : WorldCityAttribute
     {
         public int LargestCity
@@ -698,6 +722,22 @@ namespace Existence.Earth.Countries
         [ExecutivePowerType(ExecutivePowerTypes.Autocracy)]
         [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.French)]
         Congo,
+
+        /// <summary>
+        /// self-governing in free association with New Zealand since 1965, Cook Islanders are New Zealand citizens and
+        /// New Zealand is responsible for defence. Runs its own foreign affairs and has diplomatic relations with 50+ countries,
+        /// including the United States since 2023. Relations with New Zealand were strained in 2025 when the Cook Islands
+        /// signed agreements with China without consulting it, and New Zealand paused some funding.
+        /// Avarua is on Rarotonga, the main island. Head of state is the British monarch, represented by the King's Representative.
+        /// </summary>
+        [FreeAssociation(NewZealand, 1965, 8, 4)]
+        [UnitedNationsTreatyMakingCapacity(1992)]
+        [Capital((int)WorldCities.CookIslandsAvarua)]
+        [LargestCity((int)WorldCities.CookIslandsAvarua)]
+        [NumberOfMembers(15000)] //15,000
+        [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
+        [OfficialLanguagesByLaw(OfficialLanguageLawSource.Statute, WorldLanguages.MaoriCookIslands, WorldLanguages.English)]
+        CookIslands,
 
         [UnitedNationsMembership(1945, 11, 2)]
         [Capital((int)WorldCities.CostaRicaSanJose)]
@@ -1452,6 +1492,19 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(237500000)] //237.5 million
         [ExecutivePowerType(ExecutivePowerTypes.Presidential)]
         Nigeria,
+
+        /// <summary>
+        /// self-governing in free association with New Zealand since 1974, Niueans are New Zealand citizens and
+        /// New Zealand is responsible for defence. Runs its own foreign affairs.
+        /// One of the world's largest raised coral islands. Far more Niueans live in New Zealand (~30,000) than on Niue.
+        /// </summary>
+        [FreeAssociation(NewZealand, 1974, 10, 19)]
+        [UnitedNationsTreatyMakingCapacity(1994)]
+        [Capital((int)WorldCities.NiueAlofi)]
+        [LargestCity((int)WorldCities.NiueAlofi)]
+        [NumberOfMembers(1700)] //1,700
+        [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
+        Niue,
 
         /// <summary>
         /// Northern Ireland was created in 1921 as a separate entity within the United Kingdom,
