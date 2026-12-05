@@ -1,6 +1,7 @@
 ﻿using Existence.Earth.Alphabet;
 using Existence.Earth.FieldsOfStudy.Mathematics;
 using Existence.Earth.Human;
+using Existence.Earth.Languages;
 using Existence.Time;
 using System;
 
@@ -413,6 +414,7 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(39000000)] //39 million
         [ExecutivePowerType(ExecutivePowerTypes.Presidential)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Portuguese)]
         Angola,
 
         [UnitedNationsMembership(1981, 11, 11)]
@@ -428,6 +430,7 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(45900000)] //45.9 million
         [ExecutivePowerType(ExecutivePowerTypes.Presidential)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
+        [NoOfficialLanguageByLaw(WorldLanguages.Spanish)]
         Argentina,
 
         [UnitedNationsMembership(1992, 3, 2)]
@@ -443,6 +446,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.AustraliaSydney)]
         [NumberOfMembers(27400000)] //27.4 million
         [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
+        [NoOfficialLanguageByLaw(WorldLanguages.English)]
         Australia,
 
         [UnitedNationsMembership(1955, 12, 14)]
@@ -451,6 +455,7 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(9200000)] //9.2 million
         [ExecutivePowerType(ExecutivePowerTypes.ParliamentaryWithPaperPresident)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.German)]
         Austria,
 
         [UnitedNationsMembership(1992, 3, 2)]
@@ -472,6 +477,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.BahrainManama)]
         [NumberOfMembers(1600000)] //1.6 million
         [ExecutivePowerType(ExecutivePowerTypes.ExecutiveMonarchy)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Arabic)]
         Bahrain,
 
         [UnitedNationsMembership(1974, 9, 17)]
@@ -479,6 +485,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.BangladeshDhaka)]
         [NumberOfMembers(175700000)] //175.7 million
         [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Bengali)]
         Bangladesh,
 
         [UnitedNationsMembership(1966, 12, 9)]
@@ -501,6 +508,7 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(11900000)] //11.9 million
         [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
+        [OfficialLanguagesByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Dutch, WorldLanguages.French, WorldLanguages.German)]
         Belgium,
 
         [UnitedNationsMembership(1981, 9, 25)]
@@ -515,6 +523,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.BeninCotonou)]
         [NumberOfMembers(14800000)] //14.8 million
         [ExecutivePowerType(ExecutivePowerTypes.Presidential)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.French)]
         Benin,
 
         [UnitedNationsMembership(1971, 9, 21)]
@@ -540,6 +549,7 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(3100000)] //3.1 million
         [ExecutivePowerType(ExecutivePowerTypes.Directorial)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
+        [OfficialLanguagesByLaw(OfficialLanguageLawSource.ConstitutionSubEntity, WorldLanguages.Bosnian, WorldLanguages.Croatian, WorldLanguages.Serbian)]
         BosniaAndHerzegovina,
 
         [UnitedNationsMembership(1966, 10, 17)]
@@ -555,6 +565,7 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(213400000)] //213.4 million
         [ExecutivePowerType(ExecutivePowerTypes.Presidential)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Portuguese)]
         Brazil,
 
         [FullName("Brunei Darussalam")]
@@ -607,6 +618,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.CameroonDouala)]
         [NumberOfMembers(29900000)] //29.9 million
         [ExecutivePowerType(ExecutivePowerTypes.Autocracy)]
+        [OfficialLanguagesByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.English, WorldLanguages.French)]
         Cameroon,
 
         [UnitedNationsMembership(1945, 11, 9)]
@@ -614,6 +626,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.CanadaToronto)]
         [NumberOfMembers(41600000)] //41.6 million
         [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
+        [OfficialLanguagesByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.English, WorldLanguages.French)]
         Canada,
 
         [UnitedNationsMembership(1975, 9, 16)]
@@ -623,6 +636,7 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(527000)] //527,000
         [ExecutivePowerType(ExecutivePowerTypes.ParliamentaryWithPaperPresident)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Portuguese)]
         CapeVerde,
 
         [UnitedNationsMembership(1960, 9, 20)]
@@ -637,6 +651,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.ChadNDjamena)]
         [NumberOfMembers(21000000)] //21 million
         [ExecutivePowerType(ExecutivePowerTypes.Autocracy)]
+        [OfficialLanguagesByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.French, WorldLanguages.Arabic)]
         Chad,
 
         [UnitedNationsMembership(1945, 10, 24)]
@@ -645,6 +660,7 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(18500000)] //18.5 million
         [ExecutivePowerType(ExecutivePowerTypes.Presidential)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
+        [NoOfficialLanguageByLaw(WorldLanguages.Spanish)]
         Chile,
 
         [UnitedNationsMembership(1945, 10, 24)]
@@ -662,6 +678,7 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(53100000)] //53.1 million
         [ExecutivePowerType(ExecutivePowerTypes.Presidential)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Spanish)]
         Colombia,
 
         [UnitedNationsMembership(1975, 11, 12)]
@@ -678,6 +695,7 @@ namespace Existence.Earth.Countries
         [Abbreviation("ROC")]
         [NumberOfMembers(6500000)] //6.5 million
         [ExecutivePowerType(ExecutivePowerTypes.Autocracy)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.French)]
         Congo,
 
         [UnitedNationsMembership(1945, 11, 2)]
@@ -686,6 +704,7 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(5200000)] //5.2 million
         [ExecutivePowerType(ExecutivePowerTypes.Presidential)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Spanish)]
         CostaRica,
 
         [UnitedNationsMembership(1992, 5, 22)]
@@ -694,6 +713,7 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(3870000)] //3.87 million
         [ExecutivePowerType(ExecutivePowerTypes.ParliamentaryWithNonPaperPresident)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Croatian)]
         Croatia,
 
         [UnitedNationsMembership(1945, 10, 24)]
@@ -701,6 +721,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.CubaHavana)]
         [NumberOfMembers(9700000)] //9.7 million
         [ExecutivePowerType(ExecutivePowerTypes.OnePartyState)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Spanish)]
         Cuba,
 
         /// <summary>
@@ -724,6 +745,7 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(480000)] //480,000
         [ExecutivePowerType(ExecutivePowerTypes.ParliamentaryWithNonPaperPresident)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Turkish)]
         CyprusNorthTurkish,
 
         [UnitedNationsMembership(1960, 9, 20)]
@@ -732,6 +754,7 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(970000)] //970,000
         [ExecutivePowerType(ExecutivePowerTypes.Presidential)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
+        [OfficialLanguagesByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Greek, WorldLanguages.Turkish)]
         CyprusSouthGreek,
 
         [UnitedNationsMembership(1993, 1, 19)]
@@ -741,6 +764,7 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(10900000)] //10.9 million
         [ExecutivePowerType(ExecutivePowerTypes.ParliamentaryWithPaperPresident)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.ProceduralRequirement, WorldLanguages.Czech)]
         CzechRepublic,
 
         [UnitedNationsMembership(1945, 10, 24)]
@@ -749,6 +773,7 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(6000000)] //6 million
         [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
+        [NoOfficialLanguageByLaw(WorldLanguages.Danish)]
         Denmark,
 
         [UnitedNationsMembership(1977, 9, 20)]
@@ -756,6 +781,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.DjiboutiDjiboutiCity)]
         [NumberOfMembers(1200000)] //1.2 million
         [ExecutivePowerType(ExecutivePowerTypes.Autocracy)]
+        [OfficialLanguagesByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.French, WorldLanguages.Arabic)]
         Djibouti,
 
         [UnitedNationsMembership(1978, 12, 18)]
@@ -771,6 +797,7 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(11500000)] //11.5 million
         [ExecutivePowerType(ExecutivePowerTypes.Presidential)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Spanish)]
         DominicanRepublic,
 
         [UnitedNationsMembership(2002, 9, 27)]
@@ -795,6 +822,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.EgyptCairo)]
         [NumberOfMembers(108000000)] //108 million
         [ExecutivePowerType(ExecutivePowerTypes.Autocracy)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Arabic)]
         Egypt,
 
         [UnitedNationsMembership(1945, 10, 24)]
@@ -803,6 +831,7 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(6000000)] //6 million
         [ExecutivePowerType(ExecutivePowerTypes.Autocracy)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Spanish)]
         ElSalvador,
 
         [UnitedNationsMembership(1968, 11, 12)]
@@ -811,6 +840,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.EquatorialGuineaBata)]
         [NumberOfMembers(1900000)] //1.9 million
         [ExecutivePowerType(ExecutivePowerTypes.Autocracy)]
+        [OfficialLanguagesByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Spanish, WorldLanguages.French, WorldLanguages.Portuguese)]
         EquitorialGuinea,
 
         [UnitedNationsMembership(1993, 5, 28)]
@@ -818,6 +848,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.EritreaAsmara)]
         [NumberOfMembers(3600000)] //3.6 million
         [ExecutivePowerType(ExecutivePowerTypes.Autocracy)]
+        [GovernmentWorkingLanguages(WorldLanguages.Tigrinya, WorldLanguages.Arabic, WorldLanguages.English)]
         Eritrea,
 
         [UnitedNationsMembership(1991, 9, 17)]
@@ -833,6 +864,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.EthiopiaAddisAbaba)]
         [NumberOfMembers(135500000)] //135.5 million
         [ExecutivePowerType(ExecutivePowerTypes.Autocracy)]
+        [GovernmentWorkingLanguages(WorldLanguages.Amharic)]
         Ethiopia,
 
         [UnitedNationsMembership(1970, 10, 13)]
@@ -856,6 +888,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.FranceParis)]
         [NumberOfMembers(68600000)] //68.6 million
         [ExecutivePowerType(ExecutivePowerTypes.SemiPresidentialPremierPresidential)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.French)]
         France,
 
         [UnitedNationsMembership(1960, 9, 20)]
@@ -863,6 +896,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.GabonLibreville)]
         [NumberOfMembers(2600000)] //2.6 million
         [ExecutivePowerType(ExecutivePowerTypes.Autocracy)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.French)]
         Gabon,
 
         [UnitedNationsMembership(1965, 9, 21)]
@@ -887,6 +921,7 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(83500000)] //83.5 million
         [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.ProportionalWithConstituencyCompensated)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Statute, WorldLanguages.German)]
         Germany,
 
         [UnitedNationsMembership(1957, 3, 8)]
@@ -917,6 +952,7 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(18700000)] //18.7 million
         [ExecutivePowerType(ExecutivePowerTypes.Presidential)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Spanish)]
         Guatemala,
 
         [UnitedNationsMembership(1958, 12, 12)]
@@ -954,6 +990,7 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(10800000)] //10.8 million
         [ExecutivePowerType(ExecutivePowerTypes.Presidential)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Spanish)]
         Honduras,
 
         [UnitedNationsMembership(1955, 12, 14)]
@@ -962,6 +999,7 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(9540000)] //9.54 million
         [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.ProportionalWithConstituencyParallel)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Hungarian)]
         Hungary,
 
         [UnitedNationsMembership(1946, 11, 19)]
@@ -970,6 +1008,7 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(390000)] //390,000
         [ExecutivePowerType(ExecutivePowerTypes.ParliamentaryWithPaperPresident)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Statute, WorldLanguages.Icelandic)]
         Iceland,
 
         [UnitedNationsMembership(1945, 10, 30)]
@@ -985,6 +1024,7 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(284400000)] //284.4 million
         [ExecutivePowerType(ExecutivePowerTypes.Presidential)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Indonesian)]
         Indonesia,
 
         [UnitedNationsMembership(1945, 10, 24)]
@@ -993,6 +1033,7 @@ namespace Existence.Earth.Countries
         [FullName("Islamic Republic of Iran")]
         [NumberOfMembers(92400000)] //92.4 million
         [ExecutivePowerType(ExecutivePowerTypes.TheocraticWithNonPaperPresident)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Persian)]
         Iran,
 
         [UnitedNationsMembership(1945, 12, 21)]
@@ -1009,6 +1050,7 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(5460000)] //5.46 million
         [ExecutivePowerType(ExecutivePowerTypes.ParliamentaryWithPaperPresident)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.SingleTransferableVote)]
+        [OfficialLanguagesByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Irish, WorldLanguages.English)]
         Ireland,
 
         [UnitedNationsMembership(1949, 5, 11)]
@@ -1025,6 +1067,7 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(58900000)] //58.9 million
         [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.ProportionalWithConstituencyParallel)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Statute, WorldLanguages.Italian)]
         Italy,
 
         [UnitedNationsMembership(1960, 9, 20)]
@@ -1033,6 +1076,7 @@ namespace Existence.Earth.Countries
         [LocalName("Côte D'Ivoire")]
         [NumberOfMembers(32700000)] //32.7 million
         [ExecutivePowerType(ExecutivePowerTypes.Presidential)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.French)]
         IvoryCoast,
 
         [UnitedNationsMembership(1962, 9, 18)]
@@ -1048,6 +1092,7 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(123300000)] //123.3 million
         [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.ProportionalWithConstituencyParallel)]
+        [NoOfficialLanguageByLaw(WorldLanguages.Japanese)]
         Japan,
 
         [UnitedNationsMembership(1955, 12, 14)]
@@ -1055,6 +1100,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.JordanAmman)]
         [NumberOfMembers(11500000)] //11.5 million
         [ExecutivePowerType(ExecutivePowerTypes.ExecutiveMonarchy)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Arabic)]
         Jordan,
 
         [UnitedNationsMembership(1992, 3, 2)]
@@ -1070,6 +1116,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.KenyaNairobi)]
         [NumberOfMembers(57500000)] //57.5 million
         [ExecutivePowerType(ExecutivePowerTypes.Presidential)]
+        [OfficialLanguagesByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Swahili, WorldLanguages.English)]
         Kenya,
 
         [UnitedNationsMembership(1999, 9, 14)]
@@ -1084,6 +1131,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.KuwaitKuwaitCity)]
         [NumberOfMembers(5000000)] //5 million
         [ExecutivePowerType(ExecutivePowerTypes.ExecutiveMonarchy)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Arabic)]
         Kuwait,
 
         [UnitedNationsMembership(1992, 3, 2)]
@@ -1116,6 +1164,7 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(5800000)] //5.8 million
         [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Arabic)]
         Lebanon,
 
         [UnitedNationsMembership(1966, 10, 17)]
@@ -1145,6 +1194,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.LibyaBenghazi)]
         [NumberOfMembers(2800000)] //2.8 million
         [ExecutivePowerType(ExecutivePowerTypes.Autocracy)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Arabic)]
         LibyaEast,
 
         /// <summary>
@@ -1161,6 +1211,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.LibyaTripoli)]
         [NumberOfMembers(4600000)] //4.6 million
         [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Arabic)]
         LibyaWest,
 
         [UnitedNationsMembership(1990, 9, 18)]
@@ -1169,6 +1220,7 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(40000)] //40,000
         [ExecutivePowerType(ExecutivePowerTypes.ExecutiveMonarchy)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.German)]
         Liechtenstein,
 
         [UnitedNationsMembership(1991, 9, 17)]
@@ -1252,6 +1304,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.MauritaniaNouakchott)]
         [NumberOfMembers(5300000)] //5.3 million
         [ExecutivePowerType(ExecutivePowerTypes.Presidential)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Arabic)]
         Mauritania,
 
         [UnitedNationsMembership(1968, 4, 24)]
@@ -1267,6 +1320,7 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(132000000)] //132 million
         [ExecutivePowerType(ExecutivePowerTypes.Presidential)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.ProportionalWithConstituencyParallel)]
+        [NoOfficialLanguageByLaw(WorldLanguages.Spanish)]
         Mexico,
 
         [UnitedNationsMembership(1991, 9, 17)]
@@ -1284,6 +1338,7 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(2400000)] //2.4 million
         [ExecutivePowerType(ExecutivePowerTypes.ParliamentaryWithNonPaperPresident)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Romanian)]
         Moldova,
 
         [UnitedNationsMembership(1993, 5, 28)]
@@ -1292,6 +1347,7 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(38000)] //38,000
         [ExecutivePowerType(ExecutivePowerTypes.ExecutiveMonarchy)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.ProportionalWithConstituencyParallel)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.French)]
         Monoco,
 
         [UnitedNationsMembership(1961, 10, 27)]
@@ -1323,6 +1379,7 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(35600000)] //35.6 million
         [ExecutivePowerType(ExecutivePowerTypes.Presidential)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Portuguese)]
         Mozambique,
 
         [UnitedNationsMembership(1990, 4, 23)]
@@ -1331,6 +1388,7 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(3100000)] //3.1 million
         [ExecutivePowerType(ExecutivePowerTypes.Presidential)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.English)]
         Namibia,
 
         [UnitedNationsMembership(1999, 9, 14)]
@@ -1355,6 +1413,7 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(18000000)] //18 million
         [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Statute, WorldLanguages.Dutch)]
         Netherlands,
 
         [UnitedNationsMembership(1945, 10, 24)]
@@ -1370,6 +1429,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.NicaraguaManagua)]
         [NumberOfMembers(7000000)] //7 million
         [ExecutivePowerType(ExecutivePowerTypes.Autocracy)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Spanish)]
         Nicaragua,
 
         [UnitedNationsMembership(1960, 9, 20)]
@@ -1410,6 +1470,7 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(1930000)] //1.93 million
         [ExecutivePowerType(ExecutivePowerTypes.Dependency)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.SingleTransferableVote)]
+        [OfficialStatusLanguageByLaw(OfficialLanguageLawSource.Statute, WorldLanguages.Irish)]
         NorthernIreland,
 
         [UnitedNationsMembership(1991, 9, 17)]
@@ -1434,6 +1495,7 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(5600000)] //5.6 million
         [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Statute, WorldLanguages.Norwegian)]
         Norway,
 
         [UnitedNationsMembership(1971, 10, 7)]
@@ -1441,6 +1503,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.OmanMuscat)]
         [NumberOfMembers(5300000)] //5.3 million
         [ExecutivePowerType(ExecutivePowerTypes.AbsoluteMonarchy)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Arabic)]
         Oman,
 
         [UnitedNationsMembership(1947, 9, 30)]
@@ -1448,6 +1511,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.PakistanKarachi)]
         [NumberOfMembers(255000000)] //255 million
         [ExecutivePowerType(ExecutivePowerTypes.Autocracy)]
+        [OfficialLanguagesByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Urdu, WorldLanguages.English)]
         Pakistan,
 
         [UnitedNationsMembership(1994, 12, 15)]
@@ -1469,6 +1533,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.GazaGazaCity)]
         [NumberOfMembers(2100000)] //2.1 million
         [ExecutivePowerType(ExecutivePowerTypes.Dependency)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Arabic)]
         PalestineGaza,
 
         /// <summary>
@@ -1482,6 +1547,7 @@ namespace Existence.Earth.Countries
         /// </remarks>
         [Countries(PalestineGaza, PalestineWestBank)]
         [NumberOfMembers(4800000)] //4.8 million
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Arabic)]
         PalestineUnited,
 
         /// <summary>
@@ -1494,6 +1560,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.WestBankRamallah)]
         [NumberOfMembers(3400000)] //3.4 million
         [ExecutivePowerType(ExecutivePowerTypes.Autocracy)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Arabic)]
         PalestineWestBank,
 
         [UnitedNationsMembership(1945, 11, 13)]
@@ -1501,6 +1568,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.PanamaPanamaCity)]
         [NumberOfMembers(4100000)] //4.1 million
         [ExecutivePowerType(ExecutivePowerTypes.Presidential)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Spanish)]
         Panama,
 
         [UnitedNationsMembership(1975, 10, 10)]
@@ -1524,6 +1592,7 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(34400000)] //34.4 million
         [ExecutivePowerType(ExecutivePowerTypes.Presidential)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Spanish)]
         Peru,
 
         [UnitedNationsMembership(1945, 10, 24)]
@@ -1540,6 +1609,7 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(37400000)] //37.4 million
         [ExecutivePowerType(ExecutivePowerTypes.ParliamentaryWithNonPaperPresident)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Polish)]
         Poland,
 
         [UnitedNationsMembership(1955, 12, 14)]
@@ -1548,6 +1618,7 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(10750000)] //10.75 million
         [ExecutivePowerType(ExecutivePowerTypes.ParliamentaryWithNonPaperPresident)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Portuguese)]
         Portugal,
 
         [UnitedNationsMembership(1971, 9, 21)]
@@ -1555,6 +1626,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.QatarDoha)]
         [NumberOfMembers(3100000)] //3.1 million
         [ExecutivePowerType(ExecutivePowerTypes.AbsoluteMonarchy)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Arabic)]
         Qatar,
 
         [UnitedNationsMembership(1955, 12, 14)]
@@ -1563,6 +1635,7 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(19000000)] //19 million
         [ExecutivePowerType(ExecutivePowerTypes.SemiPresidentialPremierPresidential)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Romanian)]
         Romania,
 
         [UnitedNationsMembership(1945, 10, 24)]
@@ -1572,6 +1645,7 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(146000000)] //146 million
         [ExecutivePowerType(ExecutivePowerTypes.Autocracy)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.ProportionalWithConstituencyParallel)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Russian)]
         Russia,
 
         [UnitedNationsMembership(1962, 9, 18)]
@@ -1629,6 +1703,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.SaudiArabiaJeddah)]
         [NumberOfMembers(35300000)] //35.3 million
         [ExecutivePowerType(ExecutivePowerTypes.AbsoluteMonarchy)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Arabic)]
         SaudiArabia,
 
         /// <summary>
@@ -1646,6 +1721,7 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(5550000)] //5.55 million
         [ExecutivePowerType(ExecutivePowerTypes.Dependency)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.ProportionalWithConstituencyCompensated)]
+        [OfficialStatusLanguageByLaw(OfficialLanguageLawSource.Statute, WorldLanguages.GaelicScottish)]
         Scotland,
         
         [UnitedNationsMembership(1960, 9, 28)]
@@ -1654,6 +1730,7 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(18600000)] //18.6 million
         [ExecutivePowerType(ExecutivePowerTypes.SemiPresidentialPresidentParliamentary)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.ProportionalWithConstituencyParallel)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.French)]
         Senegal,
 
         [UnitedNationsMembership(2000, 11, 1)]
@@ -1662,6 +1739,7 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(6600000)] //6.6 million
         [ExecutivePowerType(ExecutivePowerTypes.Autocracy)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Serbian)]
         Serbia,
 
         [UnitedNationsMembership(1976, 9, 21)]
@@ -1717,6 +1795,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.SomaliaMogadishu)]
         [NumberOfMembers(19700000)] //19.7 million
         [ExecutivePowerType(ExecutivePowerTypes.ParliamentElectedPresident)]
+        [OfficialLanguagesByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Somali, WorldLanguages.Arabic)]
         Somalia,
 
         [UnitedNationsMembership(1945, 11, 7)]
@@ -1743,6 +1822,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.SouthSudanJuba)]
         [NumberOfMembers(12200000)] //12.2 million
         [ExecutivePowerType(ExecutivePowerTypes.Autocracy)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.English)]
         SouthSudan,
 
         [UnitedNationsMembership(1955, 12, 14)]
@@ -1751,6 +1831,7 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(49400000)] //49.4 million
         [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Spanish)]
         Spain,
 
         [UnitedNationsMembership(1955, 12, 14)]
@@ -1792,6 +1873,7 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(10600000)] //10.6 million
         [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Statute, WorldLanguages.Swedish)]
         Sweden,
 
         [UnitedNationsMembership(2002, 9, 10)]
@@ -1808,6 +1890,7 @@ namespace Existence.Earth.Countries
         [FullName("Syrian Arab Republic")]
         [NumberOfMembers(25600000)] //25.6 million
         [ExecutivePowerType(ExecutivePowerTypes.Autocracy)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Arabic)]
         Syria,
 
         [UnitedNationsMembership(1992, 3, 2)]
@@ -1839,6 +1922,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.TogoLomé)]
         [NumberOfMembers(9700000)] //9.7 million
         [ExecutivePowerType(ExecutivePowerTypes.Autocracy)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.French)]
         Togo,
 
         [UnitedNationsMembership(1999, 9, 14)]
@@ -1860,6 +1944,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.TunisiaTunis)]
         [NumberOfMembers(12000000)] //12 million
         [ExecutivePowerType(ExecutivePowerTypes.Autocracy)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Arabic)]
         Tunisia,
 
         [UnitedNationsMembership(1945, 10, 24)]
@@ -1869,6 +1954,7 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(85700000)] //85.7 million
         [ExecutivePowerType(ExecutivePowerTypes.Presidential)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Turkish)]
         Turkey,
 
         [UnitedNationsMembership(1992, 3, 2)]
@@ -1890,6 +1976,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.UgandaKampala)]
         [NumberOfMembers(47000000)] //47 million
         [ExecutivePowerType(ExecutivePowerTypes.Autocracy)]
+        [OfficialLanguagesByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.English, WorldLanguages.Swahili)]
         Uganda,
 
         [UnitedNationsMembership(1945, 10, 24)]
@@ -1898,6 +1985,7 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(35000000)] //35 million
         [ExecutivePowerType(ExecutivePowerTypes.SemiPresidentialPremierPresidential)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Ukrainian)]
         Ukraine,
 
         [UnitedNationsMembership(1971, 12, 9)]
@@ -1905,6 +1993,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.UnitedArabEmiratesDubai)]
         [NumberOfMembers(11000000)] //11 million
         [ExecutivePowerType(ExecutivePowerTypes.AbsoluteMonarchy)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Arabic)]
         UnitedArabEmirates,
 
         [UnitedNationsMembership(1945, 10, 24)]
@@ -1913,6 +2002,7 @@ namespace Existence.Earth.Countries
         [FullName("United Kingdom of Great Britain and Northern Ireland")]
         [NumberOfMembers(69300000)] //69.3 million
         [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
+        [NoOfficialLanguageByLaw(WorldLanguages.English)]
         UnitedKingdom,
 
         [UnitedNationsMembership(1945, 10, 24)]
@@ -1921,6 +2011,7 @@ namespace Existence.Earth.Countries
         [FullName("United States of America")]
         [NumberOfMembers(341800000)] //341.8 million
         [ExecutivePowerType(ExecutivePowerTypes.Presidential)]
+        [NoOfficialLanguageByLaw(WorldLanguages.English, WorldLanguages.Spanish)]
         UnitedStates,
 
         [UnitedNationsMembership(1945, 12, 18)]
@@ -1929,6 +2020,7 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(3450000)] //3.45 million
         [ExecutivePowerType(ExecutivePowerTypes.Presidential)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
+        [NoOfficialLanguageByLaw(WorldLanguages.Spanish)]
         Uruguay,
 
         [UnitedNationsMembership(1992, 3, 2)]
@@ -1962,6 +2054,7 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(28500000)] //28.5 million
         [ExecutivePowerType(ExecutivePowerTypes.Autocracy)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.ProportionalWithConstituencyParallel)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Spanish)]
         Venezuela,
 
         [UnitedNationsMembership(1977, 9, 20)]
@@ -1969,6 +2062,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.VietnamHoChiMinhCity)]
         [NumberOfMembers(101600000)] //101.6 million
         [ExecutivePowerType(ExecutivePowerTypes.OnePartyState)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Vietnamese)]
         Vietnam,
 
         /// <summary>
@@ -1981,6 +2075,7 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(3200000)] //3.2 million
         [ExecutivePowerType(ExecutivePowerTypes.Dependency)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.ProportionalWithConstituencyCompensated)]
+        [OfficialStatusLanguageByLaw(OfficialLanguageLawSource.Statute, WorldLanguages.Welsh)]
         Wales,
 
         /// <summary>
@@ -1993,6 +2088,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.YemenSanaa)]
         [NumberOfMembers(41800000)] //41.8 million
         [ExecutivePowerType(ExecutivePowerTypes.Directorial)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Arabic)]
         Yemen,
 
         /// <summary>
@@ -2008,6 +2104,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.YemenSanaa)]
         [NumberOfMembers(28000000)] //28 million
         [ExecutivePowerType(ExecutivePowerTypes.Theocratic)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Arabic)]
         YemenHouthi,
 
         [FullName("Democratic Republic of the Congo")]
@@ -2017,6 +2114,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.ZaireKinshasa)]
         [NumberOfMembers(112800000)] //112.8 million
         [ExecutivePowerType(ExecutivePowerTypes.Presidential)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.French)]
         Zaire,
 
         [UnitedNationsMembership(1964, 12, 1)]
@@ -2024,6 +2122,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.ZambiaLusaka)]
         [NumberOfMembers(21900000)] //21.9 million
         [ExecutivePowerType(ExecutivePowerTypes.Presidential)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.English)]
         Zambia,
 
         [UnitedNationsMembership(1980, 8, 25)]

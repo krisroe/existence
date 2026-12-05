@@ -19,6 +19,90 @@ namespace Existence.Earth.Languages
         }
     }
 
+    /// <summary>
+    /// the kind of law that makes a language official
+    /// </summary>
+    public enum OfficialLanguageLawSource
+    {
+        Constitution,
+
+        /// <summary>
+        /// the national constitution does not specify, but the constitutions of the country's sub-entities do
+        /// </summary>
+        ConstitutionSubEntity,
+
+        /// <summary>
+        /// ordinary law passed by a legislature
+        /// </summary>
+        Statute,
+
+        /// <summary>
+        /// no law declares the language official, but procedural codes (administrative, court) require proceedings to be conducted in it
+        /// </summary>
+        ProceduralRequirement,
+    }
+
+    public class OfficialLanguageByLawAttribute : Attribute
+    {
+        public OfficialLanguageLawSource Source { get; set; }
+        public WorldLanguages Language { get; set; }
+        public OfficialLanguageByLawAttribute(OfficialLanguageLawSource Source, WorldLanguages Language)
+        {
+            this.Source = Source;
+            this.Language = Language;
+        }
+    }
+
+    /// <summary>
+    /// the language is given official status by law, without being the sole or main official language
+    /// currently only applied to dependencies (<see cref="Countries.ExecutivePowerTypes.Dependency"/>)
+    /// </summary>
+    public class OfficialStatusLanguageByLawAttribute : Attribute
+    {
+        public OfficialLanguageLawSource Source { get; set; }
+        public WorldLanguages Language { get; set; }
+        public OfficialStatusLanguageByLawAttribute(OfficialLanguageLawSource Source, WorldLanguages Language)
+        {
+            this.Source = Source;
+            this.Language = Language;
+        }
+    }
+
+    public class OfficialLanguagesByLawAttribute : Attribute
+    {
+        public OfficialLanguageLawSource Source { get; set; }
+        public WorldLanguages[] Languages { get; set; }
+        public OfficialLanguagesByLawAttribute(OfficialLanguageLawSource Source, params WorldLanguages[] Languages)
+        {
+            this.Source = Source;
+            this.Languages = Languages;
+        }
+    }
+
+    /// <summary>
+    /// languages the government works in, where no language is designated as official
+    /// </summary>
+    public class GovernmentWorkingLanguagesAttribute : Attribute
+    {
+        public WorldLanguages[] Languages { get; set; }
+        public GovernmentWorkingLanguagesAttribute(params WorldLanguages[] Languages)
+        {
+            this.Languages = Languages;
+        }
+    }
+
+    /// <summary>
+    /// no official language at the national level, MainLanguages are those used by at least 10% of the population
+    /// </summary>
+    public class NoOfficialLanguageByLawAttribute : Attribute
+    {
+        public WorldLanguages[] MainLanguages { get; set; }
+        public NoOfficialLanguageByLawAttribute(params WorldLanguages[] MainLanguages)
+        {
+            this.MainLanguages = MainLanguages;
+        }
+    }
+
     public class NumberOfSpeakersAttribute : NumberOfPeopleAttribute
     {
         public NumberOfSpeakersAttribute(long LowEstimate, long HighEstimate) : base(LowEstimate, HighEstimate)
@@ -175,9 +259,6 @@ namespace Existence.Earth.Languages
         [NumberOfNativeSpeakers(56000000, 60000000)] //56-60 million
         Gujarati,
 
-        /// <summary>
-        /// ethiopia
-        /// </summary>
         [NumberOfFluentSpeakers(55000000, 60000000)] //55-60 million
         [NumberOfNativeSpeakers(33000000, 38000000)] //33-38 million
         Amharic,
@@ -218,6 +299,10 @@ namespace Existence.Earth.Languages
         [NumberOfNativeSpeakers(9000000, 10000000)] //9-10 million
         Hebrew,
 
+        [NumberOfFluentSpeakers(10500000, 11500000)] //10.5-11.5 million
+        [NumberOfNativeSpeakers(10000000, 10700000)] //10-10.7 million
+        Czech,
+
         [NumberOfFluentSpeakers(10000000, 12000000)] //10-12 million
         [NumberOfNativeSpeakers(9000000, 10000000)] //9-10 million
         Swedish,
@@ -226,17 +311,56 @@ namespace Existence.Earth.Languages
         [NumberOfNativeSpeakers(7000000, 8000000)] //7-8 million
         Tigrinya,
 
+        [NumberOfFluentSpeakers(7500000, 9000000)] //7.5-9 million
+        [NumberOfNativeSpeakers(6500000, 8000000)] //6.5-8 million
+        Serbian,
+
+        [NumberOfFluentSpeakers(6000000, 6500000)] //6-6.5 million
+        [NumberOfNativeSpeakers(5500000, 6000000)] //5.5-6 million
+        Danish,
+
+        [NumberOfFluentSpeakers(5500000, 6500000)] //5.5-6.5 million
+        [NumberOfNativeSpeakers(5000000, 5600000)] //5-5.6 million
+        Croatian,
+
+        [NumberOfFluentSpeakers(5300000, 5600000)] //5.3-5.6 million
+        [NumberOfNativeSpeakers(5000000, 5300000)] //5-5.3 million
+        Norwegian,
+
         [NumberOfFluentSpeakers(2500000, 3200000)] //2.5-3.2 million
         [NumberOfNativeSpeakers(2300000, 3000000)] //2.3-3 million
         Afar,
+
+        [NumberOfFluentSpeakers(2500000, 3000000)] //2.5-3 million
+        [NumberOfNativeSpeakers(2000000, 2700000)] //2-2.7 million
+        Bosnian,
 
         [NumberOfFluentSpeakers(700000, 950000)]
         [NumberOfNativeSpeakers(600000, 750000)]
         Yiddish,
 
+        [NumberOfFluentSpeakers(300000, 560000)]
+        [NumberOfNativeSpeakers(150000, 250000)]
+        Welsh,
+
+        [NumberOfFluentSpeakers(350000, 400000)]
+        [NumberOfNativeSpeakers(320000, 360000)]
+        Icelandic,
+
+        [NumberOfFluentSpeakers(150000, 200000)]
+        [NumberOfNativeSpeakers(40000, 80000)]
+        Irish,
+
         [NumberOfFluentSpeakers(120000, 170000)]
         [NumberOfNativeSpeakers(100000, 120000)]
         Navajo,
+
+        /// <summary>
+        /// scotland, mainly the highlands and western isles
+        /// </summary>
+        [NumberOfFluentSpeakers(57000, 70000)]
+        [NumberOfNativeSpeakers(20000, 35000)]
+        GaelicScottish,
 
         /// <summary>
         /// most successful constructed (planned) language in the world. Created in 1887.
