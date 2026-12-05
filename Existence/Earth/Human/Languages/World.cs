@@ -107,6 +107,48 @@ namespace Existence.Earth.Languages
         }
     }
 
+    /// <summary>
+    /// rough percentages are comprehension of recorded speech, ~70-85% is the usual line between dialect and separate language
+    /// </summary>
+    public enum LevelOfIntelligibility
+    {
+        /// <summary>
+        /// 90%+, converse freely, differences are accent, some vocabulary, spelling
+        /// </summary>
+        Full,
+
+        /// <summary>
+        /// 70-90%, conversation works with some effort or adjustment
+        /// </summary>
+        High,
+
+        /// <summary>
+        /// 40-70%, get the gist but miss detail
+        /// </summary>
+        Partial,
+
+        /// <summary>
+        /// under 40%, isolated words and cognates only
+        /// </summary>
+        Limited,
+    }
+
+    /// <summary>
+    /// speakers of this language understand the spoken Languages at Level
+    /// one directional, symmetric pairs carry the attribute on both languages
+    /// </summary>
+    [AttributeUsage(AttributeTargets.All, AllowMultiple = true)]
+    public class MutuallyIntelligibleSpokenWithAttribute : Attribute
+    {
+        public LevelOfIntelligibility Level { get; set; }
+        public WorldLanguages[] Languages { get; set; }
+        public MutuallyIntelligibleSpokenWithAttribute(LevelOfIntelligibility Level, params WorldLanguages[] Languages)
+        {
+            this.Level = Level;
+            this.Languages = Languages;
+        }
+    }
+
     public class NumberOfSpeakersAttribute : NumberOfPeopleAttribute
     {
         public NumberOfSpeakersAttribute(long LowEstimate, long HighEstimate) : base(LowEstimate, HighEstimate)
@@ -155,15 +197,18 @@ namespace Existence.Earth.Languages
         [NumberOfFluentSpeakers(1100000000, 1300000000)] //1.1-1.3 billion
         [NumberOfNativeSpeakers(940000000, 1000000000)] //0.94-1 billion
         [OfficialLanguageOf(OfficialLanguageContext.UnitedNations)]
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Limited, WorldLanguages.Cantonese)]
         Mandarin,
 
         [NumberOfFluentSpeakers(600000000, 700000000)] //600-700 million
         [NumberOfNativeSpeakers(345000000, 370000000)] //345-370 million
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Full, WorldLanguages.Urdu)]
         Hindi,
 
         [NumberOfFluentSpeakers(590000000, 600000000)] //590-600 million
         [NumberOfNativeSpeakers(495000000, 500000000)] //495-500 million
         [OfficialLanguageOf(OfficialLanguageContext.UnitedNations)]
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.Portuguese, WorldLanguages.Italian)]
         Spanish,
 
         [NumberOfFluentSpeakers(390000000, 460000000)] //390-460 million
@@ -183,10 +228,13 @@ namespace Existence.Earth.Languages
         [NumberOfFluentSpeakers(260000000, 285000000)] //260-285 million
         [NumberOfNativeSpeakers(150000000, 160000000)] //150-160 million
         [OfficialLanguageOf(OfficialLanguageContext.UnitedNations)]
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.Ukrainian)]
         Russian,
 
         [NumberOfFluentSpeakers(255000000, 280000000)] //255-280 million
         [NumberOfNativeSpeakers(235000000, 250000000)] //235-250 million
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.High, WorldLanguages.Spanish)]
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.Italian)]
         Portuguese,
 
         /// <summary>
@@ -198,6 +246,7 @@ namespace Existence.Earth.Languages
 
         [NumberOfFluentSpeakers(230000000, 270000000)] //230-270 million
         [NumberOfNativeSpeakers(70000000, 100000000)] //70-100 million
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Full, WorldLanguages.Hindi)]
         Urdu,
 
         /// <summary>
@@ -225,6 +274,7 @@ namespace Existence.Earth.Languages
 
         [NumberOfFluentSpeakers(90000000, 110000000)] //90-110 million
         [NumberOfNativeSpeakers(85000000, 100000000)] //85-100 million
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Limited, WorldLanguages.Mandarin)]
         Cantonese,
 
         [NumberOfFluentSpeakers(88000000, 95000000)] //88-95 million
@@ -266,6 +316,8 @@ namespace Existence.Earth.Languages
         [NumberOfFluentSpeakers(67000000, 72000000)] //67-72 million
         [NumberOfNativeSpeakers(64000000, 67000000)] //64-67 million
         [OfficialLanguageOf(OfficialLanguageContext.Vatican)]
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.Spanish)]
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Limited, WorldLanguages.Portuguese)]
         Italian,
 
         [NumberOfFluentSpeakers(60000000, 65000000)] //60-65 million
@@ -286,6 +338,7 @@ namespace Existence.Earth.Languages
 
         [NumberOfFluentSpeakers(40000000, 50000000)] //40-50 million
         [NumberOfNativeSpeakers(30000000, 35000000)] //30-35 million
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.High, WorldLanguages.Russian)]
         Ukrainian,
 
         [NumberOfFluentSpeakers(28000000, 32000000)] //28-32 million
@@ -318,6 +371,8 @@ namespace Existence.Earth.Languages
 
         [NumberOfFluentSpeakers(10000000, 12000000)] //10-12 million
         [NumberOfNativeSpeakers(9000000, 10000000)] //9-10 million
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.High, WorldLanguages.Norwegian)]
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.Danish)]
         Swedish,
 
         [NumberOfFluentSpeakers(8000000, 10000000)] //8-10 million
@@ -326,18 +381,23 @@ namespace Existence.Earth.Languages
 
         [NumberOfFluentSpeakers(7500000, 9000000)] //7.5-9 million
         [NumberOfNativeSpeakers(6500000, 8000000)] //6.5-8 million
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Full, WorldLanguages.Bosnian, WorldLanguages.Croatian)]
         Serbian,
 
         [NumberOfFluentSpeakers(6000000, 6500000)] //6-6.5 million
         [NumberOfNativeSpeakers(5500000, 6000000)] //5.5-6 million
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.High, WorldLanguages.Norwegian)]
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.Swedish)]
         Danish,
 
         [NumberOfFluentSpeakers(5500000, 6500000)] //5.5-6.5 million
         [NumberOfNativeSpeakers(5000000, 5600000)] //5-5.6 million
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Full, WorldLanguages.Bosnian, WorldLanguages.Serbian)]
         Croatian,
 
         [NumberOfFluentSpeakers(5300000, 5600000)] //5.3-5.6 million
         [NumberOfNativeSpeakers(5000000, 5300000)] //5-5.3 million
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.High, WorldLanguages.Danish, WorldLanguages.Swedish)]
         Norwegian,
 
         [NumberOfFluentSpeakers(2500000, 3200000)] //2.5-3.2 million
@@ -346,6 +406,7 @@ namespace Existence.Earth.Languages
 
         [NumberOfFluentSpeakers(2500000, 3000000)] //2.5-3 million
         [NumberOfNativeSpeakers(2000000, 2700000)] //2-2.7 million
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Full, WorldLanguages.Croatian, WorldLanguages.Serbian)]
         Bosnian,
 
         [NumberOfFluentSpeakers(700000, 950000)]
