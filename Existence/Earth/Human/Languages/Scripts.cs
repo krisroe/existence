@@ -1,4 +1,5 @@
 using System;
+using Existence.Earth.Alphabet;
 
 namespace Existence.Earth.Languages
 {
@@ -7,67 +8,178 @@ namespace Existence.Earth.Languages
     /// </summary>
     public enum WritingScripts
     {
+        [UnicodeEncodingDetail("Fully encoded. Letters with several diacritics (Navajo ą́, Ho-Chunk ą) may have no precomposed character and need a base letter plus combining marks, so rendering depends on the font.")]
+        [WritingScriptDirection(WritingDirections.LeftToRight)]
         Latin,
+
+        [UnicodeEncodingDetail("Fully encoded. Serbian and Macedonian italic and cursive letter shapes differ from Russian for the same code points, so correct display needs a font aware of the text's language.")]
+        [WritingScriptDirection(WritingDirections.LeftToRight)]
         Cyrillic,
+
+        [UnicodeEncodingDetail("Fully encoded. Modern monotonic Greek is in the Greek and Coptic block, polytonic (ancient and pre-1982) accented letters are in the separate Greek Extended block.")]
+        [WritingScriptDirection(WritingDirections.LeftToRight)]
         Greek,
 
         /// <summary>
         /// including its adaptations, Perso-Arabic (Persian, Urdu Nastaliq), Shahmukhi (Punjabi), Jawi (Malay)
         /// </summary>
+        [UnicodeEncodingDetail("Fully encoded. Letters are stored once and their joined forms are chosen when rendering. Nastaliq (Urdu) is a font style, not a separate encoding.")]
+        [WritingScriptDirection(WritingDirections.RightToLeft)]
         Arabic,
 
+        [UnicodeEncodingDetail("Fully encoded. Vowel points (niqqud) and cantillation marks are combining characters added after the letter.")]
+        [WritingScriptDirection(WritingDirections.RightToLeft)]
         Hebrew,
 
         /// <summary>
         /// ethiopic, used for Amharic and Tigrinya
         /// </summary>
+        [UnicodeEncodingDetail("Fully encoded across the Ethiopic block plus the Ethiopic Supplement, Extended, Extended-A and Extended-B blocks. Each syllable is its own precomposed character.")]
+        [WritingScriptDirection(WritingDirections.LeftToRight)]
         Geez,
 
+        [UnicodeEncodingDetail("Fully encoded. Conjunct consonants are formed from letter sequences when rendering, so correct display depends on the font and shaping engine.")]
+        [WritingScriptDirection(WritingDirections.LeftToRight)]
         Devanagari,
 
         /// <summary>
         /// also used for Assamese
         /// </summary>
+        [UnicodeEncodingDetail("Fully encoded. Conjunct consonants are formed from letter sequences when rendering, so correct display depends on the font and shaping engine.")]
+        [WritingScriptDirection(WritingDirections.LeftToRight)]
         Bengali,
 
         /// <summary>
         /// punjabi in india
         /// </summary>
+        [UnicodeEncodingDetail("Fully encoded. Subjoined consonants are formed from letter sequences when rendering, so correct display depends on the font and shaping engine.")]
+        [WritingScriptDirection(WritingDirections.LeftToRight)]
         Gurmukhi,
 
+        [UnicodeEncodingDetail("Fully encoded. Conjunct consonants are formed from letter sequences when rendering, so correct display depends on the font and shaping engine.")]
+        [WritingScriptDirection(WritingDirections.LeftToRight)]
         Gujarati,
+
+        [UnicodeEncodingDetail("Fully encoded. Syllables are stored as consonant plus vowel sign sequences rather than single characters, an encoding model some Tamil users have criticised in favour of the syllabic TACE16 standard.")]
+        [WritingScriptDirection(WritingDirections.LeftToRight)]
         Tamil,
+
+        [UnicodeEncodingDetail("Fully encoded. Conjunct consonants are formed from letter sequences when rendering, so correct display depends on the font and shaping engine.")]
+        [WritingScriptDirection(WritingDirections.LeftToRight)]
         Telugu,
+
+        [UnicodeEncodingDetail("Fully encoded. Words are written without spaces between them, so line breaking and word search need a dictionary rather than just the encoding.")]
+        [WritingScriptDirection(WritingDirections.LeftToRight)]
         Thai,
 
         /// <summary>
         /// aksara jawa / hanacaraka
         /// </summary>
+        [UnicodeEncodingDetail("Fully encoded, added in Unicode 5.2 (2009). Font support is still limited.")]
+        [WritingScriptDirection(WritingDirections.LeftToRight)]
         Javanese,
 
         /// <summary>
         /// mainland china, singapore
         /// </summary>
+        [UnicodeEncodingDetail("Not complete. Rare characters (place names, personal names, historical texts) are still being added in new CJK extension blocks, e.g. biáng in Unicode 13 (2020).")]
+        [WritingScriptDirections(WritingDirections.LeftToRight, WritingDirections.TopToBottomColumnsRightToLeft)]
         HanSimplified,
 
         /// <summary>
         /// taiwan, hong kong, macau
         /// </summary>
+        [UnicodeEncodingDetail("Not complete. Rare characters are still being added in new CJK extension blocks. Hong Kong Cantonese characters were long handled by the separate HKSCS supplement.")]
+        [WritingScriptDirections(WritingDirections.LeftToRight, WritingDirections.TopToBottomColumnsRightToLeft)]
         HanTraditional,
 
         /// <summary>
         /// japanese form of han characters
         /// </summary>
+        [UnicodeEncodingDetail("Not complete. Han unification gives Chinese, Japanese and Korean variants of a character one code point, so Japanese shapes need a Japanese font or variation selectors, and some characters in Japanese name registries are not encoded.")]
+        [WritingScriptDirections(WritingDirections.LeftToRight, WritingDirections.TopToBottomColumnsRightToLeft)]
         Kanji,
 
+        [UnicodeEncodingDetail("Fully encoded.")]
+        [WritingScriptDirections(WritingDirections.LeftToRight, WritingDirections.TopToBottomColumnsRightToLeft)]
         Hiragana,
+
+        [UnicodeEncodingDetail("Fully encoded. Halfwidth katakana from older Japanese systems are kept as separate compatibility characters.")]
+        [WritingScriptDirections(WritingDirections.LeftToRight, WritingDirections.TopToBottomColumnsRightToLeft)]
         Katakana,
+
+        [UnicodeEncodingDetail("Fully encoded. All 11,172 modern syllables are precomposed characters, and medieval spellings can be built from individual jamo.")]
+        [WritingScriptDirections(WritingDirections.LeftToRight, WritingDirections.TopToBottomColumnsRightToLeft)]
         Hangul,
 
         /// <summary>
         /// created by Sequoyah, 1821
         /// </summary>
+        [UnicodeEncodingDetail("Fully encoded. Added in Unicode 3.0 (1999), lowercase letters added in Unicode 8.0 (2015).")]
+        [WritingScriptDirection(WritingDirections.LeftToRight)]
         CherokeeSyllabary,
+    }
+
+    public enum WritingDirections
+    {
+        /// <summary>
+        /// characters run left to right in horizontal lines, lines progress top to bottom
+        /// </summary>
+        LeftToRight,
+
+        /// <summary>
+        /// characters run right to left in horizontal lines, numbers and embedded left to right text still run left to right
+        /// </summary>
+        RightToLeft,
+
+        /// <summary>
+        /// characters run top to bottom in vertical columns, columns progress right to left (Chinese, Japanese, Korean)
+        /// </summary>
+        TopToBottomColumnsRightToLeft,
+
+        /// <summary>
+        /// characters run top to bottom in vertical columns, columns progress left to right (Mongolian)
+        /// </summary>
+        TopToBottomColumnsLeftToRight,
+    }
+
+    public class WritingScriptDirectionAttribute : Attribute
+    {
+        public WritingDirections Direction { get; set; }
+        public WritingScriptDirectionAttribute(WritingDirections Direction)
+        {
+            this.Direction = Direction;
+        }
+    }
+
+    /// <summary>
+    /// the directions a script can be written in, most commonly used first
+    /// </summary>
+    public class WritingScriptDirectionsAttribute : Attribute
+    {
+        public WritingDirections[] Directions { get; set; }
+        public WritingScriptDirectionsAttribute(params WritingDirections[] Directions)
+        {
+            this.Directions = Directions;
+        }
+    }
+
+    public class UnicodeEncodingDetailAttribute : TextAttribute
+    {
+        public string Detail
+        {
+            get
+            {
+                return base.Text;
+            }
+            set
+            {
+                base.Text = value;
+            }
+        }
+        public UnicodeEncodingDetailAttribute(string Detail) : base(Detail)
+        {
+        }
     }
 
     /// <summary>
