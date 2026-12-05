@@ -1062,6 +1062,7 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(10100000)] //10.1 million
         [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.ConstitutionUncodified, WorldLanguages.Hebrew)]
         Israel,
 
         [UnitedNationsMembership(1955, 12, 14)]

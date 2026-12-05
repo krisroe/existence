@@ -37,6 +37,11 @@ namespace Existence.Earth.Languages
         ConstitutionPrevious,
 
         /// <summary>
+        /// no single codified constitution, the language is set by a law with constitutional standing, e.g. israel's basic laws
+        /// </summary>
+        ConstitutionUncodified,
+
+        /// <summary>
         /// ordinary law passed by a legislature
         /// </summary>
         Statute,
