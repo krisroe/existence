@@ -433,6 +433,15 @@ namespace Existence.Earth.Languages
         [WrittenInScripts(WritingScripts.Latin)]
         Danish,
 
+        /// <summary>
+        /// mongolia (khalkha standard, cyrillic), inner mongolia in china (traditional script)
+        /// buryat and oirat/kalmyk are not grouped in
+        /// </summary>
+        [NumberOfFluentSpeakers(5500000, 6500000)] //5.5-6.5 million
+        [NumberOfNativeSpeakers(5000000, 6000000)] //5-6 million
+        [WrittenInScripts(WritingScripts.Cyrillic, WritingScripts.Mongolian)]
+        Mongolian,
+
         [NumberOfFluentSpeakers(5500000, 6500000)] //5.5-6.5 million
         [NumberOfNativeSpeakers(5000000, 5600000)] //5-5.6 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Full, WorldLanguages.Bosnian, WorldLanguages.Serbian)]

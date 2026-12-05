@@ -113,6 +113,14 @@ namespace Existence.Earth.Languages
         Hangul,
 
         /// <summary>
+        /// traditional mongolian script (mongol bichig), used in inner mongolia, being reintroduced in mongolia alongside cyrillic
+        /// variants of it are also used for manchu, xibe and oirat (todo / clear script)
+        /// </summary>
+        [UnicodeEncodingDetail("Encoded, added in Unicode 3.0 (1999) with the Mongolian Supplement in Unicode 9.0 (2016), but problematic. Letter shapes depend on context and free variation selectors, fonts have long disagreed on how sequences should display, and vertical layout needs explicit software support.")]
+        [WritingScriptDirection(WritingDirections.TopToBottomColumnsLeftToRight)]
+        Mongolian,
+
+        /// <summary>
         /// created by Sequoyah, 1821
         /// </summary>
         [UnicodeEncodingDetail("Fully encoded. Added in Unicode 3.0 (1999), lowercase letters added in Unicode 8.0 (2015).")]
