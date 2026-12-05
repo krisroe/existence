@@ -605,6 +605,16 @@ namespace Existence.Earth.Languages
         [WrittenInScripts(WritingScripts.Latin)]
         Icelandic,
 
+        /// <summary>
+        /// tonga, also spoken by the diaspora in new zealand, australia and the united states, ISO 639-3 ton
+        /// tongic branch of polynesian with <see cref="Niuean"/>
+        /// </summary>
+        [NumberOfFluentSpeakers(170000, 200000)]
+        [NumberOfNativeSpeakers(150000, 180000)]
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.Niuean)]
+        [WrittenInScripts(WritingScripts.Latin)]
+        Tongan,
+
         [NumberOfFluentSpeakers(150000, 200000)]
         [NumberOfNativeSpeakers(40000, 80000)]
         [WrittenInScripts(WritingScripts.Latin)]
@@ -660,11 +670,12 @@ namespace Existence.Earth.Languages
 
         /// <summary>
         /// niue, vagahau niue, most speakers live in new zealand, ISO 639-3 niu
-        /// tongic branch of polynesian, closer to tongan than to new zealand <see cref="Maori"/>
+        /// tongic branch of polynesian, closer to <see cref="Tongan"/> than to new zealand <see cref="Maori"/>
         /// endangered, use is declining in the new zealand diaspora
         /// </summary>
         [NumberOfFluentSpeakers(6000, 9000)]
         [NumberOfNativeSpeakers(4000, 7000)]
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.Tongan)]
         [WrittenInScripts(WritingScripts.Latin)]
         Niuean,
 
