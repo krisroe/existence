@@ -109,7 +109,9 @@ namespace Existence.Earth.Countries
 
     /// <summary>
     /// self-governing in free association with another country, which keeps some responsibilities (such as defence)
-    /// and whose citizenship the people hold. Either side can end the arrangement only with the other's agreement or by constitutional process
+    /// terms vary: Cook Islanders and Niueans are New Zealand citizens, while citizens of the states in free association with
+    /// the United States (compacts of free association) are not US citizens but can live and work in the US
+    /// the date is when the association took effect
     /// </summary>
     public class FreeAssociationAttribute : YearDateAttribute
     {
@@ -1341,6 +1343,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.MarshallIslandsMajuro)]
         [NumberOfMembers(37000)] //37,000
         [ExecutivePowerType(ExecutivePowerTypes.ParliamentElectedPresident)]
+        [FreeAssociation(UnitedStates, 1986, 10, 21)]
         MarshallIslands,
 
         [UnitedNationsMembership(1961, 10, 27)]
@@ -1373,6 +1376,7 @@ namespace Existence.Earth.Countries
         [FullName("Federated States of Micronesia")]
         [NumberOfMembers(113000)] //113,000
         [ExecutivePowerType(ExecutivePowerTypes.ParliamentElectedPresident)]
+        [FreeAssociation(UnitedStates, 1986, 11, 3)]
         Micronesia,
 
         [UnitedNationsMembership(1992, 3, 2)]
@@ -1579,6 +1583,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.PalauKoror)]
         [NumberOfMembers(18000)] //18,000
         [ExecutivePowerType(ExecutivePowerTypes.Presidential)]
+        [FreeAssociation(UnitedStates, 1994, 10, 1)]
         Palau,
 
         /// <summary>
