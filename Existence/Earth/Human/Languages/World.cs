@@ -314,13 +314,6 @@ namespace Existence.Earth.Languages
         [WrittenInScripts(WritingScripts.Arabic)]
         Persian,
 
-        [NumberOfFluentSpeakers(120000000, 130000000)] //120-130 million
-        [NumberOfNativeSpeakers(110000000, 115000000)] //110-115 million
-        [WrittenInScripts(WritingScripts.Gurmukhi, WritingScripts.Arabic)]
-        [MutuallyIntelligibleWrittenAcrossScripts(WritingScripts.Gurmukhi, LevelOfIntelligibility.Limited, WritingScripts.Arabic)]
-        [MutuallyIntelligibleWrittenAcrossScripts(WritingScripts.Arabic, LevelOfIntelligibility.Limited, WritingScripts.Gurmukhi)]
-        Punjabi,
-
         [NumberOfFluentSpeakers(121000000, 127000000)] //121-127 million
         [NumberOfNativeSpeakers(120000000, 125000000)] //120-125 million
         [WrittenInScripts(WritingScripts.Kanji, WritingScripts.Hiragana, WritingScripts.Katakana)]
@@ -354,6 +347,16 @@ namespace Existence.Earth.Languages
         [NumberOfNativeSpeakers(85000000, 88000000)] //85-88 million
         [WrittenInScripts(WritingScripts.Latin)]
         Turkish,
+
+        /// <summary>
+        /// pakistan (punjab province), shahmukhi script, ISO 639-3 pnb
+        /// boundary with saraiki and hindko is debated
+        /// </summary>
+        [NumberOfFluentSpeakers(88000000, 95000000)] //88-95 million
+        [NumberOfNativeSpeakers(85000000, 90000000)] //85-90 million
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Full, WorldLanguages.PunjabiEasternIndia)]
+        [WrittenInScripts(WritingScripts.Arabic)]
+        PunjabiWesternPakistan,
 
         [NumberOfFluentSpeakers(85000000, 100000000)] //85-100 million
         [NumberOfNativeSpeakers(84000000, 95000000)] //84-95 million
@@ -428,6 +431,15 @@ namespace Existence.Earth.Languages
         [MutuallyIntelligibleWrittenWith(WritingScripts.Cyrillic, LevelOfIntelligibility.High, WorldLanguages.Russian)]
         Ukrainian,
 
+        /// <summary>
+        /// india (punjab state) and diaspora, gurmukhi script, ISO 639-3 pan
+        /// </summary>
+        [NumberOfFluentSpeakers(35000000, 40000000)] //35-40 million
+        [NumberOfNativeSpeakers(33000000, 37000000)] //33-37 million
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Full, WorldLanguages.PunjabiWesternPakistan)]
+        [WrittenInScripts(WritingScripts.Gurmukhi)]
+        PunjabiEasternIndia,
+
         [NumberOfFluentSpeakers(28000000, 32000000)] //28-32 million
         [NumberOfNativeSpeakers(24000000, 26000000)] //24-26 million
         [WrittenInScripts(WritingScripts.Latin)]
@@ -494,17 +506,6 @@ namespace Existence.Earth.Languages
         [MutuallyIntelligibleWrittenWith(WritingScripts.Latin, LevelOfIntelligibility.High, WorldLanguages.Norwegian, WorldLanguages.Swedish)]
         Danish,
 
-        /// <summary>
-        /// mongolia (khalkha standard, cyrillic), inner mongolia in china (traditional script)
-        /// buryat and oirat/kalmyk are not grouped in
-        /// </summary>
-        [NumberOfFluentSpeakers(5500000, 6500000)] //5.5-6.5 million
-        [NumberOfNativeSpeakers(5000000, 6000000)] //5-6 million
-        [WrittenInScripts(WritingScripts.Cyrillic, WritingScripts.Mongolian)]
-        [MutuallyIntelligibleWrittenAcrossScripts(WritingScripts.Cyrillic, LevelOfIntelligibility.Limited, WritingScripts.Mongolian)]
-        [MutuallyIntelligibleWrittenAcrossScripts(WritingScripts.Mongolian, LevelOfIntelligibility.Limited, WritingScripts.Cyrillic)]
-        Mongolian,
-
         [NumberOfFluentSpeakers(5500000, 6500000)] //5.5-6.5 million
         [NumberOfNativeSpeakers(5000000, 5600000)] //5-5.6 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Full, WorldLanguages.Bosnian, WorldLanguages.Serbian)]
@@ -520,10 +521,32 @@ namespace Existence.Earth.Languages
         [MutuallyIntelligibleWrittenWith(WritingScripts.Latin, LevelOfIntelligibility.High, WorldLanguages.Swedish)]
         Norwegian,
 
+        /// <summary>
+        /// mongolia, khalkha standard, ISO 639-3 khk
+        /// traditional script taught in schools since the 1990s and required alongside cyrillic in official documents from 2025, if readers become fluent in it the split from <see cref="MongolianInnerChina"/> may no longer hold
+        /// buryat and oirat/kalmyk are not grouped in
+        /// </summary>
+        [NumberOfFluentSpeakers(3300000, 3600000)] //3.3-3.6 million
+        [NumberOfNativeSpeakers(3200000, 3400000)] //3.2-3.4 million
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Full, WorldLanguages.MongolianInnerChina)]
+        [WrittenInScripts(WritingScripts.Cyrillic, WritingScripts.Mongolian)]
+        [MutuallyIntelligibleWrittenAcrossScripts(WritingScripts.Cyrillic, LevelOfIntelligibility.Limited, WritingScripts.Mongolian)]
+        MongolianKhalkhaMongolia,
+
         [NumberOfFluentSpeakers(2500000, 3200000)] //2.5-3.2 million
         [NumberOfNativeSpeakers(2300000, 3000000)] //2.3-3 million
         [WrittenInScripts(WritingScripts.Latin)]
         Afar,
+
+        /// <summary>
+        /// inner mongolia in china, standard based on chakhar, traditional script, ISO 639-3 mvf
+        /// speaker estimates vary widely because of the shift to chinese
+        /// </summary>
+        [NumberOfFluentSpeakers(2500000, 3200000)] //2.5-3.2 million
+        [NumberOfNativeSpeakers(2300000, 3000000)] //2.3-3 million
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Full, WorldLanguages.MongolianKhalkhaMongolia)]
+        [WrittenInScripts(WritingScripts.Mongolian)]
+        MongolianInnerChina,
 
         [NumberOfFluentSpeakers(2500000, 3000000)] //2.5-3 million
         [NumberOfNativeSpeakers(2000000, 2700000)] //2-2.7 million

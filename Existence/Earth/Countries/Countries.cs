@@ -1358,7 +1358,7 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(3500000)] //3.5 million
         [ExecutivePowerType(ExecutivePowerTypes.ParliamentaryWithNonPaperPresident)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.ProportionalWithConstituencyParallel)]
-        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Mongolian)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.MongolianKhalkhaMongolia)]
         Mongolia,
 
         [UnitedNationsMembership(2006, 6, 28)]
