@@ -2,6 +2,7 @@
 <ConstituencyAllocation>
   <Input>
     <Source Publisher="United States Congress" Url="https://archive.org/details/compendiumofelev01unit">The Act of February 7, 1891 (ch. 116, 26 Stat. 735), which apportioned 356 Representatives among the 44 states under the eleventh census, from the 53rd Congress; Utah got 1 more when it was admitted as a state in 1896, making 357. The act lists each state's seats without naming a method. The populations, the constitutional population, and the seats are from the table of the Compendium of the Eleventh Census: 1890, Part I, Population, which says the Census Office had the official returns ready when Congress met in December 1890. This works them out by Hamilton's method, which the House had followed since 1850; the method of major fractions gives the same seats, as the equivalent file for this date named webster.356seats works out.</Source>
+    <PreviousConstituencyAllocation Date="1882-02-25" />
     <Method>Hamilton</Method>
     <NumberOfSeats>356</NumberOfSeats>
     <Basis Meaning="ApportionmentPopulation" BaseLaw="whole number of persons in each State, excluding Indians not taxed (Fourteenth Amendment, section 2)">The population of the 44 states counted by the 1890 census, the eleventh decennial census, which counted the Indians not taxed, whom section 2 of the Fourteenth Amendment leaves out, separately from the general population, adding up to 61,908,906. The territories and the District of Columbia aren't included.</Basis>
@@ -14,10 +15,12 @@
       <Constituency Name="Pennsylvania">
         <Population>5258014</Population>
         <OfficialSeats>30</OfficialSeats>
+        <Delta>2</Delta>
       </Constituency>
       <Constituency Name="Illinois">
         <Population>3826351</Population>
         <OfficialSeats>22</OfficialSeats>
+        <Delta>2</Delta>
       </Constituency>
       <Constituency Name="Ohio">
         <Population>3672316</Population>
@@ -26,14 +29,17 @@
       <Constituency Name="Missouri">
         <Population>2679184</Population>
         <OfficialSeats>15</OfficialSeats>
+        <Delta>1</Delta>
       </Constituency>
       <Constituency Name="Massachusetts">
         <Population>2238943</Population>
         <OfficialSeats>13</OfficialSeats>
+        <Delta>1</Delta>
       </Constituency>
       <Constituency Name="Texas">
         <Population>2235523</Population>
         <OfficialSeats>13</OfficialSeats>
+        <Delta>2</Delta>
       </Constituency>
       <Constituency Name="Indiana">
         <Population>2192404</Population>
@@ -42,6 +48,7 @@
       <Constituency Name="Michigan">
         <Population>2093889</Population>
         <OfficialSeats>12</OfficialSeats>
+        <Delta>1</Delta>
       </Constituency>
       <Constituency Name="Iowa">
         <Population>1911896</Population>
@@ -54,6 +61,7 @@
       <Constituency Name="Georgia">
         <Population>1837353</Population>
         <OfficialSeats>11</OfficialSeats>
+        <Delta>1</Delta>
       </Constituency>
       <Constituency Name="Tennessee">
         <Population>1767518</Population>
@@ -62,6 +70,7 @@
       <Constituency Name="Wisconsin">
         <Population>1686880</Population>
         <OfficialSeats>10</OfficialSeats>
+        <Delta>1</Delta>
       </Constituency>
       <Constituency Name="Virginia">
         <Population>1655980</Population>
@@ -74,18 +83,22 @@
       <Constituency Name="Alabama">
         <Population>1513017</Population>
         <OfficialSeats>9</OfficialSeats>
+        <Delta>1</Delta>
       </Constituency>
       <Constituency Name="New Jersey">
         <Population>1444933</Population>
         <OfficialSeats>8</OfficialSeats>
+        <Delta>1</Delta>
       </Constituency>
       <Constituency Name="Kansas">
         <Population>1427096</Population>
         <OfficialSeats>8</OfficialSeats>
+        <Delta>1</Delta>
       </Constituency>
       <Constituency Name="Minnesota">
         <Population>1301826</Population>
         <OfficialSeats>7</OfficialSeats>
+        <Delta>2</Delta>
       </Constituency>
       <Constituency Name="Mississippi">
         <Population>1289600</Population>
@@ -94,6 +107,7 @@
       <Constituency Name="California">
         <Population>1208130</Population>
         <OfficialSeats>7</OfficialSeats>
+        <Delta>1</Delta>
       </Constituency>
       <Constituency Name="South Carolina">
         <Population>1151149</Population>
@@ -102,6 +116,7 @@
       <Constituency Name="Arkansas">
         <Population>1128179</Population>
         <OfficialSeats>6</OfficialSeats>
+        <Delta>1</Delta>
       </Constituency>
       <Constituency Name="Louisiana">
         <Population>1118587</Population>
@@ -110,6 +125,7 @@
       <Constituency Name="Nebraska">
         <Population>1058910</Population>
         <OfficialSeats>6</OfficialSeats>
+        <Delta>3</Delta>
       </Constituency>
       <Constituency Name="Maryland">
         <Population>1042390</Population>
@@ -130,6 +146,7 @@
       <Constituency Name="Colorado">
         <Population>412198</Population>
         <OfficialSeats>2</OfficialSeats>
+        <Delta>1</Delta>
       </Constituency>
       <Constituency Name="Florida">
         <Population>391422</Population>
@@ -142,6 +159,7 @@
       <Constituency Name="Washington">
         <Population>349390</Population>
         <OfficialSeats>2</OfficialSeats>
+        <Delta>2</Delta>
       </Constituency>
       <Constituency Name="Rhode Island">
         <Population>345506</Population>
@@ -154,14 +172,17 @@
       <Constituency Name="South Dakota">
         <Population>328808</Population>
         <OfficialSeats>2</OfficialSeats>
+        <Delta>2</Delta>
       </Constituency>
       <Constituency Name="Oregon">
         <Population>313767</Population>
         <OfficialSeats>2</OfficialSeats>
+        <Delta>1</Delta>
       </Constituency>
       <Constituency Name="North Dakota">
         <Population>182719</Population>
         <OfficialSeats>1</OfficialSeats>
+        <Delta>1</Delta>
       </Constituency>
       <Constituency Name="Delaware">
         <Population>168493</Population>
@@ -170,14 +191,17 @@
       <Constituency Name="Montana">
         <Population>132159</Population>
         <OfficialSeats>1</OfficialSeats>
+        <Delta>1</Delta>
       </Constituency>
       <Constituency Name="Idaho">
         <Population>84385</Population>
         <OfficialSeats>1</OfficialSeats>
+        <Delta>1</Delta>
       </Constituency>
       <Constituency Name="Wyoming">
         <Population>60705</Population>
         <OfficialSeats>1</OfficialSeats>
+        <Delta>1</Delta>
       </Constituency>
       <Constituency Name="Nevada">
         <Population>45761</Population>
