@@ -1,0 +1,2414 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Election>
+  <Input>
+    <Method Algorithms="Base">D'Hondt</Method>
+    <ConstituencyAllocation Date="2026-10-06" />
+    <ElectoralThreshold Base="PartyVotesAndBlanks" BaseLaw="votos válidos emitidos en la circunscripción (valid votes cast in the constituency), en blanco pero válido (white but valid)">3</ElectoralThreshold>
+    <Quota Divides="PartyAboveThresholdVotes" RoundDown="false" />
+    <NationalParties>
+      <NationalParty Id="1" Name="People's Party" Votes="9322091" Seats="134" />
+      <NationalParty Id="2" Name="Spanish Socialist Workers' Party" Votes="8168941" Seats="116" />
+      <NationalParty Id="3" Name="Vox" Votes="4555225" Seats="52" />
+      <NationalParty Id="4" Name="Broad Front" Votes="1512124" Seats="10" />
+      <NationalParty Id="5" Name="Republican Left of Catalonia" Votes="849520" Seats="11" />
+      <NationalParty Id="6" Name="Forward Andalusia" Votes="541427" Seats="4" />
+      <NationalParty Id="7" Name="Basque Country Gather" Votes="514281" Seats="7" />
+      <NationalParty Id="8" Name="The Party is Over" Votes="462618" Seats="0" />
+      <NationalParty Id="9" Name="Together for Catalonia" Votes="428895" Seats="5" />
+      <NationalParty Id="10" Name="Commitment: Valencian Front" Votes="395727" Seats="3" />
+      <NationalParty Id="11" Name="Galician Nationalist Bloc" Votes="287072" Seats="3" />
+      <NationalParty Id="12" Name="Basque Nationalist Party" Votes="257067" Seats="3" />
+      <NationalParty Id="13" Name="Canarian Coalition–Municipalists Canaries First" Votes="129066" Seats="2" />
+      <NationalParty Id="14" Name="We Can" Votes="91891" Seats="0" />
+      <NationalParty Id="15" Name="Workers' Front" Votes="89676" Seats="0" />
+      <NationalParty Id="16" Name="Animalist Party with the Environment" Votes="83764" Seats="0" />
+      <NationalParty Id="17" Name="At the Same Time" Votes="54128" Seats="0" />
+      <NationalParty Id="18" Name="Democracy for the 21st Century" Votes="53262" Seats="0" />
+      <NationalParty Id="19" Name="Communist Party of the Workers of Spain" Votes="31586" Seats="0" />
+      <NationalParty Id="20" Name="For a Fairer World" Votes="21420" Seats="0" />
+      <NationalParty Id="21" Name="Blank Seats to Leave Empty Seats" SingleIssue="voto en blanco representado (blank votes represented as empty seats)" Votes="14097" Seats="0" />
+      <NationalParty Id="22" Name="Spanish Phalanx of the CNSO" Votes="7853" Seats="0" />
+      <NationalParty Id="23" Name="Drago Canaries Party" Votes="7298" Seats="0" />
+      <NationalParty Id="24" Name="Teruel Exists" Votes="6865" Seats="0" />
+      <NationalParty Id="25" Name="Justice Europe" Votes="6686" Seats="0" />
+      <NationalParty Id="26" Name="Yes to the Future" Votes="6090" Seats="0" />
+      <NationalParty Id="27" Name="New Extremaduranism–Forward Extremadura" Votes="4646" Seats="0" />
+      <NationalParty Id="28" Name="Soria Now!" Votes="4248" Seats="0" />
+      <NationalParty Id="29" Name="Regionalist Party of the Leonese Country" Votes="3102" Seats="0" />
+      <NationalParty Id="30" Name="United Valencia" Votes="2953" Seats="0" />
+      <NationalParty Id="31" Name="Self-employed Party" Votes="2655" Seats="0" />
+      <NationalParty Id="32" Name="Humanist Party" Votes="2307" Seats="0" />
+      <NationalParty Id="33" Name="Valencian Agenda" Votes="2214" Seats="0" />
+      <NationalParty Id="34" Name="Canarian Liberation" Votes="2045" Seats="0" />
+      <NationalParty Id="35" Name="Seniors in Action" Votes="1648" Seats="0" />
+      <NationalParty Id="36" Name="Malagenian Alternative" Votes="1501" Seats="0" />
+      <NationalParty Id="37" Name="Federation of Independents of Aragon" Votes="1199" Seats="0" />
+      <NationalParty Id="38" Name="Communist Party of the Canarian People" Votes="963" Seats="0" />
+      <NationalParty Id="39" Name="Forward Project" Votes="728" Seats="0" />
+      <NationalParty Id="40" Name="Rebirth" Votes="634" Seats="0" />
+      <NationalParty Id="41" Name="Nationalist Party of Castile and León–Citizen Reformist Union" Votes="497" Seats="0" />
+      <NationalParty Id="42" Name="Sunflower" Votes="412" Seats="0" />
+      <NationalParty Id="43" Name="State of Spain Unionist Party" Votes="338" Seats="0" />
+      <NationalParty Id="44" Name="Convergents" Votes="256" Seats="0" />
+      <NationalParty Id="45" Name="Feminists to the Congress" Votes="150" Seats="0" />
+      <NationalParty Id="46" Name="European Retirees Social Democratic Party" Votes="141" Seats="0" />
+    </NationalParties>
+    <Constituencies>
+      <Constituency Name="A Coruña">
+        <NumberOfSeats>8</NumberOfSeats>
+        <TurnoutBase Meaning="RegisteredVoters">928107</TurnoutBase>
+        <TurnoutRaw Meaning="TotalVotes">740016</TurnoutRaw>
+        <InvalidVotes RelevantToCalculation="false">7007</InvalidVotes>
+        <BlankVotes RelevantToCalculation="true">9758</BlankVotes>
+        <Parties>
+          <Party Id="47" Name="People's Party" Votes="304829" AboveThreshold="true" BaseSeats="3" Seats="4" />
+          <Party Id="48" Name="Socialists' Party of Galicia" NationalParty="Spanish Socialist Workers' Party" Votes="201429" AboveThreshold="true" BaseSeats="2" Seats="2" />
+          <Party Id="49" Name="Galician Nationalist Bloc" Votes="135365" AboveThreshold="true" BaseSeats="1" Seats="2" />
+          <Party Id="50" Name="Vox" Votes="59774" AboveThreshold="true" BaseSeats="0" Seats="0" />
+          <Party Id="51" Name="Broad Front" Votes="12507" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="52" Name="The Party is Over" Votes="5735" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="53" Name="We Can" Votes="1651" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="54" Name="Workers' Front" Votes="1451" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="55" Name="Communist Party of the Workers of Galicia" NationalParty="Communist Party of the Workers of Spain" Votes="510" AboveThreshold="false" BaseSeats="0" Seats="0" />
+        </Parties>
+        <Output>
+          <TurnoutPercentage>79.73</TurnoutPercentage>
+          <TotalVotes>740016</TotalVotes>
+          <BlankVotes RelevantToResult="false" />
+          <PartyVotes>723251</PartyVotes>
+          <ElectoralThresholdVotes>733009</ElectoralThresholdVotes>
+          <QualifyingVotes>701397</QualifyingVotes>
+          <Quota>87674.625</Quota>
+          <OrderedSeatsByRecipient>
+            <Recipient Name="People's Party" Seats="1" />
+            <Recipient Name="Socialists' Party of Galicia" Seats="0" />
+            <Recipient Name="Galician Nationalist Bloc" Seats="1" />
+            <Recipient Name="Vox" Seats="0" />
+          </OrderedSeatsByRecipient>
+          <OrderedSeats>
+            <OrderedSeat SeatNumber="7" PoliticalParty="People's Party" DivisorCalculation="1*3 + 1" Divisor="4" Quotient="76207.25">
+              <Recipient Name="People's Party" />
+            </OrderedSeat>
+            <OrderedSeat SeatNumber="8" PoliticalParty="Galician Nationalist Bloc" DivisorCalculation="1*1 + 1" Divisor="2" Quotient="67682.5">
+              <Recipient Name="Galician Nationalist Bloc" />
+            </OrderedSeat>
+          </OrderedSeats>
+          <NextOrderedSeat SeatNumber="9" PoliticalParty="Socialists' Party of Galicia" DivisorCalculation="1*2 + 1" Divisor="3" Quotient="67143">
+            <Recipient Name="Socialists' Party of Galicia" />
+          </NextOrderedSeat>
+          <VotesNeededForNextOrderedSeat>1619</VotesNeededForNextOrderedSeat>
+        </Output>
+      </Constituency>
+      <Constituency Name="Álava">
+        <NumberOfSeats>4</NumberOfSeats>
+        <TurnoutBase Meaning="RegisteredVoters">256972</TurnoutBase>
+        <TurnoutRaw Meaning="TotalVotes">205528</TurnoutRaw>
+        <InvalidVotes RelevantToCalculation="false">1676</InvalidVotes>
+        <BlankVotes RelevantToCalculation="true">1777</BlankVotes>
+        <Parties>
+          <Party Id="56" Name="Socialist Party of the Basque Country–Basque Country Left" NationalParty="Spanish Socialist Workers' Party" Votes="59970" AboveThreshold="true" BaseSeats="1" Seats="2" />
+          <Party Id="57" Name="Basque Country Gather" Votes="54179" AboveThreshold="true" BaseSeats="1" Seats="1" />
+          <Party Id="58" Name="People's Party" Votes="40739" AboveThreshold="true" BaseSeats="0" Seats="1" />
+          <Party Id="59" Name="Basque Nationalist Party" Votes="26726" AboveThreshold="true" BaseSeats="0" Seats="0" />
+          <Party Id="60" Name="Vox" Votes="10632" AboveThreshold="true" BaseSeats="0" Seats="0" />
+          <Party Id="61" Name="Broad Front" Votes="5062" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="62" Name="The Party is Over" Votes="1484" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="63" Name="Blank Seats to Leave Empty Seats" Votes="810" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="64" Name="We Can" Votes="676" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="65" Name="Animalist Party with the Environment" Votes="658" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="66" Name="Workers' Front" Votes="524" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="67" Name="For a Fairer World" Votes="309" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="68" Name="Communist Party of the Workers of the Basque Country" NationalParty="Communist Party of the Workers of Spain" Votes="156" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="69" Name="Feminists to the Congress" Votes="150" AboveThreshold="false" BaseSeats="0" Seats="0" />
+        </Parties>
+        <Output>
+          <TurnoutPercentage>79.98</TurnoutPercentage>
+          <TotalVotes>205528</TotalVotes>
+          <BlankVotes RelevantToResult="false" />
+          <PartyVotes>202075</PartyVotes>
+          <ElectoralThresholdVotes>203852</ElectoralThresholdVotes>
+          <QualifyingVotes>192246</QualifyingVotes>
+          <Quota>48061.5</Quota>
+          <OrderedSeatsByRecipient>
+            <Recipient Name="Socialist Party of the Basque Country–Basque Country Left" Seats="1" />
+            <Recipient Name="Basque Country Gather" Seats="0" />
+            <Recipient Name="People's Party" Seats="1" />
+            <Recipient Name="Basque Nationalist Party" Seats="0" />
+            <Recipient Name="Vox" Seats="0" />
+          </OrderedSeatsByRecipient>
+          <OrderedSeats>
+            <OrderedSeat SeatNumber="3" PoliticalParty="People's Party" DivisorCalculation="1*0 + 1" Divisor="1" Quotient="40739">
+              <Recipient Name="People's Party" />
+            </OrderedSeat>
+            <OrderedSeat SeatNumber="4" PoliticalParty="Socialist Party of the Basque Country–Basque Country Left" DivisorCalculation="1*1 + 1" Divisor="2" Quotient="29985">
+              <Recipient Name="Socialist Party of the Basque Country–Basque Country Left" />
+            </OrderedSeat>
+          </OrderedSeats>
+          <NextOrderedSeat SeatNumber="5" PoliticalParty="Basque Country Gather" DivisorCalculation="1*1 + 1" Divisor="2" Quotient="27089.5">
+            <Recipient Name="Basque Country Gather" />
+          </NextOrderedSeat>
+          <VotesNeededForNextOrderedSeat>5792</VotesNeededForNextOrderedSeat>
+        </Output>
+      </Constituency>
+      <Constituency Name="Albacete">
+        <NumberOfSeats>4</NumberOfSeats>
+        <TurnoutBase Meaning="RegisteredVoters">299574</TurnoutBase>
+        <TurnoutRaw Meaning="TotalVotes">246034</TurnoutRaw>
+        <InvalidVotes RelevantToCalculation="false">3399</InvalidVotes>
+        <BlankVotes RelevantToCalculation="true">3935</BlankVotes>
+        <Parties>
+          <Party Id="70" Name="People's Party" Votes="98758" AboveThreshold="true" BaseSeats="1" Seats="2" />
+          <Party Id="71" Name="Spanish Socialist Workers' Party" Votes="77440" AboveThreshold="true" BaseSeats="1" Seats="1" />
+          <Party Id="72" Name="Vox" Votes="50556" AboveThreshold="true" BaseSeats="0" Seats="1" />
+          <Party Id="73" Name="Broad Front" Votes="5808" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="74" Name="The Party is Over" Votes="3318" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="75" Name="Animalist Party with the Environment" Votes="1027" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="76" Name="We Can" Votes="705" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="77" Name="Workers' Front" Votes="637" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="78" Name="For a Fairer World" Votes="451" AboveThreshold="false" BaseSeats="0" Seats="0" />
+        </Parties>
+        <Output>
+          <TurnoutPercentage>82.13</TurnoutPercentage>
+          <TotalVotes>246034</TotalVotes>
+          <BlankVotes RelevantToResult="false" />
+          <PartyVotes>238700</PartyVotes>
+          <ElectoralThresholdVotes>242635</ElectoralThresholdVotes>
+          <QualifyingVotes>226754</QualifyingVotes>
+          <Quota>56688.5</Quota>
+          <OrderedSeatsByRecipient>
+            <Recipient Name="People's Party" Seats="1" />
+            <Recipient Name="Spanish Socialist Workers' Party" Seats="0" />
+            <Recipient Name="Vox" Seats="1" />
+          </OrderedSeatsByRecipient>
+          <OrderedSeats>
+            <OrderedSeat SeatNumber="3" PoliticalParty="Vox" DivisorCalculation="1*0 + 1" Divisor="1" Quotient="50556">
+              <Recipient Name="Vox" />
+            </OrderedSeat>
+            <OrderedSeat SeatNumber="4" PoliticalParty="People's Party" DivisorCalculation="1*1 + 1" Divisor="2" Quotient="49379">
+              <Recipient Name="People's Party" />
+            </OrderedSeat>
+          </OrderedSeats>
+          <NextOrderedSeat SeatNumber="5" PoliticalParty="Spanish Socialist Workers' Party" DivisorCalculation="1*1 + 1" Divisor="2" Quotient="38720">
+            <Recipient Name="Spanish Socialist Workers' Party" />
+          </NextOrderedSeat>
+          <VotesNeededForNextOrderedSeat>21319</VotesNeededForNextOrderedSeat>
+        </Output>
+      </Constituency>
+      <Constituency Name="Alicante">
+        <NumberOfSeats>12</NumberOfSeats>
+        <TurnoutBase Meaning="RegisteredVoters">1303600</TurnoutBase>
+        <TurnoutRaw Meaning="TotalVotes">1037170</TurnoutRaw>
+        <InvalidVotes RelevantToCalculation="false">11396</InvalidVotes>
+        <BlankVotes RelevantToCalculation="true">12501</BlankVotes>
+        <Parties>
+          <Party Id="79" Name="People's Party" Votes="372744" AboveThreshold="true" BaseSeats="4" Seats="5" />
+          <Party Id="80" Name="Spanish Socialist Workers' Party" Votes="283722" AboveThreshold="true" BaseSeats="3" Seats="3" />
+          <Party Id="81" Name="Vox" Votes="215610" AboveThreshold="true" BaseSeats="2" Seats="3" />
+          <Party Id="82" Name="Commitment: Valencian Front" Votes="101615" AboveThreshold="true" BaseSeats="1" Seats="1" />
+          <Party Id="83" Name="The Party is Over" Votes="23405" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="84" Name="Animalist Party with the Environment" Votes="6782" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="85" Name="Workers' Front" Votes="6133" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="86" Name="Communist Party of the Workers of Spain" Votes="1726" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="87" Name="Self-employed Party" Votes="1536" AboveThreshold="false" BaseSeats="0" Seats="0" />
+        </Parties>
+        <Output>
+          <TurnoutPercentage>79.56</TurnoutPercentage>
+          <TotalVotes>1037170</TotalVotes>
+          <BlankVotes RelevantToResult="false" />
+          <PartyVotes>1013273</PartyVotes>
+          <ElectoralThresholdVotes>1025774</ElectoralThresholdVotes>
+          <QualifyingVotes>973691</QualifyingVotes>
+          <Quota>81140.91666666666666666666667</Quota>
+          <OrderedSeatsByRecipient>
+            <Recipient Name="People's Party" Seats="1" />
+            <Recipient Name="Spanish Socialist Workers' Party" Seats="0" />
+            <Recipient Name="Vox" Seats="1" />
+            <Recipient Name="Commitment: Valencian Front" Seats="0" />
+          </OrderedSeatsByRecipient>
+          <OrderedSeats>
+            <OrderedSeat SeatNumber="11" PoliticalParty="People's Party" DivisorCalculation="1*4 + 1" Divisor="5" Quotient="74548.8">
+              <Recipient Name="People's Party" />
+            </OrderedSeat>
+            <OrderedSeat SeatNumber="12" PoliticalParty="Vox" DivisorCalculation="1*2 + 1" Divisor="3" Quotient="71870">
+              <Recipient Name="Vox" />
+            </OrderedSeat>
+          </OrderedSeats>
+          <NextOrderedSeat SeatNumber="13" PoliticalParty="Spanish Socialist Workers' Party" DivisorCalculation="1*3 + 1" Divisor="4" Quotient="70930.5">
+            <Recipient Name="Spanish Socialist Workers' Party" />
+          </NextOrderedSeat>
+          <VotesNeededForNextOrderedSeat>3758</VotesNeededForNextOrderedSeat>
+        </Output>
+      </Constituency>
+      <Constituency Name="Almería">
+        <NumberOfSeats>6</NumberOfSeats>
+        <TurnoutBase Meaning="RegisteredVoters">487818</TurnoutBase>
+        <TurnoutRaw Meaning="TotalVotes">379787</TurnoutRaw>
+        <InvalidVotes RelevantToCalculation="false">2795</InvalidVotes>
+        <BlankVotes RelevantToCalculation="true">3158</BlankVotes>
+        <Parties>
+          <Party Id="88" Name="People's Party" Votes="146997" AboveThreshold="true" BaseSeats="2" Seats="2" />
+          <Party Id="89" Name="Spanish Socialist Workers' Party" Votes="103836" AboveThreshold="true" BaseSeats="1" Seats="2" />
+          <Party Id="90" Name="Vox" Votes="98326" AboveThreshold="true" BaseSeats="1" Seats="2" />
+          <Party Id="91" Name="Forward Andalusia" Votes="8007" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="92" Name="The Party is Over" Votes="7914" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="93" Name="Andalusian Broad Front" NationalParty="Broad Front" Votes="5128" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="94" Name="Animalist Party with the Environment" Votes="1111" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="95" Name="We Can" Votes="747" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="96" Name="Blank Seats to Leave Empty Seats" Votes="744" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="97" Name="Workers' Front" Votes="529" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="98" Name="For a Fairer World" Votes="262" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="99" Name="Communist Party of the Workers of Spain" Votes="233" AboveThreshold="false" BaseSeats="0" Seats="0" />
+        </Parties>
+        <Output>
+          <TurnoutPercentage>77.85</TurnoutPercentage>
+          <TotalVotes>379787</TotalVotes>
+          <BlankVotes RelevantToResult="false" />
+          <PartyVotes>373834</PartyVotes>
+          <ElectoralThresholdVotes>376992</ElectoralThresholdVotes>
+          <QualifyingVotes>349159</QualifyingVotes>
+          <Quota>58193.166666666666666666666667</Quota>
+          <OrderedSeatsByRecipient>
+            <Recipient Name="People's Party" Seats="0" />
+            <Recipient Name="Spanish Socialist Workers' Party" Seats="1" />
+            <Recipient Name="Vox" Seats="1" />
+          </OrderedSeatsByRecipient>
+          <OrderedSeats>
+            <OrderedSeat SeatNumber="5" PoliticalParty="Spanish Socialist Workers' Party" DivisorCalculation="1*1 + 1" Divisor="2" Quotient="51918">
+              <Recipient Name="Spanish Socialist Workers' Party" />
+            </OrderedSeat>
+            <OrderedSeat SeatNumber="6" PoliticalParty="Vox" DivisorCalculation="1*1 + 1" Divisor="2" Quotient="49163">
+              <Recipient Name="Vox" />
+            </OrderedSeat>
+          </OrderedSeats>
+          <NextOrderedSeat SeatNumber="7" PoliticalParty="People's Party" DivisorCalculation="1*2 + 1" Divisor="3" Quotient="48999">
+            <Recipient Name="People's Party" />
+          </NextOrderedSeat>
+          <VotesNeededForNextOrderedSeat>492</VotesNeededForNextOrderedSeat>
+        </Output>
+      </Constituency>
+      <Constituency Name="Asturias">
+        <NumberOfSeats>7</NumberOfSeats>
+        <TurnoutBase Meaning="RegisteredVoters">835417</TurnoutBase>
+        <TurnoutRaw Meaning="TotalVotes">659247</TurnoutRaw>
+        <InvalidVotes RelevantToCalculation="false">7066</InvalidVotes>
+        <BlankVotes RelevantToCalculation="true">10844</BlankVotes>
+        <Parties>
+          <Party Id="100" Name="People's Party" Votes="220870" AboveThreshold="true" BaseSeats="2" Seats="3" />
+          <Party Id="101" Name="Spanish Socialist Workers' Party" Votes="214851" AboveThreshold="true" BaseSeats="2" Seats="3" />
+          <Party Id="102" Name="Vox" Votes="115804" AboveThreshold="true" BaseSeats="1" Seats="1" />
+          <Party Id="103" Name="Broad Front for Asturias" NationalParty="Broad Front" Votes="71496" AboveThreshold="true" BaseSeats="0" Seats="0" />
+          <Party Id="104" Name="The Party is Over" Votes="6208" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="105" Name="We Can" Votes="3931" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="106" Name="Workers' Front" Votes="2647" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="107" Name="Animalist Party with the Environment" Votes="2630" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="108" Name="Communist Party of the Workers of Spain" Votes="1417" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="109" Name="For a Fairer World" Votes="1145" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="110" Name="State of Spain Unionist Party" Votes="338" AboveThreshold="false" BaseSeats="0" Seats="0" />
+        </Parties>
+        <Output>
+          <TurnoutPercentage>78.91</TurnoutPercentage>
+          <TotalVotes>659247</TotalVotes>
+          <BlankVotes RelevantToResult="false" />
+          <PartyVotes>641337</PartyVotes>
+          <ElectoralThresholdVotes>652181</ElectoralThresholdVotes>
+          <QualifyingVotes>623021</QualifyingVotes>
+          <Quota>89003</Quota>
+          <OrderedSeatsByRecipient>
+            <Recipient Name="People's Party" Seats="1" />
+            <Recipient Name="Spanish Socialist Workers' Party" Seats="1" />
+            <Recipient Name="Vox" Seats="0" />
+            <Recipient Name="Broad Front for Asturias" Seats="0" />
+          </OrderedSeatsByRecipient>
+          <OrderedSeats>
+            <OrderedSeat SeatNumber="6" PoliticalParty="People's Party" DivisorCalculation="1*2 + 1" Divisor="3" Quotient="73623.333333333333333333333333">
+              <Recipient Name="People's Party" />
+            </OrderedSeat>
+            <OrderedSeat SeatNumber="7" PoliticalParty="Spanish Socialist Workers' Party" DivisorCalculation="1*2 + 1" Divisor="3" Quotient="71617">
+              <Recipient Name="Spanish Socialist Workers' Party" />
+            </OrderedSeat>
+          </OrderedSeats>
+          <NextOrderedSeat SeatNumber="8" PoliticalParty="Broad Front for Asturias" DivisorCalculation="1*0 + 1" Divisor="1" Quotient="71496">
+            <Recipient Name="Broad Front for Asturias" />
+          </NextOrderedSeat>
+          <VotesNeededForNextOrderedSeat>122</VotesNeededForNextOrderedSeat>
+        </Output>
+      </Constituency>
+      <Constituency Name="Ávila">
+        <NumberOfSeats>3</NumberOfSeats>
+        <TurnoutBase Meaning="RegisteredVoters">127005</TurnoutBase>
+        <TurnoutRaw Meaning="TotalVotes">103841</TurnoutRaw>
+        <InvalidVotes RelevantToCalculation="false">1453</InvalidVotes>
+        <BlankVotes RelevantToCalculation="true">1531</BlankVotes>
+        <Parties>
+          <Party Id="111" Name="People's Party" Votes="46088" AboveThreshold="true" BaseSeats="1" Seats="2" />
+          <Party Id="112" Name="Spanish Socialist Workers' Party" Votes="29989" AboveThreshold="true" BaseSeats="0" Seats="1" />
+          <Party Id="113" Name="Vox" Votes="20561" AboveThreshold="true" BaseSeats="0" Seats="0" />
+          <Party Id="114" Name="Broad Front" Votes="1892" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="115" Name="The Party is Over" Votes="1213" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="116" Name="We Can" Votes="408" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="117" Name="Workers' Front" Votes="264" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="118" Name="For a Fairer World" Votes="196" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="119" Name="European Retirees Social Democratic Party" Votes="141" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="120" Name="Communist Party of the Workers of Spain" Votes="105" AboveThreshold="false" BaseSeats="0" Seats="0" />
+        </Parties>
+        <Output>
+          <TurnoutPercentage>81.76</TurnoutPercentage>
+          <TotalVotes>103841</TotalVotes>
+          <BlankVotes RelevantToResult="false" />
+          <PartyVotes>100857</PartyVotes>
+          <ElectoralThresholdVotes>102388</ElectoralThresholdVotes>
+          <QualifyingVotes>96638</QualifyingVotes>
+          <Quota>32212.666666666666666666666667</Quota>
+          <OrderedSeatsByRecipient>
+            <Recipient Name="People's Party" Seats="1" />
+            <Recipient Name="Spanish Socialist Workers' Party" Seats="1" />
+            <Recipient Name="Vox" Seats="0" />
+          </OrderedSeatsByRecipient>
+          <OrderedSeats>
+            <OrderedSeat SeatNumber="2" PoliticalParty="Spanish Socialist Workers' Party" DivisorCalculation="1*0 + 1" Divisor="1" Quotient="29989">
+              <Recipient Name="Spanish Socialist Workers' Party" />
+            </OrderedSeat>
+            <OrderedSeat SeatNumber="3" PoliticalParty="People's Party" DivisorCalculation="1*1 + 1" Divisor="2" Quotient="23044">
+              <Recipient Name="People's Party" />
+            </OrderedSeat>
+          </OrderedSeats>
+          <NextOrderedSeat SeatNumber="4" PoliticalParty="Vox" DivisorCalculation="1*0 + 1" Divisor="1" Quotient="20561">
+            <Recipient Name="Vox" />
+          </NextOrderedSeat>
+          <VotesNeededForNextOrderedSeat>2484</VotesNeededForNextOrderedSeat>
+        </Output>
+      </Constituency>
+      <Constituency Name="Badajoz">
+        <NumberOfSeats>5</NumberOfSeats>
+        <TurnoutBase Meaning="RegisteredVoters">538978</TurnoutBase>
+        <TurnoutRaw Meaning="TotalVotes">430052</TurnoutRaw>
+        <InvalidVotes RelevantToCalculation="false">8109</InvalidVotes>
+        <BlankVotes RelevantToCalculation="true">5894</BlankVotes>
+        <Parties>
+          <Party Id="121" Name="People's Party" Votes="164729" AboveThreshold="true" BaseSeats="2" Seats="2" />
+          <Party Id="122" Name="Spanish Socialist Workers' Party" Votes="158903" AboveThreshold="true" BaseSeats="2" Seats="2" />
+          <Party Id="123" Name="Vox" Votes="70863" AboveThreshold="true" BaseSeats="0" Seats="1" />
+          <Party Id="124" Name="Broad Front" Votes="9473" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="125" Name="The Party is Over" Votes="6159" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="126" Name="New Extremaduranism–Forward Extremadura" Votes="2636" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="127" Name="We Can" Votes="1671" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="128" Name="Workers' Front" Votes="872" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="129" Name="For a Fairer World" Votes="743" AboveThreshold="false" BaseSeats="0" Seats="0" />
+        </Parties>
+        <Output>
+          <TurnoutPercentage>79.79</TurnoutPercentage>
+          <TotalVotes>430052</TotalVotes>
+          <BlankVotes RelevantToResult="false" />
+          <PartyVotes>416049</PartyVotes>
+          <ElectoralThresholdVotes>421943</ElectoralThresholdVotes>
+          <QualifyingVotes>394495</QualifyingVotes>
+          <Quota>78899</Quota>
+          <OrderedSeatsByRecipient>
+            <Recipient Name="People's Party" Seats="0" />
+            <Recipient Name="Spanish Socialist Workers' Party" Seats="0" />
+            <Recipient Name="Vox" Seats="1" />
+          </OrderedSeatsByRecipient>
+          <OrderedSeats>
+            <OrderedSeat SeatNumber="5" PoliticalParty="Vox" DivisorCalculation="1*0 + 1" Divisor="1" Quotient="70863">
+              <Recipient Name="Vox" />
+            </OrderedSeat>
+          </OrderedSeats>
+          <NextOrderedSeat SeatNumber="6" PoliticalParty="People's Party" DivisorCalculation="1*2 + 1" Divisor="3" Quotient="54909.666666666666666666666667">
+            <Recipient Name="People's Party" />
+          </NextOrderedSeat>
+          <VotesNeededForNextOrderedSeat>47860</VotesNeededForNextOrderedSeat>
+        </Output>
+      </Constituency>
+      <Constituency Name="Balearic Islands">
+        <NumberOfSeats>8</NumberOfSeats>
+        <TurnoutBase Meaning="RegisteredVoters">828558</TurnoutBase>
+        <TurnoutRaw Meaning="TotalVotes">602136</TurnoutRaw>
+        <InvalidVotes RelevantToCalculation="false">6680</InvalidVotes>
+        <BlankVotes RelevantToCalculation="true">9181</BlankVotes>
+        <Parties>
+          <Party Id="130" Name="People's Party" Votes="205728" AboveThreshold="true" BaseSeats="2" Seats="3" />
+          <Party Id="131" Name="Socialist Party of the Balearic Islands" NationalParty="Spanish Socialist Workers' Party" Votes="163370" AboveThreshold="true" BaseSeats="2" Seats="2" />
+          <Party Id="132" Name="Vox" Votes="120627" AboveThreshold="true" BaseSeats="1" Seats="2" />
+          <Party Id="133" Name="Now More–Broad Front" NationalParty="Broad Front" Votes="76139" AboveThreshold="true" BaseSeats="1" Seats="1" />
+          <Party Id="134" Name="The Party is Over" Votes="16065" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="135" Name="Workers' Front" Votes="3030" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="136" Name="Communist Party of the Workers of Spain" Votes="1316" AboveThreshold="false" BaseSeats="0" Seats="0" />
+        </Parties>
+        <Output>
+          <TurnoutPercentage>72.67</TurnoutPercentage>
+          <TotalVotes>602136</TotalVotes>
+          <BlankVotes RelevantToResult="false" />
+          <PartyVotes>586275</PartyVotes>
+          <ElectoralThresholdVotes>595456</ElectoralThresholdVotes>
+          <QualifyingVotes>565864</QualifyingVotes>
+          <Quota>70733</Quota>
+          <OrderedSeatsByRecipient>
+            <Recipient Name="People's Party" Seats="1" />
+            <Recipient Name="Socialist Party of the Balearic Islands" Seats="0" />
+            <Recipient Name="Vox" Seats="1" />
+            <Recipient Name="Now More–Broad Front" Seats="0" />
+          </OrderedSeatsByRecipient>
+          <OrderedSeats>
+            <OrderedSeat SeatNumber="7" PoliticalParty="People's Party" DivisorCalculation="1*2 + 1" Divisor="3" Quotient="68576">
+              <Recipient Name="People's Party" />
+            </OrderedSeat>
+            <OrderedSeat SeatNumber="8" PoliticalParty="Vox" DivisorCalculation="1*1 + 1" Divisor="2" Quotient="60313.5">
+              <Recipient Name="Vox" />
+            </OrderedSeat>
+          </OrderedSeats>
+          <NextOrderedSeat SeatNumber="9" PoliticalParty="Socialist Party of the Balearic Islands" DivisorCalculation="1*2 + 1" Divisor="3" Quotient="54456.666666666666666666666667">
+            <Recipient Name="Socialist Party of the Balearic Islands" />
+          </NextOrderedSeat>
+          <VotesNeededForNextOrderedSeat>17571</VotesNeededForNextOrderedSeat>
+        </Output>
+      </Constituency>
+      <Constituency Name="Barcelona">
+        <NumberOfSeats>32</NumberOfSeats>
+        <TurnoutBase Meaning="RegisteredVoters">4133310</TurnoutBase>
+        <TurnoutRaw Meaning="TotalVotes">3234356</TurnoutRaw>
+        <InvalidVotes RelevantToCalculation="false">27209</InvalidVotes>
+        <BlankVotes RelevantToCalculation="true">39085</BlankVotes>
+        <Parties>
+          <Party Id="137" Name="Socialists' Party of Catalonia" NationalParty="Spanish Socialist Workers' Party" Votes="951757" AboveThreshold="true" BaseSeats="9" Seats="10" />
+          <Party Id="138" Name="Republican Left of Catalonia" Votes="621012" AboveThreshold="true" BaseSeats="6" Seats="7" />
+          <Party Id="139" Name="People's Party" Votes="550894" AboveThreshold="true" BaseSeats="5" Seats="6" />
+          <Party Id="140" Name="Vox" Votes="328180" AboveThreshold="true" BaseSeats="3" Seats="3" />
+          <Party Id="141" Name="Commons–Broad Front" NationalParty="Broad Front" Votes="312642" AboveThreshold="true" BaseSeats="3" Seats="3" />
+          <Party Id="142" Name="Together for Catalonia" Votes="282308" AboveThreshold="true" BaseSeats="2" Seats="3" />
+          <Party Id="143" Name="The Party is Over" Votes="53423" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="144" Name="At the Same Time" Votes="40980" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="145" Name="Democracy for the 21st Century" Votes="11384" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="146" Name="Workers' Front" Votes="10839" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="147" Name="Communist Party of the Workers of Catalonia" NationalParty="Communist Party of the Workers of Spain" Votes="4643" AboveThreshold="false" BaseSeats="0" Seats="0" />
+        </Parties>
+        <Output>
+          <TurnoutPercentage>78.25</TurnoutPercentage>
+          <TotalVotes>3234356</TotalVotes>
+          <BlankVotes RelevantToResult="false" />
+          <PartyVotes>3168062</PartyVotes>
+          <ElectoralThresholdVotes>3207147</ElectoralThresholdVotes>
+          <QualifyingVotes>3046793</QualifyingVotes>
+          <Quota>95212.28125</Quota>
+          <OrderedSeatsByRecipient>
+            <Recipient Name="Socialists' Party of Catalonia" Seats="1" />
+            <Recipient Name="Republican Left of Catalonia" Seats="1" />
+            <Recipient Name="People's Party" Seats="1" />
+            <Recipient Name="Vox" Seats="0" />
+            <Recipient Name="Commons–Broad Front" Seats="0" />
+            <Recipient Name="Together for Catalonia" Seats="1" />
+          </OrderedSeatsByRecipient>
+          <OrderedSeats>
+            <OrderedSeat SeatNumber="29" PoliticalParty="Socialists' Party of Catalonia" DivisorCalculation="1*9 + 1" Divisor="10" Quotient="95175.7">
+              <Recipient Name="Socialists' Party of Catalonia" />
+            </OrderedSeat>
+            <OrderedSeat SeatNumber="30" PoliticalParty="Together for Catalonia" DivisorCalculation="1*2 + 1" Divisor="3" Quotient="94102.66666666666666666666667">
+              <Recipient Name="Together for Catalonia" />
+            </OrderedSeat>
+            <OrderedSeat SeatNumber="31" PoliticalParty="People's Party" DivisorCalculation="1*5 + 1" Divisor="6" Quotient="91815.66666666666666666666667">
+              <Recipient Name="People's Party" />
+            </OrderedSeat>
+            <OrderedSeat SeatNumber="32" PoliticalParty="Republican Left of Catalonia" DivisorCalculation="1*6 + 1" Divisor="7" Quotient="88716">
+              <Recipient Name="Republican Left of Catalonia" />
+            </OrderedSeat>
+          </OrderedSeats>
+          <NextOrderedSeat SeatNumber="33" PoliticalParty="Socialists' Party of Catalonia" DivisorCalculation="1*10 + 1" Divisor="11" Quotient="86523.36363636363636363636364">
+            <Recipient Name="Socialists' Party of Catalonia" />
+          </NextOrderedSeat>
+          <VotesNeededForNextOrderedSeat>24119</VotesNeededForNextOrderedSeat>
+        </Output>
+      </Constituency>
+      <Constituency Name="Biscay">
+        <NumberOfSeats>8</NumberOfSeats>
+        <TurnoutBase Meaning="RegisteredVoters">909361</TurnoutBase>
+        <TurnoutRaw Meaning="TotalVotes">727886</TurnoutRaw>
+        <InvalidVotes RelevantToCalculation="false">5068</InvalidVotes>
+        <BlankVotes RelevantToCalculation="true">6338</BlankVotes>
+        <Parties>
+          <Party Id="148" Name="Socialist Party of the Basque Country–Basque Country Left" NationalParty="Spanish Socialist Workers' Party" Votes="205995" AboveThreshold="true" BaseSeats="2" Seats="3" />
+          <Party Id="149" Name="Basque Country Gather" Votes="204017" AboveThreshold="true" BaseSeats="2" Seats="2" />
+          <Party Id="150" Name="Basque Nationalist Party" Votes="149914" AboveThreshold="true" BaseSeats="1" Seats="2" />
+          <Party Id="151" Name="People's Party" Votes="103256" AboveThreshold="true" BaseSeats="1" Seats="1" />
+          <Party Id="152" Name="Vox" Votes="25208" AboveThreshold="true" BaseSeats="0" Seats="0" />
+          <Party Id="153" Name="Broad Front" Votes="19310" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="154" Name="We Can" Votes="2725" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="155" Name="Animalist Party with the Environment" Votes="2386" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="156" Name="Workers' Front" Votes="1856" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="157" Name="For a Fairer World" Votes="1137" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="158" Name="Communist Party of the Workers of the Basque Country" NationalParty="Communist Party of the Workers of Spain" Votes="676" AboveThreshold="false" BaseSeats="0" Seats="0" />
+        </Parties>
+        <Output>
+          <TurnoutPercentage>80.04</TurnoutPercentage>
+          <TotalVotes>727886</TotalVotes>
+          <BlankVotes RelevantToResult="false" />
+          <PartyVotes>716480</PartyVotes>
+          <ElectoralThresholdVotes>722818</ElectoralThresholdVotes>
+          <QualifyingVotes>688390</QualifyingVotes>
+          <Quota>86048.75</Quota>
+          <OrderedSeatsByRecipient>
+            <Recipient Name="Socialist Party of the Basque Country–Basque Country Left" Seats="1" />
+            <Recipient Name="Basque Country Gather" Seats="0" />
+            <Recipient Name="Basque Nationalist Party" Seats="1" />
+            <Recipient Name="People's Party" Seats="0" />
+            <Recipient Name="Vox" Seats="0" />
+          </OrderedSeatsByRecipient>
+          <OrderedSeats>
+            <OrderedSeat SeatNumber="7" PoliticalParty="Basque Nationalist Party" DivisorCalculation="1*1 + 1" Divisor="2" Quotient="74957">
+              <Recipient Name="Basque Nationalist Party" />
+            </OrderedSeat>
+            <OrderedSeat SeatNumber="8" PoliticalParty="Socialist Party of the Basque Country–Basque Country Left" DivisorCalculation="1*2 + 1" Divisor="3" Quotient="68665">
+              <Recipient Name="Socialist Party of the Basque Country–Basque Country Left" />
+            </OrderedSeat>
+          </OrderedSeats>
+          <NextOrderedSeat SeatNumber="9" PoliticalParty="Basque Country Gather" DivisorCalculation="1*2 + 1" Divisor="3" Quotient="68005.666666666666666666666667">
+            <Recipient Name="Basque Country Gather" />
+          </NextOrderedSeat>
+          <VotesNeededForNextOrderedSeat>1979</VotesNeededForNextOrderedSeat>
+        </Output>
+      </Constituency>
+      <Constituency Name="Burgos">
+        <NumberOfSeats>4</NumberOfSeats>
+        <TurnoutBase Meaning="RegisteredVoters">278688</TurnoutBase>
+        <TurnoutRaw Meaning="TotalVotes">223891</TurnoutRaw>
+        <InvalidVotes RelevantToCalculation="false">2930</InvalidVotes>
+        <BlankVotes RelevantToCalculation="true">4155</BlankVotes>
+        <Parties>
+          <Party Id="159" Name="People's Party" Votes="88831" AboveThreshold="true" BaseSeats="1" Seats="2" />
+          <Party Id="160" Name="Spanish Socialist Workers' Party" Votes="77382" AboveThreshold="true" BaseSeats="1" Seats="2" />
+          <Party Id="161" Name="Vox" Votes="37819" AboveThreshold="true" BaseSeats="0" Seats="0" />
+          <Party Id="162" Name="Broad Front" Votes="6593" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="163" Name="The Party is Over" Votes="2781" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="164" Name="Workers' Front" Votes="992" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="165" Name="For a Fairer World" Votes="965" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="166" Name="We Can" Votes="945" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="167" Name="Communist Party of the Workers of Spain" Votes="498" AboveThreshold="false" BaseSeats="0" Seats="0" />
+        </Parties>
+        <Output>
+          <TurnoutPercentage>80.34</TurnoutPercentage>
+          <TotalVotes>223891</TotalVotes>
+          <BlankVotes RelevantToResult="false" />
+          <PartyVotes>216806</PartyVotes>
+          <ElectoralThresholdVotes>220961</ElectoralThresholdVotes>
+          <QualifyingVotes>204032</QualifyingVotes>
+          <Quota>51008</Quota>
+          <OrderedSeatsByRecipient>
+            <Recipient Name="People's Party" Seats="1" />
+            <Recipient Name="Spanish Socialist Workers' Party" Seats="1" />
+            <Recipient Name="Vox" Seats="0" />
+          </OrderedSeatsByRecipient>
+          <OrderedSeats>
+            <OrderedSeat SeatNumber="3" PoliticalParty="People's Party" DivisorCalculation="1*1 + 1" Divisor="2" Quotient="44415.5">
+              <Recipient Name="People's Party" />
+            </OrderedSeat>
+            <OrderedSeat SeatNumber="4" PoliticalParty="Spanish Socialist Workers' Party" DivisorCalculation="1*1 + 1" Divisor="2" Quotient="38691">
+              <Recipient Name="Spanish Socialist Workers' Party" />
+            </OrderedSeat>
+          </OrderedSeats>
+          <NextOrderedSeat SeatNumber="5" PoliticalParty="Vox" DivisorCalculation="1*0 + 1" Divisor="1" Quotient="37819">
+            <Recipient Name="Vox" />
+          </NextOrderedSeat>
+          <VotesNeededForNextOrderedSeat>873</VotesNeededForNextOrderedSeat>
+        </Output>
+      </Constituency>
+      <Constituency Name="Cáceres">
+        <NumberOfSeats>4</NumberOfSeats>
+        <TurnoutBase Meaning="RegisteredVoters">321086</TurnoutBase>
+        <TurnoutRaw Meaning="TotalVotes">255837</TurnoutRaw>
+        <InvalidVotes RelevantToCalculation="false">4576</InvalidVotes>
+        <BlankVotes RelevantToCalculation="true">3320</BlankVotes>
+        <Parties>
+          <Party Id="168" Name="Spanish Socialist Workers' Party" Votes="96047" AboveThreshold="true" BaseSeats="1" Seats="2" />
+          <Party Id="169" Name="People's Party" Votes="95708" AboveThreshold="true" BaseSeats="1" Seats="2" />
+          <Party Id="170" Name="Vox" Votes="43715" AboveThreshold="true" BaseSeats="0" Seats="0" />
+          <Party Id="171" Name="Broad Front" Votes="5268" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="172" Name="The Party is Over" Votes="3176" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="173" Name="New Extremaduranism–Forward Extremadura" Votes="2010" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="174" Name="We Can" Votes="1171" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="175" Name="Workers' Front" Votes="606" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="176" Name="Communist Party of the Workers of Spain" Votes="240" AboveThreshold="false" BaseSeats="0" Seats="0" />
+        </Parties>
+        <Output>
+          <TurnoutPercentage>79.68</TurnoutPercentage>
+          <TotalVotes>255837</TotalVotes>
+          <BlankVotes RelevantToResult="false" />
+          <PartyVotes>247941</PartyVotes>
+          <ElectoralThresholdVotes>251261</ElectoralThresholdVotes>
+          <QualifyingVotes>235470</QualifyingVotes>
+          <Quota>58867.5</Quota>
+          <OrderedSeatsByRecipient>
+            <Recipient Name="Spanish Socialist Workers' Party" Seats="1" />
+            <Recipient Name="People's Party" Seats="1" />
+            <Recipient Name="Vox" Seats="0" />
+          </OrderedSeatsByRecipient>
+          <OrderedSeats>
+            <OrderedSeat SeatNumber="3" PoliticalParty="Spanish Socialist Workers' Party" DivisorCalculation="1*1 + 1" Divisor="2" Quotient="48023.5">
+              <Recipient Name="Spanish Socialist Workers' Party" />
+            </OrderedSeat>
+            <OrderedSeat SeatNumber="4" PoliticalParty="People's Party" DivisorCalculation="1*1 + 1" Divisor="2" Quotient="47854">
+              <Recipient Name="People's Party" />
+            </OrderedSeat>
+          </OrderedSeats>
+          <NextOrderedSeat SeatNumber="5" PoliticalParty="Vox" DivisorCalculation="1*0 + 1" Divisor="1" Quotient="43715">
+            <Recipient Name="Vox" />
+          </NextOrderedSeat>
+          <VotesNeededForNextOrderedSeat>4140</VotesNeededForNextOrderedSeat>
+        </Output>
+      </Constituency>
+      <Constituency Name="Cádiz">
+        <NumberOfSeats>8</NumberOfSeats>
+        <TurnoutBase Meaning="RegisteredVoters">1007119</TurnoutBase>
+        <TurnoutRaw Meaning="TotalVotes">763646</TurnoutRaw>
+        <InvalidVotes RelevantToCalculation="false">7042</InvalidVotes>
+        <BlankVotes RelevantToCalculation="true">8902</BlankVotes>
+        <Parties>
+          <Party Id="177" Name="People's Party" Votes="241889" AboveThreshold="true" BaseSeats="2" Seats="3" />
+          <Party Id="178" Name="Spanish Socialist Workers' Party" Votes="195205" AboveThreshold="true" BaseSeats="2" Seats="2" />
+          <Party Id="179" Name="Vox" Votes="149781" AboveThreshold="true" BaseSeats="1" Seats="2" />
+          <Party Id="180" Name="Forward Andalusia" Votes="117288" AboveThreshold="true" BaseSeats="1" Seats="1" />
+          <Party Id="181" Name="The Party is Over" Votes="21244" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="182" Name="Andalusian Broad Front" NationalParty="Broad Front" Votes="14768" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="183" Name="Animalist Party with the Environment" Votes="3218" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="184" Name="We Can" Votes="1594" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="185" Name="Workers' Front" Votes="1337" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="186" Name="For a Fairer World" Votes="799" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="187" Name="Communist Party of the Workers of Spain" Votes="579" AboveThreshold="false" BaseSeats="0" Seats="0" />
+        </Parties>
+        <Output>
+          <TurnoutPercentage>75.82</TurnoutPercentage>
+          <TotalVotes>763646</TotalVotes>
+          <BlankVotes RelevantToResult="false" />
+          <PartyVotes>747702</PartyVotes>
+          <ElectoralThresholdVotes>756604</ElectoralThresholdVotes>
+          <QualifyingVotes>704163</QualifyingVotes>
+          <Quota>88020.375</Quota>
+          <OrderedSeatsByRecipient>
+            <Recipient Name="People's Party" Seats="1" />
+            <Recipient Name="Spanish Socialist Workers' Party" Seats="0" />
+            <Recipient Name="Vox" Seats="1" />
+            <Recipient Name="Forward Andalusia" Seats="0" />
+          </OrderedSeatsByRecipient>
+          <OrderedSeats>
+            <OrderedSeat SeatNumber="7" PoliticalParty="People's Party" DivisorCalculation="1*2 + 1" Divisor="3" Quotient="80629.66666666666666666666667">
+              <Recipient Name="People's Party" />
+            </OrderedSeat>
+            <OrderedSeat SeatNumber="8" PoliticalParty="Vox" DivisorCalculation="1*1 + 1" Divisor="2" Quotient="74890.5">
+              <Recipient Name="Vox" />
+            </OrderedSeat>
+          </OrderedSeats>
+          <NextOrderedSeat SeatNumber="9" PoliticalParty="Spanish Socialist Workers' Party" DivisorCalculation="1*2 + 1" Divisor="3" Quotient="65068.333333333333333333333333">
+            <Recipient Name="Spanish Socialist Workers' Party" />
+          </NextOrderedSeat>
+          <VotesNeededForNextOrderedSeat>29467</VotesNeededForNextOrderedSeat>
+        </Output>
+      </Constituency>
+      <Constituency Name="Cantabria">
+        <NumberOfSeats>5</NumberOfSeats>
+        <TurnoutBase Meaning="RegisteredVoters">473214</TurnoutBase>
+        <TurnoutRaw Meaning="TotalVotes">384233</TurnoutRaw>
+        <InvalidVotes RelevantToCalculation="false">5679</InvalidVotes>
+        <BlankVotes RelevantToCalculation="true">6295</BlankVotes>
+        <Parties>
+          <Party Id="188" Name="People's Party" Votes="164195" AboveThreshold="true" BaseSeats="2" Seats="2" />
+          <Party Id="189" Name="Spanish Socialist Workers' Party" Votes="131289" AboveThreshold="true" BaseSeats="1" Seats="2" />
+          <Party Id="190" Name="Vox" Votes="62788" AboveThreshold="true" BaseSeats="0" Seats="1" />
+          <Party Id="191" Name="Broad Front" Votes="9612" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="192" Name="We Can" Votes="1754" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="193" Name="Workers' Front" Votes="1738" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="194" Name="Communist Party of the Workers of Spain" Votes="883" AboveThreshold="false" BaseSeats="0" Seats="0" />
+        </Parties>
+        <Output>
+          <TurnoutPercentage>81.20</TurnoutPercentage>
+          <TotalVotes>384233</TotalVotes>
+          <BlankVotes RelevantToResult="false" />
+          <PartyVotes>372259</PartyVotes>
+          <ElectoralThresholdVotes>378554</ElectoralThresholdVotes>
+          <QualifyingVotes>358272</QualifyingVotes>
+          <Quota>71654.4</Quota>
+          <OrderedSeatsByRecipient>
+            <Recipient Name="People's Party" Seats="0" />
+            <Recipient Name="Spanish Socialist Workers' Party" Seats="1" />
+            <Recipient Name="Vox" Seats="1" />
+          </OrderedSeatsByRecipient>
+          <OrderedSeats>
+            <OrderedSeat SeatNumber="4" PoliticalParty="Spanish Socialist Workers' Party" DivisorCalculation="1*1 + 1" Divisor="2" Quotient="65644.5">
+              <Recipient Name="Spanish Socialist Workers' Party" />
+            </OrderedSeat>
+            <OrderedSeat SeatNumber="5" PoliticalParty="Vox" DivisorCalculation="1*0 + 1" Divisor="1" Quotient="62788">
+              <Recipient Name="Vox" />
+            </OrderedSeat>
+          </OrderedSeats>
+          <NextOrderedSeat SeatNumber="6" PoliticalParty="People's Party" DivisorCalculation="1*2 + 1" Divisor="3" Quotient="54731.666666666666666666666667">
+            <Recipient Name="People's Party" />
+          </NextOrderedSeat>
+          <VotesNeededForNextOrderedSeat>24169</VotesNeededForNextOrderedSeat>
+        </Output>
+      </Constituency>
+      <Constituency Name="Castellón">
+        <NumberOfSeats>5</NumberOfSeats>
+        <TurnoutBase Meaning="RegisteredVoters">435069</TurnoutBase>
+        <TurnoutRaw Meaning="TotalVotes">352258</TurnoutRaw>
+        <InvalidVotes RelevantToCalculation="false">4084</InvalidVotes>
+        <BlankVotes RelevantToCalculation="true">4584</BlankVotes>
+        <Parties>
+          <Party Id="195" Name="People's Party" Votes="117506" AboveThreshold="true" BaseSeats="1" Seats="2" />
+          <Party Id="196" Name="Spanish Socialist Workers' Party" Votes="103030" AboveThreshold="true" BaseSeats="1" Seats="2" />
+          <Party Id="197" Name="Vox" Votes="70908" AboveThreshold="true" BaseSeats="1" Seats="1" />
+          <Party Id="198" Name="Commitment: Valencian Front" Votes="40258" AboveThreshold="true" BaseSeats="0" Seats="0" />
+          <Party Id="199" Name="The Party is Over" Votes="7287" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="200" Name="Animalist Party with the Environment" Votes="1756" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="201" Name="Workers' Front" Votes="1456" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="202" Name="Self-employed Party" Votes="636" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="203" Name="Communist Party of the Workers of Spain" Votes="425" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="204" Name="Spanish Phalanx of the CNSO" Votes="328" AboveThreshold="false" BaseSeats="0" Seats="0" />
+        </Parties>
+        <Output>
+          <TurnoutPercentage>80.97</TurnoutPercentage>
+          <TotalVotes>352258</TotalVotes>
+          <BlankVotes RelevantToResult="false" />
+          <PartyVotes>343590</PartyVotes>
+          <ElectoralThresholdVotes>348174</ElectoralThresholdVotes>
+          <QualifyingVotes>331702</QualifyingVotes>
+          <Quota>66340.4</Quota>
+          <OrderedSeatsByRecipient>
+            <Recipient Name="People's Party" Seats="1" />
+            <Recipient Name="Spanish Socialist Workers' Party" Seats="1" />
+            <Recipient Name="Vox" Seats="0" />
+            <Recipient Name="Commitment: Valencian Front" Seats="0" />
+          </OrderedSeatsByRecipient>
+          <OrderedSeats>
+            <OrderedSeat SeatNumber="4" PoliticalParty="People's Party" DivisorCalculation="1*1 + 1" Divisor="2" Quotient="58753">
+              <Recipient Name="People's Party" />
+            </OrderedSeat>
+            <OrderedSeat SeatNumber="5" PoliticalParty="Spanish Socialist Workers' Party" DivisorCalculation="1*1 + 1" Divisor="2" Quotient="51515">
+              <Recipient Name="Spanish Socialist Workers' Party" />
+            </OrderedSeat>
+          </OrderedSeats>
+          <NextOrderedSeat SeatNumber="6" PoliticalParty="Commitment: Valencian Front" DivisorCalculation="1*0 + 1" Divisor="1" Quotient="40258">
+            <Recipient Name="Commitment: Valencian Front" />
+          </NextOrderedSeat>
+          <VotesNeededForNextOrderedSeat>11258</VotesNeededForNextOrderedSeat>
+        </Output>
+      </Constituency>
+      <Constituency Name="Ceuta" CalculationMethod="WinnerTakeAll">
+        <NumberOfSeats>1</NumberOfSeats>
+        <TurnoutBase Meaning="RegisteredVoters">62253</TurnoutBase>
+        <TurnoutRaw Meaning="TotalVotes">46088</TurnoutRaw>
+        <InvalidVotes RelevantToCalculation="false">387</InvalidVotes>
+        <BlankVotes RelevantToCalculation="true">467</BlankVotes>
+        <Parties>
+          <Party Id="205" Name="People's Party" Votes="20407" Seats="1" />
+          <Party Id="206" Name="Spanish Socialist Workers' Party" Votes="17221" Seats="0" />
+          <Party Id="207" Name="Vox" Votes="6921" Seats="0" />
+          <Party Id="208" Name="The Party is Over" Votes="301" Seats="0" />
+          <Party Id="209" Name="We Can–Peace, Home and Work" NationalParty="We Can" Votes="220" Seats="0" />
+          <Party Id="210" Name="Workers' Front" Votes="164" Seats="0" />
+        </Parties>
+        <Output>
+          <TurnoutPercentage>74.03</TurnoutPercentage>
+          <TotalVotes>46088</TotalVotes>
+          <BlankVotes RelevantToResult="false" />
+          <PartyVotes>45234</PartyVotes>
+        </Output>
+      </Constituency>
+      <Constituency Name="Ciudad Real">
+        <NumberOfSeats>5</NumberOfSeats>
+        <TurnoutBase Meaning="RegisteredVoters">385603</TurnoutBase>
+        <TurnoutRaw Meaning="TotalVotes">312385</TurnoutRaw>
+        <InvalidVotes RelevantToCalculation="false">5430</InvalidVotes>
+        <BlankVotes RelevantToCalculation="true">5309</BlankVotes>
+        <Parties>
+          <Party Id="211" Name="People's Party" Votes="130827" AboveThreshold="true" BaseSeats="2" Seats="2" />
+          <Party Id="212" Name="Spanish Socialist Workers' Party" Votes="100872" AboveThreshold="true" BaseSeats="1" Seats="2" />
+          <Party Id="213" Name="Vox" Votes="60371" AboveThreshold="true" BaseSeats="1" Seats="1" />
+          <Party Id="214" Name="Broad Front" Votes="7259" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="215" Name="Workers' Front" Votes="1342" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="216" Name="We Can" Votes="975" AboveThreshold="false" BaseSeats="0" Seats="0" />
+        </Parties>
+        <Output>
+          <TurnoutPercentage>81.01</TurnoutPercentage>
+          <TotalVotes>312385</TotalVotes>
+          <BlankVotes RelevantToResult="false" />
+          <PartyVotes>301646</PartyVotes>
+          <ElectoralThresholdVotes>306955</ElectoralThresholdVotes>
+          <QualifyingVotes>292070</QualifyingVotes>
+          <Quota>58414</Quota>
+          <OrderedSeatsByRecipient>
+            <Recipient Name="People's Party" Seats="0" />
+            <Recipient Name="Spanish Socialist Workers' Party" Seats="1" />
+            <Recipient Name="Vox" Seats="0" />
+          </OrderedSeatsByRecipient>
+          <OrderedSeats>
+            <OrderedSeat SeatNumber="5" PoliticalParty="Spanish Socialist Workers' Party" DivisorCalculation="1*1 + 1" Divisor="2" Quotient="50436">
+              <Recipient Name="Spanish Socialist Workers' Party" />
+            </OrderedSeat>
+          </OrderedSeats>
+          <NextOrderedSeat SeatNumber="6" PoliticalParty="People's Party" DivisorCalculation="1*2 + 1" Divisor="3" Quotient="43609">
+            <Recipient Name="People's Party" />
+          </NextOrderedSeat>
+          <VotesNeededForNextOrderedSeat>20481</VotesNeededForNextOrderedSeat>
+        </Output>
+      </Constituency>
+      <Constituency Name="Córdoba">
+        <NumberOfSeats>6</NumberOfSeats>
+        <TurnoutBase Meaning="RegisteredVoters">627856</TurnoutBase>
+        <TurnoutRaw Meaning="TotalVotes">506230</TurnoutRaw>
+        <InvalidVotes RelevantToCalculation="false">6681</InvalidVotes>
+        <BlankVotes RelevantToCalculation="true">5738</BlankVotes>
+        <Parties>
+          <Party Id="217" Name="People's Party" Votes="183775" AboveThreshold="true" BaseSeats="2" Seats="3" />
+          <Party Id="218" Name="Spanish Socialist Workers' Party" Votes="138949" AboveThreshold="true" BaseSeats="1" Seats="2" />
+          <Party Id="219" Name="Vox" Votes="89237" AboveThreshold="true" BaseSeats="1" Seats="1" />
+          <Party Id="220" Name="Forward Andalusia" Votes="48715" AboveThreshold="true" BaseSeats="0" Seats="0" />
+          <Party Id="221" Name="Andalusian Broad Front" NationalParty="Broad Front" Votes="17172" AboveThreshold="true" BaseSeats="0" Seats="0" />
+          <Party Id="222" Name="The Party is Over" Votes="10362" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="223" Name="Animalist Party with the Environment" Votes="1467" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="224" Name="We Can" Votes="1179" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="225" Name="Blank Seats to Leave Empty Seats" Votes="986" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="226" Name="Workers' Front" Votes="937" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="227" Name="Communist Party of the Workers of Spain" Votes="678" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="228" Name="Spanish Phalanx of the CNSO" Votes="354" AboveThreshold="false" BaseSeats="0" Seats="0" />
+        </Parties>
+        <Output>
+          <TurnoutPercentage>80.63</TurnoutPercentage>
+          <TotalVotes>506230</TotalVotes>
+          <BlankVotes RelevantToResult="false" />
+          <PartyVotes>493811</PartyVotes>
+          <ElectoralThresholdVotes>499549</ElectoralThresholdVotes>
+          <QualifyingVotes>477848</QualifyingVotes>
+          <Quota>79641.33333333333333333333333</Quota>
+          <OrderedSeatsByRecipient>
+            <Recipient Name="People's Party" Seats="1" />
+            <Recipient Name="Spanish Socialist Workers' Party" Seats="1" />
+            <Recipient Name="Vox" Seats="0" />
+            <Recipient Name="Forward Andalusia" Seats="0" />
+            <Recipient Name="Andalusian Broad Front" Seats="0" />
+          </OrderedSeatsByRecipient>
+          <OrderedSeats>
+            <OrderedSeat SeatNumber="5" PoliticalParty="Spanish Socialist Workers' Party" DivisorCalculation="1*1 + 1" Divisor="2" Quotient="69474.5">
+              <Recipient Name="Spanish Socialist Workers' Party" />
+            </OrderedSeat>
+            <OrderedSeat SeatNumber="6" PoliticalParty="People's Party" DivisorCalculation="1*2 + 1" Divisor="3" Quotient="61258.333333333333333333333333">
+              <Recipient Name="People's Party" />
+            </OrderedSeat>
+          </OrderedSeats>
+          <NextOrderedSeat SeatNumber="7" PoliticalParty="Forward Andalusia" DivisorCalculation="1*0 + 1" Divisor="1" Quotient="48715">
+            <Recipient Name="Forward Andalusia" />
+          </NextOrderedSeat>
+          <VotesNeededForNextOrderedSeat>12544</VotesNeededForNextOrderedSeat>
+        </Output>
+      </Constituency>
+      <Constituency Name="Cuenca">
+        <NumberOfSeats>3</NumberOfSeats>
+        <TurnoutBase Meaning="RegisteredVoters">147729</TurnoutBase>
+        <TurnoutRaw Meaning="TotalVotes">121483</TurnoutRaw>
+        <InvalidVotes RelevantToCalculation="false">1798</InvalidVotes>
+        <BlankVotes RelevantToCalculation="true">1869</BlankVotes>
+        <Parties>
+          <Party Id="229" Name="People's Party" Votes="47174" AboveThreshold="true" BaseSeats="1" Seats="1" />
+          <Party Id="230" Name="Spanish Socialist Workers' Party" Votes="41932" AboveThreshold="true" BaseSeats="1" Seats="1" />
+          <Party Id="231" Name="Vox" Votes="23917" AboveThreshold="true" BaseSeats="0" Seats="1" />
+          <Party Id="232" Name="Broad Front" Votes="2187" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="233" Name="The Party is Over" Votes="1333" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="234" Name="We Can" Votes="408" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="235" Name="Animalist Party with the Environment" Votes="364" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="236" Name="Workers' Front" Votes="244" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="237" Name="For a Fairer World" Votes="163" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="238" Name="Communist Party of the Workers of Spain" Votes="94" AboveThreshold="false" BaseSeats="0" Seats="0" />
+        </Parties>
+        <Output>
+          <TurnoutPercentage>82.23</TurnoutPercentage>
+          <TotalVotes>121483</TotalVotes>
+          <BlankVotes RelevantToResult="false" />
+          <PartyVotes>117816</PartyVotes>
+          <ElectoralThresholdVotes>119685</ElectoralThresholdVotes>
+          <QualifyingVotes>113023</QualifyingVotes>
+          <Quota>37674.333333333333333333333333</Quota>
+          <OrderedSeatsByRecipient>
+            <Recipient Name="People's Party" Seats="0" />
+            <Recipient Name="Spanish Socialist Workers' Party" Seats="0" />
+            <Recipient Name="Vox" Seats="1" />
+          </OrderedSeatsByRecipient>
+          <OrderedSeats>
+            <OrderedSeat SeatNumber="3" PoliticalParty="Vox" DivisorCalculation="1*0 + 1" Divisor="1" Quotient="23917">
+              <Recipient Name="Vox" />
+            </OrderedSeat>
+          </OrderedSeats>
+          <NextOrderedSeat SeatNumber="4" PoliticalParty="People's Party" DivisorCalculation="1*1 + 1" Divisor="2" Quotient="23587">
+            <Recipient Name="People's Party" />
+          </NextOrderedSeat>
+          <VotesNeededForNextOrderedSeat>660</VotesNeededForNextOrderedSeat>
+        </Output>
+      </Constituency>
+      <Constituency Name="Gipuzkoa">
+        <NumberOfSeats>6</NumberOfSeats>
+        <TurnoutBase Meaning="RegisteredVoters">561862</TurnoutBase>
+        <TurnoutRaw Meaning="TotalVotes">444369</TurnoutRaw>
+        <InvalidVotes RelevantToCalculation="false">2334</InvalidVotes>
+        <BlankVotes RelevantToCalculation="true">3429</BlankVotes>
+        <Parties>
+          <Party Id="239" Name="Basque Country Gather" Votes="170527" AboveThreshold="true" BaseSeats="2" Seats="3" />
+          <Party Id="240" Name="Socialist Party of the Basque Country–Basque Country Left" NationalParty="Spanish Socialist Workers' Party" Votes="111646" AboveThreshold="true" BaseSeats="1" Seats="2" />
+          <Party Id="241" Name="Basque Nationalist Party" Votes="80427" AboveThreshold="true" BaseSeats="1" Seats="1" />
+          <Party Id="242" Name="People's Party" Votes="48664" AboveThreshold="true" BaseSeats="0" Seats="0" />
+          <Party Id="243" Name="Vox" Votes="11602" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="244" Name="Broad Front" Votes="9497" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="245" Name="We Can" Votes="1668" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="246" Name="Blank Seats to Leave Empty Seats" Votes="1600" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="247" Name="Animalist Party with the Environment" Votes="1460" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="248" Name="Workers' Front" Votes="1153" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="249" Name="Communist Party of the Workers of the Basque Country" NationalParty="Communist Party of the Workers of Spain" Votes="362" AboveThreshold="false" BaseSeats="0" Seats="0" />
+        </Parties>
+        <Output>
+          <TurnoutPercentage>79.09</TurnoutPercentage>
+          <TotalVotes>444369</TotalVotes>
+          <BlankVotes RelevantToResult="false" />
+          <PartyVotes>438606</PartyVotes>
+          <ElectoralThresholdVotes>442035</ElectoralThresholdVotes>
+          <QualifyingVotes>411264</QualifyingVotes>
+          <Quota>68544</Quota>
+          <OrderedSeatsByRecipient>
+            <Recipient Name="Basque Country Gather" Seats="1" />
+            <Recipient Name="Socialist Party of the Basque Country–Basque Country Left" Seats="1" />
+            <Recipient Name="Basque Nationalist Party" Seats="0" />
+            <Recipient Name="People's Party" Seats="0" />
+          </OrderedSeatsByRecipient>
+          <OrderedSeats>
+            <OrderedSeat SeatNumber="5" PoliticalParty="Basque Country Gather" DivisorCalculation="1*2 + 1" Divisor="3" Quotient="56842.333333333333333333333333">
+              <Recipient Name="Basque Country Gather" />
+            </OrderedSeat>
+            <OrderedSeat SeatNumber="6" PoliticalParty="Socialist Party of the Basque Country–Basque Country Left" DivisorCalculation="1*1 + 1" Divisor="2" Quotient="55823">
+              <Recipient Name="Socialist Party of the Basque Country–Basque Country Left" />
+            </OrderedSeat>
+          </OrderedSeats>
+          <NextOrderedSeat SeatNumber="7" PoliticalParty="People's Party" DivisorCalculation="1*0 + 1" Divisor="1" Quotient="48664">
+            <Recipient Name="People's Party" />
+          </NextOrderedSeat>
+          <VotesNeededForNextOrderedSeat>7160</VotesNeededForNextOrderedSeat>
+        </Output>
+      </Constituency>
+      <Constituency Name="Girona">
+        <NumberOfSeats>6</NumberOfSeats>
+        <TurnoutBase Meaning="RegisteredVoters">545079</TurnoutBase>
+        <TurnoutRaw Meaning="TotalVotes">403535</TurnoutRaw>
+        <InvalidVotes RelevantToCalculation="false">5274</InvalidVotes>
+        <BlankVotes RelevantToCalculation="true">4894</BlankVotes>
+        <Parties>
+          <Party Id="250" Name="Socialists' Party of Catalonia" NationalParty="Spanish Socialist Workers' Party" Votes="113122" AboveThreshold="true" BaseSeats="1" Seats="2" />
+          <Party Id="251" Name="Republican Left of Catalonia" Votes="81338" AboveThreshold="true" BaseSeats="1" Seats="1" />
+          <Party Id="252" Name="Together for Catalonia" Votes="70905" AboveThreshold="true" BaseSeats="1" Seats="1" />
+          <Party Id="253" Name="People's Party" Votes="49878" AboveThreshold="true" BaseSeats="0" Seats="1" />
+          <Party Id="254" Name="Vox" Votes="49119" AboveThreshold="true" BaseSeats="0" Seats="1" />
+          <Party Id="255" Name="Commons–Broad Front" NationalParty="Broad Front" Votes="16773" AboveThreshold="true" BaseSeats="0" Seats="0" />
+          <Party Id="256" Name="At the Same Time" Votes="6959" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="257" Name="Animalist Party with the Environment" Votes="3377" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="258" Name="Workers' Front" Votes="1243" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="259" Name="Communist Party of the Workers of Catalonia" NationalParty="Communist Party of the Workers of Spain" Votes="653" AboveThreshold="false" BaseSeats="0" Seats="0" />
+        </Parties>
+        <Output>
+          <TurnoutPercentage>74.03</TurnoutPercentage>
+          <TotalVotes>403535</TotalVotes>
+          <BlankVotes RelevantToResult="false" />
+          <PartyVotes>393367</PartyVotes>
+          <ElectoralThresholdVotes>398261</ElectoralThresholdVotes>
+          <QualifyingVotes>381135</QualifyingVotes>
+          <Quota>63522.5</Quota>
+          <OrderedSeatsByRecipient>
+            <Recipient Name="Socialists' Party of Catalonia" Seats="1" />
+            <Recipient Name="Republican Left of Catalonia" Seats="0" />
+            <Recipient Name="Together for Catalonia" Seats="0" />
+            <Recipient Name="People's Party" Seats="1" />
+            <Recipient Name="Vox" Seats="1" />
+            <Recipient Name="Commons–Broad Front" Seats="0" />
+          </OrderedSeatsByRecipient>
+          <OrderedSeats>
+            <OrderedSeat SeatNumber="4" PoliticalParty="Socialists' Party of Catalonia" DivisorCalculation="1*1 + 1" Divisor="2" Quotient="56561">
+              <Recipient Name="Socialists' Party of Catalonia" />
+            </OrderedSeat>
+            <OrderedSeat SeatNumber="5" PoliticalParty="People's Party" DivisorCalculation="1*0 + 1" Divisor="1" Quotient="49878">
+              <Recipient Name="People's Party" />
+            </OrderedSeat>
+            <OrderedSeat SeatNumber="6" PoliticalParty="Vox" DivisorCalculation="1*0 + 1" Divisor="1" Quotient="49119">
+              <Recipient Name="Vox" />
+            </OrderedSeat>
+          </OrderedSeats>
+          <NextOrderedSeat SeatNumber="7" PoliticalParty="Republican Left of Catalonia" DivisorCalculation="1*1 + 1" Divisor="2" Quotient="40669">
+            <Recipient Name="Republican Left of Catalonia" />
+          </NextOrderedSeat>
+          <VotesNeededForNextOrderedSeat>16900</VotesNeededForNextOrderedSeat>
+        </Output>
+      </Constituency>
+      <Constituency Name="Granada">
+        <NumberOfSeats>7</NumberOfSeats>
+        <TurnoutBase Meaning="RegisteredVoters">728604</TurnoutBase>
+        <TurnoutRaw Meaning="TotalVotes">584509</TurnoutRaw>
+        <InvalidVotes RelevantToCalculation="false">6162</InvalidVotes>
+        <BlankVotes RelevantToCalculation="true">5975</BlankVotes>
+        <Parties>
+          <Party Id="260" Name="People's Party" Votes="201709" AboveThreshold="true" BaseSeats="2" Seats="3" />
+          <Party Id="261" Name="Spanish Socialist Workers' Party" Votes="172788" AboveThreshold="true" BaseSeats="2" Seats="2" />
+          <Party Id="262" Name="Vox" Votes="121281" AboveThreshold="true" BaseSeats="1" Seats="2" />
+          <Party Id="263" Name="Forward Andalusia" Votes="46051" AboveThreshold="true" BaseSeats="0" Seats="0" />
+          <Party Id="264" Name="Andalusian Broad Front" NationalParty="Broad Front" Votes="13363" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="265" Name="The Party is Over" Votes="11504" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="266" Name="Animalist Party with the Environment" Votes="1802" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="267" Name="We Can" Votes="1653" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="268" Name="Workers' Front" Votes="966" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="269" Name="For a Fairer World" Votes="668" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="270" Name="Communist Party of the Workers of Spain" Votes="587" AboveThreshold="false" BaseSeats="0" Seats="0" />
+        </Parties>
+        <Output>
+          <TurnoutPercentage>80.22</TurnoutPercentage>
+          <TotalVotes>584509</TotalVotes>
+          <BlankVotes RelevantToResult="false" />
+          <PartyVotes>572372</PartyVotes>
+          <ElectoralThresholdVotes>578347</ElectoralThresholdVotes>
+          <QualifyingVotes>541829</QualifyingVotes>
+          <Quota>77404.142857142857142857142857</Quota>
+          <OrderedSeatsByRecipient>
+            <Recipient Name="People's Party" Seats="1" />
+            <Recipient Name="Spanish Socialist Workers' Party" Seats="0" />
+            <Recipient Name="Vox" Seats="1" />
+            <Recipient Name="Forward Andalusia" Seats="0" />
+          </OrderedSeatsByRecipient>
+          <OrderedSeats>
+            <OrderedSeat SeatNumber="6" PoliticalParty="People's Party" DivisorCalculation="1*2 + 1" Divisor="3" Quotient="67236.333333333333333333333333">
+              <Recipient Name="People's Party" />
+            </OrderedSeat>
+            <OrderedSeat SeatNumber="7" PoliticalParty="Vox" DivisorCalculation="1*1 + 1" Divisor="2" Quotient="60640.5">
+              <Recipient Name="Vox" />
+            </OrderedSeat>
+          </OrderedSeats>
+          <NextOrderedSeat SeatNumber="8" PoliticalParty="Spanish Socialist Workers' Party" DivisorCalculation="1*2 + 1" Divisor="3" Quotient="57596">
+            <Recipient Name="Spanish Socialist Workers' Party" />
+          </NextOrderedSeat>
+          <VotesNeededForNextOrderedSeat>9134</VotesNeededForNextOrderedSeat>
+        </Output>
+      </Constituency>
+      <Constituency Name="Guadalajara">
+        <NumberOfSeats>3</NumberOfSeats>
+        <TurnoutBase Meaning="RegisteredVoters">202542</TurnoutBase>
+        <TurnoutRaw Meaning="TotalVotes">166775</TurnoutRaw>
+        <InvalidVotes RelevantToCalculation="false">2400</InvalidVotes>
+        <BlankVotes RelevantToCalculation="true">2627</BlankVotes>
+        <Parties>
+          <Party Id="271" Name="People's Party" Votes="59291" AboveThreshold="true" BaseSeats="1" Seats="1" />
+          <Party Id="272" Name="Spanish Socialist Workers' Party" Votes="52797" AboveThreshold="true" BaseSeats="1" Seats="1" />
+          <Party Id="273" Name="Vox" Votes="37405" AboveThreshold="true" BaseSeats="0" Seats="1" />
+          <Party Id="274" Name="Broad Front" Votes="6020" AboveThreshold="true" BaseSeats="0" Seats="0" />
+          <Party Id="275" Name="The Party is Over" Votes="3721" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="276" Name="We Can" Votes="846" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="277" Name="Workers' Front" Votes="596" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="278" Name="For a Fairer World" Votes="525" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="279" Name="Communist Party of the Workers of Spain" Votes="288" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="280" Name="Spanish Phalanx of the CNSO" Votes="259" AboveThreshold="false" BaseSeats="0" Seats="0" />
+        </Parties>
+        <Output>
+          <TurnoutPercentage>82.34</TurnoutPercentage>
+          <TotalVotes>166775</TotalVotes>
+          <BlankVotes RelevantToResult="false" />
+          <PartyVotes>161748</PartyVotes>
+          <ElectoralThresholdVotes>164375</ElectoralThresholdVotes>
+          <QualifyingVotes>155513</QualifyingVotes>
+          <Quota>51837.666666666666666666666667</Quota>
+          <OrderedSeatsByRecipient>
+            <Recipient Name="People's Party" Seats="0" />
+            <Recipient Name="Spanish Socialist Workers' Party" Seats="0" />
+            <Recipient Name="Vox" Seats="1" />
+            <Recipient Name="Broad Front" Seats="0" />
+          </OrderedSeatsByRecipient>
+          <OrderedSeats>
+            <OrderedSeat SeatNumber="3" PoliticalParty="Vox" DivisorCalculation="1*0 + 1" Divisor="1" Quotient="37405">
+              <Recipient Name="Vox" />
+            </OrderedSeat>
+          </OrderedSeats>
+          <NextOrderedSeat SeatNumber="4" PoliticalParty="People's Party" DivisorCalculation="1*1 + 1" Divisor="2" Quotient="29645.5">
+            <Recipient Name="People's Party" />
+          </NextOrderedSeat>
+          <VotesNeededForNextOrderedSeat>15519</VotesNeededForNextOrderedSeat>
+        </Output>
+      </Constituency>
+      <Constituency Name="Huelva">
+        <NumberOfSeats>5</NumberOfSeats>
+        <TurnoutBase Meaning="RegisteredVoters">399667</TurnoutBase>
+        <TurnoutRaw Meaning="TotalVotes">308350</TurnoutRaw>
+        <InvalidVotes RelevantToCalculation="false">4477</InvalidVotes>
+        <BlankVotes RelevantToCalculation="true">3709</BlankVotes>
+        <Parties>
+          <Party Id="281" Name="People's Party" Votes="103287" AboveThreshold="true" BaseSeats="1" Seats="2" />
+          <Party Id="282" Name="Spanish Socialist Workers' Party" Votes="97525" AboveThreshold="true" BaseSeats="1" Seats="2" />
+          <Party Id="283" Name="Vox" Votes="61988" AboveThreshold="true" BaseSeats="1" Seats="1" />
+          <Party Id="284" Name="Forward Andalusia" Votes="21972" AboveThreshold="true" BaseSeats="0" Seats="0" />
+          <Party Id="285" Name="The Party is Over" Votes="7620" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="286" Name="Andalusian Broad Front" NationalParty="Broad Front" Votes="5188" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="287" Name="Animalist Party with the Environment" Votes="1102" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="288" Name="We Can" Votes="771" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="289" Name="Workers' Front" Votes="477" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="290" Name="Communist Party of the Workers of Spain" Votes="234" AboveThreshold="false" BaseSeats="0" Seats="0" />
+        </Parties>
+        <Output>
+          <TurnoutPercentage>77.15</TurnoutPercentage>
+          <TotalVotes>308350</TotalVotes>
+          <BlankVotes RelevantToResult="false" />
+          <PartyVotes>300164</PartyVotes>
+          <ElectoralThresholdVotes>303873</ElectoralThresholdVotes>
+          <QualifyingVotes>284772</QualifyingVotes>
+          <Quota>56954.4</Quota>
+          <OrderedSeatsByRecipient>
+            <Recipient Name="People's Party" Seats="1" />
+            <Recipient Name="Spanish Socialist Workers' Party" Seats="1" />
+            <Recipient Name="Vox" Seats="0" />
+            <Recipient Name="Forward Andalusia" Seats="0" />
+          </OrderedSeatsByRecipient>
+          <OrderedSeats>
+            <OrderedSeat SeatNumber="4" PoliticalParty="People's Party" DivisorCalculation="1*1 + 1" Divisor="2" Quotient="51643.5">
+              <Recipient Name="People's Party" />
+            </OrderedSeat>
+            <OrderedSeat SeatNumber="5" PoliticalParty="Spanish Socialist Workers' Party" DivisorCalculation="1*1 + 1" Divisor="2" Quotient="48762.5">
+              <Recipient Name="Spanish Socialist Workers' Party" />
+            </OrderedSeat>
+          </OrderedSeats>
+          <NextOrderedSeat SeatNumber="6" PoliticalParty="People's Party" DivisorCalculation="1*2 + 1" Divisor="3" Quotient="34429">
+            <Recipient Name="People's Party" />
+          </NextOrderedSeat>
+          <VotesNeededForNextOrderedSeat>43001</VotesNeededForNextOrderedSeat>
+        </Output>
+      </Constituency>
+      <Constituency Name="Huesca">
+        <NumberOfSeats>3</NumberOfSeats>
+        <TurnoutBase Meaning="RegisteredVoters">166250</TurnoutBase>
+        <TurnoutRaw Meaning="TotalVotes">130803</TurnoutRaw>
+        <InvalidVotes RelevantToCalculation="false">1533</InvalidVotes>
+        <BlankVotes RelevantToCalculation="true">2308</BlankVotes>
+        <Parties>
+          <Party Id="291" Name="People's Party" Votes="49058" AboveThreshold="true" BaseSeats="1" Seats="2" />
+          <Party Id="292" Name="Spanish Socialist Workers' Party" Votes="44357" AboveThreshold="true" BaseSeats="1" Seats="1" />
+          <Party Id="293" Name="Vox" Votes="21930" AboveThreshold="true" BaseSeats="0" Seats="0" />
+          <Party Id="294" Name="Aragonese Union–Broad Front Aragon" NationalParty="Broad Front" Votes="7844" AboveThreshold="true" BaseSeats="0" Seats="0" />
+          <Party Id="295" Name="The Party is Over" Votes="1684" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="296" Name="We Can" Votes="522" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="297" Name="Workers' Front" Votes="509" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="298" Name="Animalist Party with the Environment" Votes="483" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="299" Name="For a Fairer World" Votes="228" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="300" Name="Federation of Independents of Aragon" Votes="179" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="301" Name="Communist Party of the Workers of Spain" Votes="168" AboveThreshold="false" BaseSeats="0" Seats="0" />
+        </Parties>
+        <Output>
+          <TurnoutPercentage>78.68</TurnoutPercentage>
+          <TotalVotes>130803</TotalVotes>
+          <BlankVotes RelevantToResult="false" />
+          <PartyVotes>126962</PartyVotes>
+          <ElectoralThresholdVotes>129270</ElectoralThresholdVotes>
+          <QualifyingVotes>123189</QualifyingVotes>
+          <Quota>41063</Quota>
+          <OrderedSeatsByRecipient>
+            <Recipient Name="People's Party" Seats="1" />
+            <Recipient Name="Spanish Socialist Workers' Party" Seats="0" />
+            <Recipient Name="Vox" Seats="0" />
+            <Recipient Name="Aragonese Union–Broad Front Aragon" Seats="0" />
+          </OrderedSeatsByRecipient>
+          <OrderedSeats>
+            <OrderedSeat SeatNumber="3" PoliticalParty="People's Party" DivisorCalculation="1*1 + 1" Divisor="2" Quotient="24529">
+              <Recipient Name="People's Party" />
+            </OrderedSeat>
+          </OrderedSeats>
+          <NextOrderedSeat SeatNumber="4" PoliticalParty="Spanish Socialist Workers' Party" DivisorCalculation="1*1 + 1" Divisor="2" Quotient="22178.5">
+            <Recipient Name="Spanish Socialist Workers' Party" />
+          </NextOrderedSeat>
+          <VotesNeededForNextOrderedSeat>4702</VotesNeededForNextOrderedSeat>
+        </Output>
+      </Constituency>
+      <Constituency Name="Jaén">
+        <NumberOfSeats>5</NumberOfSeats>
+        <TurnoutBase Meaning="RegisteredVoters">500514</TurnoutBase>
+        <TurnoutRaw Meaning="TotalVotes">405654</TurnoutRaw>
+        <InvalidVotes RelevantToCalculation="false">5379</InvalidVotes>
+        <BlankVotes RelevantToCalculation="true">4251</BlankVotes>
+        <Parties>
+          <Party Id="302" Name="People's Party" Votes="145634" AboveThreshold="true" BaseSeats="1" Seats="2" />
+          <Party Id="303" Name="Spanish Socialist Workers' Party" Votes="136908" AboveThreshold="true" BaseSeats="1" Seats="2" />
+          <Party Id="304" Name="Vox" Votes="80313" AboveThreshold="true" BaseSeats="1" Seats="1" />
+          <Party Id="305" Name="Forward Andalusia" Votes="14798" AboveThreshold="true" BaseSeats="0" Seats="0" />
+          <Party Id="306" Name="Andalusian Broad Front" NationalParty="Broad Front" Votes="8009" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="307" Name="The Party is Over" Votes="6429" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="308" Name="Animalist Party with the Environment" Votes="1329" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="309" Name="We Can" Votes="1178" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="310" Name="Workers' Front" Votes="623" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="311" Name="Communist Party of the Workers of Spain" Votes="462" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="312" Name="For a Fairer World" Votes="341" AboveThreshold="false" BaseSeats="0" Seats="0" />
+        </Parties>
+        <Output>
+          <TurnoutPercentage>81.05</TurnoutPercentage>
+          <TotalVotes>405654</TotalVotes>
+          <BlankVotes RelevantToResult="false" />
+          <PartyVotes>396024</PartyVotes>
+          <ElectoralThresholdVotes>400275</ElectoralThresholdVotes>
+          <QualifyingVotes>377653</QualifyingVotes>
+          <Quota>75530.6</Quota>
+          <OrderedSeatsByRecipient>
+            <Recipient Name="People's Party" Seats="1" />
+            <Recipient Name="Spanish Socialist Workers' Party" Seats="1" />
+            <Recipient Name="Vox" Seats="0" />
+            <Recipient Name="Forward Andalusia" Seats="0" />
+          </OrderedSeatsByRecipient>
+          <OrderedSeats>
+            <OrderedSeat SeatNumber="4" PoliticalParty="People's Party" DivisorCalculation="1*1 + 1" Divisor="2" Quotient="72817">
+              <Recipient Name="People's Party" />
+            </OrderedSeat>
+            <OrderedSeat SeatNumber="5" PoliticalParty="Spanish Socialist Workers' Party" DivisorCalculation="1*1 + 1" Divisor="2" Quotient="68454">
+              <Recipient Name="Spanish Socialist Workers' Party" />
+            </OrderedSeat>
+          </OrderedSeats>
+          <NextOrderedSeat SeatNumber="6" PoliticalParty="People's Party" DivisorCalculation="1*2 + 1" Divisor="3" Quotient="48544.666666666666666666666667">
+            <Recipient Name="People's Party" />
+          </NextOrderedSeat>
+          <VotesNeededForNextOrderedSeat>59728</VotesNeededForNextOrderedSeat>
+        </Output>
+      </Constituency>
+      <Constituency Name="La Rioja">
+        <NumberOfSeats>4</NumberOfSeats>
+        <TurnoutBase Meaning="RegisteredVoters">238501</TurnoutBase>
+        <TurnoutRaw Meaning="TotalVotes">195570</TurnoutRaw>
+        <InvalidVotes RelevantToCalculation="false">2559</InvalidVotes>
+        <BlankVotes RelevantToCalculation="true">2939</BlankVotes>
+        <Parties>
+          <Party Id="313" Name="People's Party" Votes="75654" AboveThreshold="true" BaseSeats="1" Seats="2" />
+          <Party Id="314" Name="Spanish Socialist Workers' Party" Votes="71070" AboveThreshold="true" BaseSeats="1" Seats="2" />
+          <Party Id="315" Name="Vox" Votes="34072" AboveThreshold="true" BaseSeats="0" Seats="0" />
+          <Party Id="316" Name="Broad Front" Votes="4387" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="317" Name="The Party is Over" Votes="1901" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="318" Name="Blank Seats to Leave Empty Seats" Votes="917" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="319" Name="Animalist Party with the Environment" Votes="698" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="320" Name="We Can" Votes="602" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="321" Name="Workers' Front" Votes="473" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="322" Name="Communist Party of the Workers of Spain" Votes="298" AboveThreshold="false" BaseSeats="0" Seats="0" />
+        </Parties>
+        <Output>
+          <TurnoutPercentage>82.00</TurnoutPercentage>
+          <TotalVotes>195570</TotalVotes>
+          <BlankVotes RelevantToResult="false" />
+          <PartyVotes>190072</PartyVotes>
+          <ElectoralThresholdVotes>193011</ElectoralThresholdVotes>
+          <QualifyingVotes>180796</QualifyingVotes>
+          <Quota>45199</Quota>
+          <OrderedSeatsByRecipient>
+            <Recipient Name="People's Party" Seats="1" />
+            <Recipient Name="Spanish Socialist Workers' Party" Seats="1" />
+            <Recipient Name="Vox" Seats="0" />
+          </OrderedSeatsByRecipient>
+          <OrderedSeats>
+            <OrderedSeat SeatNumber="3" PoliticalParty="People's Party" DivisorCalculation="1*1 + 1" Divisor="2" Quotient="37827">
+              <Recipient Name="People's Party" />
+            </OrderedSeat>
+            <OrderedSeat SeatNumber="4" PoliticalParty="Spanish Socialist Workers' Party" DivisorCalculation="1*1 + 1" Divisor="2" Quotient="35535">
+              <Recipient Name="Spanish Socialist Workers' Party" />
+            </OrderedSeat>
+          </OrderedSeats>
+          <NextOrderedSeat SeatNumber="5" PoliticalParty="Vox" DivisorCalculation="1*0 + 1" Divisor="1" Quotient="34072">
+            <Recipient Name="Vox" />
+          </NextOrderedSeat>
+          <VotesNeededForNextOrderedSeat>1464</VotesNeededForNextOrderedSeat>
+        </Output>
+      </Constituency>
+      <Constituency Name="Las Palmas">
+        <NumberOfSeats>8</NumberOfSeats>
+        <TurnoutBase Meaning="RegisteredVoters">873421</TurnoutBase>
+        <TurnoutRaw Meaning="TotalVotes">640958</TurnoutRaw>
+        <InvalidVotes RelevantToCalculation="false">6670</InvalidVotes>
+        <BlankVotes RelevantToCalculation="true">4980</BlankVotes>
+        <Parties>
+          <Party Id="323" Name="Spanish Socialist Workers' Party" Votes="183235" AboveThreshold="true" BaseSeats="2" Seats="3" />
+          <Party Id="324" Name="People's Party" Votes="178195" AboveThreshold="true" BaseSeats="2" Seats="2" />
+          <Party Id="325" Name="Vox" Votes="121091" AboveThreshold="true" BaseSeats="1" Seats="2" />
+          <Party Id="326" Name="Municipalists Canaries First–Canarian Coalition" NationalParty="Canarian Coalition–Municipalists Canaries First" Votes="69624" AboveThreshold="true" BaseSeats="0" Seats="1" />
+          <Party Id="327" Name="Canarian People's Unity" NationalParty="Broad Front" Votes="47309" AboveThreshold="true" BaseSeats="0" Seats="0" />
+          <Party Id="328" Name="The Party is Over" Votes="18102" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="329" Name="Animalist Party with the Environment" Votes="2885" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="330" Name="Drago Canaries Party" Votes="2636" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="331" Name="Workers' Front" Votes="1836" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="332" Name="Blank Seats to Leave Empty Seats" Votes="1168" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="333" Name="Canarian Liberation" Votes="1132" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="334" Name="Communist Party of the Canarian People" Votes="963" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="335" Name="For a Fairer World" Votes="675" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="336" Name="Communist Party of the Workers of Spain" Votes="457" AboveThreshold="false" BaseSeats="0" Seats="0" />
+        </Parties>
+        <Output>
+          <TurnoutPercentage>73.38</TurnoutPercentage>
+          <TotalVotes>640958</TotalVotes>
+          <BlankVotes RelevantToResult="false" />
+          <PartyVotes>629308</PartyVotes>
+          <ElectoralThresholdVotes>634288</ElectoralThresholdVotes>
+          <QualifyingVotes>599454</QualifyingVotes>
+          <Quota>74931.75</Quota>
+          <OrderedSeatsByRecipient>
+            <Recipient Name="Spanish Socialist Workers' Party" Seats="1" />
+            <Recipient Name="People's Party" Seats="0" />
+            <Recipient Name="Vox" Seats="1" />
+            <Recipient Name="Municipalists Canaries First–Canarian Coalition" Seats="1" />
+            <Recipient Name="Canarian People's Unity" Seats="0" />
+          </OrderedSeatsByRecipient>
+          <OrderedSeats>
+            <OrderedSeat SeatNumber="6" PoliticalParty="Municipalists Canaries First–Canarian Coalition" DivisorCalculation="1*0 + 1" Divisor="1" Quotient="69624">
+              <Recipient Name="Municipalists Canaries First–Canarian Coalition" />
+            </OrderedSeat>
+            <OrderedSeat SeatNumber="7" PoliticalParty="Spanish Socialist Workers' Party" DivisorCalculation="1*2 + 1" Divisor="3" Quotient="61078.333333333333333333333333">
+              <Recipient Name="Spanish Socialist Workers' Party" />
+            </OrderedSeat>
+            <OrderedSeat SeatNumber="8" PoliticalParty="Vox" DivisorCalculation="1*1 + 1" Divisor="2" Quotient="60545.5">
+              <Recipient Name="Vox" />
+            </OrderedSeat>
+          </OrderedSeats>
+          <NextOrderedSeat SeatNumber="9" PoliticalParty="People's Party" DivisorCalculation="1*2 + 1" Divisor="3" Quotient="59398.333333333333333333333333">
+            <Recipient Name="People's Party" />
+          </NextOrderedSeat>
+          <VotesNeededForNextOrderedSeat>3442</VotesNeededForNextOrderedSeat>
+        </Output>
+      </Constituency>
+      <Constituency Name="León">
+        <NumberOfSeats>4</NumberOfSeats>
+        <TurnoutBase Meaning="RegisteredVoters">370883</TurnoutBase>
+        <TurnoutRaw Meaning="TotalVotes">293951</TurnoutRaw>
+        <InvalidVotes RelevantToCalculation="false">3526</InvalidVotes>
+        <BlankVotes RelevantToCalculation="true">4526</BlankVotes>
+        <Parties>
+          <Party Id="337" Name="People's Party" Votes="115155" AboveThreshold="true" BaseSeats="1" Seats="2" />
+          <Party Id="338" Name="Spanish Socialist Workers' Party" Votes="106084" AboveThreshold="true" BaseSeats="1" Seats="2" />
+          <Party Id="339" Name="Vox" Votes="49233" AboveThreshold="true" BaseSeats="0" Seats="0" />
+          <Party Id="340" Name="Broad Front" Votes="6045" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="341" Name="The Party is Over" Votes="3053" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="342" Name="Regionalist Party of the Leonese Country" Votes="1749" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="343" Name="We Can" Votes="1000" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="344" Name="Animalist Party with the Environment" Votes="865" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="345" Name="Blank Seats to Leave Empty Seats" Votes="856" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="346" Name="Forward Project" Votes="728" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="347" Name="Workers' Front" Votes="689" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="348" Name="Communist Party of the Workers of Spain" Votes="442" AboveThreshold="false" BaseSeats="0" Seats="0" />
+        </Parties>
+        <Output>
+          <TurnoutPercentage>79.26</TurnoutPercentage>
+          <TotalVotes>293951</TotalVotes>
+          <BlankVotes RelevantToResult="false" />
+          <PartyVotes>285899</PartyVotes>
+          <ElectoralThresholdVotes>290425</ElectoralThresholdVotes>
+          <QualifyingVotes>270472</QualifyingVotes>
+          <Quota>67618</Quota>
+          <OrderedSeatsByRecipient>
+            <Recipient Name="People's Party" Seats="1" />
+            <Recipient Name="Spanish Socialist Workers' Party" Seats="1" />
+            <Recipient Name="Vox" Seats="0" />
+          </OrderedSeatsByRecipient>
+          <OrderedSeats>
+            <OrderedSeat SeatNumber="3" PoliticalParty="People's Party" DivisorCalculation="1*1 + 1" Divisor="2" Quotient="57577.5">
+              <Recipient Name="People's Party" />
+            </OrderedSeat>
+            <OrderedSeat SeatNumber="4" PoliticalParty="Spanish Socialist Workers' Party" DivisorCalculation="1*1 + 1" Divisor="2" Quotient="53042">
+              <Recipient Name="Spanish Socialist Workers' Party" />
+            </OrderedSeat>
+          </OrderedSeats>
+          <NextOrderedSeat SeatNumber="5" PoliticalParty="Vox" DivisorCalculation="1*0 + 1" Divisor="1" Quotient="49233">
+            <Recipient Name="Vox" />
+          </NextOrderedSeat>
+          <VotesNeededForNextOrderedSeat>3810</VotesNeededForNextOrderedSeat>
+        </Output>
+      </Constituency>
+      <Constituency Name="Lleida">
+        <NumberOfSeats>4</NumberOfSeats>
+        <TurnoutBase Meaning="RegisteredVoters">304245</TurnoutBase>
+        <TurnoutRaw Meaning="TotalVotes">222691</TurnoutRaw>
+        <InvalidVotes RelevantToCalculation="false">2728</InvalidVotes>
+        <BlankVotes RelevantToCalculation="true">2958</BlankVotes>
+        <Parties>
+          <Party Id="349" Name="Socialists' Party of Catalonia" NationalParty="Spanish Socialist Workers' Party" Votes="60244" AboveThreshold="true" BaseSeats="1" Seats="1" />
+          <Party Id="350" Name="Republican Left of Catalonia" Votes="51467" AboveThreshold="true" BaseSeats="0" Seats="1" />
+          <Party Id="351" Name="People's Party" Votes="37510" AboveThreshold="true" BaseSeats="0" Seats="1" />
+          <Party Id="352" Name="Together for Catalonia" Votes="34823" AboveThreshold="true" BaseSeats="0" Seats="1" />
+          <Party Id="353" Name="Vox" Votes="22493" AboveThreshold="true" BaseSeats="0" Seats="0" />
+          <Party Id="354" Name="Commons–Broad Front" NationalParty="Broad Front" Votes="5517" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="355" Name="At the Same Time" Votes="2632" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="356" Name="Animalist Party with the Environment" Votes="1343" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="357" Name="Workers' Front" Votes="636" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="358" Name="Communist Party of the Workers of Catalonia" NationalParty="Communist Party of the Workers of Spain" Votes="340" AboveThreshold="false" BaseSeats="0" Seats="0" />
+        </Parties>
+        <Output>
+          <TurnoutPercentage>73.19</TurnoutPercentage>
+          <TotalVotes>222691</TotalVotes>
+          <BlankVotes RelevantToResult="false" />
+          <PartyVotes>217005</PartyVotes>
+          <ElectoralThresholdVotes>219963</ElectoralThresholdVotes>
+          <QualifyingVotes>206537</QualifyingVotes>
+          <Quota>51634.25</Quota>
+          <OrderedSeatsByRecipient>
+            <Recipient Name="Socialists' Party of Catalonia" Seats="0" />
+            <Recipient Name="Republican Left of Catalonia" Seats="1" />
+            <Recipient Name="People's Party" Seats="1" />
+            <Recipient Name="Together for Catalonia" Seats="1" />
+            <Recipient Name="Vox" Seats="0" />
+          </OrderedSeatsByRecipient>
+          <OrderedSeats>
+            <OrderedSeat SeatNumber="2" PoliticalParty="Republican Left of Catalonia" DivisorCalculation="1*0 + 1" Divisor="1" Quotient="51467">
+              <Recipient Name="Republican Left of Catalonia" />
+            </OrderedSeat>
+            <OrderedSeat SeatNumber="3" PoliticalParty="People's Party" DivisorCalculation="1*0 + 1" Divisor="1" Quotient="37510">
+              <Recipient Name="People's Party" />
+            </OrderedSeat>
+            <OrderedSeat SeatNumber="4" PoliticalParty="Together for Catalonia" DivisorCalculation="1*0 + 1" Divisor="1" Quotient="34823">
+              <Recipient Name="Together for Catalonia" />
+            </OrderedSeat>
+          </OrderedSeats>
+          <NextOrderedSeat SeatNumber="5" PoliticalParty="Socialists' Party of Catalonia" DivisorCalculation="1*1 + 1" Divisor="2" Quotient="30122">
+            <Recipient Name="Socialists' Party of Catalonia" />
+          </NextOrderedSeat>
+          <VotesNeededForNextOrderedSeat>9402</VotesNeededForNextOrderedSeat>
+        </Output>
+      </Constituency>
+      <Constituency Name="Lugo">
+        <NumberOfSeats>4</NumberOfSeats>
+        <TurnoutBase Meaning="RegisteredVoters">264095</TurnoutBase>
+        <TurnoutRaw Meaning="TotalVotes">208566</TurnoutRaw>
+        <InvalidVotes RelevantToCalculation="false">2687</InvalidVotes>
+        <BlankVotes RelevantToCalculation="true">2503</BlankVotes>
+        <Parties>
+          <Party Id="359" Name="People's Party" Votes="102807" AboveThreshold="true" BaseSeats="2" Seats="3" />
+          <Party Id="360" Name="Socialists' Party of Galicia" NationalParty="Spanish Socialist Workers' Party" Votes="61268" AboveThreshold="true" BaseSeats="1" Seats="1" />
+          <Party Id="361" Name="Galician Nationalist Bloc" Votes="24284" AboveThreshold="true" BaseSeats="0" Seats="0" />
+          <Party Id="362" Name="Vox" Votes="11447" AboveThreshold="true" BaseSeats="0" Seats="0" />
+          <Party Id="363" Name="Broad Front" Votes="1550" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="364" Name="The Party is Over" Votes="1311" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="365" Name="Workers' Front" Votes="396" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="366" Name="We Can" Votes="313" AboveThreshold="false" BaseSeats="0" Seats="0" />
+        </Parties>
+        <Output>
+          <TurnoutPercentage>78.97</TurnoutPercentage>
+          <TotalVotes>208566</TotalVotes>
+          <BlankVotes RelevantToResult="false" />
+          <PartyVotes>203376</PartyVotes>
+          <ElectoralThresholdVotes>205879</ElectoralThresholdVotes>
+          <QualifyingVotes>199806</QualifyingVotes>
+          <Quota>49951.5</Quota>
+          <OrderedSeatsByRecipient>
+            <Recipient Name="People's Party" Seats="1" />
+            <Recipient Name="Socialists' Party of Galicia" Seats="0" />
+            <Recipient Name="Galician Nationalist Bloc" Seats="0" />
+            <Recipient Name="Vox" Seats="0" />
+          </OrderedSeatsByRecipient>
+          <OrderedSeats>
+            <OrderedSeat SeatNumber="4" PoliticalParty="People's Party" DivisorCalculation="1*2 + 1" Divisor="3" Quotient="34269">
+              <Recipient Name="People's Party" />
+            </OrderedSeat>
+          </OrderedSeats>
+          <NextOrderedSeat SeatNumber="5" PoliticalParty="Socialists' Party of Galicia" DivisorCalculation="1*1 + 1" Divisor="2" Quotient="30634">
+            <Recipient Name="Socialists' Party of Galicia" />
+          </NextOrderedSeat>
+          <VotesNeededForNextOrderedSeat>7271</VotesNeededForNextOrderedSeat>
+        </Output>
+      </Constituency>
+      <Constituency Name="Madrid">
+        <NumberOfSeats>38</NumberOfSeats>
+        <TurnoutBase Meaning="RegisteredVoters">5036939</TurnoutBase>
+        <TurnoutRaw Meaning="TotalVotes">4182646</TurnoutRaw>
+        <InvalidVotes RelevantToCalculation="false">36358</InvalidVotes>
+        <BlankVotes RelevantToCalculation="true">55898</BlankVotes>
+        <Parties>
+          <Party Id="367" Name="People's Party" Votes="1660453" AboveThreshold="true" BaseSeats="16" Seats="17" />
+          <Party Id="368" Name="Spanish Socialist Workers' Party" Votes="1044641" AboveThreshold="true" BaseSeats="10" Seats="10" />
+          <Party Id="369" Name="Vox" Votes="669480" AboveThreshold="true" BaseSeats="6" Seats="6" />
+          <Party Id="370" Name="Broad Front" Votes="513897" AboveThreshold="true" BaseSeats="5" Seats="5" />
+          <Party Id="371" Name="The Party is Over" Votes="62033" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="372" Name="Democracy for the 21st Century" Votes="41878" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="373" Name="We Can" Votes="41526" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="374" Name="Animalist Party with the Environment" Votes="18265" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="375" Name="Workers' Front" Votes="15559" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="376" Name="Justice Europe" Votes="6686" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="377" Name="For a Fairer World" Votes="5254" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="378" Name="Spanish Phalanx of the CNSO" Votes="4453" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="379" Name="Communist Party of the Workers of Spain" Votes="3958" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="380" Name="Humanist Party" Votes="2307" AboveThreshold="false" BaseSeats="0" Seats="0" />
+        </Parties>
+        <Output>
+          <TurnoutPercentage>83.04</TurnoutPercentage>
+          <TotalVotes>4182646</TotalVotes>
+          <BlankVotes RelevantToResult="false" />
+          <PartyVotes>4090390</PartyVotes>
+          <ElectoralThresholdVotes>4146288</ElectoralThresholdVotes>
+          <QualifyingVotes>3888471</QualifyingVotes>
+          <Quota>102328.18421052631578947368421</Quota>
+          <OrderedSeatsByRecipient>
+            <Recipient Name="People's Party" Seats="1" />
+            <Recipient Name="Spanish Socialist Workers' Party" Seats="0" />
+            <Recipient Name="Vox" Seats="0" />
+            <Recipient Name="Broad Front" Seats="0" />
+          </OrderedSeatsByRecipient>
+          <OrderedSeats>
+            <OrderedSeat SeatNumber="38" PoliticalParty="People's Party" DivisorCalculation="1*16 + 1" Divisor="17" Quotient="97673.70588235294117647058824">
+              <Recipient Name="People's Party" />
+            </OrderedSeat>
+          </OrderedSeats>
+          <NextOrderedSeat SeatNumber="39" PoliticalParty="Vox" DivisorCalculation="1*6 + 1" Divisor="7" Quotient="95640">
+            <Recipient Name="Vox" />
+          </NextOrderedSeat>
+          <VotesNeededForNextOrderedSeat>14236</VotesNeededForNextOrderedSeat>
+        </Output>
+      </Constituency>
+      <Constituency Name="Málaga">
+        <NumberOfSeats>11</NumberOfSeats>
+        <TurnoutBase Meaning="RegisteredVoters">1218883</TurnoutBase>
+        <TurnoutRaw Meaning="TotalVotes">944056</TurnoutRaw>
+        <InvalidVotes RelevantToCalculation="false">9613</InvalidVotes>
+        <BlankVotes RelevantToCalculation="true">10356</BlankVotes>
+        <Parties>
+          <Party Id="381" Name="People's Party" Votes="332746" AboveThreshold="true" BaseSeats="4" Seats="4" />
+          <Party Id="382" Name="Spanish Socialist Workers' Party" Votes="219759" AboveThreshold="true" BaseSeats="2" Seats="3" />
+          <Party Id="383" Name="Vox" Votes="204825" AboveThreshold="true" BaseSeats="2" Seats="3" />
+          <Party Id="384" Name="Forward Andalusia" Votes="103562" AboveThreshold="true" BaseSeats="1" Seats="1" />
+          <Party Id="385" Name="Andalusian Broad Front" NationalParty="Broad Front" Votes="26617" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="386" Name="The Party is Over" Votes="25630" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="387" Name="Animalist Party with the Environment" Votes="4850" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="388" Name="We Can" Votes="2273" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="389" Name="Workers' Front" Votes="1568" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="390" Name="Malagenian Alternative" Votes="1501" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="391" Name="Communist Party of the Workers of Spain" Votes="756" AboveThreshold="false" BaseSeats="0" Seats="0" />
+        </Parties>
+        <Output>
+          <TurnoutPercentage>77.45</TurnoutPercentage>
+          <TotalVotes>944056</TotalVotes>
+          <BlankVotes RelevantToResult="false" />
+          <PartyVotes>924087</PartyVotes>
+          <ElectoralThresholdVotes>934443</ElectoralThresholdVotes>
+          <QualifyingVotes>860892</QualifyingVotes>
+          <Quota>78262.909090909090909090909091</Quota>
+          <OrderedSeatsByRecipient>
+            <Recipient Name="People's Party" Seats="0" />
+            <Recipient Name="Spanish Socialist Workers' Party" Seats="1" />
+            <Recipient Name="Vox" Seats="1" />
+            <Recipient Name="Forward Andalusia" Seats="0" />
+          </OrderedSeatsByRecipient>
+          <OrderedSeats>
+            <OrderedSeat SeatNumber="10" PoliticalParty="Spanish Socialist Workers' Party" DivisorCalculation="1*2 + 1" Divisor="3" Quotient="73253">
+              <Recipient Name="Spanish Socialist Workers' Party" />
+            </OrderedSeat>
+            <OrderedSeat SeatNumber="11" PoliticalParty="Vox" DivisorCalculation="1*2 + 1" Divisor="3" Quotient="68275">
+              <Recipient Name="Vox" />
+            </OrderedSeat>
+          </OrderedSeats>
+          <NextOrderedSeat SeatNumber="12" PoliticalParty="People's Party" DivisorCalculation="1*4 + 1" Divisor="5" Quotient="66549.2">
+            <Recipient Name="People's Party" />
+          </NextOrderedSeat>
+          <VotesNeededForNextOrderedSeat>8629</VotesNeededForNextOrderedSeat>
+        </Output>
+      </Constituency>
+      <Constituency Name="Melilla" CalculationMethod="WinnerTakeAll">
+        <NumberOfSeats>1</NumberOfSeats>
+        <TurnoutBase Meaning="RegisteredVoters">57120</TurnoutBase>
+        <TurnoutRaw Meaning="TotalVotes">40335</TurnoutRaw>
+        <InvalidVotes RelevantToCalculation="false">363</InvalidVotes>
+        <BlankVotes RelevantToCalculation="true">439</BlankVotes>
+        <Parties>
+          <Party Id="392" Name="Spanish Socialist Workers' Party" Votes="19990" Seats="1" />
+          <Party Id="393" Name="People's Party" Votes="15308" Seats="0" />
+          <Party Id="394" Name="Vox" Votes="3681" Seats="0" />
+          <Party Id="395" Name="The Party is Over" Votes="423" Seats="0" />
+          <Party Id="396" Name="Workers' Front" Votes="131" Seats="0" />
+        </Parties>
+        <Output>
+          <TurnoutPercentage>70.61</TurnoutPercentage>
+          <TotalVotes>40335</TotalVotes>
+          <BlankVotes RelevantToResult="false" />
+          <PartyVotes>39533</PartyVotes>
+        </Output>
+      </Constituency>
+      <Constituency Name="Murcia">
+        <NumberOfSeats>10</NumberOfSeats>
+        <TurnoutBase Meaning="RegisteredVoters">1099642</TurnoutBase>
+        <TurnoutRaw Meaning="TotalVotes">882247</TurnoutRaw>
+        <InvalidVotes RelevantToCalculation="false">9459</InvalidVotes>
+        <BlankVotes RelevantToCalculation="true">9653</BlankVotes>
+        <Parties>
+          <Party Id="397" Name="People's Party" Votes="352523" AboveThreshold="true" BaseSeats="4" Seats="4" />
+          <Party Id="398" Name="Spanish Socialist Workers' Party" Votes="229612" AboveThreshold="true" BaseSeats="2" Seats="3" />
+          <Party Id="399" Name="Vox" Votes="217539" AboveThreshold="true" BaseSeats="2" Seats="3" />
+          <Party Id="400" Name="Broad Front" Votes="32263" AboveThreshold="true" BaseSeats="0" Seats="0" />
+          <Party Id="401" Name="The Party is Over" Votes="18881" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="402" Name="Blank Seats to Leave Empty Seats" Votes="3901" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="403" Name="We Can" Votes="3228" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="404" Name="Workers' Front" Votes="2577" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="405" Name="Seniors in Action" Votes="1648" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="406" Name="Communist Party of the Workers of Spain" Votes="963" AboveThreshold="false" BaseSeats="0" Seats="0" />
+        </Parties>
+        <Output>
+          <TurnoutPercentage>80.23</TurnoutPercentage>
+          <TotalVotes>882247</TotalVotes>
+          <BlankVotes RelevantToResult="false" />
+          <PartyVotes>863135</PartyVotes>
+          <ElectoralThresholdVotes>872788</ElectoralThresholdVotes>
+          <QualifyingVotes>831937</QualifyingVotes>
+          <Quota>83193.7</Quota>
+          <OrderedSeatsByRecipient>
+            <Recipient Name="People's Party" Seats="0" />
+            <Recipient Name="Spanish Socialist Workers' Party" Seats="1" />
+            <Recipient Name="Vox" Seats="1" />
+            <Recipient Name="Broad Front" Seats="0" />
+          </OrderedSeatsByRecipient>
+          <OrderedSeats>
+            <OrderedSeat SeatNumber="9" PoliticalParty="Spanish Socialist Workers' Party" DivisorCalculation="1*2 + 1" Divisor="3" Quotient="76537.333333333333333333333333">
+              <Recipient Name="Spanish Socialist Workers' Party" />
+            </OrderedSeat>
+            <OrderedSeat SeatNumber="10" PoliticalParty="Vox" DivisorCalculation="1*2 + 1" Divisor="3" Quotient="72513">
+              <Recipient Name="Vox" />
+            </OrderedSeat>
+          </OrderedSeats>
+          <NextOrderedSeat SeatNumber="11" PoliticalParty="People's Party" DivisorCalculation="1*4 + 1" Divisor="5" Quotient="70504.6">
+            <Recipient Name="People's Party" />
+          </NextOrderedSeat>
+          <VotesNeededForNextOrderedSeat>10042</VotesNeededForNextOrderedSeat>
+        </Output>
+      </Constituency>
+      <Constituency Name="Navarre">
+        <NumberOfSeats>5</NumberOfSeats>
+        <TurnoutBase Meaning="RegisteredVoters">500309</TurnoutBase>
+        <TurnoutRaw Meaning="TotalVotes">400084</TurnoutRaw>
+        <InvalidVotes RelevantToCalculation="false">4023</InvalidVotes>
+        <BlankVotes RelevantToCalculation="true">5841</BlankVotes>
+        <Parties>
+          <Party Id="407" Name="Socialist Party of Navarre" NationalParty="Spanish Socialist Workers' Party" Votes="125518" AboveThreshold="true" BaseSeats="1" Seats="2" />
+          <Party Id="408" Name="Navarrese People's Union–People's Party" NationalParty="People's Party" Votes="118540" AboveThreshold="true" BaseSeats="1" Seats="2" />
+          <Party Id="409" Name="Basque Country Gather" Votes="85558" AboveThreshold="true" BaseSeats="1" Seats="1" />
+          <Party Id="410" Name="Vox" Votes="32022" AboveThreshold="true" BaseSeats="0" Seats="0" />
+          <Party Id="411" Name="Broad Front" Votes="13789" AboveThreshold="true" BaseSeats="0" Seats="0" />
+          <Party Id="412" Name="Yes to the Future" Votes="6090" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="413" Name="The Party is Over" Votes="3019" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="414" Name="We Can" Votes="1457" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="415" Name="Animalist Party with the Environment" Votes="1275" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="416" Name="Workers' Front" Votes="1199" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="417" Name="For a Fairer World" Votes="962" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="418" Name="Sunflower" Votes="412" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="419" Name="Communist Party of the Workers of Spain" Votes="379" AboveThreshold="false" BaseSeats="0" Seats="0" />
+        </Parties>
+        <Output>
+          <TurnoutPercentage>79.97</TurnoutPercentage>
+          <TotalVotes>400084</TotalVotes>
+          <BlankVotes RelevantToResult="false" />
+          <PartyVotes>390220</PartyVotes>
+          <ElectoralThresholdVotes>396061</ElectoralThresholdVotes>
+          <QualifyingVotes>375427</QualifyingVotes>
+          <Quota>75085.4</Quota>
+          <OrderedSeatsByRecipient>
+            <Recipient Name="Socialist Party of Navarre" Seats="1" />
+            <Recipient Name="Navarrese People's Union–People's Party" Seats="1" />
+            <Recipient Name="Basque Country Gather" Seats="0" />
+            <Recipient Name="Vox" Seats="0" />
+            <Recipient Name="Broad Front" Seats="0" />
+          </OrderedSeatsByRecipient>
+          <OrderedSeats>
+            <OrderedSeat SeatNumber="4" PoliticalParty="Socialist Party of Navarre" DivisorCalculation="1*1 + 1" Divisor="2" Quotient="62759">
+              <Recipient Name="Socialist Party of Navarre" />
+            </OrderedSeat>
+            <OrderedSeat SeatNumber="5" PoliticalParty="Navarrese People's Union–People's Party" DivisorCalculation="1*1 + 1" Divisor="2" Quotient="59270">
+              <Recipient Name="Navarrese People's Union–People's Party" />
+            </OrderedSeat>
+          </OrderedSeats>
+          <NextOrderedSeat SeatNumber="6" PoliticalParty="Basque Country Gather" DivisorCalculation="1*1 + 1" Divisor="2" Quotient="42779">
+            <Recipient Name="Basque Country Gather" />
+          </NextOrderedSeat>
+          <VotesNeededForNextOrderedSeat>32983</VotesNeededForNextOrderedSeat>
+        </Output>
+      </Constituency>
+      <Constituency Name="Ourense">
+        <NumberOfSeats>4</NumberOfSeats>
+        <TurnoutBase Meaning="RegisteredVoters">249100</TurnoutBase>
+        <TurnoutRaw Meaning="TotalVotes">194425</TurnoutRaw>
+        <InvalidVotes RelevantToCalculation="false">2040</InvalidVotes>
+        <BlankVotes RelevantToCalculation="true">2355</BlankVotes>
+        <Parties>
+          <Party Id="420" Name="People's Party" Votes="96775" AboveThreshold="true" BaseSeats="2" Seats="3" />
+          <Party Id="421" Name="Socialists' Party of Galicia" NationalParty="Spanish Socialist Workers' Party" Votes="56507" AboveThreshold="true" BaseSeats="1" Seats="1" />
+          <Party Id="422" Name="Galician Nationalist Bloc" Votes="22282" AboveThreshold="true" BaseSeats="0" Seats="0" />
+          <Party Id="423" Name="Vox" Votes="11065" AboveThreshold="true" BaseSeats="0" Seats="0" />
+          <Party Id="424" Name="Broad Front" Votes="1312" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="425" Name="The Party is Over" Votes="1249" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="426" Name="Workers' Front" Votes="313" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="427" Name="We Can" Votes="253" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="428" Name="For a Fairer World" Votes="187" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="429" Name="Communist Party of the Workers of Galicia" NationalParty="Communist Party of the Workers of Spain" Votes="87" AboveThreshold="false" BaseSeats="0" Seats="0" />
+        </Parties>
+        <Output>
+          <TurnoutPercentage>78.05</TurnoutPercentage>
+          <TotalVotes>194425</TotalVotes>
+          <BlankVotes RelevantToResult="false" />
+          <PartyVotes>190030</PartyVotes>
+          <ElectoralThresholdVotes>192385</ElectoralThresholdVotes>
+          <QualifyingVotes>186629</QualifyingVotes>
+          <Quota>46657.25</Quota>
+          <OrderedSeatsByRecipient>
+            <Recipient Name="People's Party" Seats="1" />
+            <Recipient Name="Socialists' Party of Galicia" Seats="0" />
+            <Recipient Name="Galician Nationalist Bloc" Seats="0" />
+            <Recipient Name="Vox" Seats="0" />
+          </OrderedSeatsByRecipient>
+          <OrderedSeats>
+            <OrderedSeat SeatNumber="4" PoliticalParty="People's Party" DivisorCalculation="1*2 + 1" Divisor="3" Quotient="32258.333333333333333333333333">
+              <Recipient Name="People's Party" />
+            </OrderedSeat>
+          </OrderedSeats>
+          <NextOrderedSeat SeatNumber="5" PoliticalParty="Socialists' Party of Galicia" DivisorCalculation="1*1 + 1" Divisor="2" Quotient="28253.5">
+            <Recipient Name="Socialists' Party of Galicia" />
+          </NextOrderedSeat>
+          <VotesNeededForNextOrderedSeat>8010</VotesNeededForNextOrderedSeat>
+        </Output>
+      </Constituency>
+      <Constituency Name="Palencia">
+        <NumberOfSeats>3</NumberOfSeats>
+        <TurnoutBase Meaning="RegisteredVoters">128716</TurnoutBase>
+        <TurnoutRaw Meaning="TotalVotes">104398</TurnoutRaw>
+        <InvalidVotes RelevantToCalculation="false">1336</InvalidVotes>
+        <BlankVotes RelevantToCalculation="true">1761</BlankVotes>
+        <Parties>
+          <Party Id="430" Name="People's Party" Votes="43753" AboveThreshold="true" BaseSeats="1" Seats="2" />
+          <Party Id="431" Name="Spanish Socialist Workers' Party" Votes="35412" AboveThreshold="true" BaseSeats="1" Seats="1" />
+          <Party Id="432" Name="Vox" Votes="17426" AboveThreshold="true" BaseSeats="0" Seats="0" />
+          <Party Id="433" Name="Broad Front" Votes="2102" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="434" Name="The Party is Over" Votes="1157" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="435" Name="Blank Seats to Leave Empty Seats" Votes="373" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="436" Name="We Can" Votes="344" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="437" Name="Workers' Front" Votes="285" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="438" Name="For a Fairer World" Votes="227" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="439" Name="Communist Party of the Workers of Spain" Votes="114" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="440" Name="Spanish Phalanx of the CNSO" Votes="108" AboveThreshold="false" BaseSeats="0" Seats="0" />
+        </Parties>
+        <Output>
+          <TurnoutPercentage>81.11</TurnoutPercentage>
+          <TotalVotes>104398</TotalVotes>
+          <BlankVotes RelevantToResult="false" />
+          <PartyVotes>101301</PartyVotes>
+          <ElectoralThresholdVotes>103062</ElectoralThresholdVotes>
+          <QualifyingVotes>96591</QualifyingVotes>
+          <Quota>32197</Quota>
+          <OrderedSeatsByRecipient>
+            <Recipient Name="People's Party" Seats="1" />
+            <Recipient Name="Spanish Socialist Workers' Party" Seats="0" />
+            <Recipient Name="Vox" Seats="0" />
+          </OrderedSeatsByRecipient>
+          <OrderedSeats>
+            <OrderedSeat SeatNumber="3" PoliticalParty="People's Party" DivisorCalculation="1*1 + 1" Divisor="2" Quotient="21876.5">
+              <Recipient Name="People's Party" />
+            </OrderedSeat>
+          </OrderedSeats>
+          <NextOrderedSeat SeatNumber="4" PoliticalParty="Spanish Socialist Workers' Party" DivisorCalculation="1*1 + 1" Divisor="2" Quotient="17706">
+            <Recipient Name="Spanish Socialist Workers' Party" />
+          </NextOrderedSeat>
+          <VotesNeededForNextOrderedSeat>8342</VotesNeededForNextOrderedSeat>
+        </Output>
+      </Constituency>
+      <Constituency Name="Pontevedra">
+        <NumberOfSeats>7</NumberOfSeats>
+        <TurnoutBase Meaning="RegisteredVoters">776203</TurnoutBase>
+        <TurnoutRaw Meaning="TotalVotes">622497</TurnoutRaw>
+        <InvalidVotes RelevantToCalculation="false">7124</InvalidVotes>
+        <BlankVotes RelevantToCalculation="true">7078</BlankVotes>
+        <Parties>
+          <Party Id="441" Name="People's Party" Votes="240551" AboveThreshold="true" BaseSeats="2" Seats="3" />
+          <Party Id="442" Name="Socialists' Party of Galicia" NationalParty="Spanish Socialist Workers' Party" Votes="195824" AboveThreshold="true" BaseSeats="2" Seats="3" />
+          <Party Id="443" Name="Galician Nationalist Bloc" Votes="105141" AboveThreshold="true" BaseSeats="1" Seats="1" />
+          <Party Id="444" Name="Vox" Votes="42628" AboveThreshold="true" BaseSeats="0" Seats="0" />
+          <Party Id="445" Name="Broad Front" Votes="13161" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="446" Name="The Party is Over" Votes="6114" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="447" Name="We Can" Votes="1635" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="448" Name="Blank Seats to Leave Empty Seats" Votes="1448" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="449" Name="Workers' Front" Votes="1360" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="450" Name="Communist Party of the Workers of Galicia" NationalParty="Communist Party of the Workers of Spain" Votes="433" AboveThreshold="false" BaseSeats="0" Seats="0" />
+        </Parties>
+        <Output>
+          <TurnoutPercentage>80.20</TurnoutPercentage>
+          <TotalVotes>622497</TotalVotes>
+          <BlankVotes RelevantToResult="false" />
+          <PartyVotes>608295</PartyVotes>
+          <ElectoralThresholdVotes>615373</ElectoralThresholdVotes>
+          <QualifyingVotes>584144</QualifyingVotes>
+          <Quota>83449.14285714285714285714286</Quota>
+          <OrderedSeatsByRecipient>
+            <Recipient Name="People's Party" Seats="1" />
+            <Recipient Name="Socialists' Party of Galicia" Seats="1" />
+            <Recipient Name="Galician Nationalist Bloc" Seats="0" />
+            <Recipient Name="Vox" Seats="0" />
+          </OrderedSeatsByRecipient>
+          <OrderedSeats>
+            <OrderedSeat SeatNumber="6" PoliticalParty="People's Party" DivisorCalculation="1*2 + 1" Divisor="3" Quotient="80183.66666666666666666666667">
+              <Recipient Name="People's Party" />
+            </OrderedSeat>
+            <OrderedSeat SeatNumber="7" PoliticalParty="Socialists' Party of Galicia" DivisorCalculation="1*2 + 1" Divisor="3" Quotient="65274.666666666666666666666667">
+              <Recipient Name="Socialists' Party of Galicia" />
+            </OrderedSeat>
+          </OrderedSeats>
+          <NextOrderedSeat SeatNumber="8" PoliticalParty="People's Party" DivisorCalculation="1*3 + 1" Divisor="4" Quotient="60137.75">
+            <Recipient Name="People's Party" />
+          </NextOrderedSeat>
+          <VotesNeededForNextOrderedSeat>20548</VotesNeededForNextOrderedSeat>
+        </Output>
+      </Constituency>
+      <Constituency Name="Salamanca">
+        <NumberOfSeats>4</NumberOfSeats>
+        <TurnoutBase Meaning="RegisteredVoters">268151</TurnoutBase>
+        <TurnoutRaw Meaning="TotalVotes">217068</TurnoutRaw>
+        <InvalidVotes RelevantToCalculation="false">2573</InvalidVotes>
+        <BlankVotes RelevantToCalculation="true">3395</BlankVotes>
+        <Parties>
+          <Party Id="451" Name="People's Party" Votes="101267" AboveThreshold="true" BaseSeats="1" Seats="2" />
+          <Party Id="452" Name="Spanish Socialist Workers' Party" Votes="64277" AboveThreshold="true" BaseSeats="1" Seats="1" />
+          <Party Id="453" Name="Vox" Votes="37424" AboveThreshold="true" BaseSeats="0" Seats="1" />
+          <Party Id="454" Name="Broad Front" Votes="3843" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="455" Name="The Party is Over" Votes="2100" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="456" Name="Regionalist Party of the Leonese Country" Votes="742" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="457" Name="We Can" Votes="698" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="458" Name="Workers' Front" Votes="455" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="459" Name="Communist Party of the Workers of Spain" Votes="294" AboveThreshold="false" BaseSeats="0" Seats="0" />
+        </Parties>
+        <Output>
+          <TurnoutPercentage>80.95</TurnoutPercentage>
+          <TotalVotes>217068</TotalVotes>
+          <BlankVotes RelevantToResult="false" />
+          <PartyVotes>211100</PartyVotes>
+          <ElectoralThresholdVotes>214495</ElectoralThresholdVotes>
+          <QualifyingVotes>202968</QualifyingVotes>
+          <Quota>50742</Quota>
+          <OrderedSeatsByRecipient>
+            <Recipient Name="People's Party" Seats="1" />
+            <Recipient Name="Spanish Socialist Workers' Party" Seats="0" />
+            <Recipient Name="Vox" Seats="1" />
+          </OrderedSeatsByRecipient>
+          <OrderedSeats>
+            <OrderedSeat SeatNumber="3" PoliticalParty="People's Party" DivisorCalculation="1*1 + 1" Divisor="2" Quotient="50633.5">
+              <Recipient Name="People's Party" />
+            </OrderedSeat>
+            <OrderedSeat SeatNumber="4" PoliticalParty="Vox" DivisorCalculation="1*0 + 1" Divisor="1" Quotient="37424">
+              <Recipient Name="Vox" />
+            </OrderedSeat>
+          </OrderedSeats>
+          <NextOrderedSeat SeatNumber="5" PoliticalParty="People's Party" DivisorCalculation="1*2 + 1" Divisor="3" Quotient="33755.666666666666666666666667">
+            <Recipient Name="People's Party" />
+          </NextOrderedSeat>
+          <VotesNeededForNextOrderedSeat>11005</VotesNeededForNextOrderedSeat>
+        </Output>
+      </Constituency>
+      <Constituency Name="Santa Cruz de Tenerife">
+        <NumberOfSeats>7</NumberOfSeats>
+        <TurnoutBase Meaning="RegisteredVoters">801985</TurnoutBase>
+        <TurnoutRaw Meaning="TotalVotes">593758</TurnoutRaw>
+        <InvalidVotes RelevantToCalculation="false">5505</InvalidVotes>
+        <BlankVotes RelevantToCalculation="true">4914</BlankVotes>
+        <Parties>
+          <Party Id="460" Name="Spanish Socialist Workers' Party" Votes="176703" AboveThreshold="true" BaseSeats="2" Seats="3" />
+          <Party Id="461" Name="People's Party" Votes="175015" AboveThreshold="true" BaseSeats="2" Seats="2" />
+          <Party Id="462" Name="Vox" Votes="114649" AboveThreshold="true" BaseSeats="1" Seats="1" />
+          <Party Id="463" Name="Canarian Coalition–Municipalists Canaries First" Votes="59442" AboveThreshold="true" BaseSeats="0" Seats="1" />
+          <Party Id="464" Name="Canarian People's Unity" NationalParty="Broad Front" Votes="30048" AboveThreshold="true" BaseSeats="0" Seats="0" />
+          <Party Id="465" Name="The Party is Over" Votes="16137" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="466" Name="Drago Canaries Party" Votes="4662" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="467" Name="Animalist Party with the Environment" Votes="3258" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="468" Name="Workers' Front" Votes="1524" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="469" Name="Canarian Liberation" Votes="913" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="470" Name="Communist Party of the Workers of Spain" Votes="505" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="471" Name="Self-employed Party" Votes="483" AboveThreshold="false" BaseSeats="0" Seats="0" />
+        </Parties>
+        <Output>
+          <TurnoutPercentage>74.04</TurnoutPercentage>
+          <TotalVotes>593758</TotalVotes>
+          <BlankVotes RelevantToResult="false" />
+          <PartyVotes>583339</PartyVotes>
+          <ElectoralThresholdVotes>588253</ElectoralThresholdVotes>
+          <QualifyingVotes>555857</QualifyingVotes>
+          <Quota>79408.14285714285714285714286</Quota>
+          <OrderedSeatsByRecipient>
+            <Recipient Name="Spanish Socialist Workers' Party" Seats="1" />
+            <Recipient Name="People's Party" Seats="0" />
+            <Recipient Name="Vox" Seats="0" />
+            <Recipient Name="Canarian Coalition–Municipalists Canaries First" Seats="1" />
+            <Recipient Name="Canarian People's Unity" Seats="0" />
+          </OrderedSeatsByRecipient>
+          <OrderedSeats>
+            <OrderedSeat SeatNumber="6" PoliticalParty="Canarian Coalition–Municipalists Canaries First" DivisorCalculation="1*0 + 1" Divisor="1" Quotient="59442">
+              <Recipient Name="Canarian Coalition–Municipalists Canaries First" />
+            </OrderedSeat>
+            <OrderedSeat SeatNumber="7" PoliticalParty="Spanish Socialist Workers' Party" DivisorCalculation="1*2 + 1" Divisor="3" Quotient="58901">
+              <Recipient Name="Spanish Socialist Workers' Party" />
+            </OrderedSeat>
+          </OrderedSeats>
+          <NextOrderedSeat SeatNumber="8" PoliticalParty="People's Party" DivisorCalculation="1*2 + 1" Divisor="3" Quotient="58338.333333333333333333333333">
+            <Recipient Name="People's Party" />
+          </NextOrderedSeat>
+          <VotesNeededForNextOrderedSeat>1689</VotesNeededForNextOrderedSeat>
+        </Output>
+      </Constituency>
+      <Constituency Name="Segovia">
+        <NumberOfSeats>3</NumberOfSeats>
+        <TurnoutBase Meaning="RegisteredVoters">117273</TurnoutBase>
+        <TurnoutRaw Meaning="TotalVotes">96818</TurnoutRaw>
+        <InvalidVotes RelevantToCalculation="false">1527</InvalidVotes>
+        <BlankVotes RelevantToCalculation="true">1528</BlankVotes>
+        <Parties>
+          <Party Id="472" Name="People's Party" Votes="41541" AboveThreshold="true" BaseSeats="1" Seats="2" />
+          <Party Id="473" Name="Spanish Socialist Workers' Party" Votes="30262" AboveThreshold="true" BaseSeats="1" Seats="1" />
+          <Party Id="474" Name="Vox" Votes="16867" AboveThreshold="true" BaseSeats="0" Seats="0" />
+          <Party Id="475" Name="Broad Front" Votes="2636" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="476" Name="The Party is Over" Votes="1108" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="477" Name="We Can" Votes="429" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="478" Name="Workers' Front" Votes="293" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="479" Name="Animalist Party with the Environment" Votes="277" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="480" Name="For a Fairer World" Votes="230" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="481" Name="Communist Party of the Workers of Spain" Votes="120" AboveThreshold="false" BaseSeats="0" Seats="0" />
+        </Parties>
+        <Output>
+          <TurnoutPercentage>82.56</TurnoutPercentage>
+          <TotalVotes>96818</TotalVotes>
+          <BlankVotes RelevantToResult="false" />
+          <PartyVotes>93763</PartyVotes>
+          <ElectoralThresholdVotes>95291</ElectoralThresholdVotes>
+          <QualifyingVotes>88670</QualifyingVotes>
+          <Quota>29556.666666666666666666666667</Quota>
+          <OrderedSeatsByRecipient>
+            <Recipient Name="People's Party" Seats="1" />
+            <Recipient Name="Spanish Socialist Workers' Party" Seats="0" />
+            <Recipient Name="Vox" Seats="0" />
+          </OrderedSeatsByRecipient>
+          <OrderedSeats>
+            <OrderedSeat SeatNumber="3" PoliticalParty="People's Party" DivisorCalculation="1*1 + 1" Divisor="2" Quotient="20770.5">
+              <Recipient Name="People's Party" />
+            </OrderedSeat>
+          </OrderedSeats>
+          <NextOrderedSeat SeatNumber="4" PoliticalParty="Vox" DivisorCalculation="1*0 + 1" Divisor="1" Quotient="16867">
+            <Recipient Name="Vox" />
+          </NextOrderedSeat>
+          <VotesNeededForNextOrderedSeat>3904</VotesNeededForNextOrderedSeat>
+        </Output>
+      </Constituency>
+      <Constituency Name="Seville">
+        <NumberOfSeats>12</NumberOfSeats>
+        <TurnoutBase Meaning="RegisteredVoters">1563001</TurnoutBase>
+        <TurnoutRaw Meaning="TotalVotes">1262772</TurnoutRaw>
+        <InvalidVotes RelevantToCalculation="false">14628</InvalidVotes>
+        <BlankVotes RelevantToCalculation="true">14725</BlankVotes>
+        <Parties>
+          <Party Id="482" Name="People's Party" Votes="398405" AboveThreshold="true" BaseSeats="4" Seats="4" />
+          <Party Id="483" Name="Spanish Socialist Workers' Party" Votes="359476" AboveThreshold="true" BaseSeats="3" Seats="4" />
+          <Party Id="484" Name="Vox" Votes="209966" AboveThreshold="true" BaseSeats="2" Seats="2" />
+          <Party Id="485" Name="Forward Andalusia" Votes="181034" AboveThreshold="true" BaseSeats="1" Seats="2" />
+          <Party Id="486" Name="Andalusian Broad Front" NationalParty="Broad Front" Votes="38043" AboveThreshold="true" BaseSeats="0" Seats="0" />
+          <Party Id="487" Name="The Party is Over" Votes="32498" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="488" Name="Animalist Party with the Environment" Votes="5059" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="489" Name="We Can" Votes="4477" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="490" Name="Workers' Front" Votes="2318" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="491" Name="For a Fairer World" Votes="1150" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="492" Name="Communist Party of the Workers of Spain" Votes="993" AboveThreshold="false" BaseSeats="0" Seats="0" />
+        </Parties>
+        <Output>
+          <TurnoutPercentage>80.79</TurnoutPercentage>
+          <TotalVotes>1262772</TotalVotes>
+          <BlankVotes RelevantToResult="false" />
+          <PartyVotes>1233419</PartyVotes>
+          <ElectoralThresholdVotes>1248144</ElectoralThresholdVotes>
+          <QualifyingVotes>1186924</QualifyingVotes>
+          <Quota>98910.33333333333333333333333</Quota>
+          <OrderedSeatsByRecipient>
+            <Recipient Name="People's Party" Seats="0" />
+            <Recipient Name="Spanish Socialist Workers' Party" Seats="1" />
+            <Recipient Name="Vox" Seats="0" />
+            <Recipient Name="Forward Andalusia" Seats="1" />
+            <Recipient Name="Andalusian Broad Front" Seats="0" />
+          </OrderedSeatsByRecipient>
+          <OrderedSeats>
+            <OrderedSeat SeatNumber="11" PoliticalParty="Forward Andalusia" DivisorCalculation="1*1 + 1" Divisor="2" Quotient="90517">
+              <Recipient Name="Forward Andalusia" />
+            </OrderedSeat>
+            <OrderedSeat SeatNumber="12" PoliticalParty="Spanish Socialist Workers' Party" DivisorCalculation="1*3 + 1" Divisor="4" Quotient="89869">
+              <Recipient Name="Spanish Socialist Workers' Party" />
+            </OrderedSeat>
+          </OrderedSeats>
+          <NextOrderedSeat SeatNumber="13" PoliticalParty="People's Party" DivisorCalculation="1*4 + 1" Divisor="5" Quotient="79681">
+            <Recipient Name="People's Party" />
+          </NextOrderedSeat>
+          <VotesNeededForNextOrderedSeat>50940</VotesNeededForNextOrderedSeat>
+        </Output>
+      </Constituency>
+      <Constituency Name="Soria">
+        <NumberOfSeats>2</NumberOfSeats>
+        <TurnoutBase Meaning="RegisteredVoters">68012</TurnoutBase>
+        <TurnoutRaw Meaning="TotalVotes">54067</TurnoutRaw>
+        <InvalidVotes RelevantToCalculation="false">498</InvalidVotes>
+        <BlankVotes RelevantToCalculation="true">692</BlankVotes>
+        <Parties>
+          <Party Id="493" Name="People's Party" Votes="23794" AboveThreshold="true" BaseSeats="0" Seats="1" />
+          <Party Id="494" Name="Spanish Socialist Workers' Party" Votes="17191" AboveThreshold="true" BaseSeats="0" Seats="1" />
+          <Party Id="495" Name="Vox" Votes="6107" AboveThreshold="true" BaseSeats="0" Seats="0" />
+          <Party Id="496" Name="Soria Now!" Votes="4248" AboveThreshold="true" BaseSeats="0" Seats="0" />
+          <Party Id="497" Name="Broad Front" Votes="753" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="498" Name="The Party is Over" Votes="357" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="499" Name="We Can" Votes="175" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="500" Name="Blank Seats to Leave Empty Seats" Votes="93" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="501" Name="Workers' Front" Votes="74" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="502" Name="Communist Party of the Workers of Spain" Votes="65" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="503" Name="For a Fairer World" Votes="20" AboveThreshold="false" BaseSeats="0" Seats="0" />
+        </Parties>
+        <Output>
+          <TurnoutPercentage>79.50</TurnoutPercentage>
+          <TotalVotes>54067</TotalVotes>
+          <BlankVotes RelevantToResult="false" />
+          <PartyVotes>52877</PartyVotes>
+          <ElectoralThresholdVotes>53569</ElectoralThresholdVotes>
+          <QualifyingVotes>51340</QualifyingVotes>
+          <Quota>25670</Quota>
+          <OrderedSeatsByRecipient>
+            <Recipient Name="People's Party" Seats="1" />
+            <Recipient Name="Spanish Socialist Workers' Party" Seats="1" />
+            <Recipient Name="Vox" Seats="0" />
+            <Recipient Name="Soria Now!" Seats="0" />
+          </OrderedSeatsByRecipient>
+          <OrderedSeats>
+            <OrderedSeat SeatNumber="1" PoliticalParty="People's Party" DivisorCalculation="1*0 + 1" Divisor="1" Quotient="23794">
+              <Recipient Name="People's Party" />
+            </OrderedSeat>
+            <OrderedSeat SeatNumber="2" PoliticalParty="Spanish Socialist Workers' Party" DivisorCalculation="1*0 + 1" Divisor="1" Quotient="17191">
+              <Recipient Name="Spanish Socialist Workers' Party" />
+            </OrderedSeat>
+          </OrderedSeats>
+          <NextOrderedSeat SeatNumber="3" PoliticalParty="People's Party" DivisorCalculation="1*1 + 1" Divisor="2" Quotient="11897">
+            <Recipient Name="People's Party" />
+          </NextOrderedSeat>
+          <VotesNeededForNextOrderedSeat>10588</VotesNeededForNextOrderedSeat>
+        </Output>
+      </Constituency>
+      <Constituency Name="Tarragona">
+        <NumberOfSeats>6</NumberOfSeats>
+        <TurnoutBase Meaning="RegisteredVoters">599537</TurnoutBase>
+        <TurnoutRaw Meaning="TotalVotes">451512</TurnoutRaw>
+        <InvalidVotes RelevantToCalculation="false">4923</InvalidVotes>
+        <BlankVotes RelevantToCalculation="true">5128</BlankVotes>
+        <Parties>
+          <Party Id="504" Name="Socialists' Party of Catalonia" NationalParty="Spanish Socialist Workers' Party" Votes="131612" AboveThreshold="true" BaseSeats="1" Seats="2" />
+          <Party Id="505" Name="Republican Left of Catalonia" Votes="95703" AboveThreshold="true" BaseSeats="1" Seats="2" />
+          <Party Id="506" Name="People's Party" Votes="69946" AboveThreshold="true" BaseSeats="0" Seats="1" />
+          <Party Id="507" Name="Vox" Votes="65835" AboveThreshold="true" BaseSeats="0" Seats="1" />
+          <Party Id="508" Name="Together for Catalonia" Votes="40859" AboveThreshold="true" BaseSeats="0" Seats="0" />
+          <Party Id="509" Name="Commons–Broad Front" NationalParty="Broad Front" Votes="19167" AboveThreshold="true" BaseSeats="0" Seats="0" />
+          <Party Id="510" Name="The Party is Over" Votes="9321" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="511" Name="At the Same Time" Votes="3557" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="512" Name="Animalist Party with the Environment" Votes="2994" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="513" Name="Workers' Front" Votes="1234" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="514" Name="Communist Party of the Workers of Catalonia" NationalParty="Communist Party of the Workers of Spain" Votes="515" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="515" Name="For a Fairer World" Votes="462" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="516" Name="Convergents" Votes="256" AboveThreshold="false" BaseSeats="0" Seats="0" />
+        </Parties>
+        <Output>
+          <TurnoutPercentage>75.31</TurnoutPercentage>
+          <TotalVotes>451512</TotalVotes>
+          <BlankVotes RelevantToResult="false" />
+          <PartyVotes>441461</PartyVotes>
+          <ElectoralThresholdVotes>446589</ElectoralThresholdVotes>
+          <QualifyingVotes>423122</QualifyingVotes>
+          <Quota>70520.333333333333333333333333</Quota>
+          <OrderedSeatsByRecipient>
+            <Recipient Name="Socialists' Party of Catalonia" Seats="1" />
+            <Recipient Name="Republican Left of Catalonia" Seats="1" />
+            <Recipient Name="People's Party" Seats="1" />
+            <Recipient Name="Vox" Seats="1" />
+            <Recipient Name="Together for Catalonia" Seats="0" />
+            <Recipient Name="Commons–Broad Front" Seats="0" />
+          </OrderedSeatsByRecipient>
+          <OrderedSeats>
+            <OrderedSeat SeatNumber="3" PoliticalParty="People's Party" DivisorCalculation="1*0 + 1" Divisor="1" Quotient="69946">
+              <Recipient Name="People's Party" />
+            </OrderedSeat>
+            <OrderedSeat SeatNumber="4" PoliticalParty="Vox" DivisorCalculation="1*0 + 1" Divisor="1" Quotient="65835">
+              <Recipient Name="Vox" />
+            </OrderedSeat>
+            <OrderedSeat SeatNumber="5" PoliticalParty="Socialists' Party of Catalonia" DivisorCalculation="1*1 + 1" Divisor="2" Quotient="65806">
+              <Recipient Name="Socialists' Party of Catalonia" />
+            </OrderedSeat>
+            <OrderedSeat SeatNumber="6" PoliticalParty="Republican Left of Catalonia" DivisorCalculation="1*1 + 1" Divisor="2" Quotient="47851.5">
+              <Recipient Name="Republican Left of Catalonia" />
+            </OrderedSeat>
+          </OrderedSeats>
+          <NextOrderedSeat SeatNumber="7" PoliticalParty="Socialists' Party of Catalonia" DivisorCalculation="1*2 + 1" Divisor="3" Quotient="43870.666666666666666666666667">
+            <Recipient Name="Socialists' Party of Catalonia" />
+          </NextOrderedSeat>
+          <VotesNeededForNextOrderedSeat>11943</VotesNeededForNextOrderedSeat>
+        </Output>
+      </Constituency>
+      <Constituency Name="Teruel">
+        <NumberOfSeats>3</NumberOfSeats>
+        <TurnoutBase Meaning="RegisteredVoters">100356</TurnoutBase>
+        <TurnoutRaw Meaning="TotalVotes">81176</TurnoutRaw>
+        <InvalidVotes RelevantToCalculation="false">986</InvalidVotes>
+        <BlankVotes RelevantToCalculation="true">956</BlankVotes>
+        <Parties>
+          <Party Id="517" Name="People's Party" Votes="28983" AboveThreshold="true" BaseSeats="1" Seats="1" />
+          <Party Id="518" Name="Spanish Socialist Workers' Party" Votes="26138" AboveThreshold="true" BaseSeats="1" Seats="1" />
+          <Party Id="519" Name="Vox" Votes="15196" AboveThreshold="true" BaseSeats="0" Seats="1" />
+          <Party Id="520" Name="Teruel Exists" Votes="6865" AboveThreshold="true" BaseSeats="0" Seats="0" />
+          <Party Id="521" Name="The Party is Over" Votes="947" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="522" Name="We Can" Votes="402" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="523" Name="Workers' Front" Votes="270" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="524" Name="Animalist Party with the Environment" Votes="194" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="525" Name="Communist Party of the Workers of Spain" Votes="158" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="526" Name="Spanish Phalanx of the CNSO" Votes="81" AboveThreshold="false" BaseSeats="0" Seats="0" />
+        </Parties>
+        <Output>
+          <TurnoutPercentage>80.89</TurnoutPercentage>
+          <TotalVotes>81176</TotalVotes>
+          <BlankVotes RelevantToResult="false" />
+          <PartyVotes>79234</PartyVotes>
+          <ElectoralThresholdVotes>80190</ElectoralThresholdVotes>
+          <QualifyingVotes>77182</QualifyingVotes>
+          <Quota>25727.333333333333333333333333</Quota>
+          <OrderedSeatsByRecipient>
+            <Recipient Name="People's Party" Seats="0" />
+            <Recipient Name="Spanish Socialist Workers' Party" Seats="0" />
+            <Recipient Name="Vox" Seats="1" />
+            <Recipient Name="Teruel Exists" Seats="0" />
+          </OrderedSeatsByRecipient>
+          <OrderedSeats>
+            <OrderedSeat SeatNumber="3" PoliticalParty="Vox" DivisorCalculation="1*0 + 1" Divisor="1" Quotient="15196">
+              <Recipient Name="Vox" />
+            </OrderedSeat>
+          </OrderedSeats>
+          <NextOrderedSeat SeatNumber="4" PoliticalParty="People's Party" DivisorCalculation="1*1 + 1" Divisor="2" Quotient="14491.5">
+            <Recipient Name="People's Party" />
+          </NextOrderedSeat>
+          <VotesNeededForNextOrderedSeat>1409</VotesNeededForNextOrderedSeat>
+        </Output>
+      </Constituency>
+      <Constituency Name="Toledo">
+        <NumberOfSeats>6</NumberOfSeats>
+        <TurnoutBase Meaning="RegisteredVoters">553910</TurnoutBase>
+        <TurnoutRaw Meaning="TotalVotes">449839</TurnoutRaw>
+        <InvalidVotes RelevantToCalculation="false">7618</InvalidVotes>
+        <BlankVotes RelevantToCalculation="true">5993</BlankVotes>
+        <Parties>
+          <Party Id="527" Name="People's Party" Votes="166392" AboveThreshold="true" BaseSeats="2" Seats="3" />
+          <Party Id="528" Name="Spanish Socialist Workers' Party" Votes="140454" AboveThreshold="true" BaseSeats="2" Seats="2" />
+          <Party Id="529" Name="Vox" Votes="104622" AboveThreshold="true" BaseSeats="1" Seats="1" />
+          <Party Id="530" Name="Broad Front" Votes="12093" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="531" Name="The Party is Over" Votes="8103" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="532" Name="We Can" Votes="1721" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="533" Name="Workers' Front" Votes="1519" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="534" Name="Communist Party of the Workers of Spain" Votes="753" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="535" Name="Spanish Phalanx of the CNSO" Votes="571" AboveThreshold="false" BaseSeats="0" Seats="0" />
+        </Parties>
+        <Output>
+          <TurnoutPercentage>81.21</TurnoutPercentage>
+          <TotalVotes>449839</TotalVotes>
+          <BlankVotes RelevantToResult="false" />
+          <PartyVotes>436228</PartyVotes>
+          <ElectoralThresholdVotes>442221</ElectoralThresholdVotes>
+          <QualifyingVotes>411468</QualifyingVotes>
+          <Quota>68578</Quota>
+          <OrderedSeatsByRecipient>
+            <Recipient Name="People's Party" Seats="1" />
+            <Recipient Name="Spanish Socialist Workers' Party" Seats="0" />
+            <Recipient Name="Vox" Seats="0" />
+          </OrderedSeatsByRecipient>
+          <OrderedSeats>
+            <OrderedSeat SeatNumber="6" PoliticalParty="People's Party" DivisorCalculation="1*2 + 1" Divisor="3" Quotient="55464">
+              <Recipient Name="People's Party" />
+            </OrderedSeat>
+          </OrderedSeats>
+          <NextOrderedSeat SeatNumber="7" PoliticalParty="Vox" DivisorCalculation="1*1 + 1" Divisor="2" Quotient="52311">
+            <Recipient Name="Vox" />
+          </NextOrderedSeat>
+          <VotesNeededForNextOrderedSeat>6307</VotesNeededForNextOrderedSeat>
+        </Output>
+      </Constituency>
+      <Constituency Name="Valencia">
+        <NumberOfSeats>16</NumberOfSeats>
+        <TurnoutBase Meaning="RegisteredVoters">1985144</TurnoutBase>
+        <TurnoutRaw Meaning="TotalVotes">1628910</TurnoutRaw>
+        <InvalidVotes RelevantToCalculation="false">17851</InvalidVotes>
+        <BlankVotes RelevantToCalculation="true">21160</BlankVotes>
+        <Parties>
+          <Party Id="536" Name="People's Party" Votes="531535" AboveThreshold="true" BaseSeats="5" Seats="6" />
+          <Party Id="537" Name="Spanish Socialist Workers' Party" Votes="425685" AboveThreshold="true" BaseSeats="4" Seats="5" />
+          <Party Id="538" Name="Vox" Votes="317072" AboveThreshold="true" BaseSeats="3" Seats="3" />
+          <Party Id="539" Name="Commitment: Valencian Front" Votes="253854" AboveThreshold="true" BaseSeats="2" Seats="2" />
+          <Party Id="540" Name="The Party is Over" Votes="33280" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="541" Name="Animalist Party with the Environment" Votes="9567" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="542" Name="Workers' Front" Votes="7509" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="543" Name="United Valencia" Votes="2953" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="544" Name="For a Fairer World" Votes="2554" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="545" Name="Valencian Agenda" Votes="2214" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="546" Name="Communist Party of the Workers of Spain" Votes="1760" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="547" Name="Spanish Phalanx of the CNSO" Votes="1282" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="548" Name="Rebirth" Votes="634" AboveThreshold="false" BaseSeats="0" Seats="0" />
+        </Parties>
+        <Output>
+          <TurnoutPercentage>82.06</TurnoutPercentage>
+          <TotalVotes>1628910</TotalVotes>
+          <BlankVotes RelevantToResult="false" />
+          <PartyVotes>1589899</PartyVotes>
+          <ElectoralThresholdVotes>1611059</ElectoralThresholdVotes>
+          <QualifyingVotes>1528146</QualifyingVotes>
+          <Quota>95509.125</Quota>
+          <OrderedSeatsByRecipient>
+            <Recipient Name="People's Party" Seats="1" />
+            <Recipient Name="Spanish Socialist Workers' Party" Seats="1" />
+            <Recipient Name="Vox" Seats="0" />
+            <Recipient Name="Commitment: Valencian Front" Seats="0" />
+          </OrderedSeatsByRecipient>
+          <OrderedSeats>
+            <OrderedSeat SeatNumber="15" PoliticalParty="People's Party" DivisorCalculation="1*5 + 1" Divisor="6" Quotient="88589.16666666666666666666667">
+              <Recipient Name="People's Party" />
+            </OrderedSeat>
+            <OrderedSeat SeatNumber="16" PoliticalParty="Spanish Socialist Workers' Party" DivisorCalculation="1*4 + 1" Divisor="5" Quotient="85137">
+              <Recipient Name="Spanish Socialist Workers' Party" />
+            </OrderedSeat>
+          </OrderedSeats>
+          <NextOrderedSeat SeatNumber="17" PoliticalParty="Commitment: Valencian Front" DivisorCalculation="1*2 + 1" Divisor="3" Quotient="84618">
+            <Recipient Name="Commitment: Valencian Front" />
+          </NextOrderedSeat>
+          <VotesNeededForNextOrderedSeat>1558</VotesNeededForNextOrderedSeat>
+        </Output>
+      </Constituency>
+      <Constituency Name="Valladolid">
+        <NumberOfSeats>5</NumberOfSeats>
+        <TurnoutBase Meaning="RegisteredVoters">422418</TurnoutBase>
+        <TurnoutRaw Meaning="TotalVotes">350908</TurnoutRaw>
+        <InvalidVotes RelevantToCalculation="false">3645</InvalidVotes>
+        <BlankVotes RelevantToCalculation="true">5528</BlankVotes>
+        <Parties>
+          <Party Id="549" Name="People's Party" Votes="151515" AboveThreshold="true" BaseSeats="2" Seats="2" />
+          <Party Id="550" Name="Spanish Socialist Workers' Party" Votes="114075" AboveThreshold="true" BaseSeats="1" Seats="2" />
+          <Party Id="551" Name="Vox" Votes="55915" AboveThreshold="true" BaseSeats="0" Seats="1" />
+          <Party Id="552" Name="Broad Front" Votes="9669" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="553" Name="The Party is Over" Votes="3778" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="554" Name="We Can" Votes="1394" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="555" Name="Animalist Party with the Environment" Votes="1282" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="556" Name="Blank Seats to Leave Empty Seats" Votes="1201" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="557" Name="Workers' Front" Votes="965" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="558" Name="For a Fairer World" Votes="566" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="559" Name="Nationalist Party of Castile and León–Citizen Reformist Union" Votes="497" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="560" Name="Communist Party of the Workers of Spain" Votes="461" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="561" Name="Spanish Phalanx of the CNSO" Votes="417" AboveThreshold="false" BaseSeats="0" Seats="0" />
+        </Parties>
+        <Output>
+          <TurnoutPercentage>83.07</TurnoutPercentage>
+          <TotalVotes>350908</TotalVotes>
+          <BlankVotes RelevantToResult="false" />
+          <PartyVotes>341735</PartyVotes>
+          <ElectoralThresholdVotes>347263</ElectoralThresholdVotes>
+          <QualifyingVotes>321505</QualifyingVotes>
+          <Quota>64301</Quota>
+          <OrderedSeatsByRecipient>
+            <Recipient Name="People's Party" Seats="0" />
+            <Recipient Name="Spanish Socialist Workers' Party" Seats="1" />
+            <Recipient Name="Vox" Seats="1" />
+          </OrderedSeatsByRecipient>
+          <OrderedSeats>
+            <OrderedSeat SeatNumber="4" PoliticalParty="Spanish Socialist Workers' Party" DivisorCalculation="1*1 + 1" Divisor="2" Quotient="57037.5">
+              <Recipient Name="Spanish Socialist Workers' Party" />
+            </OrderedSeat>
+            <OrderedSeat SeatNumber="5" PoliticalParty="Vox" DivisorCalculation="1*0 + 1" Divisor="1" Quotient="55915">
+              <Recipient Name="Vox" />
+            </OrderedSeat>
+          </OrderedSeats>
+          <NextOrderedSeat SeatNumber="6" PoliticalParty="People's Party" DivisorCalculation="1*2 + 1" Divisor="3" Quotient="50505">
+            <Recipient Name="People's Party" />
+          </NextOrderedSeat>
+          <VotesNeededForNextOrderedSeat>16230</VotesNeededForNextOrderedSeat>
+        </Output>
+      </Constituency>
+      <Constituency Name="Zamora">
+        <NumberOfSeats>3</NumberOfSeats>
+        <TurnoutBase Meaning="RegisteredVoters">138145</TurnoutBase>
+        <TurnoutRaw Meaning="TotalVotes">108781</TurnoutRaw>
+        <InvalidVotes RelevantToCalculation="false">1470</InvalidVotes>
+        <BlankVotes RelevantToCalculation="true">1643</BlankVotes>
+        <Parties>
+          <Party Id="562" Name="People's Party" Votes="47724" AboveThreshold="true" BaseSeats="1" Seats="2" />
+          <Party Id="563" Name="Spanish Socialist Workers' Party" Votes="35018" AboveThreshold="true" BaseSeats="1" Seats="1" />
+          <Party Id="564" Name="Vox" Votes="18601" AboveThreshold="true" BaseSeats="0" Seats="0" />
+          <Party Id="565" Name="Broad Front" Votes="1830" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="566" Name="The Party is Over" Votes="1166" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="567" Name="Regionalist Party of the Leonese Country" Votes="611" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="568" Name="We Can" Votes="334" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="569" Name="Workers' Front" Votes="274" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="570" Name="Communist Party of the Workers of Spain" Votes="110" AboveThreshold="false" BaseSeats="0" Seats="0" />
+        </Parties>
+        <Output>
+          <TurnoutPercentage>78.74</TurnoutPercentage>
+          <TotalVotes>108781</TotalVotes>
+          <BlankVotes RelevantToResult="false" />
+          <PartyVotes>105668</PartyVotes>
+          <ElectoralThresholdVotes>107311</ElectoralThresholdVotes>
+          <QualifyingVotes>101343</QualifyingVotes>
+          <Quota>33781</Quota>
+          <OrderedSeatsByRecipient>
+            <Recipient Name="People's Party" Seats="1" />
+            <Recipient Name="Spanish Socialist Workers' Party" Seats="0" />
+            <Recipient Name="Vox" Seats="0" />
+          </OrderedSeatsByRecipient>
+          <OrderedSeats>
+            <OrderedSeat SeatNumber="3" PoliticalParty="People's Party" DivisorCalculation="1*1 + 1" Divisor="2" Quotient="23862">
+              <Recipient Name="People's Party" />
+            </OrderedSeat>
+          </OrderedSeats>
+          <NextOrderedSeat SeatNumber="4" PoliticalParty="Vox" DivisorCalculation="1*0 + 1" Divisor="1" Quotient="18601">
+            <Recipient Name="Vox" />
+          </NextOrderedSeat>
+          <VotesNeededForNextOrderedSeat>5262</VotesNeededForNextOrderedSeat>
+        </Output>
+      </Constituency>
+      <Constituency Name="Zaragoza">
+        <NumberOfSeats>7</NumberOfSeats>
+        <TurnoutBase Meaning="RegisteredVoters">729972</TurnoutBase>
+        <TurnoutRaw Meaning="TotalVotes">589716</TurnoutRaw>
+        <InvalidVotes RelevantToCalculation="false">5575</InvalidVotes>
+        <BlankVotes RelevantToCalculation="true">10449</BlankVotes>
+        <Parties>
+          <Party Id="571" Name="People's Party" Votes="212539" AboveThreshold="true" BaseSeats="2" Seats="3" />
+          <Party Id="572" Name="Spanish Socialist Workers' Party" Votes="156554" AboveThreshold="true" BaseSeats="1" Seats="2" />
+          <Party Id="573" Name="Vox" Votes="110733" AboveThreshold="true" BaseSeats="1" Seats="1" />
+          <Party Id="574" Name="Aragonese Union–Broad Front Aragon" NationalParty="Broad Front" Votes="77083" AboveThreshold="true" BaseSeats="0" Seats="1" />
+          <Party Id="575" Name="The Party is Over" Votes="8584" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="576" Name="Workers' Front" Votes="3054" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="577" Name="We Can" Votes="2232" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="578" Name="For a Fairer World" Votes="1201" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="579" Name="Federation of Independents of Aragon" Votes="1020" AboveThreshold="false" BaseSeats="0" Seats="0" />
+          <Party Id="580" Name="Communist Party of the Workers of Spain" Votes="692" AboveThreshold="false" BaseSeats="0" Seats="0" />
+        </Parties>
+        <Output>
+          <TurnoutPercentage>80.79</TurnoutPercentage>
+          <TotalVotes>589716</TotalVotes>
+          <BlankVotes RelevantToResult="false" />
+          <PartyVotes>573692</PartyVotes>
+          <ElectoralThresholdVotes>584141</ElectoralThresholdVotes>
+          <QualifyingVotes>556909</QualifyingVotes>
+          <Quota>79558.42857142857142857142857</Quota>
+          <OrderedSeatsByRecipient>
+            <Recipient Name="People's Party" Seats="1" />
+            <Recipient Name="Spanish Socialist Workers' Party" Seats="1" />
+            <Recipient Name="Vox" Seats="0" />
+            <Recipient Name="Aragonese Union–Broad Front Aragon" Seats="1" />
+          </OrderedSeatsByRecipient>
+          <OrderedSeats>
+            <OrderedSeat SeatNumber="5" PoliticalParty="Spanish Socialist Workers' Party" DivisorCalculation="1*1 + 1" Divisor="2" Quotient="78277">
+              <Recipient Name="Spanish Socialist Workers' Party" />
+            </OrderedSeat>
+            <OrderedSeat SeatNumber="6" PoliticalParty="Aragonese Union–Broad Front Aragon" DivisorCalculation="1*0 + 1" Divisor="1" Quotient="77083">
+              <Recipient Name="Aragonese Union–Broad Front Aragon" />
+            </OrderedSeat>
+            <OrderedSeat SeatNumber="7" PoliticalParty="People's Party" DivisorCalculation="1*2 + 1" Divisor="3" Quotient="70846.333333333333333333333333">
+              <Recipient Name="People's Party" />
+            </OrderedSeat>
+          </OrderedSeats>
+          <NextOrderedSeat SeatNumber="8" PoliticalParty="Vox" DivisorCalculation="1*1 + 1" Divisor="2" Quotient="55366.5">
+            <Recipient Name="Vox" />
+          </NextOrderedSeat>
+          <VotesNeededForNextOrderedSeat>30960</VotesNeededForNextOrderedSeat>
+        </Output>
+      </Constituency>
+    </Constituencies>
+  </Input>
+  <Output>
+    <TurnoutBase Meaning="RegisteredVoters">35957796</TurnoutBase>
+    <TurnoutRaw Meaning="TotalVotes">28593848</TurnoutRaw>
+    <TurnoutPercentage>79.52</TurnoutPercentage>
+    <TotalVotes>28593848</TotalVotes>
+    <InvalidVotes>303309</InvalidVotes>
+    <BlankVotes RelevantToResult="false">359232</BlankVotes>
+    <PartyVotes>27931307</PartyVotes>
+  </Output>
+</Election>
