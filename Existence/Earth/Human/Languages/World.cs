@@ -108,7 +108,7 @@ namespace Existence.Earth.Languages
     }
 
     /// <summary>
-    /// rough percentages are comprehension of recorded speech, ~70-85% is the usual line between dialect and separate language
+    /// rough percentages are comprehension of recorded speech or written text, ~70-85% (speech) is the usual line between dialect and separate language
     /// </summary>
     public enum LevelOfIntelligibility
     {
@@ -146,6 +146,42 @@ namespace Existence.Earth.Languages
         {
             this.Level = Level;
             this.Languages = Languages;
+        }
+    }
+
+    /// <summary>
+    /// readers of this language written in Script understand the Languages written in the same Script at Level
+    /// one directional, symmetric pairs carry the attribute on both languages
+    /// </summary>
+    [AttributeUsage(AttributeTargets.All, AllowMultiple = true)]
+    public class MutuallyIntelligibleWrittenWithAttribute : Attribute
+    {
+        public WritingScripts Script { get; set; }
+        public LevelOfIntelligibility Level { get; set; }
+        public WorldLanguages[] Languages { get; set; }
+        public MutuallyIntelligibleWrittenWithAttribute(WritingScripts Script, LevelOfIntelligibility Level, params WorldLanguages[] Languages)
+        {
+            this.Script = Script;
+            this.Level = Level;
+            this.Languages = Languages;
+        }
+    }
+
+    /// <summary>
+    /// readers of this language written in Script understand this same language written in the other Scripts at Level
+    /// mostly a matter of whether readers are taught the other scripts, rather than how close the scripts are
+    /// </summary>
+    [AttributeUsage(AttributeTargets.All, AllowMultiple = true)]
+    public class MutuallyIntelligibleWrittenAcrossScriptsAttribute : Attribute
+    {
+        public WritingScripts Script { get; set; }
+        public LevelOfIntelligibility Level { get; set; }
+        public WritingScripts[] Scripts { get; set; }
+        public MutuallyIntelligibleWrittenAcrossScriptsAttribute(WritingScripts Script, LevelOfIntelligibility Level, params WritingScripts[] Scripts)
+        {
+            this.Script = Script;
+            this.Level = Level;
+            this.Scripts = Scripts;
         }
     }
 
@@ -200,6 +236,9 @@ namespace Existence.Earth.Languages
         [OfficialLanguageOf(OfficialLanguageContext.UnitedNations)]
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Limited, WorldLanguages.Cantonese)]
         [WrittenInScripts(WritingScripts.HanSimplified, WritingScripts.HanTraditional)]
+        [MutuallyIntelligibleWrittenWith(WritingScripts.HanTraditional, LevelOfIntelligibility.Partial, WorldLanguages.Cantonese)]
+        [MutuallyIntelligibleWrittenAcrossScripts(WritingScripts.HanSimplified, LevelOfIntelligibility.High, WritingScripts.HanTraditional)]
+        [MutuallyIntelligibleWrittenAcrossScripts(WritingScripts.HanTraditional, LevelOfIntelligibility.High, WritingScripts.HanSimplified)]
         Mandarin,
 
         [NumberOfFluentSpeakers(600000000, 700000000)] //600-700 million
@@ -213,6 +252,8 @@ namespace Existence.Earth.Languages
         [OfficialLanguageOf(OfficialLanguageContext.UnitedNations)]
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.Portuguese, WorldLanguages.Italian)]
         [WrittenInScripts(WritingScripts.Latin)]
+        [MutuallyIntelligibleWrittenWith(WritingScripts.Latin, LevelOfIntelligibility.High, WorldLanguages.Portuguese)]
+        [MutuallyIntelligibleWrittenWith(WritingScripts.Latin, LevelOfIntelligibility.Partial, WorldLanguages.Italian)]
         Spanish,
 
         [NumberOfFluentSpeakers(390000000, 460000000)] //390-460 million
@@ -237,6 +278,7 @@ namespace Existence.Earth.Languages
         [OfficialLanguageOf(OfficialLanguageContext.UnitedNations)]
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.Ukrainian)]
         [WrittenInScripts(WritingScripts.Cyrillic)]
+        [MutuallyIntelligibleWrittenWith(WritingScripts.Cyrillic, LevelOfIntelligibility.Partial, WorldLanguages.Ukrainian)]
         Russian,
 
         [NumberOfFluentSpeakers(255000000, 280000000)] //255-280 million
@@ -244,6 +286,8 @@ namespace Existence.Earth.Languages
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.High, WorldLanguages.Spanish)]
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.Italian)]
         [WrittenInScripts(WritingScripts.Latin)]
+        [MutuallyIntelligibleWrittenWith(WritingScripts.Latin, LevelOfIntelligibility.High, WorldLanguages.Spanish)]
+        [MutuallyIntelligibleWrittenWith(WritingScripts.Latin, LevelOfIntelligibility.Partial, WorldLanguages.Italian)]
         Portuguese,
 
         /// <summary>
@@ -252,6 +296,8 @@ namespace Existence.Earth.Languages
         [NumberOfFluentSpeakers(250000000, 270000000)] //250-270 million
         [NumberOfNativeSpeakers(60000000, 70000000)] //60-70 million
         [WrittenInScripts(WritingScripts.Latin, WritingScripts.Arabic)]
+        [MutuallyIntelligibleWrittenAcrossScripts(WritingScripts.Latin, LevelOfIntelligibility.Limited, WritingScripts.Arabic)]
+        [MutuallyIntelligibleWrittenAcrossScripts(WritingScripts.Arabic, LevelOfIntelligibility.Full, WritingScripts.Latin)]
         Indonesian,
 
         [NumberOfFluentSpeakers(230000000, 270000000)] //230-270 million
@@ -271,6 +317,8 @@ namespace Existence.Earth.Languages
         [NumberOfFluentSpeakers(120000000, 130000000)] //120-130 million
         [NumberOfNativeSpeakers(110000000, 115000000)] //110-115 million
         [WrittenInScripts(WritingScripts.Gurmukhi, WritingScripts.Arabic)]
+        [MutuallyIntelligibleWrittenAcrossScripts(WritingScripts.Gurmukhi, LevelOfIntelligibility.Limited, WritingScripts.Arabic)]
+        [MutuallyIntelligibleWrittenAcrossScripts(WritingScripts.Arabic, LevelOfIntelligibility.Limited, WritingScripts.Gurmukhi)]
         Punjabi,
 
         [NumberOfFluentSpeakers(121000000, 127000000)] //121-127 million
@@ -292,6 +340,9 @@ namespace Existence.Earth.Languages
         [NumberOfNativeSpeakers(85000000, 100000000)] //85-100 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Limited, WorldLanguages.Mandarin)]
         [WrittenInScripts(WritingScripts.HanTraditional, WritingScripts.HanSimplified)]
+        [MutuallyIntelligibleWrittenWith(WritingScripts.HanTraditional, LevelOfIntelligibility.Full, WorldLanguages.Mandarin)]
+        [MutuallyIntelligibleWrittenAcrossScripts(WritingScripts.HanTraditional, LevelOfIntelligibility.High, WritingScripts.HanSimplified)]
+        [MutuallyIntelligibleWrittenAcrossScripts(WritingScripts.HanSimplified, LevelOfIntelligibility.High, WritingScripts.HanTraditional)]
         Cantonese,
 
         [NumberOfFluentSpeakers(88000000, 95000000)] //88-95 million
@@ -307,6 +358,8 @@ namespace Existence.Earth.Languages
         [NumberOfFluentSpeakers(85000000, 100000000)] //85-100 million
         [NumberOfNativeSpeakers(84000000, 95000000)] //84-95 million
         [WrittenInScripts(WritingScripts.Latin, WritingScripts.Javanese)]
+        [MutuallyIntelligibleWrittenAcrossScripts(WritingScripts.Latin, LevelOfIntelligibility.Limited, WritingScripts.Javanese)]
+        [MutuallyIntelligibleWrittenAcrossScripts(WritingScripts.Javanese, LevelOfIntelligibility.Full, WritingScripts.Latin)]
         Javanese,
 
         [NumberOfFluentSpeakers(85000000, 100000000)] //85-100 million
@@ -345,6 +398,7 @@ namespace Existence.Earth.Languages
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.Spanish)]
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Limited, WorldLanguages.Portuguese)]
         [WrittenInScripts(WritingScripts.Latin)]
+        [MutuallyIntelligibleWrittenWith(WritingScripts.Latin, LevelOfIntelligibility.Partial, WorldLanguages.Spanish, WorldLanguages.Portuguese)]
         Italian,
 
         [NumberOfFluentSpeakers(60000000, 65000000)] //60-65 million
@@ -371,6 +425,7 @@ namespace Existence.Earth.Languages
         [NumberOfNativeSpeakers(30000000, 35000000)] //30-35 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.High, WorldLanguages.Russian)]
         [WrittenInScripts(WritingScripts.Cyrillic)]
+        [MutuallyIntelligibleWrittenWith(WritingScripts.Cyrillic, LevelOfIntelligibility.High, WorldLanguages.Russian)]
         Ukrainian,
 
         [NumberOfFluentSpeakers(28000000, 32000000)] //28-32 million
@@ -413,6 +468,7 @@ namespace Existence.Earth.Languages
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.High, WorldLanguages.Norwegian)]
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.Danish)]
         [WrittenInScripts(WritingScripts.Latin)]
+        [MutuallyIntelligibleWrittenWith(WritingScripts.Latin, LevelOfIntelligibility.High, WorldLanguages.Norwegian, WorldLanguages.Danish)]
         Swedish,
 
         [NumberOfFluentSpeakers(8000000, 10000000)] //8-10 million
@@ -424,6 +480,10 @@ namespace Existence.Earth.Languages
         [NumberOfNativeSpeakers(6500000, 8000000)] //6.5-8 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Full, WorldLanguages.Bosnian, WorldLanguages.Croatian)]
         [WrittenInScripts(WritingScripts.Cyrillic, WritingScripts.Latin)]
+        [MutuallyIntelligibleWrittenWith(WritingScripts.Latin, LevelOfIntelligibility.Full, WorldLanguages.Bosnian, WorldLanguages.Croatian)]
+        [MutuallyIntelligibleWrittenWith(WritingScripts.Cyrillic, LevelOfIntelligibility.Full, WorldLanguages.Bosnian)]
+        [MutuallyIntelligibleWrittenAcrossScripts(WritingScripts.Cyrillic, LevelOfIntelligibility.Full, WritingScripts.Latin)]
+        [MutuallyIntelligibleWrittenAcrossScripts(WritingScripts.Latin, LevelOfIntelligibility.Full, WritingScripts.Cyrillic)]
         Serbian,
 
         [NumberOfFluentSpeakers(6000000, 6500000)] //6-6.5 million
@@ -431,6 +491,7 @@ namespace Existence.Earth.Languages
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.High, WorldLanguages.Norwegian)]
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.Swedish)]
         [WrittenInScripts(WritingScripts.Latin)]
+        [MutuallyIntelligibleWrittenWith(WritingScripts.Latin, LevelOfIntelligibility.High, WorldLanguages.Norwegian, WorldLanguages.Swedish)]
         Danish,
 
         /// <summary>
@@ -440,18 +501,23 @@ namespace Existence.Earth.Languages
         [NumberOfFluentSpeakers(5500000, 6500000)] //5.5-6.5 million
         [NumberOfNativeSpeakers(5000000, 6000000)] //5-6 million
         [WrittenInScripts(WritingScripts.Cyrillic, WritingScripts.Mongolian)]
+        [MutuallyIntelligibleWrittenAcrossScripts(WritingScripts.Cyrillic, LevelOfIntelligibility.Limited, WritingScripts.Mongolian)]
+        [MutuallyIntelligibleWrittenAcrossScripts(WritingScripts.Mongolian, LevelOfIntelligibility.Limited, WritingScripts.Cyrillic)]
         Mongolian,
 
         [NumberOfFluentSpeakers(5500000, 6500000)] //5.5-6.5 million
         [NumberOfNativeSpeakers(5000000, 5600000)] //5-5.6 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Full, WorldLanguages.Bosnian, WorldLanguages.Serbian)]
         [WrittenInScripts(WritingScripts.Latin)]
+        [MutuallyIntelligibleWrittenWith(WritingScripts.Latin, LevelOfIntelligibility.Full, WorldLanguages.Bosnian, WorldLanguages.Serbian)]
         Croatian,
 
         [NumberOfFluentSpeakers(5300000, 5600000)] //5.3-5.6 million
         [NumberOfNativeSpeakers(5000000, 5300000)] //5-5.3 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.High, WorldLanguages.Danish, WorldLanguages.Swedish)]
         [WrittenInScripts(WritingScripts.Latin)]
+        [MutuallyIntelligibleWrittenWith(WritingScripts.Latin, LevelOfIntelligibility.Full, WorldLanguages.Danish)]
+        [MutuallyIntelligibleWrittenWith(WritingScripts.Latin, LevelOfIntelligibility.High, WorldLanguages.Swedish)]
         Norwegian,
 
         [NumberOfFluentSpeakers(2500000, 3200000)] //2.5-3.2 million
@@ -463,6 +529,10 @@ namespace Existence.Earth.Languages
         [NumberOfNativeSpeakers(2000000, 2700000)] //2-2.7 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Full, WorldLanguages.Croatian, WorldLanguages.Serbian)]
         [WrittenInScripts(WritingScripts.Latin, WritingScripts.Cyrillic)]
+        [MutuallyIntelligibleWrittenWith(WritingScripts.Latin, LevelOfIntelligibility.Full, WorldLanguages.Croatian, WorldLanguages.Serbian)]
+        [MutuallyIntelligibleWrittenWith(WritingScripts.Cyrillic, LevelOfIntelligibility.Full, WorldLanguages.Serbian)]
+        [MutuallyIntelligibleWrittenAcrossScripts(WritingScripts.Latin, LevelOfIntelligibility.High, WritingScripts.Cyrillic)]
+        [MutuallyIntelligibleWrittenAcrossScripts(WritingScripts.Cyrillic, LevelOfIntelligibility.Full, WritingScripts.Latin)]
         Bosnian,
 
         [NumberOfFluentSpeakers(700000, 950000)]
