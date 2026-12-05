@@ -69,7 +69,7 @@ namespace Existence.Earth.Languages
 
     /// <summary>
     /// the language is given official status by law, without being the sole or main official language
-    /// currently only applied to dependencies (<see cref="Countries.ExecutivePowerTypes.Dependency"/>)
+    /// e.g. dependencies (<see cref="Countries.ExecutivePowerTypes.Dependency"/>) and new zealand (māori)
     /// </summary>
     public class OfficialStatusLanguageByLawAttribute : Attribute
     {
@@ -106,7 +106,8 @@ namespace Existence.Earth.Languages
     }
 
     /// <summary>
-    /// no official language at the national level, MainLanguages are those used by at least 10% of the population
+    /// no main official language at the national level, MainLanguages are those used by at least 10% of the population
+    /// other languages can still have official status, see <see cref="OfficialStatusLanguageByLawAttribute"/>
     /// </summary>
     public class NoOfficialLanguageByLawAttribute : Attribute
     {
@@ -608,6 +609,15 @@ namespace Existence.Earth.Languages
         [NumberOfNativeSpeakers(40000, 80000)]
         [WrittenInScripts(WritingScripts.Latin)]
         Irish,
+
+        /// <summary>
+        /// new zealand, te reo māori, written with macrons for long vowels, ISO 639-3 mri
+        /// cook islands māori is a separate language
+        /// </summary>
+        [NumberOfFluentSpeakers(150000, 190000)]
+        [NumberOfNativeSpeakers(20000, 50000)]
+        [WrittenInScripts(WritingScripts.Latin)]
+        Maori,
 
         [NumberOfFluentSpeakers(120000, 170000)]
         [NumberOfNativeSpeakers(100000, 120000)]

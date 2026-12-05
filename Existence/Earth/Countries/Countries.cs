@@ -1427,6 +1427,8 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(5300000)] //5.3 million
         [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.ProportionalWithConstituencyCompensated)]
+        [OfficialStatusLanguageByLaw(OfficialLanguageLawSource.Statute, WorldLanguages.Maori)]
+        [NoOfficialLanguageByLaw(WorldLanguages.English)]
         NewZealand,
 
         [UnitedNationsMembership(1945, 10, 24)]
