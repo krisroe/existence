@@ -36,6 +36,8 @@ namespace Existence.Earth.Countries
         BoliviaSucre,
         BosniaAndHerzegovinaSarajevo,
         BotswanaGaborone,
+        BougainvilleArawa,
+        BougainvilleBuka,
         BrazilBrasilia,
         BrazilSaoPaulo,
         BritishVirginIslandsRoadTown,

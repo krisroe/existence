@@ -2346,6 +2346,32 @@ namespace Existence.Earth.Countries
             public static class Macau { }
         }
 
+        public static class PapuaNewGuinea
+        {
+            /// <summary>
+            /// The Autonomous Region of Bougainville is made up of Bougainville Island, Buka Island, and
+            /// smaller nearby islands, with roughly 300,000 people (2019). Geographically and culturally it
+            /// is part of the Solomon Islands chain. From 1988 to 1998 it was the scene of a civil war
+            /// that began over the Panguna copper and gold mine and killed an estimated 15,000-20,000
+            /// people. The 2001 Bougainville Peace Agreement created an autonomous government with its own
+            /// constitution, president, and parliament, and promised a non-binding independence referendum.
+            /// In the 2019 referendum, 97.7% of voters chose independence. Under the peace agreement the
+            /// result had to be ratified by Papua New Guinea's national parliament, which needed the
+            /// support of three-quarters of its 118 members. On December 2, 2026, parliament rejected
+            /// ratification 81-25. Prime Minister James Marape proposed a 15-year period of self-governance
+            /// instead, after which independence could be revisited. Bougainville President Ishmael Toroama
+            /// said the push for independence would continue, and some Bougainville leaders have suggested
+            /// declaring independence without Papua New Guinea's consent. A unilateral declaration would
+            /// make Bougainville a candidate for <see cref="CountryLikeThingsThatAreNotCountries"/>.
+            /// Buka has been the seat of government since the civil war damaged Arawa, which is the
+            /// largest town and the planned future capital.
+            /// </summary>
+            [Capital((int)WorldCities.BougainvilleBuka)]
+            [PlannedCapital((int)WorldCities.BougainvilleArawa)]
+            [LargestCity((int)WorldCities.BougainvilleArawa)]
+            public static class Bougainville { }
+        }
+
         public static class Kurdistan
         {
             /// <summary>
