@@ -1767,12 +1767,15 @@ namespace Existence.Earth.Countries
         [ExecutivePowerType(ExecutivePowerTypes.SemiPresidentialPremierPresidential)]
         SãoToméandPríncipe,
 
+        /// <summary>
+        /// Basic Law of Governance of 1992 treated as uncodified constitution
+        /// </summary>
         [UnitedNationsMembership(1945, 10, 24)]
         [Capital((int)WorldCities.SaudiArabiaRiyadh)]
         [LargestCity((int)WorldCities.SaudiArabiaJeddah)]
         [NumberOfMembers(35300000)] //35.3 million
         [ExecutivePowerType(ExecutivePowerTypes.AbsoluteMonarchy)]
-        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Arabic)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.ConstitutionUncodified, WorldLanguages.Arabic)]
         SaudiArabia,
 
         /// <summary>
