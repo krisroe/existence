@@ -175,6 +175,17 @@ namespace Existence.Earth.Languages
         [NumberOfNativeSpeakers(56000000, 60000000)] //56-60 million
         Gujarati,
 
+        /// <summary>
+        /// ethiopia
+        /// </summary>
+        [NumberOfFluentSpeakers(55000000, 60000000)] //55-60 million
+        [NumberOfNativeSpeakers(33000000, 38000000)] //33-38 million
+        Amharic,
+
+        [NumberOfFluentSpeakers(40000000, 50000000)] //40-50 million
+        [NumberOfNativeSpeakers(37000000, 45000000)] //37-45 million
+        Oromo,
+
         [NumberOfFluentSpeakers(41000000, 48000000)] //41-48 million
         [NumberOfNativeSpeakers(40000000, 45000000)] //40-45 million
         Polish,
@@ -187,16 +198,13 @@ namespace Existence.Earth.Languages
         [NumberOfNativeSpeakers(24000000, 26000000)] //24-26 million
         Romanian,
 
-        /// <summary>
-        /// ethiopia
-        /// </summary>
-        [NumberOfFluentSpeakers(26000000, 32000000)] //26-32 million
-        [NumberOfNativeSpeakers(22000000, 25000000)] //22-25 million
-        Amharic,
-
         [NumberOfFluentSpeakers(27000000, 29000000)] //27-29 million
         [NumberOfNativeSpeakers(23000000, 24000000)] //23-24 million
         Dutch,
+
+        [NumberOfFluentSpeakers(22000000, 26000000)] //22-26 million
+        [NumberOfNativeSpeakers(20000000, 24000000)] //20-24 million
+        Somali,
 
         [NumberOfFluentSpeakers(13000000, 15000000)] //13-15 million
         [NumberOfNativeSpeakers(12000000, 13000000)] //12-13 million
@@ -217,6 +225,10 @@ namespace Existence.Earth.Languages
         [NumberOfFluentSpeakers(8000000, 10000000)] //8-10 million
         [NumberOfNativeSpeakers(7000000, 8000000)] //7-8 million
         Tigrinya,
+
+        [NumberOfFluentSpeakers(2500000, 3200000)] //2.5-3.2 million
+        [NumberOfNativeSpeakers(2300000, 3000000)] //2.3-3 million
+        Afar,
 
         [NumberOfFluentSpeakers(700000, 950000)]
         [NumberOfNativeSpeakers(600000, 750000)]
