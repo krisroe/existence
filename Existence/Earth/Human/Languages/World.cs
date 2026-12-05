@@ -192,49 +192,58 @@ namespace Existence.Earth.Languages
         [NumberOfFluentSpeakers(1500000000, 1900000000)] //1.5-1.9 billion
         [NumberOfNativeSpeakers(380000000, 400000000)] //380-400 million
         [OfficialLanguageOf(OfficialLanguageContext.UnitedNations)]
+        [WrittenInScripts(WritingScripts.Latin)]
         English,
 
         [NumberOfFluentSpeakers(1100000000, 1300000000)] //1.1-1.3 billion
         [NumberOfNativeSpeakers(940000000, 1000000000)] //0.94-1 billion
         [OfficialLanguageOf(OfficialLanguageContext.UnitedNations)]
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Limited, WorldLanguages.Cantonese)]
+        [WrittenInScripts(WritingScripts.HanSimplified, WritingScripts.HanTraditional)]
         Mandarin,
 
         [NumberOfFluentSpeakers(600000000, 700000000)] //600-700 million
         [NumberOfNativeSpeakers(345000000, 370000000)] //345-370 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Full, WorldLanguages.Urdu)]
+        [WrittenInScripts(WritingScripts.Devanagari)]
         Hindi,
 
         [NumberOfFluentSpeakers(590000000, 600000000)] //590-600 million
         [NumberOfNativeSpeakers(495000000, 500000000)] //495-500 million
         [OfficialLanguageOf(OfficialLanguageContext.UnitedNations)]
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.Portuguese, WorldLanguages.Italian)]
+        [WrittenInScripts(WritingScripts.Latin)]
         Spanish,
 
         [NumberOfFluentSpeakers(390000000, 460000000)] //390-460 million
         [NumberOfNativeSpeakers(360000000, 400000000)] //360-400 million
         [OfficialLanguageOf(OfficialLanguageContext.UnitedNations)]
+        [WrittenInScripts(WritingScripts.Arabic)]
         Arabic,
 
         [NumberOfFluentSpeakers(300000000, 390000000)] //300-390 million
         [NumberOfNativeSpeakers(80000000, 90000000)] //80-90 million
         [OfficialLanguageOf(OfficialLanguageContext.UnitedNations)]
+        [WrittenInScripts(WritingScripts.Latin)]
         French,
 
         [NumberOfFluentSpeakers(260000000, 290000000)] //260-290 million
         [NumberOfNativeSpeakers(230000000, 250000000)] //230-250 million
+        [WrittenInScripts(WritingScripts.Bengali)]
         Bengali,
 
         [NumberOfFluentSpeakers(260000000, 285000000)] //260-285 million
         [NumberOfNativeSpeakers(150000000, 160000000)] //150-160 million
         [OfficialLanguageOf(OfficialLanguageContext.UnitedNations)]
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.Ukrainian)]
+        [WrittenInScripts(WritingScripts.Cyrillic)]
         Russian,
 
         [NumberOfFluentSpeakers(255000000, 280000000)] //255-280 million
         [NumberOfNativeSpeakers(235000000, 250000000)] //235-250 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.High, WorldLanguages.Spanish)]
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.Italian)]
+        [WrittenInScripts(WritingScripts.Latin)]
         Portuguese,
 
         /// <summary>
@@ -242,11 +251,13 @@ namespace Existence.Earth.Languages
         /// </summary>
         [NumberOfFluentSpeakers(250000000, 270000000)] //250-270 million
         [NumberOfNativeSpeakers(60000000, 70000000)] //60-70 million
+        [WrittenInScripts(WritingScripts.Latin, WritingScripts.Arabic)]
         Indonesian,
 
         [NumberOfFluentSpeakers(230000000, 270000000)] //230-270 million
         [NumberOfNativeSpeakers(70000000, 100000000)] //70-100 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Full, WorldLanguages.Hindi)]
+        [WrittenInScripts(WritingScripts.Arabic)]
         Urdu,
 
         /// <summary>
@@ -254,63 +265,78 @@ namespace Existence.Earth.Languages
         /// </summary>
         [NumberOfFluentSpeakers(125000000, 140000000)] //125-140 million
         [NumberOfNativeSpeakers(75000000, 80000000)] //75-80 million
+        [WrittenInScripts(WritingScripts.Arabic)]
         Persian,
 
         [NumberOfFluentSpeakers(120000000, 130000000)] //120-130 million
         [NumberOfNativeSpeakers(110000000, 115000000)] //110-115 million
+        [WrittenInScripts(WritingScripts.Gurmukhi, WritingScripts.Arabic)]
         Punjabi,
 
         [NumberOfFluentSpeakers(121000000, 127000000)] //121-127 million
         [NumberOfNativeSpeakers(120000000, 125000000)] //120-125 million
+        [WrittenInScripts(WritingScripts.Kanji, WritingScripts.Hiragana, WritingScripts.Katakana)]
         Japanese,
 
         [NumberOfFluentSpeakers(90000000, 135000000)] //90-135 million
         [NumberOfNativeSpeakers(75000000, 80000000)] //75-80 million
+        [WrittenInScripts(WritingScripts.Latin)]
         German,
 
         [NumberOfFluentSpeakers(80000000, 120000000)] //80-120 million
         [NumberOfNativeSpeakers(16000000, 20000000)] //16-20 million
+        [WrittenInScripts(WritingScripts.Latin)]
         Swahili,
 
         [NumberOfFluentSpeakers(90000000, 110000000)] //90-110 million
         [NumberOfNativeSpeakers(85000000, 100000000)] //85-100 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Limited, WorldLanguages.Mandarin)]
+        [WrittenInScripts(WritingScripts.HanTraditional, WritingScripts.HanSimplified)]
         Cantonese,
 
         [NumberOfFluentSpeakers(88000000, 95000000)] //88-95 million
         [NumberOfNativeSpeakers(85000000, 90000000)] //85-90 million
+        [WrittenInScripts(WritingScripts.Latin)]
         Vietnamese,
 
         [NumberOfFluentSpeakers(88000000, 93000000)] //88-93 million
         [NumberOfNativeSpeakers(85000000, 88000000)] //85-88 million
+        [WrittenInScripts(WritingScripts.Latin)]
         Turkish,
 
         [NumberOfFluentSpeakers(85000000, 100000000)] //85-100 million
         [NumberOfNativeSpeakers(84000000, 95000000)] //84-95 million
+        [WrittenInScripts(WritingScripts.Latin, WritingScripts.Javanese)]
         Javanese,
 
         [NumberOfFluentSpeakers(85000000, 100000000)] //85-100 million
         [NumberOfNativeSpeakers(82000000, 95000000)] //82-95 million
+        [WrittenInScripts(WritingScripts.Telugu)]
         Telugu,
 
         [NumberOfFluentSpeakers(86000000, 90000000)] //86-90 million
         [NumberOfNativeSpeakers(83000000, 85000000)] //83-85 million
+        [WrittenInScripts(WritingScripts.Devanagari)]
         Marathi,
 
         [NumberOfFluentSpeakers(80000000, 100000000)] //80-100 million
         [NumberOfNativeSpeakers(60000000, 70000000)] //60-70 million
+        [WrittenInScripts(WritingScripts.Thai)]
         Thai,
         
         [NumberOfFluentSpeakers(85000000, 90000000)] //85-90 million
         [NumberOfNativeSpeakers(75000000, 80000000)] //75-80 million
+        [WrittenInScripts(WritingScripts.Tamil)]
         Tamil,
 
         [NumberOfFluentSpeakers(78000000, 82000000)] //78-82 million
         [NumberOfNativeSpeakers(77000000, 80000000)] //77-80 million
+        [WrittenInScripts(WritingScripts.Hangul)]
         Korean,
 
         [NumberOfFluentSpeakers(75000000, 80000000)] //75-80 million
         [NumberOfNativeSpeakers(28000000, 30000000)] //28-30 million
+        [WrittenInScripts(WritingScripts.Latin)]
         Tagalog,
 
         [NumberOfFluentSpeakers(67000000, 72000000)] //67-72 million
@@ -318,115 +344,141 @@ namespace Existence.Earth.Languages
         [OfficialLanguageOf(OfficialLanguageContext.Vatican)]
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.Spanish)]
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Limited, WorldLanguages.Portuguese)]
+        [WrittenInScripts(WritingScripts.Latin)]
         Italian,
 
         [NumberOfFluentSpeakers(60000000, 65000000)] //60-65 million
         [NumberOfNativeSpeakers(56000000, 60000000)] //56-60 million
+        [WrittenInScripts(WritingScripts.Gujarati)]
         Gujarati,
 
         [NumberOfFluentSpeakers(55000000, 60000000)] //55-60 million
         [NumberOfNativeSpeakers(33000000, 38000000)] //33-38 million
+        [WrittenInScripts(WritingScripts.Geez)]
         Amharic,
 
         [NumberOfFluentSpeakers(40000000, 50000000)] //40-50 million
         [NumberOfNativeSpeakers(37000000, 45000000)] //37-45 million
+        [WrittenInScripts(WritingScripts.Latin)]
         Oromo,
 
         [NumberOfFluentSpeakers(41000000, 48000000)] //41-48 million
         [NumberOfNativeSpeakers(40000000, 45000000)] //40-45 million
+        [WrittenInScripts(WritingScripts.Latin)]
         Polish,
 
         [NumberOfFluentSpeakers(40000000, 50000000)] //40-50 million
         [NumberOfNativeSpeakers(30000000, 35000000)] //30-35 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.High, WorldLanguages.Russian)]
+        [WrittenInScripts(WritingScripts.Cyrillic)]
         Ukrainian,
 
         [NumberOfFluentSpeakers(28000000, 32000000)] //28-32 million
         [NumberOfNativeSpeakers(24000000, 26000000)] //24-26 million
+        [WrittenInScripts(WritingScripts.Latin)]
         Romanian,
 
         [NumberOfFluentSpeakers(27000000, 29000000)] //27-29 million
         [NumberOfNativeSpeakers(23000000, 24000000)] //23-24 million
+        [WrittenInScripts(WritingScripts.Latin)]
         Dutch,
 
         [NumberOfFluentSpeakers(22000000, 26000000)] //22-26 million
         [NumberOfNativeSpeakers(20000000, 24000000)] //20-24 million
+        [WrittenInScripts(WritingScripts.Latin)]
         Somali,
 
         [NumberOfFluentSpeakers(13000000, 15000000)] //13-15 million
         [NumberOfNativeSpeakers(12000000, 13000000)] //12-13 million
+        [WrittenInScripts(WritingScripts.Latin)]
         Hungarian,
 
         [NumberOfFluentSpeakers(13000000, 15000000)] //13-15 million
         [NumberOfNativeSpeakers(12000000, 13000000)] //12-13 million
+        [WrittenInScripts(WritingScripts.Greek)]
         Greek,
 
         [NumberOfFluentSpeakers(11000000, 13000000)] //11-13 million
         [NumberOfNativeSpeakers(9000000, 10000000)] //9-10 million
+        [WrittenInScripts(WritingScripts.Hebrew)]
         Hebrew,
 
         [NumberOfFluentSpeakers(10500000, 11500000)] //10.5-11.5 million
         [NumberOfNativeSpeakers(10000000, 10700000)] //10-10.7 million
+        [WrittenInScripts(WritingScripts.Latin)]
         Czech,
 
         [NumberOfFluentSpeakers(10000000, 12000000)] //10-12 million
         [NumberOfNativeSpeakers(9000000, 10000000)] //9-10 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.High, WorldLanguages.Norwegian)]
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.Danish)]
+        [WrittenInScripts(WritingScripts.Latin)]
         Swedish,
 
         [NumberOfFluentSpeakers(8000000, 10000000)] //8-10 million
         [NumberOfNativeSpeakers(7000000, 8000000)] //7-8 million
+        [WrittenInScripts(WritingScripts.Geez)]
         Tigrinya,
 
         [NumberOfFluentSpeakers(7500000, 9000000)] //7.5-9 million
         [NumberOfNativeSpeakers(6500000, 8000000)] //6.5-8 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Full, WorldLanguages.Bosnian, WorldLanguages.Croatian)]
+        [WrittenInScripts(WritingScripts.Cyrillic, WritingScripts.Latin)]
         Serbian,
 
         [NumberOfFluentSpeakers(6000000, 6500000)] //6-6.5 million
         [NumberOfNativeSpeakers(5500000, 6000000)] //5.5-6 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.High, WorldLanguages.Norwegian)]
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.Swedish)]
+        [WrittenInScripts(WritingScripts.Latin)]
         Danish,
 
         [NumberOfFluentSpeakers(5500000, 6500000)] //5.5-6.5 million
         [NumberOfNativeSpeakers(5000000, 5600000)] //5-5.6 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Full, WorldLanguages.Bosnian, WorldLanguages.Serbian)]
+        [WrittenInScripts(WritingScripts.Latin)]
         Croatian,
 
         [NumberOfFluentSpeakers(5300000, 5600000)] //5.3-5.6 million
         [NumberOfNativeSpeakers(5000000, 5300000)] //5-5.3 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.High, WorldLanguages.Danish, WorldLanguages.Swedish)]
+        [WrittenInScripts(WritingScripts.Latin)]
         Norwegian,
 
         [NumberOfFluentSpeakers(2500000, 3200000)] //2.5-3.2 million
         [NumberOfNativeSpeakers(2300000, 3000000)] //2.3-3 million
+        [WrittenInScripts(WritingScripts.Latin)]
         Afar,
 
         [NumberOfFluentSpeakers(2500000, 3000000)] //2.5-3 million
         [NumberOfNativeSpeakers(2000000, 2700000)] //2-2.7 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Full, WorldLanguages.Croatian, WorldLanguages.Serbian)]
+        [WrittenInScripts(WritingScripts.Latin, WritingScripts.Cyrillic)]
         Bosnian,
 
         [NumberOfFluentSpeakers(700000, 950000)]
         [NumberOfNativeSpeakers(600000, 750000)]
+        [WrittenInScripts(WritingScripts.Hebrew)]
         Yiddish,
 
         [NumberOfFluentSpeakers(300000, 560000)]
         [NumberOfNativeSpeakers(150000, 250000)]
+        [WrittenInScripts(WritingScripts.Latin)]
         Welsh,
 
         [NumberOfFluentSpeakers(350000, 400000)]
         [NumberOfNativeSpeakers(320000, 360000)]
+        [WrittenInScripts(WritingScripts.Latin)]
         Icelandic,
 
         [NumberOfFluentSpeakers(150000, 200000)]
         [NumberOfNativeSpeakers(40000, 80000)]
+        [WrittenInScripts(WritingScripts.Latin)]
         Irish,
 
         [NumberOfFluentSpeakers(120000, 170000)]
         [NumberOfNativeSpeakers(100000, 120000)]
+        [WrittenInScripts(WritingScripts.Latin)]
         Navajo,
 
         /// <summary>
@@ -434,6 +486,7 @@ namespace Existence.Earth.Languages
         /// </summary>
         [NumberOfFluentSpeakers(57000, 70000)]
         [NumberOfNativeSpeakers(20000, 35000)]
+        [WrittenInScripts(WritingScripts.Latin)]
         GaelicScottish,
 
         /// <summary>
@@ -441,36 +494,42 @@ namespace Existence.Earth.Languages
         /// </summary>
         [NumberOfFluentSpeakers(10000, 100000)]
         [NumberOfNativeSpeakers(1000, 2000)]
+        [WrittenInScripts(WritingScripts.Latin)]
         Esperanto,
 
         /// <summary>
         /// Alaska Native language, spoken mainly in western Alaska.
         /// </summary>
         [NumberOfSpeakers(10000, 13000)]
+        [WrittenInScripts(WritingScripts.Latin)]
         Yupik,
 
         /// <summary>
         /// Athabaskan family, spoken in Arizona, New Mexico.
         /// </summary>
         [NumberOfSpeakers(2000, 3000)]
+        [WrittenInScripts(WritingScripts.Latin)]
         Apache,
 
         /// <summary>
         /// Siouan language family
         /// </summary>
         [NumberOfSpeakers(2000, 2000)]
+        [WrittenInScripts(WritingScripts.Latin)]
         Lakota,
 
         /// <summary>
         /// Significant revitalization efforts, including language immersion schools in Oklahoma and North Carolina.
         /// </summary>
         [NumberOfSpeakers(1500, 2000)]
+        [WrittenInScripts(WritingScripts.CherokeeSyllabary, WritingScripts.Latin)]
         Cherokee,
 
         /// <summary>
         /// Siouan language family
         /// </summary>
         [NumberOfSpeakers(290, 300)]
+        [WrittenInScripts(WritingScripts.Latin)]
         Dakota,
 
         /// <summary>
@@ -480,6 +539,7 @@ namespace Existence.Earth.Languages
         /// Ho-Chunk people (self-name): Hoocąk
         /// </summary>
         [NumberOfSpeakers(100, 100)]
+        [WrittenInScripts(WritingScripts.Latin)]
         HoChunk,
 
         /// <summary>
@@ -489,6 +549,7 @@ namespace Existence.Earth.Languages
         /// Speaker names: Manuel Segovia, Isidro Velázquez (also seen as Isidro Velásquez)
         /// </summary>
         [NumberOfNativeSpeakers(2, 2)]
+        [WrittenInScripts(WritingScripts.Latin)]
         Ayapaneco,
 
         /// <summary>
@@ -497,6 +558,7 @@ namespace Existence.Earth.Languages
         /// Chance of "Hidden" Native speakers: Very unlikely, though small remote chance
         /// </summary>
         [NumberOfNativeSpeakers(1, 1)]
+        [WritingSystemUnknown]
         Taushiro,
 
         /// <summary>
@@ -508,6 +570,7 @@ namespace Existence.Earth.Languages
         /// </summary>
         [NumberOfFluentSpeakers(0, 0)]
         [NumberOfNativeSpeakers(0, 0)]
+        [WrittenInScripts(WritingScripts.Latin)]
         Wukchumni,
 
         /// <summary>
@@ -517,6 +580,7 @@ namespace Existence.Earth.Languages
         /// </summary>
         [NumberOfFluentSpeakers(0, 0)]
         [NumberOfNativeSpeakers(0, 0)]
+        [WrittenInScripts(WritingScripts.Latin)]
         Mandan,
 
         /// <summary>
@@ -526,6 +590,7 @@ namespace Existence.Earth.Languages
         /// </summary>
         [NumberOfFluentSpeakers(0, 0)]
         [NumberOfNativeSpeakers(0, 0)]
+        [WrittenInScripts(WritingScripts.Latin)]
         Klallam,
 
         /// <summary>
@@ -535,6 +600,7 @@ namespace Existence.Earth.Languages
         /// </summary>
         [NumberOfFluentSpeakers(0, 0)]
         [NumberOfNativeSpeakers(0, 0)]
+        [WritingSystemUnknown]
         Bo,
 
         /// <summary>
@@ -544,6 +610,7 @@ namespace Existence.Earth.Languages
         /// </summary>
         [NumberOfFluentSpeakers(0, 0)]
         [NumberOfNativeSpeakers(0, 0)]
+        [WrittenInScripts(WritingScripts.Latin)]
         Eyak,
 
         /// <summary>
@@ -553,6 +620,7 @@ namespace Existence.Earth.Languages
         /// </summary>
         [NumberOfFluentSpeakers(0, 0)]
         [NumberOfNativeSpeakers(0, 0)]
+        [WritingSystemUnknown]
         Ubykh,
 
         /// <summary>
@@ -562,6 +630,7 @@ namespace Existence.Earth.Languages
         /// </summary>
         [NumberOfFluentSpeakers(0, 0)]
         [NumberOfNativeSpeakers(0, 0)]
+        [WritingSystemUnknown]
         Wappo,
 
         /// <summary>
@@ -571,6 +640,7 @@ namespace Existence.Earth.Languages
         /// </summary>
         [NumberOfFluentSpeakers(0, 0)]
         [NumberOfNativeSpeakers(0, 0)]
+        [WritingSystemUnknown]
         Yana,
 
         /// <summary>
@@ -585,6 +655,7 @@ namespace Existence.Earth.Languages
         [NumberOfNativeSpeakers(0, 0)]
         [NumberOfSomewhatFunctionalSpeakers(1000, 5000)]
         [OfficialLanguageOf(OfficialLanguageContext.Vatican)]
+        [WrittenInScripts(WritingScripts.Latin)]
         Latin,
     }
 
