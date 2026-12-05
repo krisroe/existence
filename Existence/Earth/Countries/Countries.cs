@@ -2197,6 +2197,7 @@ namespace Existence.Earth.Countries
         /// </summary>
         [Capital((int)WorldCities.SpainBarcelona)]
         [LargestCity((int)WorldCities.SpainBarcelona)]
+        [PopulationEstimate(8113490)]
         public static class Catalonia { }
 
         /// <summary>
@@ -2218,6 +2219,7 @@ namespace Existence.Earth.Countries
         /// keep the country united, including the French-speaking parties of Wallonia.
         /// </summary>
         [LargestCity((int)WorldCities.BelgiumAntwerp)]
+        [PopulationEstimate(6864766)]
         public static class Flanders { }
 
         /// <summary>
@@ -2247,9 +2249,11 @@ namespace Existence.Earth.Countries
             /// </summary>
             [Capital((int)WorldCities.ItalyVenice)]
             [LargestCity((int)WorldCities.ItalyVerona)]
+            [PopulationEstimate(4851851)]
             public static class Veneto { }
             [Capital((int)WorldCities.ItalyMilan)]
             [LargestCity((int)WorldCities.ItalyMilan)]
+            [PopulationEstimate(10035481)]
             public static class Lombardy { }
 
             /// <summary>
@@ -2263,6 +2267,7 @@ namespace Existence.Earth.Countries
             /// </summary>
             [Capital((int)WorldCities.ItalyCagliari)]
             [LargestCity((int)WorldCities.ItalyCagliari)]
+            [PopulationEstimate(1561339)]
             public static class Sardinia { }
         }
 
@@ -2280,6 +2285,7 @@ namespace Existence.Earth.Countries
             /// </summary>
             [Capital((int)WorldCities.FranceAjaccio)]
             [LargestCity((int)WorldCities.FranceAjaccio)]
+            [PopulationEstimate(355486)]
             public static class Corsica { }
         }
 
@@ -2298,6 +2304,7 @@ namespace Existence.Earth.Countries
             /// </summary>
             [Capital((int)WorldCities.GreenlandNuuk)]
             [LargestCity((int)WorldCities.GreenlandNuuk)]
+            [PopulationEstimate(56542)]
             public static class Greenland { }
 
             /// <summary>
@@ -2310,6 +2317,7 @@ namespace Existence.Earth.Countries
             /// </summary>
             [Capital((int)WorldCities.FaroeIslandsTórshavn)]
             [LargestCity((int)WorldCities.FaroeIslandsTórshavn)]
+            [PopulationEstimate(55000)]
             public static class FaroeIslands { }
         }
 
@@ -2329,6 +2337,7 @@ namespace Existence.Earth.Countries
             /// </summary>
             [Capital((int)WorldCities.HongKongHongKong)]
             [LargestCity((int)WorldCities.HongKongHongKong)]
+            [PopulationEstimate(7498900)]
             public static class HongKong { }
 
             /// <summary>
@@ -2343,6 +2352,7 @@ namespace Existence.Earth.Countries
             /// </summary>
             [Capital((int)WorldCities.MacauMacau)]
             [LargestCity((int)WorldCities.MacauMacau)]
+            [PopulationEstimate(688900)]
             public static class Macau { }
         }
 
@@ -2350,7 +2360,7 @@ namespace Existence.Earth.Countries
         {
             /// <summary>
             /// The Autonomous Region of Bougainville is made up of Bougainville Island, Buka Island, and
-            /// smaller nearby islands, with roughly 300,000 people (2019). Geographically and culturally it
+            /// smaller nearby islands, with 367,093 people (2024 census). Geographically and culturally it
             /// is part of the Solomon Islands chain. From 1988 to 1998 it was the scene of a civil war
             /// that began over the Panguna copper and gold mine and killed an estimated 15,000-20,000
             /// people. The 2001 Bougainville Peace Agreement created an autonomous government with its own
@@ -2369,6 +2379,7 @@ namespace Existence.Earth.Countries
             [Capital((int)WorldCities.BougainvilleBuka)]
             [PlannedCapital((int)WorldCities.BougainvilleArawa)]
             [LargestCity((int)WorldCities.BougainvilleArawa)]
+            [PopulationEstimate(367093)]
             public static class Bougainville { }
         }
 
@@ -2474,6 +2485,7 @@ namespace Existence.Earth.Countries
         /// </summary>
         [Capital((int)WorldCities.CanadaQuebecCity)]
         [LargestCity((int)WorldCities.CanadaMontreal)]
+        [PopulationEstimate(9051022)]
         public static class Quebec { }
 
         /// <summary>
@@ -2489,6 +2501,7 @@ namespace Existence.Earth.Countries
         /// </summary>
         [Capital((int)WorldCities.PuertoRicoSanJuan)]
         [LargestCity((int)WorldCities.PuertoRicoSanJuan)]
+        [PopulationEstimate(3184835)]
         public static class PuertoRico { }
 
         /// <summary>
