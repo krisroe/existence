@@ -1016,6 +1016,8 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.IndiaMumbai)]
         [NumberOfMembers(1464000000)] //1.46 billion
         [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Hindi)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Statute, WorldLanguages.English)]
         India,
 
         [UnitedNationsMembership(1950, 9, 28)]

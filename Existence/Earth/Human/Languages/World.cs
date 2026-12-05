@@ -42,6 +42,10 @@ namespace Existence.Earth.Languages
         ProceduralRequirement,
     }
 
+    /// <summary>
+    /// can be applied more than once when official languages come from different sources, e.g. India: Hindi (constitution), English (statute)
+    /// </summary>
+    [AttributeUsage(AttributeTargets.All, AllowMultiple = true)]
     public class OfficialLanguageByLawAttribute : Attribute
     {
         public OfficialLanguageLawSource Source { get; set; }
@@ -131,6 +135,15 @@ namespace Existence.Earth.Languages
         }
     }
 
+    /// <summary>
+    /// Languages are grouped into one value when they are largely mutually intelligible and use the same writing system
+    /// (<see cref="WorldLanguages.Indonesian"/> includes Malay, <see cref="WorldLanguages.Persian"/> includes Dari).
+    /// They are separate values when they are not largely mutually intelligible (<see cref="WorldLanguages.Mandarin"/> and
+    /// <see cref="WorldLanguages.Cantonese"/>) or use different writing systems (<see cref="WorldLanguages.Hindi"/> and
+    /// <see cref="WorldLanguages.Urdu"/>, Persian and Tajik).
+    /// That rule can be broken when a country's law gives a language primary legal status, e.g. <see cref="WorldLanguages.Bosnian"/>,
+    /// <see cref="WorldLanguages.Croatian"/> and <see cref="WorldLanguages.Serbian"/>. The boundaries of this exception are not settled yet.
+    /// </summary>
     [TODO("Ladino/Bukhori/Tajik, Get all languages supported by Google Translate on this list, all wikipedia wikis would be better but any improvement is valuable")]
     public enum WorldLanguages
     {
