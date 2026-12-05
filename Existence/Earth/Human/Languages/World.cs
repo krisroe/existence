@@ -32,6 +32,11 @@ namespace Existence.Earth.Languages
         ConstitutionSubEntity,
 
         /// <summary>
+        /// a previous constitution that was suspended or replaced without a legitimate successor specifying official languages, e.g. afghanistan's 2004 constitution
+        /// </summary>
+        ConstitutionPrevious,
+
+        /// <summary>
         /// ordinary law passed by a legislature
         /// </summary>
         Statute,
@@ -222,7 +227,7 @@ namespace Existence.Earth.Languages
     /// That rule can be broken when a country's law gives a language primary legal status, e.g. <see cref="WorldLanguages.Bosnian"/>,
     /// <see cref="WorldLanguages.Croatian"/> and <see cref="WorldLanguages.Serbian"/>. The boundaries of this exception are not settled yet.
     /// </summary>
-    [TODO("Ladino/Bukhori/Tajik, Get all languages supported by Google Translate on this list, all wikipedia wikis would be better but any improvement is valuable")]
+    [TODO("Ladino/Bukhori, Get all languages supported by Google Translate on this list, all wikipedia wikis would be better but any improvement is valuable")]
     public enum WorldLanguages
     {
         [NumberOfFluentSpeakers(1500000000, 1900000000)] //1.5-1.9 billion
@@ -307,10 +312,13 @@ namespace Existence.Earth.Languages
         Urdu,
 
         /// <summary>
-        /// including farsi
+        /// includes iranian persian (farsi) and dari (afghanistan), excludes <see cref="Tajik"/> (cyrillic script)
+        /// ISO 639-3 fas macrolanguage (pes, prs)
+        /// speaker numbers may include tajik speakers, check before relying on them
         /// </summary>
         [NumberOfFluentSpeakers(125000000, 140000000)] //125-140 million
         [NumberOfNativeSpeakers(75000000, 80000000)] //75-80 million
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.High, WorldLanguages.Tajik)]
         [WrittenInScripts(WritingScripts.Arabic)]
         Persian,
 
@@ -404,6 +412,14 @@ namespace Existence.Earth.Languages
         [MutuallyIntelligibleWrittenWith(WritingScripts.Latin, LevelOfIntelligibility.Partial, WorldLanguages.Spanish, WorldLanguages.Portuguese)]
         Italian,
 
+        /// <summary>
+        /// afghanistan, pakistan (khyber pakhtunkhwa, balochistan), written in an extended perso-arabic alphabet, ISO 639-3 pus
+        /// </summary>
+        [NumberOfFluentSpeakers(60000000, 70000000)] //60-70 million
+        [NumberOfNativeSpeakers(55000000, 65000000)] //55-65 million
+        [WrittenInScripts(WritingScripts.Arabic)]
+        Pashto,
+
         [NumberOfFluentSpeakers(60000000, 65000000)] //60-65 million
         [NumberOfNativeSpeakers(56000000, 60000000)] //56-60 million
         [WrittenInScripts(WritingScripts.Gujarati)]
@@ -482,6 +498,16 @@ namespace Existence.Earth.Languages
         [WrittenInScripts(WritingScripts.Latin)]
         [MutuallyIntelligibleWrittenWith(WritingScripts.Latin, LevelOfIntelligibility.High, WorldLanguages.Norwegian, WorldLanguages.Danish)]
         Swedish,
+
+        /// <summary>
+        /// tajikistan, uzbekistan (samarkand, bukhara), variety of persian written in cyrillic since 1940, ISO 639-3 tgk
+        /// bukhori is a jewish dialect of tajik
+        /// </summary>
+        [NumberOfFluentSpeakers(9000000, 11000000)] //9-11 million
+        [NumberOfNativeSpeakers(8000000, 10000000)] //8-10 million
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.High, WorldLanguages.Persian)]
+        [WrittenInScripts(WritingScripts.Cyrillic)]
+        Tajik,
 
         [NumberOfFluentSpeakers(8000000, 10000000)] //8-10 million
         [NumberOfNativeSpeakers(7000000, 8000000)] //7-8 million

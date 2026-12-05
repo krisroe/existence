@@ -383,6 +383,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.AfghanistanKabul)]
         [NumberOfMembers(43800000)] //43.8 million
         [ExecutivePowerType(ExecutivePowerTypes.Theocratic)]
+        [OfficialLanguagesByLaw(OfficialLanguageLawSource.ConstitutionPrevious, WorldLanguages.Pashto, WorldLanguages.Persian)]
         Afghanistan,
 
         [UnitedNationsMembership(1955, 12, 14)]
@@ -1902,6 +1903,7 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(10800000)] //10.8 million
         [ExecutivePowerType(ExecutivePowerTypes.Autocracy)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.ProportionalWithConstituencyParallel)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Tajik)]
         Tajikistan,
 
         [UnitedNationsMembership(1961, 12, 14)]
