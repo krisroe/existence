@@ -1501,6 +1501,8 @@ namespace Existence.Earth.Countries
         /// self-governing in free association with New Zealand since 1974, Niueans are New Zealand citizens and
         /// New Zealand is responsible for defence. Runs its own foreign affairs.
         /// One of the world's largest raised coral islands. Far more Niueans live in New Zealand (~30,000) than on Niue.
+        /// Vagahau Niue Act 2012 makes Niuean "the official language of Niue". Article 23 of the constitution does not declare
+        /// official languages, but makes Niuean and English the languages of the Assembly, with equally authentic versions of laws.
         /// </summary>
         [FreeAssociation(NewZealand, 1974, 10, 19)]
         [UnitedNationsTreatyMakingCapacity(1994)]
@@ -1508,6 +1510,8 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.NiueAlofi)]
         [NumberOfMembers(1700)] //1,700
         [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Statute, WorldLanguages.Niuean)]
+        [OfficialStatusLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.English)]
         Niue,
 
         /// <summary>

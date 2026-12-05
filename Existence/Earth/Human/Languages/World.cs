@@ -659,6 +659,16 @@ namespace Existence.Earth.Languages
         Yupik,
 
         /// <summary>
+        /// niue, vagahau niue, most speakers live in new zealand, ISO 639-3 niu
+        /// tongic branch of polynesian, closer to tongan than to new zealand <see cref="Maori"/>
+        /// endangered, use is declining in the new zealand diaspora
+        /// </summary>
+        [NumberOfFluentSpeakers(6000, 9000)]
+        [NumberOfNativeSpeakers(4000, 7000)]
+        [WrittenInScripts(WritingScripts.Latin)]
+        Niuean,
+
+        /// <summary>
         /// Athabaskan family, spoken in Arizona, New Mexico.
         /// </summary>
         [NumberOfSpeakers(2000, 3000)]
