@@ -2463,6 +2463,19 @@ namespace Existence.Earth.Countries
             [LargestCity((int)WorldCities.FranceAjaccio)]
             [PopulationEstimate(355486)]
             public static class Corsica { }
+
+            /// <summary>
+            /// Réunion is an island in the Indian Ocean east of Madagascar, an overseas department and region of
+            /// France since 1946, and an outermost region of the European Union. It was uninhabited until French
+            /// settlement from 1665 (as Île Bourbon), and slavery was abolished there in 1848. Indentured workers
+            /// from India and later migrants from China and Gujarat followed. French is the only official language,
+            /// and <see cref="WorldLanguages.FrenchCreoleReunion"/> is the everyday language of most of the island.
+            /// Autonomist and independence movements have existed but support for leaving France is small.
+            /// </summary>
+            [Capital((int)WorldCities.ReunionSaintDenis)]
+            [LargestCity((int)WorldCities.ReunionSaintDenis)]
+            [PopulationEstimate(885700)]
+            public static class Reunion { }
         }
 
         public static class Denmark
@@ -2530,6 +2543,22 @@ namespace Existence.Earth.Countries
             [LargestCity((int)WorldCities.MacauMacau)]
             [PopulationEstimate(688900)]
             public static class Macau { }
+        }
+
+        public static class Mauritius
+        {
+            /// <summary>
+            /// Rodrigues is an island about 560 km east of Mauritius and an autonomous region of it. Under the
+            /// Rodrigues Regional Assembly Act 2001 it has had its own elected Regional Assembly and Executive
+            /// Council, led by a Chief Commissioner, since 2002. The push for autonomy was led by the Organisation
+            /// du Peuple Rodriguais (OPR) under Serge Clair. There is no significant independence movement.
+            /// Most of the population is of African and Malagasy descent, and the everyday language is Rodriguan
+            /// creole, a variety of <see cref="WorldLanguages.FrenchCreoleMauritius"/>.
+            /// </summary>
+            [Capital((int)WorldCities.RodriguesPortMathurin)]
+            [LargestCity((int)WorldCities.RodriguesPortMathurin)]
+            [PopulationEstimate(44000)]
+            public static class Rodrigues { }
         }
 
         public static class PapuaNewGuinea

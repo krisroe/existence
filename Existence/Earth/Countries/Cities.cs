@@ -239,6 +239,8 @@ namespace Existence.Earth.Countries
         PortugalLisbon,
         PuertoRicoSanJuan,
         QatarDoha,
+        ReunionSaintDenis,
+        RodriguesPortMathurin,
         RomaniaBucharest,
         RussiaBalashikha,
         RussiaBarnaul,
