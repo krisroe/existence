@@ -729,6 +729,25 @@ namespace Existence.Earth.Languages
         Yupik,
 
         /// <summary>
+        /// louisiana creole, kouri-vini, French-based creole, ISO 639-3 lou
+        /// atlantic (caribbean) branch of the French creoles, closest to <see cref="FrenchCreoleHaiti"/>
+        /// formed among enslaved africans (many from senegambia) in 18th century french louisiana, then reinforced by
+        /// the 1809-1810 arrival of about 10,000 refugees from saint-domingue (haiti) by way of cuba
+        /// severely endangered, mostly elderly speakers in st martin, st landry, pointe coupee and nearby parishes, speaker estimates vary widely
+        /// revitalisation since the 2010s under the kouri-vini name with a standard orthography, dictionary by valdman et al. (1998)
+        /// no official status, louisiana has no official language, CODOFIL (1968) promotes french and more recently creole
+        /// not the same as cajun french (louisiana french), which descends from acadian french and is a variety of <see cref="French"/>, not a creole
+        /// many speakers have used both and the boundary between them can blur
+        /// </summary>
+        [NumberOfFluentSpeakers(6000, 10000)]
+        [NumberOfNativeSpeakers(4000, 8000)]
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.FrenchCreoleHaiti)]
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Limited, WorldLanguages.FrenchCreoleMauritius, WorldLanguages.FrenchCreoleSeychelles, WorldLanguages.FrenchCreoleReunion)]
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Limited, WorldLanguages.French)]
+        [WrittenInScripts(WritingScripts.Latin)]
+        FrenchCreoleLouisiana,
+
+        /// <summary>
         /// niue, vagahau niue, most speakers live in new zealand, ISO 639-3 niu
         /// tongic branch of polynesian, closer to <see cref="Tongan"/> than to new zealand <see cref="Maori"/>
         /// endangered, use is declining in the new zealand diaspora
