@@ -477,6 +477,18 @@ namespace Existence.Earth.Languages
         [WrittenInScripts(WritingScripts.Latin)]
         Somali,
 
+        /// <summary>
+        /// kreyol ayisyen, French-based creole, ISO 639-3 hat
+        /// the largest creole language, spoken by nearly all of haiti plus a large diaspora in the united states, canada, france and the dominican republic
+        /// standard orthography from 1979 (made official in 1980)
+        /// intelligibility with <see cref="French"/> is limited, and with the indian ocean creoles (<see cref="FrenchCreoleMauritius"/>) is low because they formed separately
+        /// </summary>
+        [NumberOfFluentSpeakers(12000000, 13000000)] //12-13 million
+        [NumberOfNativeSpeakers(12000000, 13000000)] //12-13 million
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Limited, WorldLanguages.French)]
+        [WrittenInScripts(WritingScripts.Latin)]
+        FrenchCreoleHaiti,
+
         [NumberOfFluentSpeakers(13000000, 15000000)] //13-15 million
         [NumberOfNativeSpeakers(12000000, 13000000)] //12-13 million
         [WrittenInScripts(WritingScripts.Latin)]
@@ -593,14 +605,35 @@ namespace Existence.Earth.Languages
         /// <summary>
         /// kreol morisien, French-based creole, ISO 639-3 mfe
         /// home language of most of mauritius, standard orthography from 2011, taught in schools since 2012
-        /// largely mutually intelligible with seychellois creole and rodriguan creole
+        /// includes rodriguan creole, spoken on rodrigues (an autonomous island of mauritius, about 43,000 people)
+        /// rodriguan has some differences in vocabulary and pronunciation, keeps some older features, and has fewer bhojpuri borrowings,
+        /// but is nearly fully intelligible with the creole of the main island, and has no separate ISO code
+        /// largely mutually intelligible with <see cref="FrenchCreoleSeychelles"/>, which is kept separate because of its constitutional status in seychelles
         /// intelligibility with <see cref="French"/> is limited for French speakers but higher in the other direction because most Mauritians know some French
         /// </summary>
         [NumberOfFluentSpeakers(1200000, 1300000)] //1.2-1.3 million
         [NumberOfNativeSpeakers(1000000, 1150000)] //1-1.15 million
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.High, WorldLanguages.FrenchCreoleSeychelles)]
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.FrenchCreoleReunion)]
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Limited, WorldLanguages.French)]
         [WrittenInScripts(WritingScripts.Latin)]
         FrenchCreoleMauritius,
+
+        /// <summary>
+        /// kreol renyone, French-based creole of reunion (an overseas department of france), ISO 639-3 rcf
+        /// the oldest of the indian ocean creoles, settled from 1665 with a long early period of small farms in which french settlers
+        /// lived closely with malagasy and other workers, so its grammar is closer to <see cref="French"/> and some linguists call it a semi-creole
+        /// speech runs along a continuum from basilectal creole to near-French
+        /// no settled standard orthography, competing systems include Lekritir 77, KWZ and Tangol
+        /// no official status, french is the only official language of france (constitution article 2), regional languages are recognised as heritage only (article 75-1)
+        /// formed separately from <see cref="FrenchCreoleMauritius"/>, so the two are only partially intelligible despite being neighbours
+        /// </summary>
+        [NumberOfFluentSpeakers(750000, 850000)]
+        [NumberOfNativeSpeakers(600000, 750000)]
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.FrenchCreoleMauritius, WorldLanguages.FrenchCreoleSeychelles)]
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.French)]
+        [WrittenInScripts(WritingScripts.Latin)]
+        FrenchCreoleReunion,
 
         [NumberOfFluentSpeakers(700000, 950000)]
         [NumberOfNativeSpeakers(600000, 750000)]
@@ -626,6 +659,21 @@ namespace Existence.Earth.Languages
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.Niuean)]
         [WrittenInScripts(WritingScripts.Latin)]
         Tongan,
+
+        /// <summary>
+        /// kreol seselwa, French-based creole, ISO 639-3 crs
+        /// an offshoot of <see cref="FrenchCreoleMauritius"/>, brought by settlers and enslaved people from ile de france (mauritius) from 1770,
+        /// separated after seychelles became a british colony of its own in 1814
+        /// by the grouping rule it would sit inside <see cref="FrenchCreoleMauritius"/>, but is kept separate because the constitution of seychelles gives it national language status
+        /// standard orthography from 1981, used as a medium of early schooling
+        /// </summary>
+        [NumberOfFluentSpeakers(100000, 115000)]
+        [NumberOfNativeSpeakers(90000, 100000)]
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.High, WorldLanguages.FrenchCreoleMauritius)]
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.FrenchCreoleReunion)]
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Limited, WorldLanguages.French)]
+        [WrittenInScripts(WritingScripts.Latin)]
+        FrenchCreoleSeychelles,
 
         [NumberOfFluentSpeakers(150000, 200000)]
         [NumberOfNativeSpeakers(40000, 80000)]

@@ -1025,6 +1025,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.HaitiPortauPrince)]
         [NumberOfMembers(11900000)] //11.9 million
         [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
+        [OfficialLanguagesByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.FrenchCreoleHaiti, WorldLanguages.French)]
         Haiti,
 
         [UnitedNationsMembership(1945, 12, 17)]
@@ -1821,6 +1822,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.SeychellesVictoria)]
         [NumberOfMembers(125000)] //125,000
         [ExecutivePowerType(ExecutivePowerTypes.Presidential)]
+        [OfficialLanguagesByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.FrenchCreoleSeychelles, WorldLanguages.English, WorldLanguages.French)]
         Seychelles,
 
         [UnitedNationsMembership(1961, 9, 27)]
