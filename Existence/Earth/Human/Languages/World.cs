@@ -590,6 +590,18 @@ namespace Existence.Earth.Languages
         [MutuallyIntelligibleWrittenAcrossScripts(WritingScripts.Cyrillic, LevelOfIntelligibility.Full, WritingScripts.Latin)]
         Bosnian,
 
+        /// <summary>
+        /// kreol morisien, French-based creole, ISO 639-3 mfe
+        /// home language of most of mauritius, standard orthography from 2011, taught in schools since 2012
+        /// largely mutually intelligible with seychellois creole and rodriguan creole
+        /// intelligibility with <see cref="French"/> is limited for French speakers but higher in the other direction because most Mauritians know some French
+        /// </summary>
+        [NumberOfFluentSpeakers(1200000, 1300000)] //1.2-1.3 million
+        [NumberOfNativeSpeakers(1000000, 1150000)] //1-1.15 million
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Limited, WorldLanguages.French)]
+        [WrittenInScripts(WritingScripts.Latin)]
+        FrenchCreoleMauritius,
+
         [NumberOfFluentSpeakers(700000, 950000)]
         [NumberOfNativeSpeakers(600000, 750000)]
         [WrittenInScripts(WritingScripts.Hebrew)]

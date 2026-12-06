@@ -1359,6 +1359,8 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.MauritiusPortLouis)]
         [NumberOfMembers(1260000)] //1.26 million
         [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
+        [GovernmentWorkingLanguages(WorldLanguages.English, WorldLanguages.French)]
+        [NoOfficialLanguageByLaw(WorldLanguages.FrenchCreoleMauritius)]
         Mauritius,
 
         [UnitedNationsMembership(1945, 11, 7)]
@@ -1768,7 +1770,7 @@ namespace Existence.Earth.Countries
         SãoToméandPríncipe,
 
         /// <summary>
-        /// Basic Law of Governance of 1992 treated as uncodified constitution
+        /// Basic Law of Governance of 1992 treated as uncodified constitution (declared Quran and Sunnah as the constitution)
         /// </summary>
         [UnitedNationsMembership(1945, 10, 24)]
         [Capital((int)WorldCities.SaudiArabiaRiyadh)]
