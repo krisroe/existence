@@ -393,6 +393,18 @@ namespace Existence.Earth.Languages
         [NumberOfNativeSpeakers(60000000, 70000000)] //60-70 million
         [WrittenInScripts(WritingScripts.Thai)]
         Thai,
+
+        /// <summary>
+        /// nigerian pidgin, naija, English-based pidgin/creole, ISO 639-3 pcm
+        /// the most widely spoken language in nigeria, used across ethnic lines, and a native language for a growing number of people in cities such as lagos, warri and port harcourt
+        /// no official status and no settled orthography, the naija langwej akedemi has proposed a standard
+        /// closely related to the pidgins of cameroon and ghana
+        /// </summary>
+        [NumberOfFluentSpeakers(75000000, 120000000)] //75-120 million
+        [NumberOfNativeSpeakers(5000000, 10000000)] //5-10 million
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.English)]
+        [WrittenInScripts(WritingScripts.Latin)]
+        EnglishPidginNigeria,
         
         [NumberOfFluentSpeakers(85000000, 90000000)] //85-90 million
         [NumberOfNativeSpeakers(75000000, 80000000)] //75-80 million
@@ -404,6 +416,18 @@ namespace Existence.Earth.Languages
         [WrittenInScripts(WritingScripts.Hangul)]
         Korean,
 
+        /// <summary>
+        /// chadic branch of afro-asiatic, northern nigeria and southern niger, widely used as a lingua franca across west africa, ISO 639-3 hau
+        /// written in latin (boko) and also in arabic script (ajami)
+        /// </summary>
+        [NumberOfFluentSpeakers(80000000, 100000000)] //80-100 million
+        [NumberOfNativeSpeakers(50000000, 60000000)] //50-60 million
+        [WrittenInScripts(WritingScripts.Latin, WritingScripts.Arabic)]
+        Hausa,
+
+        /// <summary>
+        /// includes filipino, the national language of the philippines, which is standardised tagalog
+        /// </summary>
         [NumberOfFluentSpeakers(75000000, 80000000)] //75-80 million
         [NumberOfNativeSpeakers(28000000, 30000000)] //28-30 million
         [WrittenInScripts(WritingScripts.Latin)]
@@ -431,6 +455,15 @@ namespace Existence.Earth.Languages
         [WrittenInScripts(WritingScripts.Gujarati)]
         Gujarati,
 
+        /// <summary>
+        /// volta-niger branch of niger-congo, southwestern nigeria, benin and togo, ISO 639-3 yor
+        /// tonal, written in latin with diacritics marking tone
+        /// </summary>
+        [NumberOfFluentSpeakers(48000000, 55000000)] //48-55 million
+        [NumberOfNativeSpeakers(42000000, 48000000)] //42-48 million
+        [WrittenInScripts(WritingScripts.Latin)]
+        Yoruba,
+
         [NumberOfFluentSpeakers(55000000, 60000000)] //55-60 million
         [NumberOfNativeSpeakers(33000000, 38000000)] //33-38 million
         [WrittenInScripts(WritingScripts.Geez)]
@@ -445,6 +478,15 @@ namespace Existence.Earth.Languages
         [NumberOfNativeSpeakers(40000000, 45000000)] //40-45 million
         [WrittenInScripts(WritingScripts.Latin)]
         Polish,
+
+        /// <summary>
+        /// volta-niger branch of niger-congo, southeastern nigeria, ISO 639-3 ibo
+        /// tonal, many dialects, written in latin (standard orthography based on the onwu alphabet)
+        /// </summary>
+        [NumberOfFluentSpeakers(32000000, 42000000)] //32-42 million
+        [NumberOfNativeSpeakers(30000000, 40000000)] //30-40 million
+        [WrittenInScripts(WritingScripts.Latin)]
+        Igbo,
 
         [NumberOfFluentSpeakers(40000000, 50000000)] //40-50 million
         [NumberOfNativeSpeakers(30000000, 35000000)] //30-35 million
@@ -488,6 +530,21 @@ namespace Existence.Earth.Languages
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Limited, WorldLanguages.French)]
         [WrittenInScripts(WritingScripts.Latin)]
         FrenchCreoleHaiti,
+
+        /// <summary>
+        /// isan, northeastern thailand, a lao language that thai linguists and the thai state treat as a dialect of thai, ISO 639-3 tts
+        /// spoken intelligibility with <see cref="LaoLaos"/> is very high, it is split by writing system since isan is now written in <see cref="WritingScripts.Thai"/>
+        /// (the traditional tai noi script fell out of use in the 20th century) and lao in <see cref="WritingScripts.Lao"/>
+        /// nearly all speakers are bilingual in <see cref="Thai"/>, which has strongly influenced its vocabulary, especially among younger speakers
+        /// </summary>
+        [NumberOfFluentSpeakers(18000000, 22000000)] //18-22 million
+        [NumberOfNativeSpeakers(13000000, 16000000)] //13-16 million
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Full, WorldLanguages.LaoLaos)]
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.High, WorldLanguages.Thai)]
+        [WrittenInScripts(WritingScripts.Thai)]
+        [MutuallyIntelligibleWrittenWith(WritingScripts.Thai, LevelOfIntelligibility.Partial, WorldLanguages.Thai)]
+        [MutuallyIntelligibleWrittenAcrossScripts(WritingScripts.Thai, LevelOfIntelligibility.Partial, WritingScripts.Lao)]
+        LaoIsanThailand,
 
         [NumberOfFluentSpeakers(13000000, 15000000)] //13-15 million
         [NumberOfNativeSpeakers(12000000, 13000000)] //12-13 million
@@ -564,6 +621,20 @@ namespace Existence.Earth.Languages
         [MutuallyIntelligibleWrittenWith(WritingScripts.Latin, LevelOfIntelligibility.Full, WorldLanguages.Danish)]
         [MutuallyIntelligibleWrittenWith(WritingScripts.Latin, LevelOfIntelligibility.High, WorldLanguages.Swedish)]
         Norwegian,
+
+        /// <summary>
+        /// laos, ISO 639-3 lao
+        /// many ethnic minorities in laos speak it as a second language
+        /// see <see cref="LaoIsanThailand"/>, which is spoken in thailand by several times as many people
+        /// partially intelligible with <see cref="Thai"/>, helped by thai television being widely watched in laos
+        /// </summary>
+        [NumberOfFluentSpeakers(6000000, 7500000)] //6-7.5 million
+        [NumberOfNativeSpeakers(3500000, 4500000)] //3.5-4.5 million
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Full, WorldLanguages.LaoIsanThailand)]
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.Thai)]
+        [WrittenInScripts(WritingScripts.Lao)]
+        [MutuallyIntelligibleWrittenAcrossScripts(WritingScripts.Lao, LevelOfIntelligibility.Partial, WritingScripts.Thai)]
+        LaoLaos,
 
         /// <summary>
         /// mongolia, khalkha standard, ISO 639-3 khk

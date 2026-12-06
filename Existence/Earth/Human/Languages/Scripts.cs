@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using Existence.Earth.Alphabet;
 
 namespace Existence.Earth.Languages
@@ -71,6 +71,13 @@ namespace Existence.Earth.Languages
         [UnicodeEncodingDetail("Fully encoded. Words are written without spaces between them, so line breaking and word search need a dictionary rather than just the encoding.")]
         [WritingScriptDirection(WritingDirections.LeftToRight)]
         Thai,
+
+        /// <summary>
+        /// laos, a close relative of the <see cref="Thai"/> script with simplified spelling
+        /// </summary>
+        [UnicodeEncodingDetail("Fully encoded. Like Thai, words are written without spaces between them, and some historical letters for Pali and Sanskrit loanwords were only added in Unicode 12 (2019).")]
+        [WritingScriptDirection(WritingDirections.LeftToRight)]
+        Lao,
 
         /// <summary>
         /// aksara jawa / hanacaraka

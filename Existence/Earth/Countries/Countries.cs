@@ -697,6 +697,7 @@ namespace Existence.Earth.Countries
         [Abbreviation("PRC")]
         [NumberOfMembers(1407000000)] //1.41 billion
         [ExecutivePowerType(ExecutivePowerTypes.OnePartyState)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Statute, WorldLanguages.Mandarin)]
         China,
 
         [UnitedNationsMembership(1945, 11, 5)]
@@ -1195,6 +1196,7 @@ namespace Existence.Earth.Countries
         [FullName("Lao People’s Democratic Republic")]
         [NumberOfMembers(7900000)] //7.9 million
         [ExecutivePowerType(ExecutivePowerTypes.OnePartyState)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.LaoLaos)]
         Laos,
 
         [UnitedNationsMembership(1991, 9, 17)]
@@ -1493,11 +1495,19 @@ namespace Existence.Earth.Countries
         [ExecutivePowerType(ExecutivePowerTypes.MilitaryJunta)]
         Niger,
 
+        /// <summary>
+        /// The constitution names no official language. Section 55 says the business of the National Assembly is
+        /// conducted in English, and in Hausa, Igbo and Yoruba when adequate arrangements have been made, which in
+        /// practice they have not, so English is the working language of government. Nigerian Pidgin is also very
+        /// widely spoken, see <see cref="WorldLanguages.EnglishPidginNigeria"/>.
+        /// </summary>
         [UnitedNationsMembership(1960, 10, 7)]
         [Capital((int)WorldCities.NigeriaAbuja)]
         [LargestCity((int)WorldCities.NigeriaLagos)]
         [NumberOfMembers(237500000)] //237.5 million
         [ExecutivePowerType(ExecutivePowerTypes.Presidential)]
+        [GovernmentWorkingLanguages(WorldLanguages.English)]
+        [NoOfficialLanguageByLaw(WorldLanguages.EnglishPidginNigeria, WorldLanguages.English, WorldLanguages.Hausa, WorldLanguages.Yoruba, WorldLanguages.Igbo)]
         Nigeria,
 
         /// <summary>
@@ -1673,6 +1683,7 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(113600000)] //113.6 million
         [ExecutivePowerType(ExecutivePowerTypes.Presidential)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.ProportionalWithConstituencyParallel)]
+        [OfficialLanguagesByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Tagalog, WorldLanguages.English)]
         Philippines,
 
         [UnitedNationsMembership(1945, 10, 24)]
@@ -1992,6 +2003,8 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(71600000)] //71.6 million
         [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.ProportionalWithConstituencyParallel)]
+        [GovernmentWorkingLanguages(WorldLanguages.Thai)]
+        [NoOfficialLanguageByLaw(WorldLanguages.Thai, WorldLanguages.LaoIsanThailand)]
         Thailand,
 
         [UnitedNationsMembership(1960, 9, 20)]
