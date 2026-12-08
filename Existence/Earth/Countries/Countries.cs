@@ -427,11 +427,20 @@ namespace Existence.Earth.Countries
         [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Albanian)]
         Albania,
 
+        /// <summary>
+        /// Article 3 of the constitution makes Arabic the national and official language, as it has been since
+        /// independence in 1962. Tamazight was made a national language in 2002 after the 2001 Black Spring protests
+        /// in Kabylie, and an official language in the 2016 constitutional revision (Article 4), which also created
+        /// an Algerian Academy of the Tamazight Language to standardize it. Everyday speech is Algerian Arabic
+        /// (Darja) rather than standard Arabic. <see cref="WorldLanguages.French"/> has no official status but is
+        /// still widely used in business, higher education, and parts of the administration.
+        /// </summary>
         [UnitedNationsMembership(1962, 10, 8)]
         [Capital((int)WorldCities.AlgeriaAlgiers)]
         [LargestCity((int)WorldCities.AlgeriaAlgiers)]
         [NumberOfMembers(47400000)] //47.4 million
         [ExecutivePowerType(ExecutivePowerTypes.Autocracy)]
+        [OfficialLanguagesByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Arabic, WorldLanguages.Tamazight)]
         Algeria,
 
         /// <summary>
@@ -1444,11 +1453,23 @@ namespace Existence.Earth.Countries
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
         Montenegro,
 
+        /// <summary>
+        /// Article 5 of the 2011 constitution, adopted after the Arab Spring protests, keeps Arabic as the official
+        /// language of the state and makes Tamazight (Amazigh) also an official language, as the common heritage of
+        /// all Moroccans. An organic law passed in 2019 set out how Tamazight is to be phased into public life,
+        /// education, and the administration. Neo-Tifinagh was chosen as its official script in 2003, on the
+        /// advice of the Royal Institute of Amazigh Culture (IRCAM). The constitution also calls for preserving
+        /// Hassaniya Arabic, spoken in the south and in Western Sahara. Everyday speech is Moroccan Arabic (Darija)
+        /// rather than standard Arabic, and about a quarter of Moroccans speak Tamazight.
+        /// <see cref="WorldLanguages.French"/> has no official status but is widely used in business, higher
+        /// education, and government.
+        /// </summary>
         [UnitedNationsMembership(1956, 11, 12)]
         [Capital((int)WorldCities.MoroccoRabat)]
         [LargestCity((int)WorldCities.MoroccoCasablanca)]
         [NumberOfMembers(36800000)] //36.8 million
         [ExecutivePowerType(ExecutivePowerTypes.ExecutiveMonarchy)]
+        [OfficialLanguagesByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Arabic, WorldLanguages.Tamazight)]
         Morocco,
 
         [UnitedNationsMembership(1975, 9, 16)]

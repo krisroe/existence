@@ -530,6 +530,20 @@ namespace Existence.Earth.Languages
         [WrittenInScripts(WritingScripts.Latin)]
         Dutch,
 
+        /// <summary>
+        /// the berber languages of north africa, an afroasiatic branch, under the name used for them in law. official
+        /// in morocco (2011) and algeria (2016), ISO 639-5 ber for the family. not a single language: the main varieties
+        /// are tashelhit, central atlas tamazight, and tarifit in morocco, kabyle, chaoui, and mozabite in algeria, and
+        /// tamasheq (tuareg) in the sahara, with intelligibility between them ranging from high to limited, and they could
+        /// be split into separate entries. morocco's IRCAM promotes a standard moroccan amazigh written in neo-tifinagh;
+        /// kabyle is mostly written in latin; arabic script is also used. speaker estimates vary widely because many
+        /// berbers have shifted to arabic
+        /// </summary>
+        [NumberOfFluentSpeakers(22000000, 30000000)] //22-30 million
+        [NumberOfNativeSpeakers(20000000, 28000000)] //20-28 million
+        [WrittenInScripts(WritingScripts.Tifinagh, WritingScripts.Latin, WritingScripts.Arabic)]
+        Tamazight,
+
         [NumberOfFluentSpeakers(22000000, 26000000)] //22-26 million
         [NumberOfNativeSpeakers(20000000, 24000000)] //20-24 million
         [WrittenInScripts(WritingScripts.Latin)]

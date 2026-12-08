@@ -133,6 +133,15 @@ namespace Existence.Earth.Languages
         [UnicodeEncodingDetail("Fully encoded. Added in Unicode 3.0 (1999), lowercase letters added in Unicode 8.0 (2015).")]
         [WritingScriptDirection(WritingDirections.LeftToRight)]
         CherokeeSyllabary,
+
+        /// <summary>
+        /// berber script descended from ancient libyco-berber, traditionally used by the tuareg, who could write it in
+        /// any direction. neo-tifinagh, standardized by morocco's IRCAM in 2003, is used to write
+        /// <see cref="WorldLanguages.Tamazight"/> in morocco and is written left to right
+        /// </summary>
+        [UnicodeEncodingDetail("Fully encoded. Added in Unicode 4.1 (2005), with later additions. Covers IRCAM Neo-Tifinagh and Tuareg letters, but support in common fonts is limited.")]
+        [WritingScriptDirection(WritingDirections.LeftToRight)]
+        Tifinagh,
     }
 
     public enum WritingDirections
