@@ -434,12 +434,21 @@ namespace Existence.Earth.Countries
         [ExecutivePowerType(ExecutivePowerTypes.Autocracy)]
         Algeria,
 
+        /// <summary>
+        /// Article 2 of the 1993 constitution makes Catalan the official language, and Andorra is the only country
+        /// where it is the sole official language. Most residents are immigrants, and Catalan is the first language
+        /// of only about a third of the population, behind <see cref="WorldLanguages.Spanish"/>, with large
+        /// <see cref="WorldLanguages.Portuguese"/> and <see cref="WorldLanguages.French"/> speaking communities.
+        /// A 1999 law on the use of the official language requires Catalan in public administration, signage,
+        /// and business.
+        /// </summary>
         [UnitedNationsMembership(1993, 7, 28)]
         [Capital((int)WorldCities.AndorraAndorraLaVella)]
         [LargestCity((int)WorldCities.AndorraAndorraLaVella)]
         [NumberOfMembers(88000)] //88,000
         [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.ProportionalWithConstituencyParallel)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Catalan)]
         Andorra,
 
         [UnitedNationsMembership(1976, 12, 1)]

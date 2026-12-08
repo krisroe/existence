@@ -667,6 +667,21 @@ namespace Existence.Earth.Languages
         Norwegian,
 
         /// <summary>
+        /// andorra, spain (catalonia, valencia, balearic islands, la franja in aragon), france (roussillon), and
+        /// alghero in sardinia, a romance language, ISO 639-3 cat. the sole official language of andorra, and
+        /// co-official with <see cref="Spanish"/> in catalonia, the balearic islands, and valencia. valencian is
+        /// the name used in valencia, where its own academy (AVL) sets a standard that differs only slightly from the
+        /// institut d'estudis catalans standard. most closely related to occitan. suppressed in public life under
+        /// franco, revived since the 1980s through immersion schooling in catalonia. nearly all native speakers
+        /// also speak spanish or french. not an official language of the european union, though it can be used in
+        /// some of its institutions
+        /// </summary>
+        [NumberOfFluentSpeakers(9000000, 10000000)] //9-10 million
+        [NumberOfNativeSpeakers(4000000, 4500000)] //4-4.5 million
+        [WrittenInScripts(WritingScripts.Latin)]
+        Catalan,
+
+        /// <summary>
         /// laos, ISO 639-3 lao
         /// many ethnic minorities in laos speak it as a second language
         /// see <see cref="LaoIsanThailand"/>, which is spoken in thailand by several times as many people
