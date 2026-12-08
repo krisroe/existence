@@ -2489,6 +2489,153 @@ namespace Existence.Earth.Countries
             [LargestCity((int)WorldCities.ReunionSaintDenis)]
             [PopulationEstimate(885700)]
             public static class Reunion { }
+
+            /// <summary>
+            /// Guadeloupe is an archipelago in the Lesser Antilles, the largest parts being the two
+            /// butterfly-shaped islands of Basse-Terre and Grande-Terre. It became an overseas department
+            /// of France under the same 1946 law as <see cref="Reunion"/>, and is an outermost region of
+            /// the European Union. Slavery was abolished in 1794, restored by Napoleon in 1802, and
+            /// abolished for good in 1848. The prefecture is the town of Basse-Terre, the largest commune is
+            /// Les Abymes, and the economic center is Pointe-à-Pitre. French is the only official language,
+            /// and Antillean Creole is widely spoken. In 2009 a 44-day general strike led by the LKP
+            /// collective over the cost of living shut down the island. Support for independence is small.
+            /// </summary>
+            [Capital((int)WorldCities.GuadeloupeBasseTerre)]
+            [LargestCity((int)WorldCities.GuadeloupeLesAbymes)]
+            [PopulationEstimate(378000)]
+            public static class Guadeloupe { }
+
+            /// <summary>
+            /// Martinique is an island in the Lesser Antilles, an overseas department of France since 1946
+            /// and an outermost region of the European Union. The poet and politician Aimé Césaire, mayor of
+            /// Fort-de-France for 56 years, was a sponsor of the 1946 departmentalization law. In 1902 the
+            /// eruption of Mount Pelée destroyed the town of Saint-Pierre, then the island's largest, and killed
+            /// about 28,000 people. In 2010 voters rejected more autonomy but approved merging the department
+            /// and region into a single territorial collectivity, which took effect in 2015. French is the only
+            /// official language, and Antillean Creole is widely spoken. Support for independence is small.
+            /// </summary>
+            [Capital((int)WorldCities.MartiniqueFortDeFrance)]
+            [LargestCity((int)WorldCities.MartiniqueFortDeFrance)]
+            [PopulationEstimate(350000)]
+            public static class Martinique { }
+
+            /// <summary>
+            /// Mayotte is in the Comoros archipelago in the Mozambique Channel, made up mainly of the islands
+            /// of Grande-Terre and Petite-Terre. When the other three islands of the Comoros voted for
+            /// independence in 1974, Mayotte voted to stay with France, and confirmed it in 1976. The Comoros
+            /// still claims Mayotte, and UN General Assembly resolutions have supported that claim. After a
+            /// 2009 referendum with about 95% in favor, Mayotte became an overseas department on March 31, 2011,
+            /// and an outermost region of the European Union in 2014. It is France's poorest department, most of
+            /// its people are Muslim, and large-scale irregular migration from the Comoros is a central political
+            /// issue. French is the only official language, but Shimaore and Kibushi are the everyday languages.
+            /// Cyclone Chido devastated the island in December 2024.
+            /// </summary>
+            [Capital((int)WorldCities.MayotteMamoudzou)]
+            [LargestCity((int)WorldCities.MayotteMamoudzou)]
+            [PopulationEstimate(321000)]
+            public static class Mayotte { }
+
+            /// <summary>
+            /// French Guiana is on the northern coast of South America, bordering Brazil and Suriname, and
+            /// unlike France's other overseas departments it is not an island. It has been an overseas department
+            /// since 1946 and is an outermost region of the European Union, which makes it the largest part of the
+            /// EU outside Europe. From 1852 to 1953 it held France's penal colonies, including Devil's Island. The
+            /// Guiana Space Centre at Kourou is Europe's main spaceport. In 2010 voters rejected more autonomy but
+            /// approved a single territorial collectivity, which took effect in 2015. A month-long general strike
+            /// in 2017 protested crime and underinvestment. French is the only official language, alongside
+            /// Guianese Creole and many indigenous and Maroon languages. Support for independence is small.
+            /// </summary>
+            [Capital((int)WorldCities.FrenchGuianaCayenne)]
+            [LargestCity((int)WorldCities.FrenchGuianaCayenne)]
+            [PopulationEstimate(292000)]
+            public static class FrenchGuiana { }
+        }
+
+        /// <summary>
+        /// The Kingdom of the Netherlands is made up of four constituent countries: the Netherlands, Aruba,
+        /// Curaçao, and Sint Maarten. The Netherlands Antilles was dissolved on October 10, 2010. Curaçao and
+        /// Sint Maarten became constituent countries, like Aruba had in 1986, while Bonaire, Sint Eustatius,
+        /// and Saba became part of the Netherlands itself. None of the six islands is in the European Union.
+        /// </summary>
+        public static class Netherlands
+        {
+            /// <summary>
+            /// Bonaire is an island off the coast of Venezuela, one of the ABC islands with Aruba and Curaçao.
+            /// Since the Netherlands Antilles was dissolved on October 10, 2010, it has been part of the
+            /// Netherlands as a special municipality (openbare lichaam), together with Sint Eustatius and Saba
+            /// as the Caribbean Netherlands. It is not part of the European Union and uses the US dollar.
+            /// Bonaire voted for direct ties with the Netherlands in a 2004 referendum, but in a 2015 referendum
+            /// a majority rejected the current arrangement, which did not change. <see cref="WorldLanguages.Dutch"/>
+            /// is official, and Papiamentu is the everyday language.
+            /// </summary>
+            [Capital((int)WorldCities.BonaireKralendijk)]
+            [LargestCity((int)WorldCities.BonaireKralendijk)]
+            [PopulationEstimate(24000)]
+            public static class Bonaire { }
+
+            /// <summary>
+            /// Sint Eustatius (Statia) is a small island in the Leeward Islands and, since October 10, 2010, a
+            /// special municipality of the Netherlands, part of the Caribbean Netherlands. In 1776 its fort
+            /// gave the "First Salute" to an American flag. In a 2005 referendum it voted to keep the Netherlands
+            /// Antilles, which was dissolved anyway. In 2018 the Dutch government took over the island's
+            /// administration over governance failures, and handed powers back in stages after elections in 2020.
+            /// It is not part of the European Union and uses the US dollar. <see cref="WorldLanguages.Dutch"/> is
+            /// official, and English is the everyday language.
+            /// </summary>
+            [Capital((int)WorldCities.SintEustatiusOranjestad)]
+            [LargestCity((int)WorldCities.SintEustatiusOranjestad)]
+            [PopulationEstimate(3200)]
+            public static class SintEustatius { }
+
+            /// <summary>
+            /// Saba is a small volcanic island in the Leeward Islands and, since October 10, 2010, a special
+            /// municipality of the Netherlands, part of the Caribbean Netherlands. Its Mount Scenery is the
+            /// highest point in the Kingdom of the Netherlands. It is not part of the European Union and uses the
+            /// US dollar. <see cref="WorldLanguages.Dutch"/> is official, and English is the everyday language.
+            /// </summary>
+            [Capital((int)WorldCities.SabaTheBottom)]
+            [PopulationEstimate(2000)]
+            public static class Saba { }
+
+            /// <summary>
+            /// Aruba is one of the ABC islands off the coast of Venezuela. It left the Netherlands Antilles on
+            /// January 1, 1986, with "status aparte" as a constituent country of the Kingdom of the Netherlands,
+            /// with its own parliament, government, and currency (the Aruban florin). Independence was planned
+            /// for 1996, but Aruba asked to shelve it in 1990. Defense, foreign affairs, and citizenship belong to
+            /// the Kingdom. It is not part of the European Union. Papiamento and <see cref="WorldLanguages.Dutch"/>
+            /// are official.
+            /// </summary>
+            [Capital((int)WorldCities.ArubaOranjestad)]
+            [LargestCity((int)WorldCities.ArubaOranjestad)]
+            [PopulationEstimate(108000)]
+            public static class Aruba { }
+
+            /// <summary>
+            /// Curaçao is the largest of the ABC islands off the coast of Venezuela, and has been a constituent
+            /// country of the Kingdom of the Netherlands since the Netherlands Antilles was dissolved on
+            /// October 10, 2010, with its own parliament and government. Willemstad was the Netherlands Antilles'
+            /// capital and was a center of the Dutch Atlantic slave trade. In 1795 Tula led a major slave revolt.
+            /// Curaçao shares a central bank with Sint Maarten, and in 2025 their Netherlands Antillean guilder
+            /// was replaced by the Caribbean guilder. Defense, foreign affairs, and citizenship belong to the
+            /// Kingdom. It is not part of the European Union. Papiamentu, <see cref="WorldLanguages.Dutch"/>,
+            /// and English are official.
+            /// </summary>
+            [Capital((int)WorldCities.CuraçaoWillemstad)]
+            [LargestCity((int)WorldCities.CuraçaoWillemstad)]
+            [PopulationEstimate(156000)]
+            public static class Curaçao { }
+
+            /// <summary>
+            /// Sint Maarten is the southern part of the island of Saint Martin. The northern part is the French
+            /// overseas collectivity of Saint-Martin, a division dating to the 1648 Treaty of Concordia. It has been
+            /// a constituent country of the Kingdom of the Netherlands since the Netherlands Antilles was dissolved
+            /// on October 10, 2010, with its own parliament and government. Hurricane Irma devastated it in 2017.
+            /// Defense, foreign affairs, and citizenship belong to the Kingdom. It is not part of the European
+            /// Union. <see cref="WorldLanguages.Dutch"/> and English are official, and English is the everyday language.
+            /// </summary>
+            [Capital((int)WorldCities.SintMaartenPhilipsburg)]
+            [PopulationEstimate(42000)]
+            public static class SintMaarten { }
         }
 
         public static class Denmark
