@@ -412,12 +412,19 @@ namespace Existence.Earth.Countries
         [OfficialLanguagesByLaw(OfficialLanguageLawSource.ConstitutionPrevious, WorldLanguages.Pashto, WorldLanguages.Persian)]
         Afghanistan,
 
+        /// <summary>
+        /// Article 14 of the 1998 constitution makes Albanian the official language. The 2017 law on the protection
+        /// of national minorities recognizes nine minorities (Greek, Macedonian, Aromanian, Roma, Egyptian,
+        /// Montenegrin, Bosnian, Serbian, Bulgarian) and allows their languages to be used in local government where
+        /// a minority makes up at least 20% of the population, most notably Greek in the south.
+        /// </summary>
         [UnitedNationsMembership(1955, 12, 14)]
         [Capital((int)WorldCities.AlbaniaTirana)]
         [LargestCity((int)WorldCities.AlbaniaTirana)]
         [NumberOfMembers(2400000)] //2.4 million
         [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Albanian)]
         Albania,
 
         [UnitedNationsMembership(1962, 10, 8)]
@@ -1562,12 +1569,24 @@ namespace Existence.Earth.Countries
         [ExecutivePowerType(ExecutivePowerTypes.OnePartyState)]
         NorthKorea,
 
+        /// <summary>
+        /// Article 7 of the constitution makes Macedonian, in its Cyrillic alphabet, the official language
+        /// throughout the country. Since the 2001 Ohrid Framework Agreement, which ended the conflict with ethnic
+        /// Albanian insurgents, Article 7 has also made any language spoken by at least 20% of the population an
+        /// official language, which in practice means Albanian, with its use in national institutions limited to
+        /// specific areas. The 2018 Law on the Use of Languages, in force since January 2019, extended Albanian to
+        /// almost all national government, parliament, and courts, so Albanian is official nationwide by statute.
+        /// At the municipal level, any language spoken by at least 20% of a municipality's population is also
+        /// official there, including Turkish, Romani, Serbian, Aromanian, and Bosnian in some municipalities.
+        /// </summary>
         [UnitedNationsMembership(1993, 4, 8)]
         [Capital((int)WorldCities.NorthMacedoniaSkopje)]
         [LargestCity((int)WorldCities.NorthMacedoniaSkopje)]
         [NumberOfMembers(1800000)] //1.8 million
         [ExecutivePowerType(ExecutivePowerTypes.ParliamentaryWithPaperPresident)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Macedonian)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Statute, WorldLanguages.Albanian)]
         NorthMacedonia,
 
         [UnitedNationsMembership(1945, 11, 27)]
@@ -2234,10 +2253,17 @@ namespace Existence.Earth.Countries
         /// Within the EU, five member states do not recognize Kosovo due to concerns with their
         /// own separatist movements (Spain, Greece, Slovakia, Romania, and Cyprus).
         /// Kosovo has been recognized by International Monetary Fund (IMF) and the World Bank
+        /// Article 5 of the 2008 constitution makes Albanian and Serbian the official languages, and gives
+        /// Turkish, Bosnian, and Roma official status at the municipal level, or official use at all levels as
+        /// provided by law. Under the 2006 Law on the Use of Languages, Turkish is an official language in
+        /// Prizren and Mamusha. Serbian's equal status is often not respected in practice.
         /// </summary>
         [Capital((int)WorldCities.KosovoPristina)]
         [LargestCity((int)WorldCities.KosovoPristina)]
         [PopulationEstimate(1800000)] //1.8 million
+        [OfficialLanguagesByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Albanian, WorldLanguages.Serbian)]
+        [OfficialStatusLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Turkish)]
+        [OfficialStatusLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Bosnian)]
         public static class Kosovo { }
 
         /// <summary>

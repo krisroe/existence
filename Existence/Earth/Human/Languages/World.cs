@@ -70,7 +70,9 @@ namespace Existence.Earth.Languages
     /// <summary>
     /// the language is given official status by law, without being the sole or main official language
     /// e.g. dependencies (<see cref="Countries.ExecutivePowerTypes.Dependency"/>) and new zealand (māori)
+    /// can be applied more than once, e.g. kosovo (turkish, bosnian)
     /// </summary>
+    [AttributeUsage(AttributeTargets.All, AllowMultiple = true)]
     public class OfficialStatusLanguageByLawAttribute : Attribute
     {
         public OfficialLanguageLawSource Source { get; set; }
@@ -599,6 +601,18 @@ namespace Existence.Earth.Languages
         [MutuallyIntelligibleWrittenAcrossScripts(WritingScripts.Latin, LevelOfIntelligibility.Full, WritingScripts.Cyrillic)]
         Serbian,
 
+        /// <summary>
+        /// albania, kosovo, north macedonia, an indo-european language forming its own branch, ISO 639-3 sqi.
+        /// two main dialect groups, gheg in the north (and kosovo and north macedonia) and tosk in the south, about
+        /// as far apart as the boundary between dialects and separate languages. the standard language, set by the
+        /// 1972 Congress of Orthography, is based mainly on tosk. the latin alphabet was adopted at the 1908
+        /// Congress of Manastir. arbëresh (italy) and arvanitika (greece) are old tosk varieties
+        /// </summary>
+        [NumberOfFluentSpeakers(7000000, 8000000)] //7-8 million
+        [NumberOfNativeSpeakers(6000000, 7500000)] //6-7.5 million
+        [WrittenInScripts(WritingScripts.Latin)]
+        Albanian,
+
         [NumberOfFluentSpeakers(6000000, 6500000)] //6-6.5 million
         [NumberOfNativeSpeakers(5500000, 6000000)] //5.5-6 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.High, WorldLanguages.Norwegian)]
@@ -672,6 +686,18 @@ namespace Existence.Earth.Languages
         [MutuallyIntelligibleWrittenAcrossScripts(WritingScripts.Latin, LevelOfIntelligibility.High, WritingScripts.Cyrillic)]
         [MutuallyIntelligibleWrittenAcrossScripts(WritingScripts.Cyrillic, LevelOfIntelligibility.Full, WritingScripts.Latin)]
         Bosnian,
+
+        /// <summary>
+        /// north macedonia, a south slavic language, ISO 639-3 mkd. standardized in 1945 on the basis of west-central
+        /// dialects (prilep, bitola, veles), written in its own cyrillic alphabet. part of a dialect continuum with
+        /// bulgarian, with high mutual intelligibility; bulgaria has long regarded it as a dialect of bulgarian, a
+        /// dispute that has held up north macedonia's EU accession talks. also widely understood by serbian speakers.
+        /// spoken as a second language by most of north macedonia's albanian and other minorities
+        /// </summary>
+        [NumberOfFluentSpeakers(2000000, 2500000)] //2-2.5 million
+        [NumberOfNativeSpeakers(1400000, 1700000)] //1.4-1.7 million
+        [WrittenInScripts(WritingScripts.Cyrillic)]
+        Macedonian,
 
         /// <summary>
         /// kreol morisien, French-based creole, ISO 639-3 mfe
