@@ -610,12 +610,20 @@ namespace Existence.Earth.Countries
         [ExecutivePowerType(ExecutivePowerTypes.AbsoluteMonarchy)]
         Brunei,
 
+        /// <summary>
+        /// Article 3 of the 1991 constitution makes Bulgarian the official language. No other language has official
+        /// status. Article 36 makes studying Bulgarian compulsory, and gives citizens whose mother tongue is not
+        /// Bulgarian the right to study and use their own language. The largest minority languages are
+        /// <see cref="WorldLanguages.Turkish"/> (about 8% of the population) and <see cref="WorldLanguages.Romani"/>.
+        /// The Electoral Code requires election campaigns to be conducted in Bulgarian.
+        /// </summary>
         [UnitedNationsMembership(1955, 12, 14)]
         [Capital((int)WorldCities.BulgariaSofia)]
         [LargestCity((int)WorldCities.BulgariaSofia)]
         [NumberOfMembers(6400000)] //6.4 million
         [ExecutivePowerType(ExecutivePowerTypes.ParliamentaryWithPaperPresident)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Bulgarian)]
         Bulgaria,
 
         [UnitedNationsMembership(1960, 9, 20)]

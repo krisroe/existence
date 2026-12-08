@@ -605,6 +605,22 @@ namespace Existence.Earth.Languages
         [WrittenInScripts(WritingScripts.Geez)]
         Tigrinya,
 
+        /// <summary>
+        /// bulgaria, a south slavic language, ISO 639-3 bul. old church slavonic, the first slavic literary
+        /// language, was based on a south slavic dialect around thessaloniki, and the cyrillic alphabet was developed
+        /// in the first bulgarian empire in the late 9th century. modern bulgarian has lost noun cases and the
+        /// infinitive and has a postposed definite article, features it shares with <see cref="Macedonian"/> (part of
+        /// the same dialect continuum) and other balkan languages. the standard is based on eastern dialects.
+        /// also spoken by bulgarian minorities in ukraine and moldova (bessarabia), and as a second language by most
+        /// of bulgaria's turkish and roma minorities. an official language of the european union since 2007
+        /// </summary>
+        [NumberOfFluentSpeakers(8000000, 9000000)] //8-9 million
+        [NumberOfNativeSpeakers(7000000, 8000000)] //7-8 million
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.High, WorldLanguages.Macedonian)]
+        [WrittenInScripts(WritingScripts.Cyrillic)]
+        [MutuallyIntelligibleWrittenWith(WritingScripts.Cyrillic, LevelOfIntelligibility.High, WorldLanguages.Macedonian)]
+        Bulgarian,
+
         [NumberOfFluentSpeakers(7500000, 9000000)] //7.5-9 million
         [NumberOfNativeSpeakers(6500000, 8000000)] //6.5-8 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Full, WorldLanguages.Bosnian, WorldLanguages.Croatian)]
@@ -720,13 +736,15 @@ namespace Existence.Earth.Languages
         /// <summary>
         /// north macedonia, a south slavic language, ISO 639-3 mkd. standardized in 1945 on the basis of west-central
         /// dialects (prilep, bitola, veles), written in its own cyrillic alphabet. part of a dialect continuum with
-        /// bulgarian, with high mutual intelligibility; bulgaria has long regarded it as a dialect of bulgarian, a
+        /// <see cref="Bulgarian"/>, with high mutual intelligibility; bulgaria has long regarded it as a dialect of bulgarian, a
         /// dispute that has held up north macedonia's EU accession talks. also widely understood by serbian speakers.
         /// spoken as a second language by most of north macedonia's albanian and other minorities
         /// </summary>
         [NumberOfFluentSpeakers(2000000, 2500000)] //2-2.5 million
         [NumberOfNativeSpeakers(1400000, 1700000)] //1.4-1.7 million
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.High, WorldLanguages.Bulgarian)]
         [WrittenInScripts(WritingScripts.Cyrillic)]
+        [MutuallyIntelligibleWrittenWith(WritingScripts.Cyrillic, LevelOfIntelligibility.High, WorldLanguages.Bulgarian)]
         Macedonian,
 
         /// <summary>
