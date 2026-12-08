@@ -1577,7 +1577,8 @@ namespace Existence.Earth.Countries
         /// specific areas. The 2018 Law on the Use of Languages, in force since January 2019, extended Albanian to
         /// almost all national government, parliament, and courts, so Albanian is official nationwide by statute.
         /// At the municipal level, any language spoken by at least 20% of a municipality's population is also
-        /// official there, including Turkish, Romani, Serbian, Aromanian, and Bosnian in some municipalities.
+        /// official there, including Turkish, <see cref="WorldLanguages.Romani"/> (in Šuto Orizari), Serbian, Aromanian,
+        /// and Bosnian in some municipalities.
         /// </summary>
         [UnitedNationsMembership(1993, 4, 8)]
         [Capital((int)WorldCities.NorthMacedoniaSkopje)]
@@ -2254,7 +2255,7 @@ namespace Existence.Earth.Countries
         /// own separatist movements (Spain, Greece, Slovakia, Romania, and Cyprus).
         /// Kosovo has been recognized by International Monetary Fund (IMF) and the World Bank
         /// Article 5 of the 2008 constitution makes Albanian and Serbian the official languages, and gives
-        /// Turkish, Bosnian, and Roma official status at the municipal level, or official use at all levels as
+        /// Turkish, Bosnian, and Roma (<see cref="WorldLanguages.Romani"/>) official status at the municipal level, or official use at all levels as
         /// provided by law. Under the 2006 Law on the Use of Languages, Turkish is an official language in
         /// Prizren and Mamusha. Serbian's equal status is often not respected in practice.
         /// </summary>
@@ -2264,6 +2265,7 @@ namespace Existence.Earth.Countries
         [OfficialLanguagesByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Albanian, WorldLanguages.Serbian)]
         [OfficialStatusLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Turkish)]
         [OfficialStatusLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Bosnian)]
+        [OfficialStatusLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Romani)]
         public static class Kosovo { }
 
         /// <summary>

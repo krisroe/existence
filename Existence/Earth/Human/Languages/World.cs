@@ -677,6 +677,22 @@ namespace Existence.Earth.Languages
         [WrittenInScripts(WritingScripts.Mongolian)]
         MongolianInnerChina,
 
+        /// <summary>
+        /// language of the roma, an indo-aryan language that left northern india around the 6th-10th centuries and
+        /// reached europe through persia, armenia, and the byzantine empire, ISO 639-3 rom (a macrolanguage).
+        /// heavily influenced by greek. spoken across europe with the largest numbers in romania, bulgaria, serbia,
+        /// north macedonia, slovakia, hungary, and turkey. main dialect groups are balkan (rmn, e.g. arli, spoken
+        /// in kosovo and north macedonia), vlax (rmy, e.g. kalderash, gurbet, with heavy romanian influence),
+        /// carpathian or central (rmc), northern including sinte (rmo) and baltic (rml); intelligibility between
+        /// groups ranges from high to partial. no single standard, usually written in the latin alphabet of the
+        /// country, cyrillic in some balkan countries. many roma have shifted to the majority language, so speaker
+        /// estimates are uncertain and much lower than the roma population (10-12 million in europe)
+        /// </summary>
+        [NumberOfFluentSpeakers(2500000, 4000000)] //2.5-4 million
+        [NumberOfNativeSpeakers(2000000, 3500000)] //2-3.5 million
+        [WrittenInScripts(WritingScripts.Latin, WritingScripts.Cyrillic)]
+        Romani,
+
         [NumberOfFluentSpeakers(2500000, 3000000)] //2.5-3 million
         [NumberOfNativeSpeakers(2000000, 2700000)] //2-2.7 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Full, WorldLanguages.Croatian, WorldLanguages.Serbian)]
