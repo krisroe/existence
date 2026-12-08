@@ -54,6 +54,9 @@ namespace Existence.Earth.Countries.Spain
         [Texts("País Vasco", "Euskadi")]
         BasqueCountry,
 
+        /// <summary>
+        /// See also <see cref="LessCountryLikeThings.Spain.CanaryIslands"/>.
+        /// </summary>
         [StateSubsidiaryType(StateSubsidaryType.Province)]
         [Texts("Canarias")]
         CanaryIslands,
@@ -71,7 +74,7 @@ namespace Existence.Earth.Countries.Spain
         CastileLaMancha,
 
         /// <summary>
-        /// See also <see cref="LessCountryLikeThings.Catalonia"/> for its independence movement.
+        /// See also <see cref="LessCountryLikeThings.Spain.Catalonia"/> for its independence movement.
         /// </summary>
         [StateSubsidiaryType(StateSubsidaryType.Province)]
         [Capital((int)WorldCities.SpainBarcelona)]

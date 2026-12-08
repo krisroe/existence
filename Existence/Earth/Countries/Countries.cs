@@ -2372,22 +2372,41 @@ namespace Existence.Earth.Countries
 
     public static class LessCountryLikeThings
     {
-        /// <summary>
-        /// an autonomous community within Spain, with significant powers under the Statute of 
-        /// Autonomy and the Spanish Constitution, has its own parliament, president, and 
-        /// government (Generalitat de Catalunya), but its powers are limited by the Spanish 
-        /// constitution, which defines Spain as a unitary state.
-        /// Catalonia has pushed for independence through various referendums and political
-        /// movements, especially since the 2000s. In 2017, Catalonia held a unilateral referendum 
-        /// on independence, which was declared illegal by Spain's Constitutional Court.
-        /// The Catalan government declared independence following the referendum, but the 
-        /// Spanish government quickly rejected the declaration, dissolved the Catalan 
-        /// parliament, and imposed direct rule through Article 155 of the Spanish Constitution.
-        /// </summary>
-        [Capital((int)WorldCities.SpainBarcelona)]
-        [LargestCity((int)WorldCities.SpainBarcelona)]
-        [PopulationEstimate(8113490)]
-        public static class Catalonia { }
+        public static class Spain
+        {
+            /// <summary>
+            /// an autonomous community within Spain, with significant powers under the Statute of 
+            /// Autonomy and the Spanish Constitution, has its own parliament, president, and 
+            /// government (Generalitat de Catalunya), but its powers are limited by the Spanish 
+            /// constitution, which defines Spain as a unitary state.
+            /// Catalonia has pushed for independence through various referendums and political
+            /// movements, especially since the 2000s. In 2017, Catalonia held a unilateral referendum 
+            /// on independence, which was declared illegal by Spain's Constitutional Court.
+            /// The Catalan government declared independence following the referendum, but the 
+            /// Spanish government quickly rejected the declaration, dissolved the Catalan 
+            /// parliament, and imposed direct rule through Article 155 of the Spanish Constitution.
+            /// </summary>
+            [Capital((int)WorldCities.SpainBarcelona)]
+            [LargestCity((int)WorldCities.SpainBarcelona)]
+            [PopulationEstimate(8113490)]
+            public static class Catalonia { }
+
+            /// <summary>
+            /// The Canary Islands are an archipelago in the Atlantic about 100 km off the coast of Morocco,
+            /// geographically part of Africa. Castile conquered them between 1402 and 1496, displacing the
+            /// indigenous Guanches. They are an autonomous community of Spain under a 1982 Statute of Autonomy
+            /// (reformed in 2018), fully part of Spain, and an outermost region of the European Union with
+            /// special tax arrangements. The capital is shared between Santa Cruz de Tenerife and Las Palmas de
+            /// Gran Canaria. The Parliament sits in Santa Cruz de Tenerife, and the seat of the presidency
+            /// alternates between the two cities each legislature. Canarian nationalism is mostly autonomist,
+            /// represented by Coalición Canaria, and support for independence is small. The islands are a major
+            /// arrival point for irregular migration by sea from West Africa.
+            /// </summary>
+            [LegislativeCapital((int)WorldCities.SpainSantaCruzDeTenerife)]
+            [LargestCity((int)WorldCities.SpainLasPalmasDeGranCanaria)]
+            [PopulationEstimate(2240000)]
+            public static class CanaryIslands { }
+        }
 
         /// <summary>
         /// Flanders, the Dutch-speaking region in the northern part of Belgium, has a long 
@@ -2458,6 +2477,40 @@ namespace Existence.Earth.Countries
             [LargestCity((int)WorldCities.ItalyCagliari)]
             [PopulationEstimate(1561339)]
             public static class Sardinia { }
+
+            /// <summary>
+            /// Lampedusa is the largest of the Pelagie Islands in the Strait of Sicily, part of the comune of
+            /// Lampedusa e Linosa in the province of Agrigento, Sicily. It is about 113 km from Tunisia and about
+            /// 205 km from Sicily, and sits on the African continental shelf. It is the southernmost point of
+            /// Italy. Its closeness to North Africa has made it one of the main arrival points for migrants
+            /// crossing the Mediterranean, and the 2013 shipwreck off its coast, in which more than 360 people
+            /// died, led to Italy's Mare Nostrum search and rescue operation.
+            /// </summary>
+            [Capital((int)WorldCities.ItalyLampedusa)]
+            [LargestCity((int)WorldCities.ItalyLampedusa)]
+            [PopulationEstimate(6000)]
+            public static class Lampedusa { }
+
+            /// <summary>
+            /// Linosa is a small volcanic island of the Pelagie Islands in the Strait of Sicily, about 50 km
+            /// north of Lampedusa, and part of the comune of Lampedusa e Linosa in the province of Agrigento,
+            /// Sicily. Unlike Lampedusa it is volcanic rather than part of the African continental shelf, but it
+            /// is still closer to Africa than to Sicily. It has a single village.
+            /// </summary>
+            [PopulationEstimate(400)]
+            public static class Linosa { }
+
+            /// <summary>
+            /// Pantelleria is a volcanic island in the Strait of Sicily, about 70 km from Cape Bon in Tunisia and
+            /// about 100 km from Sicily, and its own comune in the province of Trapani, Sicily. It was ruled by
+            /// Carthage, Rome, and the Arabs, whose influence survives in its place names and its domed stone
+            /// houses (dammusi). Its traditional practice of growing Zibibbo vines in hollows, used for
+            /// passito wine, was added to UNESCO's list of intangible cultural heritage in 2014.
+            /// </summary>
+            [Capital((int)WorldCities.ItalyPantelleria)]
+            [LargestCity((int)WorldCities.ItalyPantelleria)]
+            [PopulationEstimate(7300)]
+            public static class Pantelleria { }
         }
 
         public static class France
@@ -2638,6 +2691,43 @@ namespace Existence.Earth.Countries
             public static class SintMaarten { }
         }
 
+        public static class Portugal
+        {
+            /// <summary>
+            /// The Azores are an archipelago of nine islands in the mid-Atlantic, about 1,400 km west of
+            /// Lisbon. They were uninhabited when Portuguese settlement began in the 1430s. Since the 1976
+            /// constitution they have been an autonomous region of Portugal, with their own Legislative Assembly
+            /// and Regional Government, and they are fully part of Portugal and an outermost region of the
+            /// European Union. The archipelago straddles the meeting point of three tectonic plates, and the
+            /// western islands of Flores and Corvo are on the North American plate. Governing functions are
+            /// split between three cities: the Regional Government's presidency is in Ponta Delgada, the
+            /// Legislative Assembly is in Horta, and Angra do Heroísmo, the historic capital, is the seat of
+            /// the Representative of the Republic and the diocese. A small independence movement, the FLA, was
+            /// active after the 1974 Carnation Revolution, but today there is little support for independence.
+            /// The United States has an air base at Lajes Field on Terceira.
+            /// </summary>
+            [AdministrativeCapital((int)WorldCities.PortugalPontaDelgada)]
+            [LegislativeCapital((int)WorldCities.PortugalHorta)]
+            [LargestCity((int)WorldCities.PortugalPontaDelgada)]
+            [PopulationEstimate(240000)]
+            public static class Azores { }
+
+            /// <summary>
+            /// Madeira is an archipelago in the Atlantic about 520 km off the coast of Morocco, geographically
+            /// part of Africa. It includes the islands of Madeira and Porto Santo, the uninhabited Desertas, and
+            /// the Savage Islands, which Spain has disputed. It was uninhabited when Portuguese settlement began
+            /// in the 1420s. Since the 1976 constitution it has been an autonomous region of Portugal, with its
+            /// own Legislative Assembly and Regional Government, and it is fully part of Portugal and an
+            /// outermost region of the European Union. Alberto João Jardim led the Regional Government from 1978
+            /// to 2015. A small independence movement, FLAMA, was active after the 1974 Carnation Revolution,
+            /// but today there is little support for independence.
+            /// </summary>
+            [Capital((int)WorldCities.PortugalFunchal)]
+            [LargestCity((int)WorldCities.PortugalFunchal)]
+            [PopulationEstimate(256000)]
+            public static class Madeira { }
+        }
+
         public static class Denmark
         {
             /// <summary>
@@ -2668,6 +2758,34 @@ namespace Existence.Earth.Countries
             [LargestCity((int)WorldCities.FaroeIslandsTórshavn)]
             [PopulationEstimate(55000)]
             public static class FaroeIslands { }
+        }
+
+        public static class Norway
+        {
+            /// <summary>
+            /// Svalbard is an Arctic archipelago between mainland Norway and the North Pole, the largest island
+            /// being Spitsbergen. Under the Svalbard Treaty, signed in 1920 and in force since 1925, it is fully
+            /// part of Norway and not a dependency, but citizens and companies of every signatory have equal
+            /// rights to live, work, and carry on economic activity there, and it may not be used for warlike
+            /// purposes. Russia keeps the coal mining town of Barentsburg. Svalbard is outside the Schengen Area
+            /// and the EEA, has its own low taxes, and is governed by a Governor (Sysselmester) appointed by
+            /// Norway rather than through a county. It has no indigenous population, and anyone may live there
+            /// without a visa as long as they can support themselves.
+            /// </summary>
+            [Capital((int)WorldCities.SvalbardLongyearbyen)]
+            [LargestCity((int)WorldCities.SvalbardLongyearbyen)]
+            [PopulationEstimate(2500)]
+            public static class Svalbard { }
+
+            /// <summary>
+            /// Jan Mayen is a volcanic Arctic island between Iceland, Greenland, and Svalbard, dominated by the
+            /// Beerenberg volcano. Norway annexed it in 1929, and a 1930 law made it fully part of Norway rather than a
+            /// dependency. Unlike Svalbard it is not covered by the Svalbard Treaty, though the
+            /// two share an ISO 3166 code. It has no permanent population, only about 18 staff of the Norwegian
+            /// Armed Forces and the Norwegian Meteorological Institute at the station of Olonkinbyen. Since 1995 it
+            /// has been administered by the County Governor of Nordland.
+            /// </summary>
+            public static class JanMayen { }
         }
 
         public static class China
