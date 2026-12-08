@@ -2263,9 +2263,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.KosovoPristina)]
         [PopulationEstimate(1800000)] //1.8 million
         [OfficialLanguagesByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Albanian, WorldLanguages.Serbian)]
-        [OfficialStatusLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Turkish)]
-        [OfficialStatusLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Bosnian)]
-        [OfficialStatusLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Romani)]
+        [OfficialStatusLanguagesByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Turkish, WorldLanguages.Bosnian, WorldLanguages.Romani)]
         public static class Kosovo { }
 
         /// <summary>

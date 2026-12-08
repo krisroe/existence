@@ -70,9 +70,8 @@ namespace Existence.Earth.Languages
     /// <summary>
     /// the language is given official status by law, without being the sole or main official language
     /// e.g. dependencies (<see cref="Countries.ExecutivePowerTypes.Dependency"/>) and new zealand (māori)
-    /// can be applied more than once, e.g. kosovo (turkish, bosnian)
+    /// for more than one language, see <see cref="OfficialStatusLanguagesByLawAttribute"/>
     /// </summary>
-    [AttributeUsage(AttributeTargets.All, AllowMultiple = true)]
     public class OfficialStatusLanguageByLawAttribute : Attribute
     {
         public OfficialLanguageLawSource Source { get; set; }
@@ -81,6 +80,21 @@ namespace Existence.Earth.Languages
         {
             this.Source = Source;
             this.Language = Language;
+        }
+    }
+
+    /// <summary>
+    /// the languages are given official status by law, without being the sole or main official languages
+    /// e.g. kosovo (turkish, bosnian, romani)
+    /// </summary>
+    public class OfficialStatusLanguagesByLawAttribute : Attribute
+    {
+        public OfficialLanguageLawSource Source { get; set; }
+        public WorldLanguages[] Languages { get; set; }
+        public OfficialStatusLanguagesByLawAttribute(OfficialLanguageLawSource Source, params WorldLanguages[] Languages)
+        {
+            this.Source = Source;
+            this.Languages = Languages;
         }
     }
 
