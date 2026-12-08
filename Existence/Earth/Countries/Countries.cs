@@ -2472,27 +2472,30 @@ namespace Existence.Earth.Countries
             public static class CanaryIslands { }
         }
 
-        /// <summary>
-        /// Flanders, the Dutch-speaking region in the northern part of Belgium, has a long 
-        /// history of seeking greater autonomy from the French-speaking southern region of 
-        /// Wallonia. This desire for autonomy grew after Belgium's creation in 1830, as 
-        /// linguistic and economic differences between the Dutch-speaking Flemings and 
-        /// French-speaking Walloons became more pronounced. The Belgian Constitution and political 
-        /// system have evolved to give Flanders significant autonomy, but the movement for 
-        /// greater independence or a more federal structure has remained prominent.
-        /// The New Flemish Alliance (N-VA) is the largest political party advocating for Flemish 
-        /// independence or greater autonomy. The party is a key player in the Flemish nationalist 
-        /// movement and supports the creation of a confederation in which Flanders would have 
-        /// greater control over its own affairs, potentially leading to full independence. 
-        /// Other political parties, such as the Flemish Interest (Vlaams Belang), also advocate 
-        /// for Flemish independence but with a more hardline stance. While these 
-        /// independence-minded parties have gained significant support, they face opposition 
-        /// from more centralist parties that seek to maintain Belgium’s unitary structure and 
-        /// keep the country united, including the French-speaking parties of Wallonia.
-        /// </summary>
-        [LargestCity((int)WorldCities.BelgiumAntwerp)]
-        [PopulationEstimate(6864766)]
-        public static class Flanders { }
+        public static class Belgium
+        {
+            /// <summary>
+            /// Flanders, the Dutch-speaking region in the northern part of Belgium, has a long 
+            /// history of seeking greater autonomy from the French-speaking southern region of 
+            /// Wallonia. This desire for autonomy grew after Belgium's creation in 1830, as 
+            /// linguistic and economic differences between the Dutch-speaking Flemings and 
+            /// French-speaking Walloons became more pronounced. The Belgian Constitution and political 
+            /// system have evolved to give Flanders significant autonomy, but the movement for 
+            /// greater independence or a more federal structure has remained prominent.
+            /// The New Flemish Alliance (N-VA) is the largest political party advocating for Flemish 
+            /// independence or greater autonomy. The party is a key player in the Flemish nationalist 
+            /// movement and supports the creation of a confederation in which Flanders would have 
+            /// greater control over its own affairs, potentially leading to full independence. 
+            /// Other political parties, such as the Flemish Interest (Vlaams Belang), also advocate 
+            /// for Flemish independence but with a more hardline stance. While these 
+            /// independence-minded parties have gained significant support, they face opposition 
+            /// from more centralist parties that seek to maintain Belgium’s unitary structure and 
+            /// keep the country united, including the French-speaking parties of Wallonia.
+            /// </summary>
+            [LargestCity((int)WorldCities.BelgiumAntwerp)]
+            [PopulationEstimate(6864766)]
+            public static class Flanders { }
+        }
 
         /// <summary>
         /// The Basque Country is a region with both parts in Spain and France, and it has a long 
