@@ -2,7 +2,8 @@
 <ConstituencyAllocation>
   <Input>
     <Source Publisher="Yüksek Seçim Kurulu (Supreme Election Council)" Url="https://ysk.gov.ct.tr/2026/10/10/duyuru-no-8-ilcelerin-cikaracagi-milletvekili-sayilari-ile-ilgili-duyuru/">Duyuru No: 8 – İlçelerin Çıkaracağı Milletvekili Sayıları (Notice No. 8 – Number of Deputies Each District Elects), issued under article 52 of the Elections and Referendum Law (5/1976)</Source>
-    <PreviousConstituencyAllocation Date="2021-11-29" />
+    <PreviousConstituencyAllocation Date="2021-11-29" Version="1" />
+    <PreviousScheduledConstituencyAllocation Date="2021-11-29" Version="1" />
     <Method>Hare</Method>
     <NumberOfSeats>50</NumberOfSeats>
     <Basis Meaning="CitizenPopulation" BaseLaw="seçmen ve seçmen yaşına ulaşmamış yurttaşların sayım ve yazım işlemi ile belli olan Kuzey Kıbrıs Türk Cumhuriyeti nüfusu (the population of the Turkish Republic of Northern Cyprus established by the count and registration of voters and citizens below voting age)">Under article 52(1)(A) of the Elections and Referendum Law (5/1976), the population is the citizens counted, voters and those below voting age alike, in the last count and registration under article 37(1), with the changes in both up to the end of the last three-month period before the election's start date added in. Non-citizen residents aren't counted. This is more than the registered voters, which only count citizens of voting age.</Basis>
@@ -18,11 +19,13 @@
         <Population>67145</Population>
         <OfficialSeats>12</OfficialSeats>
         <Delta>-1</Delta>
+        <ScheduledAllocationDelta>-1</ScheduledAllocationDelta>
       </Constituency>
       <Constituency Name="Girne">
         <Population>63754</Population>
         <OfficialSeats>12</OfficialSeats>
         <Delta>1</Delta>
+        <ScheduledAllocationDelta>1</ScheduledAllocationDelta>
       </Constituency>
       <Constituency Name="İskele">
         <Population>27098</Population>

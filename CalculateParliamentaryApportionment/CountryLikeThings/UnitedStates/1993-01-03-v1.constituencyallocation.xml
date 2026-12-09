@@ -2,7 +2,9 @@
 <ConstituencyAllocation>
   <Input>
     <Source Publisher="U.S. Census Bureau" Url="https://www2.census.gov/programs-surveys/decennial/1990/data/apportionment/transmittal-table.pdf">President George H. W. Bush's message to Congress of 3 January 1991 transmitting the statement of each state's apportionment population as of 1 April 1990 and the number of Representatives it is entitled to, under 2 U.S.C. 2a(a). The populations and seats are from the Census Bureau's table, 1990 Population and Number of Representatives, by State. The Secretary of Commerce decided in July 1991 not to adjust the counts for undercount.</Source>
-    <PreviousConstituencyAllocation Date="1981-01-07" />
+    <LawEnacted>1991-01-03</LawEnacted>
+    <PreviousConstituencyAllocation Date="1983-01-03" Version="1" />
+    <PreviousScheduledConstituencyAllocation Date="1983-01-03" Version="1" />
     <Method>Huntington-Hill</Method>
     <NumberOfSeats>435</NumberOfSeats>
     <Basis Meaning="ApportionmentPopulation" BaseLaw="whole number of persons in each State (Fourteenth Amendment, section 2)">The resident population of the 50 states counted by the 1990 census, the twenty-first decennial census under Title 13 of the United States Code, with the counts of U.S. military and federal civilian employees living overseas, and their dependents living with them, allocated to their home states as the employing federal agencies reported them. The District of Columbia isn't included.</Basis>
@@ -14,66 +16,79 @@
         <Population>29839250</Population>
         <OfficialSeats>52</OfficialSeats>
         <Delta>7</Delta>
+        <ScheduledAllocationDelta>7</ScheduledAllocationDelta>
       </Constituency>
       <Constituency Name="New York">
         <Population>18044505</Population>
         <OfficialSeats>31</OfficialSeats>
         <Delta>-3</Delta>
+        <ScheduledAllocationDelta>-3</ScheduledAllocationDelta>
       </Constituency>
       <Constituency Name="Texas">
         <Population>17059805</Population>
         <OfficialSeats>30</OfficialSeats>
         <Delta>3</Delta>
+        <ScheduledAllocationDelta>3</ScheduledAllocationDelta>
       </Constituency>
       <Constituency Name="Florida">
         <Population>13003362</Population>
         <OfficialSeats>23</OfficialSeats>
         <Delta>4</Delta>
+        <ScheduledAllocationDelta>4</ScheduledAllocationDelta>
       </Constituency>
       <Constituency Name="Pennsylvania">
         <Population>11924710</Population>
         <OfficialSeats>21</OfficialSeats>
         <Delta>-2</Delta>
+        <ScheduledAllocationDelta>-2</ScheduledAllocationDelta>
       </Constituency>
       <Constituency Name="Illinois">
         <Population>11466682</Population>
         <OfficialSeats>20</OfficialSeats>
         <Delta>-2</Delta>
+        <ScheduledAllocationDelta>-2</ScheduledAllocationDelta>
       </Constituency>
       <Constituency Name="Ohio">
         <Population>10887325</Population>
         <OfficialSeats>19</OfficialSeats>
         <Delta>-2</Delta>
+        <ScheduledAllocationDelta>-2</ScheduledAllocationDelta>
       </Constituency>
       <Constituency Name="Michigan">
         <Population>9328784</Population>
         <OfficialSeats>16</OfficialSeats>
         <Delta>-2</Delta>
+        <ScheduledAllocationDelta>-2</ScheduledAllocationDelta>
       </Constituency>
       <Constituency Name="New Jersey">
         <Population>7748634</Population>
         <OfficialSeats>13</OfficialSeats>
         <Delta>-1</Delta>
+        <ScheduledAllocationDelta>-1</ScheduledAllocationDelta>
       </Constituency>
       <Constituency Name="North Carolina">
         <Population>6657630</Population>
         <OfficialSeats>12</OfficialSeats>
         <Delta>1</Delta>
+        <ScheduledAllocationDelta>1</ScheduledAllocationDelta>
       </Constituency>
       <Constituency Name="Georgia">
         <Population>6508419</Population>
         <OfficialSeats>11</OfficialSeats>
         <Delta>1</Delta>
+        <ScheduledAllocationDelta>1</ScheduledAllocationDelta>
       </Constituency>
       <Constituency Name="Virginia">
         <Population>6216568</Population>
         <OfficialSeats>11</OfficialSeats>
         <Delta>1</Delta>
+        <ScheduledAllocationDelta>1</ScheduledAllocationDelta>
       </Constituency>
       <Constituency Name="Massachusetts">
         <Population>6029051</Population>
         <OfficialSeats>10</OfficialSeats>
         <Delta>-1</Delta>
+        <ScheduledAllocationDelta>-1</ScheduledAllocationDelta>
       </Constituency>
       <Constituency Name="Indiana">
         <Population>5564228</Population>
@@ -95,6 +110,7 @@
         <Population>4887941</Population>
         <OfficialSeats>9</OfficialSeats>
         <Delta>1</Delta>
+        <ScheduledAllocationDelta>1</ScheduledAllocationDelta>
       </Constituency>
       <Constituency Name="Maryland">
         <Population>4798622</Population>
@@ -108,6 +124,7 @@
         <Population>4238216</Population>
         <OfficialSeats>7</OfficialSeats>
         <Delta>-1</Delta>
+        <ScheduledAllocationDelta>-1</ScheduledAllocationDelta>
       </Constituency>
       <Constituency Name="Alabama">
         <Population>4062608</Population>
@@ -117,11 +134,13 @@
         <Population>3698969</Population>
         <OfficialSeats>6</OfficialSeats>
         <Delta>-1</Delta>
+        <ScheduledAllocationDelta>-1</ScheduledAllocationDelta>
       </Constituency>
       <Constituency Name="Arizona">
         <Population>3677985</Population>
         <OfficialSeats>6</OfficialSeats>
         <Delta>1</Delta>
+        <ScheduledAllocationDelta>1</ScheduledAllocationDelta>
       </Constituency>
       <Constituency Name="South Carolina">
         <Population>3505707</Population>
@@ -147,6 +166,7 @@
         <Population>2787424</Population>
         <OfficialSeats>5</OfficialSeats>
         <Delta>-1</Delta>
+        <ScheduledAllocationDelta>-1</ScheduledAllocationDelta>
       </Constituency>
       <Constituency Name="Mississippi">
         <Population>2586443</Population>
@@ -156,6 +176,7 @@
         <Population>2485600</Population>
         <OfficialSeats>4</OfficialSeats>
         <Delta>-1</Delta>
+        <ScheduledAllocationDelta>-1</ScheduledAllocationDelta>
       </Constituency>
       <Constituency Name="Arkansas">
         <Population>2362239</Population>
@@ -165,6 +186,7 @@
         <Population>1801625</Population>
         <OfficialSeats>3</OfficialSeats>
         <Delta>-1</Delta>
+        <ScheduledAllocationDelta>-1</ScheduledAllocationDelta>
       </Constituency>
       <Constituency Name="Utah">
         <Population>1727784</Population>
@@ -206,6 +228,7 @@
         <Population>803655</Population>
         <OfficialSeats>1</OfficialSeats>
         <Delta>-1</Delta>
+        <ScheduledAllocationDelta>-1</ScheduledAllocationDelta>
       </Constituency>
       <Constituency Name="South Dakota">
         <Population>699999</Population>

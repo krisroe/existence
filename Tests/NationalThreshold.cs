@@ -112,7 +112,7 @@ namespace Existence.Tests
             while (sDirectory != null && !System.IO.Directory.Exists(System.IO.Path.Combine(sDirectory, "CalculateParliamentaryApportionment"))) sDirectory = System.IO.Path.GetDirectoryName(sDirectory);
             Assert.IsNotNull(sDirectory, "couldn't find the CalculateParliamentaryApportionment folder");
             string sFolder = System.IO.Path.Combine(sDirectory, "CalculateParliamentaryApportionment", "CountryLikeThings", "CyprusNorthTurkish");
-            const string sAllocation = "2021-11-29.constituencyallocation.xml";
+            const string sAllocation = "2021-11-29-v1.constituencyallocation.xml";
             FakeElectionResult r = FakeElection.Run(XDocument.Load(System.IO.Path.Combine(sFolder, "2022-01-23.election.xml")), (sAllocation, XDocument.Load(System.IO.Path.Combine(sFolder, sAllocation))));
             Assert.AreEqual(0, r.ExitCode, r.Error);
 

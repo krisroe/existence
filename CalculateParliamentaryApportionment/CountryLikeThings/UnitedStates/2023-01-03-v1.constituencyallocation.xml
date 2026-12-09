@@ -2,7 +2,9 @@
 <ConstituencyAllocation>
   <Input>
     <Source Publisher="U.S. Census Bureau" Url="https://www2.census.gov/programs-surveys/decennial/2020/data/apportionment/apportionment-2020-table01.xlsx">President Biden's letters to the Speaker of the House and the President of the Senate of 26 April 2021 transmitting the statement of each state's apportionment population as of 1 April 2020 and the number of Representatives it is entitled to, under 2 U.S.C. 2a(a). The COVID-19 pandemic delayed the counts past the 31 December 2020 deadline of 13 U.S.C. 141(b). The populations and seats are from the Census Bureau's Table 1, Apportionment Population and Number of Representatives by State: 2020 Census.</Source>
-    <PreviousConstituencyAllocation Date="2011-01-05" />
+    <LawEnacted>2021-04-26</LawEnacted>
+    <PreviousConstituencyAllocation Date="2013-01-03" Version="1" />
+    <PreviousScheduledConstituencyAllocation Date="2013-01-03" Version="1" />
     <Method>Huntington-Hill</Method>
     <NumberOfSeats>435</NumberOfSeats>
     <Basis Meaning="ApportionmentPopulation" BaseLaw="whole number of persons in each State (Fourteenth Amendment, section 2)">The resident population of the 50 states counted by the 2020 census, the twenty-fourth decennial census under Title 13 of the United States Code, with the counts of U.S. military and federal civilian employees living overseas, and their dependents living with them, allocated to their home states as the employing federal agencies reported them. The District of Columbia isn't included.</Basis>
@@ -14,36 +16,43 @@
         <Population>39576757</Population>
         <OfficialSeats>52</OfficialSeats>
         <Delta>-1</Delta>
+        <ScheduledAllocationDelta>-1</ScheduledAllocationDelta>
       </Constituency>
       <Constituency Name="Texas">
         <Population>29183290</Population>
         <OfficialSeats>38</OfficialSeats>
         <Delta>2</Delta>
+        <ScheduledAllocationDelta>2</ScheduledAllocationDelta>
       </Constituency>
       <Constituency Name="Florida">
         <Population>21570527</Population>
         <OfficialSeats>28</OfficialSeats>
         <Delta>1</Delta>
+        <ScheduledAllocationDelta>1</ScheduledAllocationDelta>
       </Constituency>
       <Constituency Name="New York">
         <Population>20215751</Population>
         <OfficialSeats>26</OfficialSeats>
         <Delta>-1</Delta>
+        <ScheduledAllocationDelta>-1</ScheduledAllocationDelta>
       </Constituency>
       <Constituency Name="Pennsylvania">
         <Population>13011844</Population>
         <OfficialSeats>17</OfficialSeats>
         <Delta>-1</Delta>
+        <ScheduledAllocationDelta>-1</ScheduledAllocationDelta>
       </Constituency>
       <Constituency Name="Illinois">
         <Population>12822739</Population>
         <OfficialSeats>17</OfficialSeats>
         <Delta>-1</Delta>
+        <ScheduledAllocationDelta>-1</ScheduledAllocationDelta>
       </Constituency>
       <Constituency Name="Ohio">
         <Population>11808848</Population>
         <OfficialSeats>15</OfficialSeats>
         <Delta>-1</Delta>
+        <ScheduledAllocationDelta>-1</ScheduledAllocationDelta>
       </Constituency>
       <Constituency Name="Georgia">
         <Population>10725274</Population>
@@ -53,11 +62,13 @@
         <Population>10453948</Population>
         <OfficialSeats>14</OfficialSeats>
         <Delta>1</Delta>
+        <ScheduledAllocationDelta>1</ScheduledAllocationDelta>
       </Constituency>
       <Constituency Name="Michigan">
         <Population>10084442</Population>
         <OfficialSeats>13</OfficialSeats>
         <Delta>-1</Delta>
+        <ScheduledAllocationDelta>-1</ScheduledAllocationDelta>
       </Constituency>
       <Constituency Name="New Jersey">
         <Population>9294493</Population>
@@ -103,6 +114,7 @@
         <Population>5782171</Population>
         <OfficialSeats>8</OfficialSeats>
         <Delta>1</Delta>
+        <ScheduledAllocationDelta>1</ScheduledAllocationDelta>
       </Constituency>
       <Constituency Name="Minnesota">
         <Population>5709752</Population>
@@ -128,6 +140,7 @@
         <Population>4241500</Population>
         <OfficialSeats>6</OfficialSeats>
         <Delta>1</Delta>
+        <ScheduledAllocationDelta>1</ScheduledAllocationDelta>
       </Constituency>
       <Constituency Name="Oklahoma">
         <Population>3963516</Population>
@@ -177,6 +190,7 @@
         <Population>1795045</Population>
         <OfficialSeats>2</OfficialSeats>
         <Delta>-1</Delta>
+        <ScheduledAllocationDelta>-1</ScheduledAllocationDelta>
       </Constituency>
       <Constituency Name="Hawaii">
         <Population>1460137</Population>
@@ -198,6 +212,7 @@
         <Population>1085407</Population>
         <OfficialSeats>2</OfficialSeats>
         <Delta>1</Delta>
+        <ScheduledAllocationDelta>1</ScheduledAllocationDelta>
       </Constituency>
       <Constituency Name="Delaware">
         <Population>990837</Population>

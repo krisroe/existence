@@ -2,6 +2,7 @@
 <ConstituencyAllocation>
   <Input>
     <Source Publisher="U.S. Census Bureau" Url="https://www2.census.gov/library/publications/decennial/1900/volume-1/volume-1-p2.pdf">What the House minority's way of working out the 386 Representatives of the Act of January 16, 1901, as described in House Report No. 2130 (56th Congress), would have given with the populations the Census Office published later in 1901 instead of those it gave Congress in December 1900. Nebraska's fraction falls below half the ratio, so only Virginia gets a seat added, making 385, with Nebraska 5 seats rather than the act's 6. It's not an apportionment anyone made; the official seats are the ones it would have given.</Source>
+    <LawEnacted>1901-01-16</LawEnacted>
     <Method>Hamilton with majority fractions</Method>
     <NumberOfSeats>384</NumberOfSeats>
     <Basis Meaning="ApportionmentPopulation" BaseLaw="whole number of persons in each State, excluding Indians not taxed (Fourteenth Amendment, section 2)">The population of the 45 states counted by the 1900 census, the twelfth decennial census, less the Indians not taxed, as the Census Office published it in 1901 in Table I, Population of the United States by states and territories: 1900, of its Twelfth Census, Volume I, Population, part 1, adding up to 74,562,608: 3,298 fewer than the figures it gave Congress in December 1900, with Connecticut 65 more, Maryland 2,006 fewer, Nebraska 2,239 fewer and New York 882 more. The territories and the District of Columbia aren't included.</Basis>

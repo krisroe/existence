@@ -18,6 +18,11 @@ namespace Existence.Tests
     {
         private const string AllocationDate = "2026-01-01";
 
+        /// <summary>
+        /// after a date at the start of a constituency allocation file's name, for its first version
+        /// </summary>
+        private const string V1 = ApportionmentProgram.VersionSeparator + "1";
+
         private static FakeParty P(string sName, long lVotes) => new FakeParty(sName, lVotes);
 
         /// <summary>
@@ -76,25 +81,66 @@ namespace Existence.Tests
             }
         }
 
-        private static (int ExitCode, string Error, XDocument Document) RunAllocation(XDocument allocation) => RunInFolder((AllocationDate + ApportionmentProgram.ConstituencyAllocationFileSuffix, allocation));
+        private static (int ExitCode, string Error, XDocument Document) RunAllocation(XDocument allocation) => RunInFolder((AllocationDate + V1 + ApportionmentProgram.ConstituencyAllocationFileSuffix, allocation));
 
         /// <summary>
         /// runs the program on a constituency allocation file of a folder under its own name, with the earlier
-        /// constituency allocations its PreviousConstituencyAllocation elements lead to, which it needs for its deltas
+        /// constituency allocations, scheduled or ad hoc, its PreviousConstituencyAllocation and
+        /// PreviousScheduledConstituencyAllocation elements lead to, which it needs for its deltas
         /// </summary>
         /// <returns>the exit code, what was written to standard error, and the file afterwards</returns>
         private static (int ExitCode, string Error, XDocument Document) RunCountryAllocation(string sFolder, string sFileName)
         {
             List<(string FileName, XDocument Document)> files = new List<(string FileName, XDocument Document)>();
-            for (string? sNext = sFileName; sNext != null;)
+            Queue<string> pending = new Queue<string>(new[] { sFileName });
+            while (pending.TryDequeue(out string? sNext))
             {
+                if (files.Any(f => f.FileName == sNext)) continue;
                 XDocument doc = XDocument.Load(Path.Combine(sFolder, sNext));
                 files.Add((sNext, doc));
-                string? sPrevious = (string?)doc.Root!.Element("Input")!.Element("PreviousConstituencyAllocation")?.Attribute("Date");
-                sNext = sPrevious == null ? null : sPrevious + ApportionmentProgram.ConstituencyAllocationFileSuffix;
+                foreach (string sElement in new[] { "PreviousConstituencyAllocation", "PreviousScheduledConstituencyAllocation" })
+                {
+                    XElement? reference = doc.Root!.Element("Input")!.Element(sElement);
+                    if (reference == null) continue;
+                    string sStem = (string)reference.Attribute("Date")! + ApportionmentProgram.VersionSeparator + (string)reference.Attribute("Version")!;
+                    string sAdHoc = sStem + ApportionmentProgram.ConstituencyAllocationAdHocFileSuffix;
+                    pending.Enqueue(File.Exists(Path.Combine(sFolder, sAdHoc)) ? sAdHoc : sStem + ApportionmentProgram.ConstituencyAllocationFileSuffix);
+                }
             }
             return RunInFolder(files.ToArray());
         }
+
+        /// <summary>
+        /// an ad hoc constituency allocation file, changing seats since the constituency allocation of a date
+        /// </summary>
+        /// <param name="sPrevious">the date of the previous constituency allocation, or null to leave it out</param>
+        /// <param name="constituencies">each constituency's name, official seats and, if not null, delta</param>
+        private static XDocument AdHocAllocation(string? sPrevious, int iNumberOfSeats, params (string Name, int OfficialSeats, int? Delta)[] constituencies)
+        {
+            return new XDocument(new XElement("ConstituencyAllocation", new XElement("Input",
+                sPrevious == null ? null : new XElement("PreviousConstituencyAllocation", new XAttribute("Date", sPrevious)),
+                new XElement("Method", "AdHoc"),
+                new XElement("NumberOfSeats", iNumberOfSeats),
+                new XElement("Constituencies", constituencies.Select(c => new XElement("Constituency",
+                    new XAttribute("Name", c.Name),
+                    new XElement("OfficialSeats", c.OfficialSeats),
+                    c.Delta == null ? null : new XElement("Delta", c.Delta)))))));
+        }
+
+        /// <summary>
+        /// a Hare constituency allocation file with optional links to the previous constituency allocation and the
+        /// previous scheduled one
+        /// </summary>
+        private static XDocument LinkedAllocation(string? sPrevious, string? sPreviousScheduled, int iNumberOfSeats, params (string Name, long Population, int? OfficialSeats)[] constituencies)
+        {
+            XDocument ret = Allocation(iNumberOfSeats, constituencies);
+            XElement method = ret.Root!.Element("Input")!.Element("Method")!;
+            if (sPreviousScheduled != null) method.AddBeforeSelf(new XElement("PreviousScheduledConstituencyAllocation", new XAttribute("Date", sPreviousScheduled)));
+            if (sPrevious != null) ret.Root!.Element("Input")!.AddFirst(new XElement("PreviousConstituencyAllocation", new XAttribute("Date", sPrevious)));
+            return ret;
+        }
+
+        private static int? InputConstituencyValue(XDocument doc, string sName, string sElement) => (int?)doc.Root!.Element("Input")!.Element("Constituencies")!.Elements("Constituency").Single(c => (string)c.Attribute("Name")! == sName).Element(sElement);
 
         private static XElement OutputConstituency(XDocument doc, string sName) => doc.Root!.Element("Output")!.Element("Constituencies")!.Elements("Constituency").Single(c => (string)c.Attribute("Name")! == sName);
 
@@ -109,7 +155,7 @@ namespace Existence.Tests
             string? sDirectory = AppContext.BaseDirectory;
             while (sDirectory != null && !Directory.Exists(Path.Combine(sDirectory, "CalculateParliamentaryApportionment"))) sDirectory = Path.GetDirectoryName(sDirectory);
             Assert.IsNotNull(sDirectory, "couldn't find the CalculateParliamentaryApportionment folder");
-            (int iExitCode, string sError, XDocument doc) = RunCountryAllocation(Path.Combine(sDirectory, "CalculateParliamentaryApportionment", "CountryLikeThings", "CyprusNorthTurkish"), "2026-10-10" + ApportionmentProgram.ConstituencyAllocationFileSuffix);
+            (int iExitCode, string sError, XDocument doc) = RunCountryAllocation(Path.Combine(sDirectory, "CalculateParliamentaryApportionment", "CountryLikeThings", "CyprusNorthTurkish"), "2026-10-10" + V1 + ApportionmentProgram.ConstituencyAllocationFileSuffix);
             Assert.AreEqual(0, iExitCode, sError);
             XElement output = doc.Root!.Element("Output")!;
             Assert.AreEqual(273271L, (long)output.Element("Population")!);
@@ -264,9 +310,9 @@ namespace Existence.Tests
         /// <param name="sExpectedError">the error, or null when the election matches the allocation</param>
         [TestMethod]
         [DataRow(AllocationDate, 6, 0L, null)]
-        [DataRow(AllocationDate, 5, 0L, "Constituency Capital has 5 seats, but the constituency allocation of 2026-01-01 gives it 6")]
-        [DataRow(AllocationDate, 6, 100L, "the constituency allocation of 2026-01-01 has Highlands, which the election doesn't")]
-        [DataRow("2026-01-02", 6, 0L, "2026-01-02.constituencyallocation.xml")]
+        [DataRow(AllocationDate, 5, 0L, "Constituency Capital has 5 seats, but the constituency allocation of 2026-01-01-v1 gives it 6")]
+        [DataRow(AllocationDate, 6, 100L, "the constituency allocation of 2026-01-01-v1 has Highlands, which the election doesn't")]
+        [DataRow("2026-01-02", 6, 0L, "there's no .constituencyallocation.xml or .constituencyallocation.adhoc.xml constituency allocation for 2026-01-02")]
         [DataRow("2026-1-1", 6, 0L, "Date for ConstituencyAllocation has to be a date written yyyy-MM-dd, not \"2026-1-1\"")]
         [DataRow("../2026-01-01", 6, 0L, "Date for ConstituencyAllocation has to be a date written yyyy-MM-dd")]
         public void ValidateElectionConstituencyAllocation(string sDate, int iCapitalSeats, long lHighlands, string? sExpectedError)
@@ -285,7 +331,7 @@ namespace Existence.Tests
             if (lHighlands > 0) constituencies.Add(("Highlands", lHighlands, null));
             (int iExitCode, string sError, XDocument doc) = RunInFolder(
                 ("2026-02-01" + ApportionmentProgram.ElectionFileSuffix, election),
-                (AllocationDate + ApportionmentProgram.ConstituencyAllocationFileSuffix, Allocation(10, constituencies.ToArray())));
+                (AllocationDate + V1 + ApportionmentProgram.ConstituencyAllocationFileSuffix, Allocation(10, constituencies.ToArray())));
             if (sExpectedError == null)
             {
                 Assert.AreEqual(0, iExitCode, sError);
@@ -341,7 +387,7 @@ namespace Existence.Tests
             while (sDirectory != null && !Directory.Exists(Path.Combine(sDirectory, "CalculateParliamentaryApportionment"))) sDirectory = Path.GetDirectoryName(sDirectory);
             Assert.IsNotNull(sDirectory, "couldn't find the CalculateParliamentaryApportionment folder");
             string sFolder = Path.Combine(sDirectory, "CalculateParliamentaryApportionment", "CountryLikeThings", "NewZealand");
-            const string sAllocation = "2024-10-23.constituencyallocation.xml";
+            const string sAllocation = "2024-10-23-v1.constituencyallocation.xml";
             XDocument allocation = XDocument.Load(Path.Combine(sFolder, sAllocation));
             (int iExitCode, string sError, XDocument doc) = RunAllocation(allocation);
             Assert.AreEqual(0, iExitCode, sError);
@@ -533,7 +579,7 @@ namespace Existence.Tests
             while (sDirectory != null && !Directory.Exists(Path.Combine(sDirectory, "CalculateParliamentaryApportionment"))) sDirectory = Path.GetDirectoryName(sDirectory);
             Assert.IsNotNull(sDirectory, "couldn't find the CalculateParliamentaryApportionment folder");
             string sFolder = Path.Combine(sDirectory, "CalculateParliamentaryApportionment", "CountryLikeThings", "Spain");
-            string sAllocation = sDate + ApportionmentProgram.ConstituencyAllocationFileSuffix;
+            string sAllocation = sDate + V1 + ApportionmentProgram.ConstituencyAllocationFileSuffix;
             XDocument allocation = XDocument.Load(Path.Combine(sFolder, sAllocation));
             (int iExitCode, string sError, XDocument doc) = RunCountryAllocation(sFolder, sAllocation);
             Assert.AreEqual(0, iExitCode, sError);
@@ -576,7 +622,7 @@ namespace Existence.Tests
             string? sDirectory = AppContext.BaseDirectory;
             while (sDirectory != null && !Directory.Exists(Path.Combine(sDirectory, "CalculateParliamentaryApportionment"))) sDirectory = Path.GetDirectoryName(sDirectory);
             Assert.IsNotNull(sDirectory, "couldn't find the CalculateParliamentaryApportionment folder");
-            XDocument allocation = XDocument.Load(Path.Combine(sDirectory, "CalculateParliamentaryApportionment", "CountryLikeThings", "Spain", "2023-05-30.constituencyallocation.xml"));
+            XDocument allocation = XDocument.Load(Path.Combine(sDirectory, "CalculateParliamentaryApportionment", "CountryLikeThings", "Spain", "2023-05-30-v1.constituencyallocation.xml"));
             allocation.Root!.Element("Output")?.Remove();
             foreach (XElement official in allocation.Descendants("OfficialSeats").ToList()) official.Remove();
             (int iExitCode, string sError, XDocument doc) = RunAllocation(allocation);
@@ -663,7 +709,7 @@ namespace Existence.Tests
         /// </summary>
         [TestMethod]
         [DataRow(3, null)]
-        [DataRow(4, "the parties' ElectorateSeats add up to 6, but the constituency allocation of 2026-01-01 has 5")]
+        [DataRow(4, "the parties' ElectorateSeats add up to 6, but the constituency allocation of 2026-01-01-v1 has 5")]
         public void ValidateElectorateSeatsConstituencyAllocation(int iLiberalElectorates, string? sExpectedError)
         {
             FakeElection e = new FakeElection
@@ -673,7 +719,7 @@ namespace Existence.Tests
             };
             XDocument election = e.ToSingleDistrictXml();
             election.Root!.Element("Input")!.Add(new XElement("ConstituencyAllocation", new XAttribute("Date", AllocationDate)));
-            FakeElectionResult r = FakeElection.Run(election, (AllocationDate + ApportionmentProgram.ConstituencyAllocationFileSuffix, FixedAllocation("South", 2, ("North", 1600), ("South", 1000))));
+            FakeElectionResult r = FakeElection.Run(election, (AllocationDate + V1 + ApportionmentProgram.ConstituencyAllocationFileSuffix, FixedAllocation("South", 2, ("North", 1600), ("South", 1000))));
             if (sExpectedError == null)
             {
                 Assert.AreEqual(0, r.ExitCode, r.Error);
@@ -683,6 +729,336 @@ namespace Existence.Tests
                 Assert.AreEqual(1, r.ExitCode);
                 StringAssert.Contains(r.Error, sExpectedError);
             }
+        }
+
+        /// <summary>
+        /// the scheduled constituency allocation of 2020-01-01, 6 seats for the Capital and 4 for the Coast, and two ad
+        /// hoc ones after it: 2021-01-01 gives the newly admitted Island 1 seat, and 2022-01-01 gives the Coast 1 more
+        /// </summary>
+        private static (string FileName, XDocument Document)[] AdHocHistory() => new[]
+        {
+            ("2020-01-01" + V1 + ApportionmentProgram.ConstituencyAllocationFileSuffix, Allocation(10, ("Capital", 6000, 6), ("Coast", 4000, 4))),
+            ("2021-01-01" + V1 + ApportionmentProgram.ConstituencyAllocationAdHocFileSuffix, AdHocAllocation("2020-01-01", 11, ("Capital", 6, null), ("Coast", 4, null), ("Island", 1, 1))),
+            ("2022-01-01" + V1 + ApportionmentProgram.ConstituencyAllocationAdHocFileSuffix, AdHocAllocation("2021-01-01", 12, ("Capital", 6, null), ("Coast", 5, 1), ("Island", 1, null))),
+        };
+
+        /// <summary>
+        /// validates the deltas of a scheduled constituency allocation after ad hoc ones: 6 seats for the Capital, 4
+        /// for the Coast and 2 for the Island, so Delta, since the ad hoc one of 2022-01-01, is -1 for the Coast and 1
+        /// for the Island, and ScheduledAllocationDelta, since the scheduled one of 2020-01-01, is 2 for the Island
+        /// </summary>
+        [TestMethod]
+        public void ValidateDeltasAfterAdHocAllocations()
+        {
+            XDocument allocation = LinkedAllocation("2022-01-01", "2020-01-01", 12, ("Capital", 6000, 6), ("Coast", 4000, 4), ("Island", 2000, 2));
+            (int iExitCode, string sError, XDocument doc) = RunInFolder(new[] { (AllocationDate + V1 + ApportionmentProgram.ConstituencyAllocationFileSuffix, allocation) }.Concat(AdHocHistory()).ToArray());
+            Assert.AreEqual(0, iExitCode, sError);
+            Assert.IsNull(InputConstituencyValue(doc, "Capital", "Delta"));
+            Assert.IsNull(InputConstituencyValue(doc, "Capital", "ScheduledAllocationDelta"));
+            Assert.AreEqual(-1, InputConstituencyValue(doc, "Coast", "Delta"));
+            Assert.IsNull(InputConstituencyValue(doc, "Coast", "ScheduledAllocationDelta"));
+            Assert.AreEqual(1, InputConstituencyValue(doc, "Island", "Delta"));
+            Assert.AreEqual(2, InputConstituencyValue(doc, "Island", "ScheduledAllocationDelta"));
+            //ScheduledAllocationDelta goes right after Delta
+            XElement island = doc.Root!.Element("Input")!.Element("Constituencies")!.Elements("Constituency").Single(c => (string)c.Attribute("Name")! == "Island");
+            CollectionAssert.AreEqual(new[] { "Population", "OfficialSeats", "Delta", "ScheduledAllocationDelta" }, island.Elements().Select(e => e.Name.LocalName).ToArray());
+        }
+
+        /// <summary>
+        /// validates a scheduled constituency allocation's links to the previous constituency allocation and the
+        /// previous scheduled one, with a scheduled one of 2019-01-01 before the history too
+        /// </summary>
+        [TestMethod]
+        [DataRow("2022-01-01", null, "PreviousConstituencyAllocation needs PreviousScheduledConstituencyAllocation")]
+        [DataRow(null, "2020-01-01", "PreviousScheduledConstituencyAllocation needs PreviousConstituencyAllocation")]
+        [DataRow("2022-01-01", "2021-01-01", "PreviousScheduledConstituencyAllocation has to be a scheduled constituency allocation, not the ad hoc one of 2021-01-01-v1")]
+        [DataRow("2022-01-01", "2019-01-01", "PreviousScheduledConstituencyAllocation has to be 2020-01-01-v1, the scheduled constituency allocation PreviousConstituencyAllocation leads to, not 2019-01-01-v1")]
+        [DataRow("2020-01-01", "2019-01-01", "PreviousScheduledConstituencyAllocation has to be 2020-01-01-v1, the scheduled constituency allocation PreviousConstituencyAllocation leads to, not 2019-01-01-v1")]
+        [DataRow("2018-01-01", "2018-01-01", "there's no .constituencyallocation.xml or .constituencyallocation.adhoc.xml constituency allocation for 2018-01-01")]
+        public void ValidateScheduledLinkErrors(string? sPrevious, string? sPreviousScheduled, string sExpectedError)
+        {
+            XDocument allocation = LinkedAllocation(sPrevious, sPreviousScheduled, 12, ("Capital", 6000, 6), ("Coast", 4000, 4), ("Island", 2000, 2));
+            (int iExitCode, string sError, _) = RunInFolder(new[] { (AllocationDate + V1 + ApportionmentProgram.ConstituencyAllocationFileSuffix, allocation) }
+                .Concat(AdHocHistory())
+                .Append(("2019-01-01" + V1 + ApportionmentProgram.ConstituencyAllocationFileSuffix, Allocation(10, ("Capital", 6000, 6), ("Coast", 4000, 4))))
+                .ToArray());
+            Assert.AreEqual(1, iExitCode);
+            StringAssert.Contains(sError, sExpectedError);
+        }
+
+        /// <summary>
+        /// validates an ad hoc constituency allocation that is right: the ad hoc ones of the history, which are only
+        /// checked and left as they are
+        /// </summary>
+        [TestMethod]
+        [DataRow(1)]
+        [DataRow(2)]
+        public void ValidateAdHocAllocation(int iIndex)
+        {
+            (string FileName, XDocument Document)[] history = AdHocHistory();
+            string sBefore = history[iIndex].Document.ToString();
+            (int iExitCode, string sError, XDocument doc) = RunInFolder(new[] { history[iIndex] }.Concat(history.Where((_, i) => i != iIndex)).ToArray());
+            Assert.AreEqual(0, iExitCode, sError);
+            Assert.AreEqual(sBefore, doc.ToString());
+        }
+
+        /// <summary>
+        /// validates what's wrong with an ad hoc constituency allocation of 2026-01-01 after the history, which would
+        /// otherwise give the Island 2 seats
+        /// </summary>
+        [TestMethod]
+        [DataRow("Delta", "Constituency Island has a Delta of 2, but its seats changed by 1 since the constituency allocation of 2022-01-01-v1")]
+        [DataRow("MissingDelta", "Constituency Island has a Delta of 0, but its seats changed by 1 since the constituency allocation of 2022-01-01-v1")]
+        [DataRow("ZeroDelta", "Constituency Coast has a Delta of 0, which it leaves out when its seats don't change")]
+        [DataRow("NumberOfSeats", "the constituencies' OfficialSeats add up to 13, but NumberOfSeats is 14")]
+        [DataRow("NoPrevious", "Input is missing the PreviousConstituencyAllocation element")]
+        [DataRow("LaterPrevious", "PreviousConstituencyAllocation has to be before this constituency allocation's date, not 2026-01-01-v1")]
+        [DataRow("DroppedConstituency", "the constituency allocation of 2022-01-01-v1 has Island, which this one doesn't")]
+        [DataRow("Population", "Population isn't for AdHoc, which only has each constituency's OfficialSeats and Delta")]
+        [DataRow("Basis", "Basis isn't for AdHoc, which has no populations")]
+        [DataRow("PreviousScheduled", "PreviousScheduledConstituencyAllocation isn't for AdHoc")]
+        [DataRow("Method", "Method for an ad hoc constituency allocation can only be AdHoc, not \"Hamilton\"")]
+        [DataRow("Both", "there can't be both a .constituencyallocation.xml and a .constituencyallocation.adhoc.xml constituency allocation for 2022-01-01-v1")]
+        public void ValidateAdHocErrors(string sCase, string sExpectedError)
+        {
+            (string Name, int OfficialSeats, int? Delta)[] constituencies = sCase switch
+            {
+                "Delta" => new (string, int, int?)[] { ("Capital", 6, null), ("Coast", 5, null), ("Island", 2, 2) },
+                "MissingDelta" => new (string, int, int?)[] { ("Capital", 6, null), ("Coast", 5, null), ("Island", 2, null) },
+                "ZeroDelta" => new (string, int, int?)[] { ("Capital", 6, null), ("Coast", 5, 0), ("Island", 2, 1) },
+                "DroppedConstituency" => new (string, int, int?)[] { ("Capital", 6, null), ("Coast", 5, null) },
+                _ => new (string, int, int?)[] { ("Capital", 6, null), ("Coast", 5, null), ("Island", 2, 1) },
+            };
+            int iSeats = constituencies.Sum(c => c.OfficialSeats) + (sCase == "NumberOfSeats" ? 1 : 0);
+            XDocument allocation = AdHocAllocation(sCase switch { "NoPrevious" => null, "LaterPrevious" => "2026-01-01", _ => "2022-01-01" }, iSeats, constituencies);
+            XElement input = allocation.Root!.Element("Input")!;
+            if (sCase == "Population") input.Element("Constituencies")!.Element("Constituency")!.AddFirst(new XElement("Population", 6000));
+            if (sCase == "Basis") input.Add(new XElement("Basis", new XAttribute("Meaning", "Population")));
+            if (sCase == "PreviousScheduled") input.AddFirst(new XElement("PreviousScheduledConstituencyAllocation", new XAttribute("Date", "2020-01-01")));
+            if (sCase == "Method") input.Element("Method")!.Value = "Hamilton";
+            List<(string FileName, XDocument Document)> files = new List<(string FileName, XDocument Document)> { (AllocationDate + V1 + ApportionmentProgram.ConstituencyAllocationAdHocFileSuffix, allocation) };
+            files.AddRange(AdHocHistory());
+            if (sCase == "Both") files.Add(("2022-01-01" + V1 + ApportionmentProgram.ConstituencyAllocationFileSuffix, Allocation(12, ("Capital", 6000, null), ("Coast", 5000, null), ("Island", 1000, null))));
+            (int iExitCode, string sError, _) = RunInFolder(files.ToArray());
+            Assert.AreEqual(1, iExitCode);
+            StringAssert.Contains(sError, sExpectedError);
+        }
+
+        /// <summary>
+        /// validates that only an ad hoc constituency allocation file can have the AdHoc method
+        /// </summary>
+        [TestMethod]
+        public void ValidateAdHocMethodNeedsAdHocFileName()
+        {
+            (int iExitCode, string sError, _) = RunInFolder((AllocationDate + V1 + ApportionmentProgram.ConstituencyAllocationFileSuffix, AdHocAllocation("2022-01-01", 13, ("Capital", 6, null), ("Coast", 5, null), ("Island", 2, 1))));
+            Assert.AreEqual(1, iExitCode);
+            StringAssert.Contains(sError, $"Method AdHoc is only for a file whose name ends in {ApportionmentProgram.ConstituencyAllocationAdHocFileSuffix}");
+        }
+
+        /// <summary>
+        /// validates the United States House after the 1870 census: the Act of May 30, 1872 gave 9 states 1 more
+        /// Representative each on top of the 283 of the Act of February 2, 1872, and the apportionment of 1882, under the
+        /// 1880 census, gave New York 34, 1 more than the 33 it had then and 2 more than the 32 of February 1872, and
+        /// Colorado 1, as it had since its admission in 1876, so it changed since the scheduled apportionment of 1872
+        /// but not since the ad hoc one of 1876
+        /// </summary>
+        [TestMethod]
+        public void ValidateUnitedStates1872()
+        {
+            string? sDirectory = AppContext.BaseDirectory;
+            while (sDirectory != null && !Directory.Exists(Path.Combine(sDirectory, "CalculateParliamentaryApportionment"))) sDirectory = Path.GetDirectoryName(sDirectory);
+            Assert.IsNotNull(sDirectory, "couldn't find the CalculateParliamentaryApportionment folder");
+            string sFolder = Path.Combine(sDirectory, "CalculateParliamentaryApportionment", "CountryLikeThings", "UnitedStates");
+            (int iExitCode, string sError, _) = RunCountryAllocation(sFolder, "1873-03-04" + ApportionmentProgram.VersionSeparator + "2" + ApportionmentProgram.ConstituencyAllocationAdHocFileSuffix);
+            Assert.AreEqual(0, iExitCode, sError);
+            (iExitCode, sError, XDocument doc) = RunCountryAllocation(sFolder, "1883-03-04" + V1 + ApportionmentProgram.ConstituencyAllocationFileSuffix);
+            Assert.AreEqual(0, iExitCode, sError);
+            Assert.AreEqual(1, InputConstituencyValue(doc, "New York", "Delta"));
+            Assert.AreEqual(2, InputConstituencyValue(doc, "New York", "ScheduledAllocationDelta"));
+            Assert.IsNull(InputConstituencyValue(doc, "Colorado", "Delta"));
+            Assert.AreEqual(1, InputConstituencyValue(doc, "Colorado", "ScheduledAllocationDelta"));
+            IEnumerable<XElement> constituencies = doc.Root!.Element("Input")!.Element("Constituencies")!.Elements("Constituency");
+            Assert.AreEqual(325 - 293, constituencies.Sum(c => (int?)c.Element("Delta") ?? 0));
+            Assert.AreEqual(325 - 283, constituencies.Sum(c => (int?)c.Element("ScheduledAllocationDelta") ?? 0));
+        }
+
+        private static string FileName(string sDate, int iVersion, bool bAdHoc = false) => sDate + ApportionmentProgram.VersionSeparator + iVersion + (bAdHoc ? ApportionmentProgram.ConstituencyAllocationAdHocFileSuffix : ApportionmentProgram.ConstituencyAllocationFileSuffix);
+
+        /// <summary>
+        /// two versions taking effect on 2020-01-01: the scheduled one, 6 seats for the Capital and 4 for the Coast,
+        /// and an ad hoc one after it giving the newly admitted Island 1 seat
+        /// </summary>
+        private static (string FileName, XDocument Document)[] VersionHistory()
+        {
+            XDocument adHoc = AdHocAllocation("2020-01-01", 11, ("Capital", 6, null), ("Coast", 4, null), ("Island", 1, 1));
+            adHoc.Root!.Element("Input")!.Element("PreviousConstituencyAllocation")!.SetAttributeValue("Version", 1);
+            return new[]
+            {
+                (FileName("2020-01-01", 1), Allocation(10, ("Capital", 6000, 6), ("Coast", 4000, 4))),
+                (FileName("2020-01-01", 2, true), adHoc),
+            };
+        }
+
+        /// <summary>
+        /// validates versions of one date: a reference without a Version is to the date's last version, so the
+        /// scheduled allocation of 2026-01-01 after them has Delta 1 for the Island since version 2, and
+        /// ScheduledAllocationDelta 2 since version 1, and an election pointing to the date gets version 2's seats
+        /// </summary>
+        [TestMethod]
+        public void ValidateVersionsOfOneDate()
+        {
+            XDocument allocation = LinkedAllocation("2020-01-01", "2020-01-01", 12, ("Capital", 6000, 6), ("Coast", 4000, 4), ("Island", 2000, 2));
+            allocation.Root!.Element("Input")!.Element("PreviousScheduledConstituencyAllocation")!.SetAttributeValue("Version", 1);
+            (int iExitCode, string sError, XDocument doc) = RunInFolder(new[] { (FileName(AllocationDate, 1), allocation) }.Concat(VersionHistory()).ToArray());
+            Assert.AreEqual(0, iExitCode, sError);
+            Assert.AreEqual(1, InputConstituencyValue(doc, "Island", "Delta"));
+            Assert.AreEqual(2, InputConstituencyValue(doc, "Island", "ScheduledAllocationDelta"));
+
+            (string FileName, XDocument Document)[] history = VersionHistory();
+            (iExitCode, sError, _) = RunInFolder(new[] { history[1] }.Concat(history.Take(1)).ToArray());
+            Assert.AreEqual(0, iExitCode, sError);
+
+            FakeElection e = new FakeElection
+            {
+                Method = FakeElection.SainteLague,
+                Constituencies = { new FakeConstituency("Capital", 6, P(Liberals, 600), P(Conservatives, 400)), new FakeConstituency("Coast", 4, P(Liberals, 300), P(Conservatives, 500)), new FakeConstituency("Island", 1, P(Liberals, 100), P(Conservatives, 50)) },
+            };
+            XDocument election = e.ToXml();
+            election.Root!.Element("Input")!.Add(new XElement("ConstituencyAllocation", new XAttribute("Date", "2020-01-01")));
+            FakeElectionResult r = FakeElection.Run(election, history);
+            Assert.AreEqual(0, r.ExitCode, r.Error);
+        }
+
+        /// <summary>
+        /// validates what's wrong with the versions of a constituency allocation, an ad hoc version 2 of 2020-01-01
+        /// giving the Island 1 seat
+        /// </summary>
+        [TestMethod]
+        [DataRow("EarlierDate", "PreviousConstituencyAllocation has to be 2020-01-01-v1, the version before this one, not 2019-01-01-v1")]
+        [DataRow("SameVersion", "PreviousConstituencyAllocation has to be 2020-01-01-v1, the version before this one, not 2020-01-01-v2")]
+        [DataRow("MissingVersion", "there's no .constituencyallocation.xml or .constituencyallocation.adhoc.xml constituency allocation for 2020-01-01-v3")]
+        [DataRow("ZeroVersion", "Version for PreviousConstituencyAllocation has to be 1 or more, not \"0\"")]
+        [DataRow("NoVersionInName", "the name of a constituency allocation file has to start with the date it took effect, written yyyy-MM-dd, then -v and its version")]
+        public void ValidateVersionErrors(string sCase, string sExpectedError)
+        {
+            (string FileName, XDocument Document)[] history = VersionHistory();
+            XElement previous = history[1].Document.Root!.Element("Input")!.Element("PreviousConstituencyAllocation")!;
+            switch (sCase)
+            {
+                case "EarlierDate": previous.SetAttributeValue("Date", "2019-01-01"); break;
+                case "SameVersion": previous.SetAttributeValue("Version", 2); break;
+                case "MissingVersion": previous.SetAttributeValue("Version", 3); break;
+                case "ZeroVersion": previous.SetAttributeValue("Version", 0); break;
+                case "NoVersionInName": history[1].FileName = "2020-01-01" + ApportionmentProgram.ConstituencyAllocationAdHocFileSuffix; break;
+            }
+            (int iExitCode, string sError, _) = RunInFolder(new[] { history[1], history[0], (FileName("2019-01-01", 1), Allocation(10, ("Capital", 6000, 6), ("Coast", 4000, 4))) });
+            Assert.AreEqual(1, iExitCode);
+            StringAssert.Contains(sError, sExpectedError);
+        }
+
+        /// <summary>
+        /// validates that a scheduled version 2 or more needs a PreviousConstituencyAllocation, pointing to version 1
+        /// </summary>
+        [TestMethod]
+        public void ValidateLaterVersionNeedsPrevious()
+        {
+            (int iExitCode, string sError, _) = RunInFolder((FileName(AllocationDate, 2), Allocation(10, ("Capital", 6000, 6), ("Coast", 4000, 4))));
+            Assert.AreEqual(1, iExitCode);
+            StringAssert.Contains(sError, "version 2 needs PreviousConstituencyAllocation, pointing to version 1");
+        }
+
+        /// <summary>
+        /// validates the optional LawEnacted element, when the law a constituency allocation comes from was enacted,
+        /// which can't be after 2026-01-01, when it took effect, for a scheduled allocation and an ad hoc one
+        /// </summary>
+        [TestMethod]
+        [DataRow(false, "2025-06-30", null)]
+        [DataRow(false, "2026-01-01", null)]
+        [DataRow(false, "2026-01-02", "LawEnacted can't be after 2026-01-01, when this constituency allocation took effect, not 2026-01-02")]
+        [DataRow(false, "2026-1-1", "LawEnacted has to be a date written yyyy-MM-dd, not \"2026-1-1\"")]
+        [DataRow(true, "2025-06-30", null)]
+        [DataRow(true, "2026-01-02", "LawEnacted can't be after 2026-01-01, when this constituency allocation took effect, not 2026-01-02")]
+        public void ValidateLawEnacted(bool bAdHoc, string sLawEnacted, string? sExpectedError)
+        {
+            XDocument allocation = bAdHoc
+                ? AdHocAllocation("2022-01-01", 13, ("Capital", 6, null), ("Coast", 5, null), ("Island", 2, 1))
+                : Allocation(10, ("Capital", 6000, 6), ("Coast", 4000, 4));
+            allocation.Root!.Element("Input")!.AddFirst(new XElement("LawEnacted", sLawEnacted));
+            (int iExitCode, string sError, _) = RunInFolder(new[] { (FileName(AllocationDate, 1, bAdHoc), allocation) }.Concat(AdHocHistory()).ToArray());
+            if (sExpectedError == null)
+            {
+                Assert.AreEqual(0, iExitCode, sError);
+            }
+            else
+            {
+                Assert.AreEqual(1, iExitCode);
+                StringAssert.Contains(sError, sExpectedError);
+            }
+        }
+
+        /// <summary>
+        /// validates fixed seats with methods that share every seat by population: the Island gets 2 seats outside
+        /// the sharing and has no population, and the other 10 of the 12 go 6 to the Capital and 4 to the Coast
+        /// </summary>
+        [TestMethod]
+        [DataRow("Webster")]
+        [DataRow("Huntington-Hill")]
+        [DataRow("Hamilton")]
+        [DataRow("Hamilton with majority fractions")]
+        public void ValidateFixedSeatsSharingByPopulation(string sMethod)
+        {
+            XDocument allocation = Allocation(12, ("Capital", 6000, 6), ("Coast", 4000, 4));
+            XElement input = allocation.Root!.Element("Input")!;
+            input.Element("Method")!.Value = sMethod;
+            input.Element("Constituencies")!.AddFirst(new XElement("Constituency", new XAttribute("Name", "Island"), new XElement("FixedSeats", 2), new XElement("OfficialSeats", 2)));
+            (int iExitCode, string sError, XDocument doc) = RunAllocation(allocation);
+            Assert.AreEqual(0, iExitCode, sError);
+            XElement island = OutputConstituency(doc, "Island");
+            Assert.AreEqual(2, (int)island.Attribute("FixedSeats")!);
+            Assert.AreEqual(2, (int)island.Attribute("Seats")!);
+            Assert.IsNull(island.Attribute("PopulationPerSeat"));
+            XElement output = doc.Root!.Element("Output")!;
+            Assert.AreEqual(12, (int)output.Element("NumberOfSeats")!);
+            Assert.AreEqual(10000L, (long)output.Element("Population")!);
+            //the fixed one goes last in the saved input
+            Assert.AreEqual("Island", (string)doc.Root!.Element("Input")!.Element("Constituencies")!.Elements("Constituency").Last().Attribute("Name")!);
+        }
+
+        /// <summary>
+        /// validates that with a method sharing every seat by population a constituency with FixedSeats can't have a
+        /// Population
+        /// </summary>
+        [TestMethod]
+        public void ValidateFixedSeatsWithoutPopulation()
+        {
+            XDocument allocation = Allocation(12, ("Capital", 6000, 6), ("Coast", 4000, 4), ("Island", 500, 2));
+            XElement input = allocation.Root!.Element("Input")!;
+            input.Element("Method")!.Value = "Webster";
+            input.Element("Constituencies")!.Elements("Constituency").Last().Add(new XElement("FixedSeats", 2));
+            (int iExitCode, string sError, _) = RunAllocation(allocation);
+            Assert.AreEqual(1, iExitCode);
+            StringAssert.Contains(sError, "Constituency Island has FixedSeats, so it isn't shared seats by population and can't have a Population with Webster");
+        }
+
+        /// <summary>
+        /// validates the United States House under the 1910 census: New Mexico, admitted in January 1912 with 2
+        /// Representatives, had 1 from 1913 under the Act of August 8, 1911, which gave it and Arizona 1 each outside
+        /// the 433 shared out by population, making 435
+        /// </summary>
+        [TestMethod]
+        public void ValidateUnitedStates1913()
+        {
+            string? sDirectory = AppContext.BaseDirectory;
+            while (sDirectory != null && !Directory.Exists(Path.Combine(sDirectory, "CalculateParliamentaryApportionment"))) sDirectory = Path.GetDirectoryName(sDirectory);
+            Assert.IsNotNull(sDirectory, "couldn't find the CalculateParliamentaryApportionment folder");
+            string sFolder = Path.Combine(sDirectory, "CalculateParliamentaryApportionment", "CountryLikeThings", "UnitedStates");
+            (int iExitCode, string sError, XDocument doc) = RunCountryAllocation(sFolder, FileName("1913-03-04", 1));
+            Assert.AreEqual(0, iExitCode, sError);
+            Assert.AreEqual(435, (int)doc.Root!.Element("Output")!.Element("NumberOfSeats")!);
+            Assert.AreEqual(-1, InputConstituencyValue(doc, "New Mexico", "Delta"));
+            Assert.AreEqual(1, InputConstituencyValue(doc, "New Mexico", "ScheduledAllocationDelta"));
+            Assert.IsNull(InputConstituencyValue(doc, "Arizona", "Delta"));
+            Assert.AreEqual(1, InputConstituencyValue(doc, "Arizona", "ScheduledAllocationDelta"));
         }
     }
 }

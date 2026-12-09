@@ -7,6 +7,7 @@ using System.Diagnostics;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Text.RegularExpressions;
 using System.Threading;
 using System.Xml;
 using System.Xml.Linq;
@@ -167,8 +168,12 @@ namespace CalculateParliamentaryApportionment
     ///
     /// The file's name says what kind of file it is. Everything above is for an election file, whose name ends in
     /// <see cref="ElectionFileSuffix"/>. A file whose name ends in <see cref="ConstituencyAllocationFileSuffix"/> is a
-    /// constituency allocation: how the seats are shared out among the constituencies, named for the date it was
-    /// published, which elections until the next one use. A file named for the same date with
+    /// constituency allocation: how the seats are shared out among the constituencies. Its name starts with the date it
+    /// took effect, written yyyy-MM-dd, then <see cref="VersionSeparator"/> and a version, 1 or more, such as
+    /// 1873-03-04-v1, since there can be more than one change taking effect on a date, as when an apportionment was
+    /// changed again before it took effect; the last version is what elections from then until the next date use. An
+    /// optional LawEnacted element, written yyyy-MM-dd, is when the law it comes from was enacted, which can't be after
+    /// the date it took effect. A file named for the same date and version with
     /// <see cref="ConstituencyAllocationEquivalentInfix"/> and ending in .xml works out the same seats another way, and
     /// one with <see cref="ConstituencyAllocationAlternateInfix"/> and ending in .xml is what would have happened another
     /// way or with other populations, whose official seats are the ones it would have had; nothing refers to either.
@@ -179,10 +184,24 @@ namespace CalculateParliamentaryApportionment
     /// announced, which the seats worked out have to match. The constituencies are sorted by population, largest first,
     /// keeping the order given among equal ones, which decides a tie for the last remainder seat, and the file is saved
     /// with them in that order. An optional PreviousConstituencyAllocation element, whose Date attribute, written
-    /// yyyy-MM-dd, names an earlier constituency allocation file in the same folder, which can't have a constituency this
-    /// one doesn't, gives each constituency whose seats changed since then a Delta element after its OfficialSeats
-    /// element, which the program fills in with the seats gained, or lost when negative, counting a constituency new
-    /// since then, as a state admitted since, as having had none. The Method is one of:
+    /// yyyy-MM-dd, and optional Version attribute, the last version of the date without it, name the constituency
+    /// allocation in the same folder just before this one, scheduled or ad hoc: the version before of the same date for
+    /// a version 2 or more, which has to have one, and one of an earlier date for a version 1. It
+    /// can't have a constituency this one doesn't, and gives each constituency whose seats changed since then a Delta
+    /// element after its OfficialSeats element, which the program fills in with the seats gained, or lost when
+    /// negative, counting a constituency new since then, as a state admitted since, as having had none. With it there
+    /// has to be a PreviousScheduledConstituencyAllocation element, whose Date and Version attributes name the scheduled
+    /// constituency allocation before this one, the one PreviousConstituencyAllocation names or the one reached from it
+    /// through the ad hoc ones' PreviousConstituencyAllocation elements, which gives each constituency whose seats
+    /// changed since then a ScheduledAllocationDelta element after its Delta element, filled in the same way.
+    /// A file whose name ends in <see cref="ConstituencyAllocationAdHocFileSuffix"/> is an ad hoc constituency
+    /// allocation, such as seats added for a state admitted between censuses, with no populations and nothing worked
+    /// out. Its Input element has the Method AdHoc, NumberOfSeats, a PreviousConstituencyAllocation element and a
+    /// Constituencies element with a Constituency element for each, with a Name attribute, an OfficialSeats element,
+    /// which add up to NumberOfSeats, and a Delta element when its seats changed, which has to be the change since the
+    /// previous constituency allocation. The program only checks it, leaving it as it is. Elections and other
+    /// constituency allocations refer to a date and version, which can have a scheduled or an ad hoc file but not both.
+    /// The Method of a scheduled one is one of:
     /// Hare (<see cref="SeatDistributions.CalculateHareConstituencyAllocation"/>), as in Northern Cyprus and Spain,
     ///  which needs NumberOfSeats, all the seats. A constituency can have an InitialSeats element, the seats it gets
     ///  before any are shared out by population, as each Spanish province starts with 2, or a FixedSeats element, the
@@ -193,13 +212,15 @@ namespace CalculateParliamentaryApportionment
     ///  have InitialSeats
     /// Huntington-Hill (<see cref="SeatDistributions.CalculateHuntingtonHillConstituencyAllocation"/>), the method of
     ///  equal proportions, as in the United States House of Representatives since the 1940 census, which needs
-    ///  NumberOfSeats and can't have InitialSeats or FixedSeats, since every constituency gets its first seat and each
-    ///  seat after that goes by priority value
+    ///  NumberOfSeats, all the seats, and can't have InitialSeats, since every constituency gets its first seat and
+    ///  each seat after that goes by priority value. A constituency can have a FixedSeats element instead of a
+    ///  Population, the seats it gets outside the sharing, as Arizona and New Mexico got 1 each under the 1910 census
     /// Webster (<see cref="SeatDistributions.CalculateWebsterConstituencyAllocation"/>), the method of major fractions,
     ///  as in the United States House of Representatives after the 1910 and 1930 censuses, which is the same as
     ///  Huntington-Hill but for its priority values
     /// Hamilton (<see cref="SeatDistributions.CalculateHamiltonAllocation"/>), as in the United States House of
-    ///  Representatives from 1850 to 1890, which needs NumberOfSeats and can't have InitialSeats or FixedSeats; a
+    ///  Representatives from 1850 to 1890, which needs NumberOfSeats and can't have InitialSeats, but can have
+    ///  FixedSeats instead of a Population, as with Huntington-Hill; a
     ///  constituency with less than a quota gets 1 seat out of the remainder seats, and a MinimumSeat attribute
     /// Hamilton with majority fractions (<see cref="SeatDistributions.CalculateHamiltonWithMajorityFractionsAllocation"/>),
     ///  the way the House minority in 1900 got to the 386 Representatives of 1901, which needs NumberOfSeats, the seats
@@ -252,23 +273,30 @@ namespace CalculateParliamentaryApportionment
     /// &lt;/Election&gt;
     /// </code>
     /// </summary>
-    public class Program
+    public partial class Program
     {
         /// <summary>
-        /// the end of the name of an election file, such as 2022-01-23.election.xml, whose seats are worked out by
+        /// the end of the name of an election file, such as 1912-12-12.election.xml, whose seats are worked out by
         /// party
         /// </summary>
         public const string ElectionFileSuffix = ".election.xml";
 
         /// <summary>
-        /// the end of the name of a constituency allocation file, such as 2022-01-23.constituencyallocation.xml, whose
+        /// the end of the name of a constituency allocation file, such as 1912-12-12.constituencyallocation.xml, whose
         /// seats are shared out among the constituencies
         /// </summary>
         public const string ConstituencyAllocationFileSuffix = ".constituencyallocation.xml";
 
         /// <summary>
-        /// in the name of a constituency allocation file that is an alternate version of the one of the same date, such
-        /// as 1901-01-16.constituencyallocation.alternate.webster.386seats-with-final-numbers.xml, what would have
+        /// the end of the name of an ad hoc constituency allocation file, such as
+        /// 1912-12-12.constituencyallocation.adhoc.xml, whose seats are changed for some constituencies, as a state
+        /// admitted between censuses gets its seats, rather than shared out by population
+        /// </summary>
+        public const string ConstituencyAllocationAdHocFileSuffix = ".constituencyallocation.adhoc.xml";
+
+        /// <summary>
+        /// in the name of a constituency allocation file that is an alternate version of the one of the same date, in
+        /// the form 1912-12-12.constituencyallocation.alternate.method.x-seats-with-final-numbers.xml, what would have
         /// happened another way or with other populations, so its official seats are the ones it would have had, not
         /// the actual ones, which no election or other constituency allocation refers to; the name ends in .xml
         /// </summary>
@@ -276,7 +304,7 @@ namespace CalculateParliamentaryApportionment
 
         /// <summary>
         /// in the name of a constituency allocation file that works out the same seats as the one of the same date
-        /// another way, such as 1901-01-16.constituencyallocation.equivalent.webster.386seats.xml, so its official seats
+        /// another way, such as 1912-12-12.constituencyallocation.equivalent.method.x-seats.xml, so its official seats
         /// are the actual ones, which no election or other constituency allocation refers to; the name ends in .xml
         /// </summary>
         public const string ConstituencyAllocationEquivalentInfix = ".constituencyallocation.equivalent.";
@@ -372,7 +400,18 @@ namespace CalculateParliamentaryApportionment
         private const string FixedSeatsElement = "FixedSeats";
         private const string InitialSeatsElement = "InitialSeats";
         private const string PreviousConstituencyAllocationElement = "PreviousConstituencyAllocation";
+        private const string PreviousScheduledConstituencyAllocationElement = "PreviousScheduledConstituencyAllocation";
         private const string DeltaElement = "Delta";
+        private const string ScheduledAllocationDeltaElement = "ScheduledAllocationDelta";
+        private const string AdHocMethod = "AdHoc";
+        private const string LawEnactedElement = "LawEnacted";
+        private const string VersionAttribute = "Version";
+
+        /// <summary>
+        /// between the date and the version at the start of a constituency allocation file's name, such as
+        /// 1912-12-12-v1.constituencyallocation.xml
+        /// </summary>
+        public const string VersionSeparator = "-v";
 
         /// <summary>
         /// what a constituency allocation's populations count, from the Meaning attribute of its Basis element
@@ -602,12 +641,14 @@ namespace CalculateParliamentaryApportionment
                 {
                     bool bAllocation = IsConstituencyAllocationFile(sPath);
                     if (!bAllocation && !sPath.EndsWith(ElectionFileSuffix, StringComparison.OrdinalIgnoreCase))
-                        throw new FormatException($"the file name has to end in {ElectionFileSuffix} or {ConstituencyAllocationFileSuffix}, or have {ConstituencyAllocationEquivalentInfix} or {ConstituencyAllocationAlternateInfix} and end in .xml");
+                        throw new FormatException($"the file name has to end in {ElectionFileSuffix} or {ConstituencyAllocationFileSuffix} or {ConstituencyAllocationAdHocFileSuffix}, or have {ConstituencyAllocationEquivalentInfix} or {ConstituencyAllocationAlternateInfix} and end in .xml");
                     XDocument doc = XDocument.Load(sPath);
                     XElement input = GetRequiredElement(doc.Root!, InputElement);
                     if (bAllocation)
                     {
-                        rc = RunConstituencyAllocation(sPath, doc, input);
+                        rc = IsAdHocConstituencyAllocationFile(sPath)
+                            ? RunAdHocConstituencyAllocation(sPath, doc, input)
+                            : RunConstituencyAllocation(sPath, doc, input);
                     }
                     else
                     {
@@ -630,7 +671,7 @@ namespace CalculateParliamentaryApportionment
             }
             else
             {
-                Console.Error.WriteLine($"usage: CalculateParliamentaryApportionment <path of a *{ElectionFileSuffix}, *{ConstituencyAllocationFileSuffix}, *{ConstituencyAllocationEquivalentInfix}*.xml or *{ConstituencyAllocationAlternateInfix}*.xml file>");
+                Console.Error.WriteLine($"usage: CalculateParliamentaryApportionment <path of a *{ElectionFileSuffix}, *{ConstituencyAllocationFileSuffix}, *{ConstituencyAllocationAdHocFileSuffix}, *{ConstituencyAllocationEquivalentInfix}*.xml or *{ConstituencyAllocationAlternateInfix}*.xml file>");
                 rc = 1;
             }
             return rc;
@@ -2088,8 +2129,10 @@ namespace CalculateParliamentaryApportionment
         private static int RunConstituencyAllocation(string sPath, XDocument doc, XElement input)
         {
             if (doc.Root!.Name != ConstituencyAllocationElement) throw new FormatException($"a constituency allocation file has to have a {ConstituencyAllocationElement} element at the top, not {doc.Root.Name}");
-            ConstituencyAllocation a = ReadConstituencyAllocation(input);
-            WriteDeltas(sPath, input, a);
+            AllocationVersion file = ReadAllocationFileVersion(sPath);
+            ConstituencyAllocation a = ReadConstituencyAllocation(input, false);
+            CheckLawEnacted(input, file);
+            WriteDeltas(sPath, input, a, file);
 
             //Huntington-Hill and Webster give seats out by priority, with no quota or remainders
             string sMethod = (string)GetRequiredElement(input, MethodElement);
@@ -2161,27 +2204,43 @@ namespace CalculateParliamentaryApportionment
         /// <summary>
         /// reads the Input element of a constituency allocation file and works out its seats. Its Method has to be
         /// <see cref="HareMethod"/>, which needs NumberOfSeats, <see cref="HuntingtonHillMethod"/> or
-        /// <see cref="WebsterMethod"/>, which need it and can't have InitialSeats or FixedSeats,
-        /// <see cref="HamiltonMethod"/> and <see cref="HamiltonWithMajorityFractionsMethod"/>, which need it and can't have them either, or <see cref="FixedConstituencyQuotaMethod"/>, which
+        /// <see cref="WebsterMethod"/>, which need it and can't have InitialSeats, and whose constituencies with
+        /// FixedSeats have no Population (see <see cref="CalculateWithFixedSeats"/>),
+        /// <see cref="HamiltonMethod"/> and <see cref="HamiltonWithMajorityFractionsMethod"/>, the same, or <see cref="FixedConstituencyQuotaMethod"/>, which
         /// can't have it and instead needs exactly one constituency with a FixedSeats element. It needs a Basis element
         /// whose Meaning attribute is a <see cref="PopulationMeaning"/>, and a Constituencies element with a Constituency
         /// element for each, with a Name attribute and a Population element. A constituency can have an InitialSeats
         /// element, only for Hare, or a FixedSeats element. Its optional OfficialSeats element is the seats the
-        /// authorities announced, which have to be what this works out
+        /// authorities announced, which have to be what this works out. An ad hoc one's Method has to be
+        /// <see cref="AdHocMethod"/>, and only an ad hoc one's can be; see <see cref="ReadAdHocConstituencyAllocation"/>
         /// </summary>
-        private static ConstituencyAllocation ReadConstituencyAllocation(XElement input)
+        /// <param name="bAdHoc">whether the file is an ad hoc constituency allocation, by its name</param>
+        private static ConstituencyAllocation ReadConstituencyAllocation(XElement input, bool bAdHoc)
         {
             string sMethod = (string)GetRequiredElement(input, MethodElement);
+            if (bAdHoc != (sMethod == AdHocMethod))
+                throw new FormatException(bAdHoc
+                    ? $"{MethodElement} for an ad hoc constituency allocation can only be {AdHocMethod}, not \"{sMethod}\""
+                    : $"{MethodElement} {AdHocMethod} is only for a file whose name ends in {ConstituencyAllocationAdHocFileSuffix}");
+            if (bAdHoc) return ReadAdHocConstituencyAllocation(input);
             ReadEnum<PopulationMeaning>(GetRequiredElement(input, BasisElement), MeaningAttribute);
             //the constituencies go largest population first, keeping the order given among equal ones, and are put back
             //in that order so a saved file has them sorted. The order decides a tie for Hare's last remainder seat
             XElement constituenciesElement = GetRequiredElement(input, ConstituenciesElement);
-            List<XElement> constituencies = constituenciesElement.Elements(ConstituencyElement).OrderByDescending(c => (long)GetRequiredElement(c, PopulationElement)).ToList();
+            //with Hamilton, Huntington-Hill and Webster, a constituency with FixedSeats is left out of the sharing by
+            //population and has no Population, so it goes after the others
+            bool bDivisorOrHamilton = sMethod is HamiltonMethod or HamiltonWithMajorityFractionsMethod or HuntingtonHillMethod or WebsterMethod;
+            foreach (XElement next in constituenciesElement.Elements(ConstituencyElement))
+            {
+                if (bDivisorOrHamilton && next.Element(FixedSeatsElement) != null && next.Element(PopulationElement) != null)
+                    throw new FormatException($"Constituency {(string?)next.Attribute(NameAttribute)} has {FixedSeatsElement}, so it isn't shared seats by population and can't have a {PopulationElement} with {sMethod}");
+            }
+            List<XElement> constituencies = constituenciesElement.Elements(ConstituencyElement).OrderByDescending(c => bDivisorOrHamilton && c.Element(FixedSeatsElement) != null ? -1 : (long)GetRequiredElement(c, PopulationElement)).ToList();
             constituenciesElement.Elements(ConstituencyElement).Remove();
             constituenciesElement.Add(constituencies);
             List<ConstituencyPopulation> populations = constituencies.Select(c => new ConstituencyPopulation(
                 (string)GetRequiredAttribute(c, NameAttribute),
-                (long)GetRequiredElement(c, PopulationElement),
+                bDivisorOrHamilton && c.Element(FixedSeatsElement) != null ? 0 : (long)GetRequiredElement(c, PopulationElement),
                 (int?)c.Element(InitialSeatsElement) ?? 0,
                 (int?)c.Element(FixedSeatsElement))).ToList();
             ConstituencyAllocation ret;
@@ -2199,20 +2258,20 @@ namespace CalculateParliamentaryApportionment
             }
             else if (sMethod == HamiltonMethod || sMethod == HamiltonWithMajorityFractionsMethod)
             {
-                XElement? seatsElement = constituencies.Select(c => c.Element(InitialSeatsElement) ?? c.Element(FixedSeatsElement)).FirstOrDefault(e => e != null);
+                XElement? seatsElement = constituencies.Select(c => c.Element(InitialSeatsElement)).FirstOrDefault(e => e != null);
                 if (seatsElement != null) throw new FormatException($"{seatsElement.Name} isn't for {sMethod}, which gives a constituency with less than a quota its seat");
                 int iSeats = (int)GetRequiredElement(input, NumberOfSeatsElement);
                 bool addMajorityFractions = sMethod == HamiltonWithMajorityFractionsMethod;
-                ret = SeatDistributions.CalculateHamiltonAllocation(iSeats, populations, addMajorityFractions);
+                ret = CalculateWithFixedSeats(iSeats, populations, (n, shared) => SeatDistributions.CalculateHamiltonAllocation(n, shared, addMajorityFractions));
             }
             else if (sMethod == HuntingtonHillMethod || sMethod == WebsterMethod)
             {
-                XElement? seatsElement = constituencies.Select(c => c.Element(InitialSeatsElement) ?? c.Element(FixedSeatsElement)).FirstOrDefault(e => e != null);
+                XElement? seatsElement = constituencies.Select(c => c.Element(InitialSeatsElement)).FirstOrDefault(e => e != null);
                 if (seatsElement != null) throw new FormatException($"{seatsElement.Name} isn't for {sMethod}, which gives every constituency its first seat");
                 int iSeats = (int)GetRequiredElement(input, NumberOfSeatsElement);
-                ret = sMethod == WebsterMethod
-                    ? SeatDistributions.CalculateWebsterConstituencyAllocation(iSeats, populations)
-                    : SeatDistributions.CalculateHuntingtonHillConstituencyAllocation(iSeats, populations);
+                ret = CalculateWithFixedSeats(iSeats, populations, sMethod == WebsterMethod
+                    ? SeatDistributions.CalculateWebsterConstituencyAllocation
+                    : SeatDistributions.CalculateHuntingtonHillConstituencyAllocation);
             }
             else
             {
@@ -2232,9 +2291,35 @@ namespace CalculateParliamentaryApportionment
         }
 
         /// <summary>
+        /// works out a constituency allocation by a method that has no fixed seats of its own, Hamilton's,
+        /// Huntington-Hill or Webster: the constituencies with FixedSeats, which come last, get them, as Arizona and New
+        /// Mexico got 1 each outside the 433 shared out under the 1910 census, and the rest of the seats are shared out
+        /// among the others
+        /// </summary>
+        /// <param name="iSeats">all the seats, the fixed ones included</param>
+        /// <param name="populations">the constituencies, those with FixedSeats last</param>
+        /// <param name="calculate">the method, given the seats to share out and the constituencies to share them</param>
+        /// <returns>the allocation, with the constituencies in the order given and NumberOfSeats all the seats</returns>
+        private static ConstituencyAllocation CalculateWithFixedSeats(int iSeats, List<ConstituencyPopulation> populations, Func<int, IReadOnlyList<ConstituencyPopulation>, ConstituencyAllocation> calculate)
+        {
+            List<ConstituencyPopulation> shared = populations.Where(p => p.FixedSeats == null).ToList();
+            List<ConstituencyPopulation> fixedSeats = populations.Where(p => p.FixedSeats != null).ToList();
+            if (fixedSeats.Count == 0) return calculate(iSeats, populations);
+            ConstituencyPopulation? negative = fixedSeats.FirstOrDefault(p => p.FixedSeats < 1);
+            if (negative != null) throw new FormatException($"{FixedSeatsElement} for {negative.Name} has to be 1 or more, not {negative.FixedSeats}");
+            if (shared.Count == 0) throw new FormatException($"there have to be constituencies without {FixedSeatsElement} to share seats out among");
+            int iFixed = fixedSeats.Sum(p => p.FixedSeats!.Value);
+            ConstituencyAllocation ret = calculate(iSeats - iFixed, shared);
+            ret.NumberOfSeats = iSeats;
+            ret.Constituencies.AddRange(fixedSeats.Select(p => new ConstituencySeatAllocation { Name = p.Name, FixedSeats = p.FixedSeats, Seats = p.FixedSeats!.Value }));
+            return ret;
+        }
+
+        /// <summary>
         /// checks an election's constituency seats against the constituency allocation its optional
         /// ConstituencyAllocation element points to by its Date attribute: the
-        /// <see cref="ConstituencyAllocationFileSuffix"/> file of that date in the election file's folder. With
+        /// <see cref="ConstituencyAllocationFileSuffix"/> or <see cref="ConstituencyAllocationAdHocFileSuffix"/> file of
+        /// that date in the election file's folder. With
         /// constituencies, the allocation needs the same constituencies, by name, each with the election's
         /// NumberOfSeats. Without them, as in New Zealand, where the allocation's constituencies are groups of
         /// single-seat electorates, the parties' ElectorateSeats have to add up to the allocation's seats
@@ -2247,7 +2332,8 @@ namespace CalculateParliamentaryApportionment
             {
                 List<int>? electorateSeats = constituencies != null ? null : input.Element(PartiesElement)?.Elements(PartyElement).Select(p => (int?)p.Attribute(ElectorateSeatsAttribute)).OfType<int>().ToList();
                 if (constituencies == null && (electorateSeats == null || electorateSeats.Count == 0)) throw new FormatException($"{ConstituencyAllocationElement} is only for {ConstituenciesElement} or parties with {ElectorateSeatsAttribute}");
-                (string sDate, _, ConstituencyAllocation a) = ReadReferencedConstituencyAllocation(sPath, reference);
+                (AllocationVersion version, ConstituencyAllocation a, _, _) = ReadReferencedConstituencyAllocation(sPath, reference);
+                string sDate = version.ToString();
                 if (constituencies == null)
                 {
                     int iElectorateSeats = electorateSeats!.Sum();
@@ -2269,22 +2355,22 @@ namespace CalculateParliamentaryApportionment
         }
 
         /// <summary>
-        /// reads and works out the constituency allocation an element points to by its Date attribute: the
-        /// <see cref="ConstituencyAllocationFileSuffix"/> file of that date in the folder of the file at sPath
+        /// reads and works out the constituency allocation an element points to by its Date attribute and optional
+        /// Version attribute: the <see cref="ConstituencyAllocationFileSuffix"/> or
+        /// <see cref="ConstituencyAllocationAdHocFileSuffix"/> file of that date and version in the folder of the file
+        /// at sPath, or of that date's last version without a Version attribute
         /// </summary>
         /// <param name="sPath">the path of the file with the element</param>
         /// <param name="reference">the element with the Date attribute, written <see cref="DateFormat"/></param>
-        /// <returns>the date as written and parsed, and the allocation</returns>
-        private static (string DateText, DateTime Date, ConstituencyAllocation Allocation) ReadReferencedConstituencyAllocation(string sPath, XElement reference)
+        /// <returns>the allocation's date and version, the allocation, whether it is ad hoc, and its Input element</returns>
+        private static (AllocationVersion Version, ConstituencyAllocation Allocation, bool AdHoc, XElement Input) ReadReferencedConstituencyAllocation(string sPath, XElement reference)
         {
-            string sDate = (string)GetRequiredAttribute(reference, DateAttribute);
-            if (!DateTime.TryParseExact(sDate, DateFormat, CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime date))
-                throw new FormatException($"{DateAttribute} for {reference.Name} has to be a date written {DateFormat}, not \"{sDate}\"");
-            string sAllocationPath = Path.Combine(Path.GetDirectoryName(Path.GetFullPath(sPath))!, sDate + ConstituencyAllocationFileSuffix);
-            XDocument allocation = XDocument.Load(sAllocationPath);
+            (string sDate, DateTime date, int? iVersion) = ReadReference(reference);
+            (string sAllocationPath, bool bAdHoc, int iFound) = FindConstituencyAllocationFile(sPath, sDate, iVersion);
+            XElement input = GetRequiredElement(XDocument.Load(sAllocationPath).Root!, InputElement);
             try
             {
-                return (sDate, date, ReadConstituencyAllocation(GetRequiredElement(allocation.Root!, InputElement)));
+                return (new AllocationVersion(sDate, date, iFound), ReadConstituencyAllocation(input, bAdHoc), bAdHoc, input);
             }
             catch (Exception ex) when (ex is FormatException or ArgumentException or OverflowException)
             {
@@ -2293,53 +2379,281 @@ namespace CalculateParliamentaryApportionment
         }
 
         /// <summary>
-        /// fills in a Delta element in each of a constituency allocation file's input constituencies, after its
-        /// OfficialSeats element or at its end without one, with the seats it gained, or lost when negative, since the
-        /// previous constituency allocation that the optional PreviousConstituencyAllocation element points to by its
-        /// Date attribute. The previous one has to be dated before this file, when its name starts with a date, and
-        /// can't have a constituency this one doesn't, by name. A constituency it doesn't have, as a state admitted
-        /// since, counts as having had none. A constituency whose seats didn't change gets no Delta, and none do
-        /// without a previous allocation
+        /// a constituency allocation's date, when it took effect, and its version, which orders those of the same date
+        /// </summary>
+        /// <param name="DateText">the date as written, <see cref="DateFormat"/></param>
+        private sealed record AllocationVersion(string DateText, DateTime Date, int Version) : IComparable<AllocationVersion>
+        {
+            public int CompareTo(AllocationVersion? other) => other == null ? 1 : Date != other.Date ? Date.CompareTo(other.Date) : Version.CompareTo(other.Version);
+
+            /// <summary>
+            /// the date and version as a file name starts, such as 1873-03-04-v1
+            /// </summary>
+            public override string ToString() => $"{DateText}{VersionSeparator}{Version}";
+        }
+
+        /// <summary>
+        /// reads the Date attribute of an element that points to a constituency allocation, and its optional Version
+        /// attribute, 1 or more
+        /// </summary>
+        /// <returns>the date as written and parsed, and the version, or null for the date's last version</returns>
+        private static (string DateText, DateTime Date, int? Version) ReadReference(XElement reference)
+        {
+            string sDate = (string)GetRequiredAttribute(reference, DateAttribute);
+            if (!DateTime.TryParseExact(sDate, DateFormat, CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime date))
+                throw new FormatException($"{DateAttribute} for {reference.Name} has to be a date written {DateFormat}, not \"{sDate}\"");
+            XAttribute? version = reference.Attribute(VersionAttribute);
+            int? iVersion = null;
+            if (version != null)
+            {
+                if (!int.TryParse(version.Value, NumberStyles.None, CultureInfo.InvariantCulture, out int iParsed) || iParsed < 1)
+                    throw new FormatException($"{VersionAttribute} for {reference.Name} has to be 1 or more, not \"{version.Value}\"");
+                iVersion = iParsed;
+            }
+            return (sDate, date, iVersion);
+        }
+
+        /// <summary>
+        /// reads the date and version a constituency allocation file's name starts with, such as 1873-03-04-v1 in
+        /// 1873-03-04-v1.constituencyallocation.xml: the date it took effect, and which of that date's allocations it
+        /// is, counting from 1
+        /// </summary>
+        private static AllocationVersion ReadAllocationFileVersion(string sPath)
+        {
+            string sFileName = Path.GetFileName(sPath);
+            Match m = AllocationFileNameRegex().Match(sFileName);
+            if (!m.Success || !DateTime.TryParseExact(m.Groups[1].Value, DateFormat, CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime date)
+                || !int.TryParse(m.Groups[2].Value, NumberStyles.None, CultureInfo.InvariantCulture, out int iVersion) || iVersion < 1)
+                throw new FormatException($"the name of a constituency allocation file has to start with the date it took effect, written {DateFormat}, then {VersionSeparator} and its version, 1 or more, such as 1873-03-04{VersionSeparator}1, not \"{sFileName}\"");
+            return new AllocationVersion(m.Groups[1].Value, date, iVersion);
+        }
+
+        [GeneratedRegex(@"^(\d{4}-\d{2}-\d{2})-v(\d+)\.")]
+        private static partial Regex AllocationFileNameRegex();
+
+        /// <summary>
+        /// finds a constituency allocation file in the folder of the file at sPath: of a date and version, or the last
+        /// version of the date. Its name is the date and version followed by
+        /// <see cref="ConstituencyAllocationFileSuffix"/> or <see cref="ConstituencyAllocationAdHocFileSuffix"/>, and a
+        /// version can't have both
+        /// </summary>
+        /// <param name="iVersion">the version, or null for the last one</param>
+        /// <returns>its path, whether it is ad hoc, and its version</returns>
+        private static (string Path, bool AdHoc, int Version) FindConstituencyAllocationFile(string sPath, string sDate, int? iVersion)
+        {
+            string sFolder = Path.GetDirectoryName(Path.GetFullPath(sPath))!;
+            List<(string Path, bool AdHoc, int Version)> found = new List<(string Path, bool AdHoc, int Version)>();
+            foreach (string sFile in Directory.EnumerateFiles(sFolder, sDate + VersionSeparator + "*"))
+            {
+                string sName = Path.GetFileName(sFile);
+                bool bAdHoc = sName.EndsWith(ConstituencyAllocationAdHocFileSuffix, StringComparison.OrdinalIgnoreCase);
+                string sSuffix = bAdHoc ? ConstituencyAllocationAdHocFileSuffix : ConstituencyAllocationFileSuffix;
+                if (!sName.EndsWith(sSuffix, StringComparison.OrdinalIgnoreCase)) continue;
+                string sVersion = sName[(sDate.Length + VersionSeparator.Length)..^sSuffix.Length];
+                if (int.TryParse(sVersion, NumberStyles.None, CultureInfo.InvariantCulture, out int iFound) && iFound >= 1) found.Add((sFile, bAdHoc, iFound));
+            }
+            foreach (IGrouping<int, (string Path, bool AdHoc, int Version)> g in found.GroupBy(f => f.Version).Where(g => g.Count() > 1))
+                throw new FormatException($"there can't be both a {ConstituencyAllocationFileSuffix} and a {ConstituencyAllocationAdHocFileSuffix} constituency allocation for {sDate}{VersionSeparator}{g.Key}");
+            if (found.Count == 0) throw new FormatException($"there's no {ConstituencyAllocationFileSuffix} or {ConstituencyAllocationAdHocFileSuffix} constituency allocation for {sDate}");
+            if (iVersion == null) return found.MaxBy(f => f.Version);
+            foreach ((string Path, bool AdHoc, int Version) f in found)
+                if (f.Version == iVersion) return f;
+            throw new FormatException($"there's no {ConstituencyAllocationFileSuffix} or {ConstituencyAllocationAdHocFileSuffix} constituency allocation for {sDate}{VersionSeparator}{iVersion}");
+        }
+
+        /// <summary>
+        /// checks the constituency allocation a PreviousConstituencyAllocation element points to: it has to be the one
+        /// just before this file's, the one of the same date and the version before when this file's version is 2 or
+        /// more, and one of an earlier date when it is 1
+        /// </summary>
+        /// <param name="previous">the date and version the element points to</param>
+        private static void CheckPreviousVersion(AllocationVersion file, XElement reference, AllocationVersion previous)
+        {
+            if (file.Version > 1 ? previous.Date != file.Date || previous.Version != file.Version - 1 : previous.Date >= file.Date)
+                throw new FormatException(file.Version > 1
+                    ? $"{reference.Name} has to be {file.DateText}{VersionSeparator}{file.Version - 1}, the version before this one, not {previous}"
+                    : $"{reference.Name} has to be before this constituency allocation's date, not {previous}");
+        }
+
+        /// <summary>
+        /// checks a constituency allocation's optional LawEnacted element, the date the law it comes from was enacted,
+        /// written <see cref="DateFormat"/>, which can't be after the date it took effect
+        /// </summary>
+        private static void CheckLawEnacted(XElement input, AllocationVersion file)
+        {
+            XElement? enacted = input.Element(LawEnactedElement);
+            if (enacted == null) return;
+            if (!DateTime.TryParseExact(enacted.Value, DateFormat, CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime date))
+                throw new FormatException($"{LawEnactedElement} has to be a date written {DateFormat}, not \"{enacted.Value}\"");
+            if (date > file.Date) throw new FormatException($"{LawEnactedElement} can't be after {file.DateText}, when this constituency allocation took effect, not {enacted.Value}");
+        }
+
+        /// <summary>
+        /// works out each constituency's change in seats since an earlier constituency allocation, which can't have a
+        /// constituency this one doesn't, by name. A constituency it doesn't have, as a state admitted since, counts as
+        /// having had none, so the changes add up to the change in all the seats
+        /// </summary>
+        /// <param name="seats">this allocation's seats by constituency</param>
+        /// <param name="earlier">the earlier allocation</param>
+        /// <param name="version">the earlier allocation's date and version, for an error</param>
+        /// <returns>the change for each of this allocation's constituencies, 0 when its seats didn't change</returns>
+        private static Dictionary<string, int> FindSeatChanges(IReadOnlyDictionary<string, int> seats, ConstituencyAllocation earlier, AllocationVersion version)
+        {
+            Dictionary<string, int> earlierSeats = earlier.Constituencies.ToDictionary(c => c.Name, c => c.Seats);
+            Dictionary<string, int> ret = seats.ToDictionary(p => p.Key, p =>
+            {
+                earlierSeats.Remove(p.Key, out int iEarlier);
+                return p.Value - iEarlier;
+            });
+            if (earlierSeats.Count > 0) throw new FormatException($"the constituency allocation of {version} has {string.Join(", ", earlierSeats.Keys)}, which this one doesn't");
+            return ret;
+        }
+
+        /// <summary>
+        /// fills in a Delta element in each of a scheduled constituency allocation file's input constituencies, after
+        /// its OfficialSeats element or at its end without one, with the seats it gained, or lost when negative, since
+        /// the previous constituency allocation, scheduled or ad hoc, that the optional PreviousConstituencyAllocation
+        /// element points to, and a ScheduledAllocationDelta element after that with the seats it gained or lost since
+        /// the previous scheduled constituency allocation, that the PreviousScheduledConstituencyAllocation element
+        /// points to, which there has to be with a PreviousConstituencyAllocation element and not without one. That has
+        /// to be the one PreviousConstituencyAllocation points to when that is scheduled, or else the one reached from it
+        /// through the ad hoc ones' PreviousConstituencyAllocation elements. PreviousConstituencyAllocation has to point
+        /// to the allocation just before this one (see <see cref="CheckPreviousVersion"/>), which a version 2 or more
+        /// has to have, and neither can have a constituency this one doesn't, by name. A constituency whose seats didn't
+        /// change gets no Delta or ScheduledAllocationDelta, and none do without a previous allocation
         /// </summary>
         /// <param name="sPath">the path of the constituency allocation file</param>
         /// <param name="input">its Input element</param>
         /// <param name="a">its seats, worked out</param>
-        private static void WriteDeltas(string sPath, XElement input, ConstituencyAllocation a)
+        /// <param name="file">its date and version</param>
+        private static void WriteDeltas(string sPath, XElement input, ConstituencyAllocation a, AllocationVersion file)
         {
             List<XElement> constituencies = GetRequiredElement(input, ConstituenciesElement).Elements(ConstituencyElement).ToList();
             constituencies.Elements(DeltaElement).Remove();
+            constituencies.Elements(ScheduledAllocationDeltaElement).Remove();
             XElement? reference = input.Element(PreviousConstituencyAllocationElement);
-            if (reference != null)
+            XElement? scheduledReference = input.Element(PreviousScheduledConstituencyAllocationElement);
+            if (reference == null)
             {
-                (string sDate, DateTime date, ConstituencyAllocation previous) = ReadReferencedConstituencyAllocation(sPath, reference);
-                //the file's date is the part of its name before the first dot
-                string sFileName = Path.GetFileName(sPath);
-                if (DateTime.TryParseExact(sFileName[..sFileName.IndexOf('.')], DateFormat, CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime fileDate) && date >= fileDate)
-                    throw new FormatException($"{PreviousConstituencyAllocationElement} has to be before this constituency allocation, not {sDate}");
-                Dictionary<string, int> previousSeats = previous.Constituencies.ToDictionary(c => c.Name, c => c.Seats);
-                Dictionary<string, int> seats = a.Constituencies.ToDictionary(c => c.Name, c => c.Seats);
-                foreach (XElement next in constituencies)
+                if (scheduledReference != null) throw new FormatException($"{PreviousScheduledConstituencyAllocationElement} needs {PreviousConstituencyAllocationElement}");
+                if (file.Version > 1) throw new FormatException($"version {file.Version} needs {PreviousConstituencyAllocationElement}, pointing to version {file.Version - 1}");
+                return;
+            }
+            if (scheduledReference == null) throw new FormatException($"{PreviousConstituencyAllocationElement} needs {PreviousScheduledConstituencyAllocationElement}");
+            (AllocationVersion previousVersion, ConstituencyAllocation previous, bool bPreviousAdHoc, XElement previousInput) = ReadReferencedConstituencyAllocation(sPath, reference);
+            CheckPreviousVersion(file, reference, previousVersion);
+            (AllocationVersion scheduledVersion, ConstituencyAllocation previousScheduled, bool bScheduledAdHoc, _) = ReadReferencedConstituencyAllocation(sPath, scheduledReference);
+            if (bScheduledAdHoc) throw new FormatException($"{PreviousScheduledConstituencyAllocationElement} has to be a scheduled constituency allocation, not the ad hoc one of {scheduledVersion}");
+            AllocationVersion expected = bPreviousAdHoc ? FindScheduledBefore(sPath, previousInput, previousVersion) : previousVersion;
+            if (expected != scheduledVersion) throw new FormatException($"{PreviousScheduledConstituencyAllocationElement} has to be {expected}, the scheduled constituency allocation {PreviousConstituencyAllocationElement} leads to, not {scheduledVersion}");
+            Dictionary<string, int> seats = a.Constituencies.ToDictionary(c => c.Name, c => c.Seats);
+            Dictionary<string, int> deltas = FindSeatChanges(seats, previous, previousVersion);
+            Dictionary<string, int> scheduledDeltas = FindSeatChanges(seats, previousScheduled, scheduledVersion);
+            foreach (XElement next in constituencies)
+            {
+                string sName = (string)GetRequiredAttribute(next, NameAttribute);
+                XElement? after = next.Element(OfficialSeatsElement);
+                foreach ((string sElement, int iDelta) in new[] { (DeltaElement, deltas[sName]), (ScheduledAllocationDeltaElement, scheduledDeltas[sName]) })
                 {
-                    string sName = (string)GetRequiredAttribute(next, NameAttribute);
-                    //a constituency that is new since the previous allocation, as a state admitted since, had no seats in
-                    //it, so the deltas add up to the change in all the seats
-                    previousSeats.Remove(sName, out int iPrevious);
-                    int iDelta = seats[sName] - iPrevious;
-                    if (iDelta != 0)
-                    {
-                        XElement delta = new XElement(DeltaElement, iDelta);
-                        XElement? official = next.Element(OfficialSeatsElement);
-                        if (official != null) official.AddAfterSelf(delta);
-                        else next.Add(delta);
-                    }
+                    if (iDelta == 0) continue;
+                    XElement delta = new XElement(sElement, iDelta);
+                    if (after != null) after.AddAfterSelf(delta);
+                    else next.Add(delta);
+                    after = delta;
                 }
-                if (previousSeats.Count > 0) throw new FormatException($"the previous constituency allocation of {sDate} has {string.Join(", ", previousSeats.Keys)}, which this one doesn't");
             }
         }
 
         /// <summary>
+        /// follows ad hoc constituency allocations' PreviousConstituencyAllocation elements back to a scheduled one
+        /// </summary>
+        /// <param name="sPath">the path of a file in the folder</param>
+        /// <param name="adHocInput">the Input element of the ad hoc constituency allocation to start from</param>
+        /// <param name="adHoc">its date and version</param>
+        /// <returns>the scheduled one's date and version</returns>
+        private static AllocationVersion FindScheduledBefore(string sPath, XElement adHocInput, AllocationVersion adHoc)
+        {
+            for (XElement input = adHocInput; ;)
+            {
+                (string sDate, DateTime date, int? iVersion) = ReadReference(GetRequiredElement(input, PreviousConstituencyAllocationElement));
+                (string sNextPath, bool bAdHoc, int iFound) = FindConstituencyAllocationFile(sPath, sDate, iVersion);
+                AllocationVersion next = new AllocationVersion(sDate, date, iFound);
+                //each one has to be earlier, which also keeps this from going round in a circle
+                if (next.CompareTo(adHoc) >= 0) throw new FormatException($"the ad hoc constituency allocation of {adHoc} has a {PreviousConstituencyAllocationElement} of {next}, which isn't before it");
+                if (!bAdHoc) return next;
+                input = GetRequiredElement(XDocument.Load(sNextPath).Root!, InputElement);
+                adHoc = next;
+            }
+        }
+
+        /// <summary>
+        /// reads the Input element of an ad hoc constituency allocation, whose seats are changed for some
+        /// constituencies rather than shared out by population. It needs NumberOfSeats, and a Constituencies element
+        /// with a Constituency element for each, with a Name attribute and an OfficialSeats element, which add up to
+        /// NumberOfSeats, and can't have a Basis element or a constituency with a Population, InitialSeats, FixedSeats or
+        /// ScheduledAllocationDelta element
+        /// </summary>
+        /// <returns>the allocation, with only each constituency's seats and the number of seats</returns>
+        private static ConstituencyAllocation ReadAdHocConstituencyAllocation(XElement input)
+        {
+            if (input.Element(BasisElement) != null) throw new FormatException($"{BasisElement} isn't for {AdHocMethod}, which has no populations");
+            if (input.Element(PreviousScheduledConstituencyAllocationElement) != null) throw new FormatException($"{PreviousScheduledConstituencyAllocationElement} isn't for {AdHocMethod}");
+            int iSeats = (int)GetRequiredElement(input, NumberOfSeatsElement);
+            ConstituencyAllocation ret = new ConstituencyAllocation { NumberOfSeats = iSeats };
+            HashSet<string> names = new HashSet<string>();
+            foreach (XElement next in GetRequiredElement(input, ConstituenciesElement).Elements(ConstituencyElement))
+            {
+                string sName = (string)GetRequiredAttribute(next, NameAttribute);
+                XElement? other = next.Element(PopulationElement) ?? next.Element(InitialSeatsElement) ?? next.Element(FixedSeatsElement) ?? next.Element(ScheduledAllocationDeltaElement);
+                if (other != null) throw new FormatException($"{other.Name} isn't for {AdHocMethod}, which only has each constituency's {OfficialSeatsElement} and {DeltaElement}");
+                if (!names.Add(sName)) throw new FormatException($"Constituency {sName} is there more than once");
+                int iOfficial = (int)GetRequiredElement(next, OfficialSeatsElement);
+                if (iOfficial < 0) throw new FormatException($"Constituency {sName} can't have {iOfficial} seats");
+                ret.Constituencies.Add(new ConstituencySeatAllocation { Name = sName, Seats = iOfficial });
+            }
+            int iTotal = ret.Constituencies.Sum(c => c.Seats);
+            if (iTotal != iSeats) throw new FormatException($"the constituencies' {OfficialSeatsElement} add up to {iTotal}, but {NumberOfSeatsElement} is {iSeats}");
+            return ret;
+        }
+
+        /// <summary>
+        /// checks an ad hoc constituency allocation file: its seats, by <see cref="ReadAdHocConstituencyAllocation"/>,
+        /// its optional LawEnacted element, and its constituencies' Delta elements, which have to be the change in seats
+        /// since the constituency allocation its PreviousConstituencyAllocation element points to, which it has to have,
+        /// the one just before it (see <see cref="CheckPreviousVersion"/>), with no Delta when they didn't change. The
+        /// file is left as it is
+        /// </summary>
+        /// <returns>0, since a problem is an exception</returns>
+        private static int RunAdHocConstituencyAllocation(string sPath, XDocument doc, XElement input)
+        {
+            if (doc.Root!.Name != ConstituencyAllocationElement) throw new FormatException($"a constituency allocation file has to have a {ConstituencyAllocationElement} element at the top, not {doc.Root.Name}");
+            AllocationVersion file = ReadAllocationFileVersion(sPath);
+            ConstituencyAllocation a = ReadConstituencyAllocation(input, true);
+            CheckLawEnacted(input, file);
+            XElement reference = GetRequiredElement(input, PreviousConstituencyAllocationElement);
+            (AllocationVersion previousVersion, ConstituencyAllocation previous, _, _) = ReadReferencedConstituencyAllocation(sPath, reference);
+            CheckPreviousVersion(file, reference, previousVersion);
+            Dictionary<string, int> changes = FindSeatChanges(a.Constituencies.ToDictionary(c => c.Name, c => c.Seats), previous, previousVersion);
+            foreach (XElement next in GetRequiredElement(input, ConstituenciesElement).Elements(ConstituencyElement))
+            {
+                string sName = (string)GetRequiredAttribute(next, NameAttribute);
+                XElement? delta = next.Element(DeltaElement);
+                int iDelta = delta == null ? 0 : (int)delta;
+                if (delta != null && iDelta == 0) throw new FormatException($"Constituency {sName} has a {DeltaElement} of 0, which it leaves out when its seats don't change");
+                if (iDelta != changes[sName]) throw new FormatException($"Constituency {sName} has a {DeltaElement} of {iDelta}, but its seats changed by {changes[sName]} since the constituency allocation of {previousVersion}");
+            }
+            return 0;
+        }
+
+        /// <summary>
+        /// whether a file is an ad hoc constituency allocation, by its name: ending in
+        /// <see cref="ConstituencyAllocationAdHocFileSuffix"/>
+        /// </summary>
+        private static bool IsAdHocConstituencyAllocationFile(string sPath) => Path.GetFileName(sPath).EndsWith(ConstituencyAllocationAdHocFileSuffix, StringComparison.OrdinalIgnoreCase);
+
+        /// <summary>
         /// whether a file is a constituency allocation, by its name: ending in
-        /// <see cref="ConstituencyAllocationFileSuffix"/>, or an equivalent or alternate one with
+        /// <see cref="ConstituencyAllocationFileSuffix"/> or <see cref="ConstituencyAllocationAdHocFileSuffix"/>, or an equivalent or alternate one with
         /// <see cref="ConstituencyAllocationEquivalentInfix"/> or <see cref="ConstituencyAllocationAlternateInfix"/> and
         /// ending in .xml
         /// </summary>
@@ -2347,6 +2661,7 @@ namespace CalculateParliamentaryApportionment
         {
             string sFileName = Path.GetFileName(sPath);
             return sFileName.EndsWith(ConstituencyAllocationFileSuffix, StringComparison.OrdinalIgnoreCase)
+                || IsAdHocConstituencyAllocationFile(sPath)
                 || ((sFileName.Contains(ConstituencyAllocationEquivalentInfix, StringComparison.OrdinalIgnoreCase) || sFileName.Contains(ConstituencyAllocationAlternateInfix, StringComparison.OrdinalIgnoreCase))
                     && sFileName.EndsWith(".xml", StringComparison.OrdinalIgnoreCase));
         }

@@ -2,6 +2,7 @@
 <ConstituencyAllocation>
   <Input>
     <Source Publisher="United States Congress" Url="https://www.govinfo.gov/content/pkg/SERIALSET-04212_00_00-124-2130-0000/pdf/SERIALSET-04212_00_00-124-2130-0000.pdf">The 386 Representatives of the Act of January 16, 1901 (ch. 93, 31 Stat. 733), worked out by the method of major fractions, which, given 386 seats, gives the same seats as the House Select Committee minority's Hamilton apportionment of 384 with majority-fraction seats added for Nebraska and Virginia, the way the main file for this date works them out. Unlike that, it doesn't arrive at 386 but has to be given it. The populations are from Table 1, Constitutional population, June 1, 1900, for purposes of apportionment, in the committee's report of 20 December 1900 (House Report No. 2130, 56th Congress, 2nd session), and the seats from the act.</Source>
+    <LawEnacted>1901-01-16</LawEnacted>
     <Method>Webster</Method>
     <NumberOfSeats>386</NumberOfSeats>
     <Basis Meaning="ApportionmentPopulation" BaseLaw="whole number of persons in each State, excluding Indians not taxed (Fourteenth Amendment, section 2)">The population of the 45 states counted by the 1900 census, the twelfth decennial census, less the Indians not taxed, whom section 2 of the Fourteenth Amendment leaves out, as the Census Office gave it to Congress in December 1900, adding up to 74,565,906. The territories and the District of Columbia aren't included.</Basis>

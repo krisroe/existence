@@ -1,0 +1,139 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ConstituencyAllocation>
+  <Input>
+    <Source Publisher="United States Congress" Url="https://archive.org/details/federalstatecons07thor">Washington's admission as a state by the President's proclamation of November 11, 1889, under the Act of February 22, 1889 (ch. 180, 25 Stat. 676), which provided that until the next general census, or until otherwise provided by law, it should be entitled to one Representative, making 330. The text of the proclamation is from The Federal and State Constitutions, Colonial Charters, and Other Organic Laws (Francis Newton Thorpe, 1909), Volume VII, and of the act from Volume IV.</Source>
+    <LawEnacted>1889-02-22</LawEnacted>
+    <PreviousConstituencyAllocation Date="1889-11-08" Version="1" />
+    <Method>AdHoc</Method>
+    <NumberOfSeats>330</NumberOfSeats>
+    <Constituencies>
+      <Constituency Name="New York">
+        <OfficialSeats>34</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Pennsylvania">
+        <OfficialSeats>28</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Ohio">
+        <OfficialSeats>21</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Illinois">
+        <OfficialSeats>20</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Missouri">
+        <OfficialSeats>14</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Indiana">
+        <OfficialSeats>13</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Massachusetts">
+        <OfficialSeats>12</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Kentucky">
+        <OfficialSeats>11</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Michigan">
+        <OfficialSeats>11</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Iowa">
+        <OfficialSeats>11</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Texas">
+        <OfficialSeats>11</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Tennessee">
+        <OfficialSeats>10</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Georgia">
+        <OfficialSeats>10</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Virginia">
+        <OfficialSeats>10</OfficialSeats>
+      </Constituency>
+      <Constituency Name="North Carolina">
+        <OfficialSeats>9</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Wisconsin">
+        <OfficialSeats>9</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Alabama">
+        <OfficialSeats>8</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Mississippi">
+        <OfficialSeats>7</OfficialSeats>
+      </Constituency>
+      <Constituency Name="New Jersey">
+        <OfficialSeats>7</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Kansas">
+        <OfficialSeats>7</OfficialSeats>
+      </Constituency>
+      <Constituency Name="South Carolina">
+        <OfficialSeats>7</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Louisiana">
+        <OfficialSeats>6</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Maryland">
+        <OfficialSeats>6</OfficialSeats>
+      </Constituency>
+      <Constituency Name="California">
+        <OfficialSeats>6</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Arkansas">
+        <OfficialSeats>5</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Minnesota">
+        <OfficialSeats>5</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Maine">
+        <OfficialSeats>4</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Connecticut">
+        <OfficialSeats>4</OfficialSeats>
+      </Constituency>
+      <Constituency Name="West Virginia">
+        <OfficialSeats>4</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Nebraska">
+        <OfficialSeats>3</OfficialSeats>
+      </Constituency>
+      <Constituency Name="New Hampshire">
+        <OfficialSeats>2</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Vermont">
+        <OfficialSeats>2</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Rhode Island">
+        <OfficialSeats>2</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Florida">
+        <OfficialSeats>2</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Colorado">
+        <OfficialSeats>1</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Oregon">
+        <OfficialSeats>1</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Delaware">
+        <OfficialSeats>1</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Nevada">
+        <OfficialSeats>1</OfficialSeats>
+      </Constituency>
+      <Constituency Name="North Dakota">
+        <OfficialSeats>1</OfficialSeats>
+      </Constituency>
+      <Constituency Name="South Dakota">
+        <OfficialSeats>2</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Montana">
+        <OfficialSeats>1</OfficialSeats>
+      </Constituency>
+      <Constituency Name="Washington">
+        <OfficialSeats>1</OfficialSeats>
+        <Delta>1</Delta>
+      </Constituency>
+    </Constituencies>
+  </Input>
+</ConstituencyAllocation>

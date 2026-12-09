@@ -2,6 +2,7 @@
 <ConstituencyAllocation>
   <Input>
     <Source Publisher="United States Congress" Url="https://archive.org/details/compendiumofelev01unit">The Act of February 7, 1891 (ch. 116, 26 Stat. 735), which apportioned 356 Representatives among the 44 states under the eleventh census, from the 53rd Congress; Utah got 1 more when it was admitted as a state in 1896, making 357. The act lists each state's seats without naming a method. The populations, the constitutional population, and the seats are from the table of the Compendium of the Eleventh Census: 1890, Part I, Population, which says the Census Office had the official returns ready when Congress met in December 1890. This works them out by the method of major fractions, which gives the same seats as Hamilton's method, the way the main file for this date works them out.</Source>
+    <LawEnacted>1891-02-07</LawEnacted>
     <Method>Webster</Method>
     <NumberOfSeats>356</NumberOfSeats>
     <Basis Meaning="ApportionmentPopulation" BaseLaw="whole number of persons in each State, excluding Indians not taxed (Fourteenth Amendment, section 2)">The population of the 44 states counted by the 1890 census, the eleventh decennial census, which counted the Indians not taxed, whom section 2 of the Fourteenth Amendment leaves out, separately from the general population, adding up to 61,908,906. The territories and the District of Columbia aren't included.</Basis>
