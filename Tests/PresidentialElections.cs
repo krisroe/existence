@@ -1,0 +1,210 @@
+﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
+using System;
+using System.IO;
+using System.Linq;
+using System.Xml.Linq;
+using ApportionmentProgram = CalculateParliamentaryApportionment.Program;
+
+namespace Existence.Tests
+{
+    /// <summary>
+    /// tests constituency election files, United States presidential elections whose constituencies give the
+    /// candidates electoral votes that come from a constituency allocation
+    /// </summary>
+    [TestClass]
+    public class PresidentialElectionTest
+    {
+        private const string AllocationFileName = "2026-01-01" + ApportionmentProgram.VersionSeparator + "1" + ApportionmentProgram.ConstituencyAllocationFileSuffix;
+        private const string ElectionFileName = "2026-11-03" + ApportionmentProgram.ConstituencyElectionFileSuffix;
+
+        /// <summary>
+        /// 10 seats, 6 for the Capital and 4 for the Coast, by the Hare quota
+        /// </summary>
+        private static XDocument Allocation()
+        {
+            return new XDocument(new XElement("ConstituencyAllocation", new XElement("Input",
+                new XElement("Method", "Hare"),
+                new XElement("NumberOfSeats", 10),
+                new XElement("Basis", new XAttribute("Meaning", "Population")),
+                new XElement("Constituencies",
+                    new XElement("Constituency", new XAttribute("Name", "Capital"), new XElement("Population", 6000), new XElement("OfficialSeats", 6)),
+                    new XElement("Constituency", new XAttribute("Name", "Coast"), new XElement("Population", 4000), new XElement("OfficialSeats", 4))))));
+        }
+
+        /// <summary>
+        /// an election with 17 electoral votes: the Capital's 8 and the Coast's 6, their seats plus 2 each, and the
+        /// Federal District's 3. The Republican gets 10, the Capital's 8 and 2 of the Coast's, and the Democrat 7
+        /// </summary>
+        private static XDocument Election()
+        {
+            return new XDocument(new XElement("ConstituencyElection", new XElement("Input",
+                new XElement("ConstituencyAllocation", new XAttribute("Date", "2026-01-01")),
+                new XElement("ElectoralVotes", new XAttribute("AddedToEachConstituency", 2)),
+                new XElement("OtherConstituency", new XAttribute("Name", "Federal District"), new XAttribute("Votes", 3), new XAttribute("NoMoreThanLeast", true)),
+                new XElement("Candidates",
+                    new XElement("Candidate", new XAttribute("Name", "TrumpDonald"), new XAttribute("Party", "Republican"), new XAttribute("ConstituencyVotes", 10), new XAttribute("ElectorVotes", 10), new XAttribute("WonPopularVote", true)),
+                    new XElement("Candidate", new XAttribute("Name", "HarrisKamala"), new XAttribute("Party", "Democratic"), new XAttribute("ConstituencyVotes", 7), new XAttribute("ElectorVotes", 7))),
+                new XElement("Constituencies",
+                    new XElement("Constituency", new XAttribute("Name", "Capital"), new XAttribute("Republican", 8)),
+                    new XElement("Constituency", new XAttribute("Name", "Coast"), new XAttribute("Democratic", 4), new XAttribute("Republican", 2)),
+                    new XElement("Constituency", new XAttribute("Name", "Federal District"), new XAttribute("Democratic", 3))))));
+        }
+
+        private static XElement Candidate(XDocument election, string sName) => election.Descendants("Candidate").Single(c => (string)c.Attribute("Name")! == sName);
+
+        private static XElement Constituency(XDocument election, string sName) => election.Descendants("Constituency").Single(c => (string)c.Attribute("Name")! == sName);
+
+        /// <summary>
+        /// runs the program on an election file in a folder with the constituency allocation
+        /// </summary>
+        /// <returns>the exit code and what was written to standard error</returns>
+        private static (int ExitCode, string Error) Run(XDocument election, string sFileName = ElectionFileName)
+        {
+            string sFolder = Path.Combine(Path.GetTempPath(), $"Fakeland-{Guid.NewGuid():N}");
+            Directory.CreateDirectory(sFolder);
+            TextWriter original = Console.Error;
+            StringWriter error = new StringWriter();
+            try
+            {
+                Allocation().Save(Path.Combine(sFolder, AllocationFileName));
+                string sPath = Path.Combine(sFolder, sFileName);
+                election.Save(sPath);
+                Console.SetError(error);
+                int iExitCode = ApportionmentProgram.Main(new[] { sPath });
+                Assert.IsTrue(XNode.DeepEquals(election, XDocument.Load(sPath)), "the program changed the file");
+                return (iExitCode, error.ToString());
+            }
+            finally
+            {
+                Console.SetError(original);
+                Directory.Delete(sFolder, true);
+            }
+        }
+
+        /// <summary>
+        /// validates an election whose constituencies and candidates add up
+        /// </summary>
+        [TestMethod]
+        public void ValidateConstituencyElection()
+        {
+            (int iExitCode, string sError) = Run(Election());
+            Assert.AreEqual(0, iExitCode, sError);
+        }
+
+        /// <summary>
+        /// validates a faithless elector: one of the Republican's electors votes for someone who wasn't running, who
+        /// has ElectorVotes but no ConstituencyVotes or Party
+        /// </summary>
+        [TestMethod]
+        public void ValidateFaithlessElector()
+        {
+            XDocument election = Election();
+            Candidate(election, "TrumpDonald").Attribute("ElectorVotes")!.Value = "9";
+            election.Descendants("Candidates").Single().Add(new XElement("Candidate", new XAttribute("Name", "PowellColin"), new XAttribute("ElectorVotes", 1)));
+            (int iExitCode, string sError) = Run(election);
+            Assert.AreEqual(0, iExitCode, sError);
+        }
+
+        /// <summary>
+        /// validates the 2024 United States presidential election against the constituency allocation of the 2020
+        /// census, without changing it
+        /// </summary>
+        [TestMethod]
+        public void ValidateUnitedStates2024()
+        {
+            string? sDirectory = AppContext.BaseDirectory;
+            while (sDirectory != null && !Directory.Exists(Path.Combine(sDirectory, "CalculateParliamentaryApportionment"))) sDirectory = Path.GetDirectoryName(sDirectory);
+            Assert.IsNotNull(sDirectory, "couldn't find the CalculateParliamentaryApportionment folder");
+            string sPath = Path.Combine(sDirectory, "CalculateParliamentaryApportionment", "CountryLikeThings", "UnitedStates", "2024-11-05" + ApportionmentProgram.ConstituencyElectionFileSuffix);
+            string sBefore = File.ReadAllText(sPath);
+            TextWriter original = Console.Error;
+            StringWriter error = new StringWriter();
+            try
+            {
+                Console.SetError(error);
+                Assert.AreEqual(0, ApportionmentProgram.Main(new[] { sPath }), error.ToString());
+            }
+            finally
+            {
+                Console.SetError(original);
+            }
+            Assert.AreEqual(sBefore, File.ReadAllText(sPath));
+            XDocument election = XDocument.Load(sPath);
+            Assert.AreEqual(51, election.Descendants("Constituency").Count());
+            Assert.AreEqual("TrumpDonald", (string)election.Descendants("Candidate").First().Attribute("Name")!);
+        }
+
+        /// <summary>
+        /// validates the errors of a constituency election
+        /// </summary>
+        [TestMethod]
+        [DataRow("UnknownName", "Candidate TrumpDonaldJ isn't in UnitedStatesPoliticians")]
+        [DataRow("UnknownParty", "Candidate TrumpDonald's Party Moose isn't in PoliticalParties")]
+        [DataRow("ConstituencyVotesWithoutParty", "Candidate TrumpDonald has ConstituencyVotes, so it needs a Party")]
+        [DataRow("SameParty", "Candidates TrumpDonald and HarrisKamala can't both have ConstituencyVotes for Republican")]
+        [DataRow("NoVotesAtAll", "Candidate PowellColin has to have ElectorVotes of 1 or more without ConstituencyVotes, not 0")]
+        [DataRow("CandidateOrder", "the candidates have to be listed by ElectorVotes, most first, so Candidate TrumpDonald goes earlier")]
+        [DataRow("TwoPopularVoteWinners", "Candidates TrumpDonald and HarrisKamala can't both have WonPopularVote true")]
+        [DataRow("ElectorVotesTotal", "the candidates' ElectorVotes add up to 16, but there are 17 electoral votes")]
+        [DataRow("ConstituencyVotesTotal", "the candidates' ConstituencyVotes add up to 18, but there are 17 electoral votes")]
+        [DataRow("ConstituencyTotal", "Constituency Capital gives 7 votes, but it has 8 electoral votes")]
+        [DataRow("PartyOrder", "Constituency Coast has to list its parties by votes, most first, and alphabetically when equal, so Democratic goes before Republican")]
+        [DataRow("TieOrder", "Constituency Coast has to list its parties by votes, most first, and alphabetically when equal, so Democratic goes before Republican")]
+        [DataRow("PartyWithoutCandidate", "Constituency Coast gives votes to Libertarian, which isn't the Party of a Candidate with ConstituencyVotes")]
+        [DataRow("ZeroPartyVotes", "Constituency Capital gives Democratic 0 votes, but it leaves out a party it gives none")]
+        [DataRow("UnknownConstituency", "Constituency Island isn't in the constituency allocation of 2026-01-01-v1 or an OtherConstituency")]
+        [DataRow("MissingConstituency", "the election doesn't have Coast, which has electoral votes")]
+        [DataRow("PartyVotes", "Candidate TrumpDonald has ConstituencyVotes of 11, but the constituencies give Republican 10")]
+        [DataRow("MoreThanLeast", "OtherConstituency Federal District has 7 votes, more than the 6 of the constituency with the fewest in the constituency allocation of 2026-01-01-v1")]
+        [DataRow("OtherAlreadyAllocated", "OtherConstituency Coast is already in the constituency allocation of 2026-01-01-v1 or another OtherConstituency")]
+        [DataRow("NoAddedVotes", "AddedToEachConstituency")]
+        [DataRow("WrongTop", "a constituency election file has to have a ConstituencyElection element at the top, not Election")]
+        public void ValidateConstituencyElectionErrors(string sCase, string sExpectedError)
+        {
+            XDocument election = Election();
+            XElement trump = Candidate(election, "TrumpDonald");
+            XElement harris = Candidate(election, "HarrisKamala");
+            XElement coast = Constituency(election, "Coast");
+            XElement other = election.Descendants("OtherConstituency").Single();
+            switch (sCase)
+            {
+                case "UnknownName": trump.Attribute("Name")!.Value = "TrumpDonaldJ"; break;
+                case "UnknownParty": trump.Attribute("Party")!.Value = "Moose"; break;
+                case "ConstituencyVotesWithoutParty": trump.Attribute("Party")!.Remove(); break;
+                case "SameParty": harris.Attribute("Party")!.Value = "Republican"; break;
+                case "NoVotesAtAll": election.Descendants("Candidates").Single().Add(new XElement("Candidate", new XAttribute("Name", "PowellColin"), new XAttribute("ElectorVotes", 0))); break;
+                case "CandidateOrder": trump.Remove(); election.Descendants("Candidates").Single().Add(trump); break;
+                case "TwoPopularVoteWinners": harris.SetAttributeValue("WonPopularVote", true); break;
+                case "ElectorVotesTotal": trump.Attribute("ElectorVotes")!.Value = "9"; break;
+                case "ConstituencyVotesTotal": trump.Attribute("ConstituencyVotes")!.Value = "11"; break;
+                case "ConstituencyTotal": Constituency(election, "Capital").Attribute("Republican")!.Value = "7"; break;
+                case "PartyOrder": coast.ReplaceAttributes(new XAttribute("Name", "Coast"), new XAttribute("Republican", 2), new XAttribute("Democratic", 4)); break;
+                case "TieOrder": coast.ReplaceAttributes(new XAttribute("Name", "Coast"), new XAttribute("Republican", 3), new XAttribute("Democratic", 3)); break;
+                case "PartyWithoutCandidate": coast.ReplaceAttributes(new XAttribute("Name", "Coast"), new XAttribute("Democratic", 4), new XAttribute("Libertarian", 2)); break;
+                case "ZeroPartyVotes": Constituency(election, "Capital").Add(new XAttribute("Democratic", 0)); break;
+                case "UnknownConstituency": coast.AddAfterSelf(new XElement("Constituency", new XAttribute("Name", "Island"), new XAttribute("Republican", 1))); break;
+                case "MissingConstituency": coast.Remove(); break;
+                case "PartyVotes": trump.Attribute("ConstituencyVotes")!.Value = "11"; harris.Attribute("ConstituencyVotes")!.Value = "6"; break;
+                case "MoreThanLeast": other.Attribute("Votes")!.Value = "7"; break;
+                case "OtherAlreadyAllocated": other.Attribute("Name")!.Value = "Coast"; break;
+                case "NoAddedVotes": election.Descendants("ElectoralVotes").Single().Attribute("AddedToEachConstituency")!.Remove(); break;
+                case "WrongTop": election.Root!.Name = "Election"; break;
+                default: Assert.Fail($"unknown case {sCase}"); break;
+            }
+            (int iExitCode, string sError) = Run(election);
+            Assert.AreEqual(1, iExitCode);
+            StringAssert.Contains(sError, sExpectedError);
+        }
+
+        /// <summary>
+        /// validates that a constituency election file's name has to be a date
+        /// </summary>
+        [TestMethod]
+        public void ValidateConstituencyElectionFileName()
+        {
+            (int iExitCode, string sError) = Run(Election(), "2026-11" + ApportionmentProgram.ConstituencyElectionFileSuffix);
+            Assert.AreEqual(1, iExitCode);
+            StringAssert.Contains(sError, "the name of a constituency election file has to be the date of the election, written yyyy-MM-dd, then .constituencyelection.xml, not 2026-11.constituencyelection.xml");
+        }
+    }
+}

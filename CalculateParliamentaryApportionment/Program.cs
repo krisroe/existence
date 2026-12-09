@@ -201,6 +201,8 @@ namespace CalculateParliamentaryApportionment
     /// which add up to NumberOfSeats, and a Delta element when its seats changed, which has to be the change since the
     /// previous constituency allocation. The program only checks it, leaving it as it is. Elections and other
     /// constituency allocations refer to a date and version, which can have a scheduled or an ad hoc file but not both.
+    /// A file whose name ends in <see cref="ConstituencyElectionFileSuffix"/> is a United States presidential election,
+    /// whose electoral votes come from a constituency allocation, checked as described in ConstituencyElection.cs.
     /// The Method of a scheduled one is one of:
     /// Hare (<see cref="SeatDistributions.CalculateHareConstituencyAllocation"/>), as in Northern Cyprus and Spain,
     ///  which needs NumberOfSeats, all the seats. A constituency can have an InitialSeats element, the seats it gets
@@ -640,11 +642,16 @@ namespace CalculateParliamentaryApportionment
                 try
                 {
                     bool bAllocation = IsConstituencyAllocationFile(sPath);
-                    if (!bAllocation && !sPath.EndsWith(ElectionFileSuffix, StringComparison.OrdinalIgnoreCase))
-                        throw new FormatException($"the file name has to end in {ElectionFileSuffix} or {ConstituencyAllocationFileSuffix} or {ConstituencyAllocationAdHocFileSuffix}, or have {ConstituencyAllocationEquivalentInfix} or {ConstituencyAllocationAlternateInfix} and end in .xml");
+                    bool bConstituencyElection = IsConstituencyElectionFile(sPath);
+                    if (!bAllocation && !bConstituencyElection && !sPath.EndsWith(ElectionFileSuffix, StringComparison.OrdinalIgnoreCase))
+                        throw new FormatException($"the file name has to end in {ElectionFileSuffix} or {ConstituencyAllocationFileSuffix} or {ConstituencyAllocationAdHocFileSuffix} or {ConstituencyElectionFileSuffix}, or have {ConstituencyAllocationEquivalentInfix} or {ConstituencyAllocationAlternateInfix} and end in .xml");
                     XDocument doc = XDocument.Load(sPath);
                     XElement input = GetRequiredElement(doc.Root!, InputElement);
-                    if (bAllocation)
+                    if (bConstituencyElection)
+                    {
+                        rc = RunConstituencyElection(sPath, doc, input);
+                    }
+                    else if (bAllocation)
                     {
                         rc = IsAdHocConstituencyAllocationFile(sPath)
                             ? RunAdHocConstituencyAllocation(sPath, doc, input)
@@ -671,7 +678,7 @@ namespace CalculateParliamentaryApportionment
             }
             else
             {
-                Console.Error.WriteLine($"usage: CalculateParliamentaryApportionment <path of a *{ElectionFileSuffix}, *{ConstituencyAllocationFileSuffix}, *{ConstituencyAllocationAdHocFileSuffix}, *{ConstituencyAllocationEquivalentInfix}*.xml or *{ConstituencyAllocationAlternateInfix}*.xml file>");
+                Console.Error.WriteLine($"usage: CalculateParliamentaryApportionment <path of a *{ElectionFileSuffix}, *{ConstituencyAllocationFileSuffix}, *{ConstituencyAllocationAdHocFileSuffix}, *{ConstituencyElectionFileSuffix}, *{ConstituencyAllocationEquivalentInfix}*.xml or *{ConstituencyAllocationAlternateInfix}*.xml file>");
                 rc = 1;
             }
             return rc;
