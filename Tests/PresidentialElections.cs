@@ -106,6 +106,20 @@ namespace Existence.Tests
         }
 
         /// <summary>
+        /// validates an elector abstaining: one of the Federal District's electors votes for no one, which counts
+        /// for the Democrat in the district but not in the Democrat's ElectorVotes
+        /// </summary>
+        [TestMethod]
+        public void ValidateElectorAbstention()
+        {
+            XDocument election = Election();
+            Candidate(election, "HarrisKamala").Attribute("ElectorVotes")!.Value = "6";
+            Constituency(election, "Federal District").Add(new XAttribute("ElectorAbstentions", 1));
+            (int iExitCode, string sError) = Run(election);
+            Assert.AreEqual(0, iExitCode, sError);
+        }
+
+        /// <summary>
         /// validates the 2024 United States presidential election against the constituency allocation of the 2020
         /// census, without changing it
         /// </summary>
@@ -147,6 +161,9 @@ namespace Existence.Tests
         [DataRow("TwoPopularVoteWinners", "Candidates TrumpDonald and HarrisKamala can't both have WonPopularVote true")]
         [DataRow("ElectorVotesTotal", "the candidates' ElectorVotes add up to 16, but there are 17 electoral votes")]
         [DataRow("ConstituencyVotesTotal", "the candidates' ConstituencyVotes add up to 18, but there are 17 electoral votes")]
+        [DataRow("AbstentionNotCounted", "the candidates' ElectorVotes add up to 17 and the constituencies' ElectorAbstentions to 1, but there are 17 electoral votes")]
+        [DataRow("AbstentionsTooMany", "Constituency Federal District has to have ElectorAbstentions of 1 to its 3 electoral votes, not 4, or leave it out")]
+        [DataRow("AbstentionsZero", "Constituency Federal District has to have ElectorAbstentions of 1 to its 3 electoral votes, not 0, or leave it out")]
         [DataRow("ConstituencyTotal", "Constituency Capital gives 7 votes, but it has 8 electoral votes")]
         [DataRow("PartyOrder", "Constituency Coast has to list its parties by votes, most first, and alphabetically when equal, so Democratic goes before Republican")]
         [DataRow("TieOrder", "Constituency Coast has to list its parties by votes, most first, and alphabetically when equal, so Democratic goes before Republican")]
@@ -177,6 +194,9 @@ namespace Existence.Tests
                 case "TwoPopularVoteWinners": harris.SetAttributeValue("WonPopularVote", true); break;
                 case "ElectorVotesTotal": trump.Attribute("ElectorVotes")!.Value = "9"; break;
                 case "ConstituencyVotesTotal": trump.Attribute("ConstituencyVotes")!.Value = "11"; break;
+                case "AbstentionNotCounted": Constituency(election, "Federal District").Add(new XAttribute("ElectorAbstentions", 1)); break;
+                case "AbstentionsTooMany": Constituency(election, "Federal District").Add(new XAttribute("ElectorAbstentions", 4)); break;
+                case "AbstentionsZero": Constituency(election, "Federal District").Add(new XAttribute("ElectorAbstentions", 0)); break;
                 case "ConstituencyTotal": Constituency(election, "Capital").Attribute("Republican")!.Value = "7"; break;
                 case "PartyOrder": coast.ReplaceAttributes(new XAttribute("Name", "Coast"), new XAttribute("Republican", 2), new XAttribute("Democratic", 4)); break;
                 case "TieOrder": coast.ReplaceAttributes(new XAttribute("Name", "Coast"), new XAttribute("Republican", 3), new XAttribute("Democratic", 3)); break;
