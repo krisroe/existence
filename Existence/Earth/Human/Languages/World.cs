@@ -887,9 +887,26 @@ namespace Existence.Earth.Languages
         /// </summary>
         [NumberOfFluentSpeakers(200000, 280000)]
         [NumberOfNativeSpeakers(100000, 160000)]
-        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.English)]
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.English, WorldLanguages.EnglishCreoleLeewardIslands)]
         [WrittenInScripts(WritingScripts.Latin)]
         EnglishCreoleBelize,
+
+        /// <summary>
+        /// antiguan and barbudan creole, leeward caribbean creole, English-based creole, ISO 639-3 aig
+        /// eastern caribbean branch of the English creoles, spoken in antigua and barbuda, saint kitts and nevis, montserrat and anguilla,
+        /// each island with its own variety (north and south antiguan, barbudan, kittitian, montserratian, anguillan), all covered by the one ISO code
+        /// the main home language of about two thirds of antigua and barbuda (estimated from the 2011 census), where nearly everyone also speaks english,
+        /// speech runs along a continuum from basilectal creole to standard english
+        /// the home language of the large majority in saint kitts and nevis
+        /// no official status, antigua and barbuda and saint kitts and nevis have no official language by law, english is used in practice
+        /// a large diaspora lives in the united kingdom and the united states
+        /// speaker figures are old (ethnologue, 2001-2011)
+        /// </summary>
+        [NumberOfFluentSpeakers(150000, 220000)]
+        [NumberOfNativeSpeakers(120000, 160000)]
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.English, WorldLanguages.EnglishCreoleBelize)]
+        [WrittenInScripts(WritingScripts.Latin)]
+        EnglishCreoleLeewardIslands,
 
         /// <summary>
         /// kreol seselwa, French-based creole, ISO 639-3 crs

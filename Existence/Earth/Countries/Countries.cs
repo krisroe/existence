@@ -474,6 +474,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.AntiguaAndBarbudaStJohns)]
         [NumberOfMembers(94000)] //94,000
         [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
+        [NoOfficialLanguageByLaw(WorldLanguages.English, WorldLanguages.EnglishCreoleLeewardIslands)]
         AntiguaAndBarbuda,
 
         [UnitedNationsMembership(1945, 10, 24)]
@@ -1803,6 +1804,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.SaintKittsAndNevisBasseterre)]
         [NumberOfMembers(47000)] //47,000
         [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
+        [NoOfficialLanguageByLaw(WorldLanguages.English, WorldLanguages.EnglishCreoleLeewardIslands)]
         SaintKittsAndNevis,
 
         [UnitedNationsMembership(1979, 9, 18)]
