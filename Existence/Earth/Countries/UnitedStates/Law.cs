@@ -515,10 +515,10 @@ namespace Existence.Earth.Countries.UnitedStates
         SpottedEagleFaith,
 
         [Gender(Gender.Male)]
-        StevensonAdlai,
+        StevensonAdlaiI,
 
         [Gender(Gender.Male)]
-        StevensonAdlaiI,
+        StevensonAdlaiII,
 
         /// <summary>
         /// has had to face nonserious doppelganger candidate

@@ -6,7 +6,7 @@
     <ElectoralVotes AddedToEachConstituency="2" BaseLaw="Number of Senators and Representatives to which the State may be entitled in the Congress (Article II, section 1)">Each state has as many electors as its Representatives under the constituency allocation plus its 2 Senators. Every state gives all its electors to the candidate who wins its popular vote.</ElectoralVotes>
     <Candidates>
       <Candidate Name="EisenhowerDwight" RunningMate="NixonRichard" Party="Republican" ConstituencyVotes="457" ElectorVotes="457" WonPopularVote="true" Incumbent="true" />
-      <Candidate Name="StevensonAdlai" RunningMate="KefauverEstes" Party="Democratic" ConstituencyVotes="74" ElectorVotes="73" />
+      <Candidate Name="StevensonAdlaiII" RunningMate="KefauverEstes" Party="Democratic" ConstituencyVotes="74" ElectorVotes="73" />
       <Candidate Name="JonesWalter" ElectorVotes="1" />
     </Candidates>
     <Constituencies>
