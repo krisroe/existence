@@ -92,8 +92,8 @@ namespace Existence.Tests
         }
 
         /// <summary>
-        /// validates a faithless elector: one of the Republican's electors votes for someone who wasn't running, who
-        /// has ElectorVotes but no ConstituencyVotes or Party
+        /// validates a faithless elector: one of the Republican's electors, in the Capital, votes for someone who
+        /// wasn't running, who has ElectorVotes but no ConstituencyVotes or Party
         /// </summary>
         [TestMethod]
         public void ValidateFaithlessElector()
@@ -101,6 +101,7 @@ namespace Existence.Tests
             XDocument election = Election();
             Candidate(election, "TrumpDonald").Attribute("ElectorVotes")!.Value = "9";
             election.Descendants("Candidates").Single().Add(new XElement("Candidate", new XAttribute("Name", "PowellColin"), new XAttribute("ElectorVotes", 1)));
+            Constituency(election, "Capital").Add(new XAttribute("FaithlessElectors", 1));
             (int iExitCode, string sError) = Run(election);
             Assert.AreEqual(0, iExitCode, sError);
         }
@@ -209,6 +210,10 @@ namespace Existence.Tests
         [DataRow("UnpledgedNotCounted", "Constituency Coast gives 6 votes and has 2 UnpledgedElectors, but it has 6 electoral votes")]
         [DataRow("UnpledgedTotal", "the candidates' ConstituencyVotes add up to 17 and the constituencies' UnpledgedElectors to 2, but there are 17 electoral votes")]
         [DataRow("UnpledgedTooMany", "Constituency Coast has to have UnpledgedElectors of 1 to its 6 electoral votes, not 7, or leave it out")]
+        [DataRow("FaithlessNotMarked", "the candidates' votes show at least 1 faithless electors, but the constituencies' FaithlessElectors add up to 0")]
+        [DataRow("FaithlessSwitchNotMarked", "the candidates' votes show at least 1 faithless electors, but the constituencies' FaithlessElectors add up to 0")]
+        [DataRow("FaithlessTooMany", "Constituency Federal District has 2 FaithlessElectors and 2 ElectorAbstentions, more than its 3 pledged electors")]
+        [DataRow("FaithlessZero", "Constituency Capital has to have FaithlessElectors of 1 to its 8 electoral votes, not 0, or leave it out")]
         [DataRow("ConstituencyTotal", "Constituency Capital gives 7 votes, but it has 8 electoral votes")]
         [DataRow("PartyOrder", "Constituency Coast has to list its parties by votes, most first, and alphabetically when equal, so Democratic goes before Republican")]
         [DataRow("TieOrder", "Constituency Coast has to list its parties by votes, most first, and alphabetically when equal, so Democratic goes before Republican")]
@@ -250,6 +255,10 @@ namespace Existence.Tests
                 case "UnpledgedNotCounted": coast.Add(new XAttribute("UnpledgedElectors", 2)); break;
                 case "UnpledgedTotal": coast.ReplaceAttributes(new XAttribute("Name", "Coast"), new XAttribute("Democratic", 4), new XAttribute("UnpledgedElectors", 2)); break;
                 case "UnpledgedTooMany": coast.Add(new XAttribute("UnpledgedElectors", 7)); break;
+                case "FaithlessNotMarked": trump.Attribute("ElectorVotes")!.Value = "9"; election.Descendants("Candidates").Single().Add(new XElement("Candidate", new XAttribute("Name", "PowellColin"), new XAttribute("ElectorVotes", 1))); break;
+                case "FaithlessSwitchNotMarked": trump.Attribute("ElectorVotes")!.Value = "9"; harris.Attribute("ElectorVotes")!.Value = "8"; break;
+                case "FaithlessTooMany": harris.Attribute("ElectorVotes")!.Value = "5"; Constituency(election, "Federal District").Add(new XAttribute("ElectorAbstentions", 2), new XAttribute("FaithlessElectors", 2)); break;
+                case "FaithlessZero": Constituency(election, "Capital").Add(new XAttribute("FaithlessElectors", 0)); break;
                 case "ConstituencyTotal": Constituency(election, "Capital").Attribute("Republican")!.Value = "7"; break;
                 case "PartyOrder": coast.ReplaceAttributes(new XAttribute("Name", "Coast"), new XAttribute("Republican", 2), new XAttribute("Democratic", 4)); break;
                 case "TieOrder": coast.ReplaceAttributes(new XAttribute("Name", "Coast"), new XAttribute("Republican", 3), new XAttribute("Democratic", 3)); break;
