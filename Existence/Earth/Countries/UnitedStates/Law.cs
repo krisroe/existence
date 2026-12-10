@@ -224,6 +224,9 @@ namespace Existence.Earth.Countries.UnitedStates
         BushGeorgeW,
 
         [Gender(Gender.Male)]
+        CarterJimmy,
+
+        [Gender(Gender.Male)]
         CheneyDick,
 
         [Gender(Gender.Female)]
@@ -302,6 +305,9 @@ namespace Existence.Earth.Countries.UnitedStates
         McCainJohn,
 
         [Gender(Gender.Male)]
+        MondaleWalter,
+
+        [Gender(Gender.Male)]
         ObamaBarack,
 
         [Gender(Gender.Female)]
@@ -318,6 +324,9 @@ namespace Existence.Earth.Countries.UnitedStates
 
         [Gender(Gender.Male)]
         PowellColin,
+
+        [Gender(Gender.Male)]
+        ReaganRonald,
 
         [Gender(Gender.Male)]
         RogersMike,

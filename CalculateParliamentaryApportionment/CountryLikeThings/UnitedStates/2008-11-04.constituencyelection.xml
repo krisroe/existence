@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <ConstituencyElection>
   <Input>
-    <Source Publisher="National Archives and Records Administration" Url="https://www.archives.gov/electoral-college/2008">The Certificates of Ascertainment and Certificates of Vote of the 2008 presidential election, counted by Congress in joint session on 6 January 2009. Every elector voted for the candidates they were pledged to.</Source>
+    <Source Publisher="National Archives and Records Administration" Url="https://www.archives.gov/electoral-college/2008">The Certificates of Ascertainment and Certificates of Vote of the 2008 presidential election, counted by Congress in joint session on 8 January 2009. Every elector voted for the candidates they were pledged to.</Source>
     <ConstituencyAllocation Date="2003-01-03" />
     <ElectoralVotes AddedToEachConstituency="2" BaseLaw="Number of Senators and Representatives to which the State may be entitled in the Congress (Article II, section 1)">Each state has as many electors as its Representatives under the constituency allocation plus its 2 Senators. Every state but Maine and Nebraska gives all its electors to the candidate who wins its popular vote. Maine and Nebraska give 2 to the statewide winner and 1 to the winner of each congressional district.</ElectoralVotes>
     <OtherConstituency Name="District of Columbia" Votes="3" NoMoreThanLeast="true" BaseLaw="A number of electors of President and Vice President equal to the whole number of Senators and Representatives in Congress to which the District would be entitled if it were a State, but in no event more than the least populous State (Twenty-third Amendment)" />
