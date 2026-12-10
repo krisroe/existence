@@ -875,6 +875,23 @@ namespace Existence.Earth.Languages
         FrenchCreoleGuiana,
 
         /// <summary>
+        /// belizean kriol, English-based creole, ISO 639-3 bzj
+        /// western caribbean branch of the English creoles, closely related to jamaican patois and the miskito coast creole of nicaragua,
+        /// formed among enslaved africans brought to the 18th century british logwood and mahogany camps of the bay of honduras
+        /// the lingua franca of belize across ethnic lines, many speakers of spanish, garifuna and the mayan languages also speak it
+        /// 49% of the population (about 181,000 people) were able to speak it in the 2022 census, behind english (75.5%) and spanish (54%)
+        /// no official status, belize has no official language by law, english is used in practice
+        /// standard orthography from the national kriol council (founded 1995), dictionary from 2007
+        /// speech runs along a continuum from basilectal kriol to belizean english, native speaker estimates vary widely
+        /// a large diaspora lives in the united states
+        /// </summary>
+        [NumberOfFluentSpeakers(200000, 280000)]
+        [NumberOfNativeSpeakers(100000, 160000)]
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.English)]
+        [WrittenInScripts(WritingScripts.Latin)]
+        EnglishCreoleBelize,
+
+        /// <summary>
         /// kreol seselwa, French-based creole, ISO 639-3 crs
         /// an offshoot of <see cref="FrenchCreoleMauritius"/>, brought by settlers and enslaved people from ile de france (mauritius) from 1770,
         /// separated after seychelles became a british colony of its own in 1814

@@ -568,6 +568,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.BelizeBelizeCity)]
         [NumberOfMembers(420000)] //420,000
         [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
+        [NoOfficialLanguageByLaw(WorldLanguages.English, WorldLanguages.Spanish, WorldLanguages.EnglishCreoleBelize)]
         Belize,
 
         [UnitedNationsMembership(1960, 9, 20)]
