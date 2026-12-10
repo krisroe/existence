@@ -17,6 +17,10 @@ namespace Existence.Earth.Countries.UnitedStates
         /// minor but stable
         /// </summary>
         Green,
+        /// <summary>
+        /// George Wallace's party, which won five states in 1968
+        /// </summary>
+        AmericanIndependent,
     }
 
     public static class PotentialNewStates

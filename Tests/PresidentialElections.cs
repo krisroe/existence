@@ -120,10 +120,31 @@ namespace Existence.Tests
         }
 
         /// <summary>
+        /// validates unpledged electors: the Coast chooses 2 of its 6 electors pledged to no one, who vote for someone
+        /// who wasn't running, so the Coast gives the Democrat 4 and the Democrat has 2 fewer ConstituencyVotes
+        /// </summary>
+        [TestMethod]
+        public void ValidateUnpledgedElectors()
+        {
+            XDocument election = Election();
+            Constituency(election, "Coast").ReplaceAttributes(new XAttribute("Name", "Coast"), new XAttribute("Democratic", 4), new XAttribute("UnpledgedElectors", 2));
+            Candidate(election, "TrumpDonald").Attribute("ConstituencyVotes")!.Value = "8";
+            Candidate(election, "TrumpDonald").Attribute("ElectorVotes")!.Value = "8";
+            election.Descendants("Candidates").Single().Add(new XElement("Candidate", new XAttribute("Name", "ByrdHarry"), new XAttribute("ElectorVotes", 2)));
+            (int iExitCode, string sError) = Run(election);
+            Assert.AreEqual(0, iExitCode, sError);
+        }
+
+        /// <summary>
         /// validates a United States presidential election against the constituency allocation its electoral votes
         /// come from, without changing it
         /// </summary>
         [TestMethod]
+        [DataRow("1960-11-08", "KennedyJohn", 3, 0, null)]
+        [DataRow("1964-11-03", "JohnsonLyndon", 2, 0, "JohnsonLyndon")]
+        [DataRow("1968-11-05", "NixonRichard", 3, 0, null)]
+        [DataRow("1972-11-07", "NixonRichard", 3, 0, "NixonRichard")]
+        [DataRow("1976-11-02", "CarterJimmy", 3, 0, "FordGerald")]
         [DataRow("1980-11-04", "ReaganRonald", 2, 0, "CarterJimmy")]
         [DataRow("1984-11-06", "ReaganRonald", 2, 0, "ReaganRonald")]
         [DataRow("1988-11-08", "BushGeorgeHW", 3, 0, null)]
@@ -156,7 +177,7 @@ namespace Existence.Tests
             }
             Assert.AreEqual(sBefore, File.ReadAllText(sPath));
             XDocument election = XDocument.Load(sPath);
-            Assert.AreEqual(51, election.Descendants("Constituency").Count());
+            Assert.AreEqual(sDate.StartsWith("1960") ? 50 : 51, election.Descendants("Constituency").Count());
             Assert.AreEqual(sWinner, (string)election.Descendants("Candidate").First().Attribute("Name")!);
             Assert.AreEqual(iCandidates, election.Descendants("Candidate").Count());
             Assert.AreEqual(iAbstentions, election.Descendants("Constituency").Sum(c => (int?)c.Attribute("ElectorAbstentions") ?? 0));
@@ -185,6 +206,9 @@ namespace Existence.Tests
         [DataRow("AbstentionNotCounted", "the candidates' ElectorVotes add up to 17 and the constituencies' ElectorAbstentions to 1, but there are 17 electoral votes")]
         [DataRow("AbstentionsTooMany", "Constituency Federal District has to have ElectorAbstentions of 1 to its 3 electoral votes, not 4, or leave it out")]
         [DataRow("AbstentionsZero", "Constituency Federal District has to have ElectorAbstentions of 1 to its 3 electoral votes, not 0, or leave it out")]
+        [DataRow("UnpledgedNotCounted", "Constituency Coast gives 6 votes and has 2 UnpledgedElectors, but it has 6 electoral votes")]
+        [DataRow("UnpledgedTotal", "the candidates' ConstituencyVotes add up to 17 and the constituencies' UnpledgedElectors to 2, but there are 17 electoral votes")]
+        [DataRow("UnpledgedTooMany", "Constituency Coast has to have UnpledgedElectors of 1 to its 6 electoral votes, not 7, or leave it out")]
         [DataRow("ConstituencyTotal", "Constituency Capital gives 7 votes, but it has 8 electoral votes")]
         [DataRow("PartyOrder", "Constituency Coast has to list its parties by votes, most first, and alphabetically when equal, so Democratic goes before Republican")]
         [DataRow("TieOrder", "Constituency Coast has to list its parties by votes, most first, and alphabetically when equal, so Democratic goes before Republican")]
@@ -223,6 +247,9 @@ namespace Existence.Tests
                 case "AbstentionNotCounted": Constituency(election, "Federal District").Add(new XAttribute("ElectorAbstentions", 1)); break;
                 case "AbstentionsTooMany": Constituency(election, "Federal District").Add(new XAttribute("ElectorAbstentions", 4)); break;
                 case "AbstentionsZero": Constituency(election, "Federal District").Add(new XAttribute("ElectorAbstentions", 0)); break;
+                case "UnpledgedNotCounted": coast.Add(new XAttribute("UnpledgedElectors", 2)); break;
+                case "UnpledgedTotal": coast.ReplaceAttributes(new XAttribute("Name", "Coast"), new XAttribute("Democratic", 4), new XAttribute("UnpledgedElectors", 2)); break;
+                case "UnpledgedTooMany": coast.Add(new XAttribute("UnpledgedElectors", 7)); break;
                 case "ConstituencyTotal": Constituency(election, "Capital").Attribute("Republican")!.Value = "7"; break;
                 case "PartyOrder": coast.ReplaceAttributes(new XAttribute("Name", "Coast"), new XAttribute("Republican", 2), new XAttribute("Democratic", 4)); break;
                 case "TieOrder": coast.ReplaceAttributes(new XAttribute("Name", "Coast"), new XAttribute("Republican", 3), new XAttribute("Democratic", 3)); break;

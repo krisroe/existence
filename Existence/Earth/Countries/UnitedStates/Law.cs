@@ -204,6 +204,9 @@ namespace Existence.Earth.Countries.UnitedStates
         AdamsJohn,
 
         [Gender(Gender.Male)]
+        AgnewSpiro,
+
+        [Gender(Gender.Male)]
         BentsenLloyd,
 
         [Gender(Gender.Male)]
@@ -222,6 +225,9 @@ namespace Existence.Earth.Countries.UnitedStates
         [Gender(Gender.Male)]
         [Father((int)UnitedStatesPoliticians.BushGeorgeHW)]
         BushGeorgeW,
+
+        [Gender(Gender.Male)]
+        ByrdHarry,
 
         [Gender(Gender.Male)]
         CarterJimmy,
@@ -260,7 +266,13 @@ namespace Existence.Earth.Countries.UnitedStates
         FerraroGeraldine,
 
         [Gender(Gender.Male)]
+        FordGerald,
+
+        [Gender(Gender.Male)]
         FrankenAl,
+
+        [Gender(Gender.Male)]
+        GoldwaterBarry,
 
         [Gender(Gender.Male)]
         GoodeVirgil,
@@ -287,10 +299,19 @@ namespace Existence.Earth.Countries.UnitedStates
         JeffordsJim,
 
         [Gender(Gender.Male)]
+        HospersJohn,
+
+        [Gender(Gender.Male)]
+        HumphreyHubert,
+
+        [Gender(Gender.Male)]
         JacksonTroy,
 
         [Gender(Gender.Male)]
         JohnsonGary,
+
+        [Gender(Gender.Male)]
+        JohnsonLyndon,
 
         [Gender(Gender.Male)]
         KaineTim,
@@ -302,19 +323,40 @@ namespace Existence.Earth.Countries.UnitedStates
         KempJack,
 
         [Gender(Gender.Male)]
+        KennedyJohn,
+
+        [Gender(Gender.Male)]
         KerryJohn,
 
         [Gender(Gender.Male)]
         KingAngus,
 
         [Gender(Gender.Male)]
+        LeMayCurtis,
+
+        [Gender(Gender.Male)]
         LiebermanJoe,
+
+        [Gender(Gender.Male)]
+        LodgeHenryCabot,
 
         [Gender(Gender.Male)]
         McCainJohn,
 
         [Gender(Gender.Male)]
+        McGovernGeorge,
+
+        [Gender(Gender.Male)]
+        MillerWilliam,
+
+        [Gender(Gender.Male)]
         MondaleWalter,
+
+        [Gender(Gender.Male)]
+        MuskieEdmund,
+
+        [Gender(Gender.Male)]
+        NixonRichard,
 
         [Gender(Gender.Male)]
         ObamaBarack,
@@ -361,6 +403,9 @@ namespace Existence.Earth.Countries.UnitedStates
         [Gender(Gender.Male)]
         ShelbyRichard,
 
+        [Gender(Gender.Male)]
+        ShriverSargent,
+
         [Gender(Gender.Female)]
         SinemaKyrsten,
 
@@ -387,6 +432,9 @@ namespace Existence.Earth.Countries.UnitedStates
 
         [Gender(Gender.Male)]
         WalkerScott,
+
+        [Gender(Gender.Male)]
+        WallaceGeorge,
 
         [Gender(Gender.Male)]
         WalzTim,
