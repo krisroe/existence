@@ -207,6 +207,9 @@ namespace Existence.Earth.Countries.UnitedStates
         AgnewSpiro,
 
         [Gender(Gender.Male)]
+        BarkleyAlben,
+
+        [Gender(Gender.Male)]
         BentsenLloyd,
 
         [Gender(Gender.Male)]
@@ -248,6 +251,9 @@ namespace Existence.Earth.Countries.UnitedStates
         CornynJohn,
 
         [Gender(Gender.Male)]
+        DeweyThomas,
+
+        [Gender(Gender.Male)]
         DoleBob,
 
         [Gender(Gender.Male)]
@@ -255,6 +261,9 @@ namespace Existence.Earth.Countries.UnitedStates
 
         [Gender(Gender.Male)]
         EdwardsJohn,
+
+        [Gender(Gender.Male)]
+        EisenhowerDwight,
 
         [Gender(Gender.Male)]
         ElSayedAbdul,
@@ -314,10 +323,16 @@ namespace Existence.Earth.Countries.UnitedStates
         JohnsonLyndon,
 
         [Gender(Gender.Male)]
+        JonesWalter,
+
+        [Gender(Gender.Male)]
         KaineTim,
 
         [Gender(Gender.Male)]
         KasichJohn,
+
+        [Gender(Gender.Male)]
+        KefauverEstes,
 
         [Gender(Gender.Male)]
         KempJack,
@@ -409,8 +424,14 @@ namespace Existence.Earth.Countries.UnitedStates
         [Gender(Gender.Female)]
         SinemaKyrsten,
 
+        [Gender(Gender.Male)]
+        SparkmanJohn,
+
         [Gender(Gender.Female)]
         SpottedEagleFaith,
+
+        [Gender(Gender.Male)]
+        StevensonAdlai,
 
         /// <summary>
         /// has had to face nonserious doppelganger candidate
@@ -420,6 +441,12 @@ namespace Existence.Earth.Countries.UnitedStates
 
         [Gender(Gender.Male)]
         TalaricoJames,
+
+        [Gender(Gender.Male)]
+        ThurmondStrom,
+
+        [Gender(Gender.Male)]
+        TrumanHarry,
 
         [Gender(Gender.Male)]
         TrumpDonald,
@@ -440,9 +467,15 @@ namespace Existence.Earth.Countries.UnitedStates
         WalzTim,
 
         [Gender(Gender.Male)]
+        WarrenEarl,
+
+        [Gender(Gender.Male)]
         WashingtonGeorge,
 
         [Gender(Gender.Male)]
         WebsterDaniel,
+
+        [Gender(Gender.Male)]
+        WrightFielding,
     }
 }

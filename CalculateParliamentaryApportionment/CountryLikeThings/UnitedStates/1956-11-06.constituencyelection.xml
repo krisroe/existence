@@ -1,0 +1,63 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ConstituencyElection>
+  <Input>
+    <Source Publisher="National Archives and Records Administration" Url="https://www.archives.gov/electoral-college/1956">The Certificates of Ascertainment and Certificates of Vote of the 1956 presidential election, counted by Congress in joint session on 7 January 1957. An Alabama elector pledged to Stevenson voted for Walter B. Jones, a state judge who was on no ticket.</Source>
+    <ConstituencyAllocation Date="1953-01-03" />
+    <ElectoralVotes AddedToEachConstituency="2" BaseLaw="Number of Senators and Representatives to which the State may be entitled in the Congress (Article II, section 1)">Each state has as many electors as its Representatives under the constituency allocation plus its 2 Senators. Every state gives all its electors to the candidate who wins its popular vote.</ElectoralVotes>
+    <Candidates>
+      <Candidate Name="EisenhowerDwight" RunningMate="NixonRichard" Party="Republican" ConstituencyVotes="457" ElectorVotes="457" WonPopularVote="true" Incumbent="true" />
+      <Candidate Name="StevensonAdlai" RunningMate="KefauverEstes" Party="Democratic" ConstituencyVotes="74" ElectorVotes="73" />
+      <Candidate Name="JonesWalter" ElectorVotes="1" />
+    </Candidates>
+    <Constituencies>
+      <Constituency Name="Alabama" Democratic="11" FaithlessElectors="1" />
+      <Constituency Name="Arizona" Republican="4" />
+      <Constituency Name="Arkansas" Democratic="8" />
+      <Constituency Name="California" Republican="32" />
+      <Constituency Name="Colorado" Republican="6" />
+      <Constituency Name="Connecticut" Republican="8" />
+      <Constituency Name="Delaware" Republican="3" />
+      <Constituency Name="Florida" Republican="10" />
+      <Constituency Name="Georgia" Democratic="12" />
+      <Constituency Name="Idaho" Republican="4" />
+      <Constituency Name="Illinois" Republican="27" />
+      <Constituency Name="Indiana" Republican="13" />
+      <Constituency Name="Iowa" Republican="10" />
+      <Constituency Name="Kansas" Republican="8" />
+      <Constituency Name="Kentucky" Republican="10" />
+      <Constituency Name="Louisiana" Republican="10" />
+      <Constituency Name="Maine" Republican="5" />
+      <Constituency Name="Maryland" Republican="9" />
+      <Constituency Name="Massachusetts" Republican="16" />
+      <Constituency Name="Michigan" Republican="20" />
+      <Constituency Name="Minnesota" Republican="11" />
+      <Constituency Name="Mississippi" Democratic="8" />
+      <Constituency Name="Missouri" Democratic="13" />
+      <Constituency Name="Montana" Republican="4" />
+      <Constituency Name="Nebraska" Republican="6" />
+      <Constituency Name="Nevada" Republican="3" />
+      <Constituency Name="New Hampshire" Republican="4" />
+      <Constituency Name="New Jersey" Republican="16" />
+      <Constituency Name="New Mexico" Republican="4" />
+      <Constituency Name="New York" Republican="45" />
+      <Constituency Name="North Carolina" Democratic="14" />
+      <Constituency Name="North Dakota" Republican="4" />
+      <Constituency Name="Ohio" Republican="25" />
+      <Constituency Name="Oklahoma" Republican="8" />
+      <Constituency Name="Oregon" Republican="6" />
+      <Constituency Name="Pennsylvania" Republican="32" />
+      <Constituency Name="Rhode Island" Republican="4" />
+      <Constituency Name="South Carolina" Democratic="8" />
+      <Constituency Name="South Dakota" Republican="4" />
+      <Constituency Name="Tennessee" Republican="11" />
+      <Constituency Name="Texas" Republican="24" />
+      <Constituency Name="Utah" Republican="4" />
+      <Constituency Name="Vermont" Republican="3" />
+      <Constituency Name="Virginia" Republican="12" />
+      <Constituency Name="Washington" Republican="9" />
+      <Constituency Name="West Virginia" Republican="8" />
+      <Constituency Name="Wisconsin" Republican="12" />
+      <Constituency Name="Wyoming" Republican="3" />
+    </Constituencies>
+  </Input>
+</ConstituencyElection>

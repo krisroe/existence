@@ -21,6 +21,10 @@ namespace Existence.Earth.Countries.UnitedStates
         /// George Wallace's party, which won five states in 1968
         /// </summary>
         AmericanIndependent,
+        /// <summary>
+        /// the Dixiecrats, Strom Thurmond's party in 1948, which ran as the Democratic Party in four Southern states
+        /// </summary>
+        StatesRightsDemocratic,
     }
 
     public static class PotentialNewStates

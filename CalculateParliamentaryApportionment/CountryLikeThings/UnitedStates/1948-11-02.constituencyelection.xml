@@ -1,0 +1,63 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ConstituencyElection>
+  <Input>
+    <Source Publisher="National Archives and Records Administration" Url="https://www.archives.gov/electoral-college/1948">The Certificates of Ascertainment and Certificates of Vote of the 1948 presidential election, counted by Congress in joint session on 6 January 1949. A Tennessee elector, on the slates of both Truman and Thurmond and counted here as pledged to Truman, who won the state, voted for Thurmond. In Alabama, Louisiana, Mississippi and South Carolina, Thurmond and Wright were on the ballot as the Democratic Party's candidates, and in Alabama Truman wasn't on the ballot at all.</Source>
+    <ConstituencyAllocation Date="1943-01-03" />
+    <ElectoralVotes AddedToEachConstituency="2" BaseLaw="Number of Senators and Representatives to which the State may be entitled in the Congress (Article II, section 1)">Each state has as many electors as its Representatives under the constituency allocation plus its 2 Senators. Every state gives all its electors to the candidate who wins its popular vote.</ElectoralVotes>
+    <Candidates>
+      <Candidate Name="TrumanHarry" RunningMate="BarkleyAlben" Party="Democratic" ConstituencyVotes="304" ElectorVotes="303" WonPopularVote="true" Incumbent="true" />
+      <Candidate Name="DeweyThomas" RunningMate="WarrenEarl" Party="Republican" ConstituencyVotes="189" ElectorVotes="189" />
+      <Candidate Name="ThurmondStrom" RunningMate="WrightFielding" Party="StatesRightsDemocratic" ConstituencyVotes="38" ElectorVotes="39" />
+    </Candidates>
+    <Constituencies>
+      <Constituency Name="Alabama" StatesRightsDemocratic="11" />
+      <Constituency Name="Arizona" Democratic="4" />
+      <Constituency Name="Arkansas" Democratic="9" />
+      <Constituency Name="California" Democratic="25" />
+      <Constituency Name="Colorado" Democratic="6" />
+      <Constituency Name="Connecticut" Republican="8" />
+      <Constituency Name="Delaware" Republican="3" />
+      <Constituency Name="Florida" Democratic="8" />
+      <Constituency Name="Georgia" Democratic="12" />
+      <Constituency Name="Idaho" Democratic="4" />
+      <Constituency Name="Illinois" Democratic="28" />
+      <Constituency Name="Indiana" Republican="13" />
+      <Constituency Name="Iowa" Democratic="10" />
+      <Constituency Name="Kansas" Republican="8" />
+      <Constituency Name="Kentucky" Democratic="11" />
+      <Constituency Name="Louisiana" StatesRightsDemocratic="10" />
+      <Constituency Name="Maine" Republican="5" />
+      <Constituency Name="Maryland" Republican="8" />
+      <Constituency Name="Massachusetts" Democratic="16" />
+      <Constituency Name="Michigan" Republican="19" />
+      <Constituency Name="Minnesota" Democratic="11" />
+      <Constituency Name="Mississippi" StatesRightsDemocratic="9" />
+      <Constituency Name="Missouri" Democratic="15" />
+      <Constituency Name="Montana" Democratic="4" />
+      <Constituency Name="Nebraska" Republican="6" />
+      <Constituency Name="Nevada" Democratic="3" />
+      <Constituency Name="New Hampshire" Republican="4" />
+      <Constituency Name="New Jersey" Republican="16" />
+      <Constituency Name="New Mexico" Democratic="4" />
+      <Constituency Name="New York" Republican="47" />
+      <Constituency Name="North Carolina" Democratic="14" />
+      <Constituency Name="North Dakota" Republican="4" />
+      <Constituency Name="Ohio" Democratic="25" />
+      <Constituency Name="Oklahoma" Democratic="10" />
+      <Constituency Name="Oregon" Republican="6" />
+      <Constituency Name="Pennsylvania" Republican="35" />
+      <Constituency Name="Rhode Island" Democratic="4" />
+      <Constituency Name="South Carolina" StatesRightsDemocratic="8" />
+      <Constituency Name="South Dakota" Republican="4" />
+      <Constituency Name="Tennessee" Democratic="12" FaithlessElectors="1" />
+      <Constituency Name="Texas" Democratic="23" />
+      <Constituency Name="Utah" Democratic="4" />
+      <Constituency Name="Vermont" Republican="3" />
+      <Constituency Name="Virginia" Democratic="11" />
+      <Constituency Name="Washington" Democratic="8" />
+      <Constituency Name="West Virginia" Democratic="8" />
+      <Constituency Name="Wisconsin" Democratic="12" />
+      <Constituency Name="Wyoming" Democratic="3" />
+    </Constituencies>
+  </Input>
+</ConstituencyElection>

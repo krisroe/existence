@@ -141,6 +141,9 @@ namespace Existence.Tests
         /// come from, without changing it
         /// </summary>
         [TestMethod]
+        [DataRow("1948-11-02", "TrumanHarry", 3, 0, "TrumanHarry")]
+        [DataRow("1952-11-04", "EisenhowerDwight", 2, 0, null)]
+        [DataRow("1956-11-06", "EisenhowerDwight", 3, 0, "EisenhowerDwight")]
         [DataRow("1960-11-08", "KennedyJohn", 3, 0, null)]
         [DataRow("1964-11-03", "JohnsonLyndon", 2, 0, "JohnsonLyndon")]
         [DataRow("1968-11-05", "NixonRichard", 3, 0, null)]
@@ -178,7 +181,8 @@ namespace Existence.Tests
             }
             Assert.AreEqual(sBefore, File.ReadAllText(sPath));
             XDocument election = XDocument.Load(sPath);
-            Assert.AreEqual(sDate.StartsWith("1960") ? 50 : 51, election.Descendants("Constituency").Count());
+            int iYear = int.Parse(sDate[..4]);
+            Assert.AreEqual(iYear < 1960 ? 48 : iYear < 1964 ? 50 : 51, election.Descendants("Constituency").Count());
             Assert.AreEqual(sWinner, (string)election.Descendants("Candidate").First().Attribute("Name")!);
             Assert.AreEqual(iCandidates, election.Descendants("Candidate").Count());
             Assert.AreEqual(iAbstentions, election.Descendants("Constituency").Sum(c => (int?)c.Attribute("ElectorAbstentions") ?? 0));
