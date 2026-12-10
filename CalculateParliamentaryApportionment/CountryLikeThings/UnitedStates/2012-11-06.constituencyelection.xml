@@ -1,0 +1,66 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ConstituencyElection>
+  <Input>
+    <Source Publisher="National Archives and Records Administration" Url="https://www.archives.gov/electoral-college/2012">The Certificates of Ascertainment and Certificates of Vote of the 2012 presidential election, counted by Congress in joint session on 6 January 2013. Every elector voted for the candidates they were pledged to.</Source>
+    <ConstituencyAllocation Date="2013-01-03" />
+    <ElectoralVotes AddedToEachConstituency="2" BaseLaw="Number of Senators and Representatives to which the State may be entitled in the Congress (Article II, section 1)">Each state has as many electors as its Representatives under the constituency allocation plus its 2 Senators. Every state but Maine and Nebraska gives all its electors to the candidate who wins its popular vote. Maine and Nebraska give 2 to the statewide winner and 1 to the winner of each congressional district.</ElectoralVotes>
+    <OtherConstituency Name="District of Columbia" Votes="3" NoMoreThanLeast="true" BaseLaw="A number of electors of President and Vice President equal to the whole number of Senators and Representatives in Congress to which the District would be entitled if it were a State, but in no event more than the least populous State (Twenty-third Amendment)" />
+    <Candidates>
+      <Candidate Name="ObamaBarack" Party="Democratic" ConstituencyVotes="332" ElectorVotes="332" WonPopularVote="true" />
+      <Candidate Name="RomneyMitt" Party="Republican" ConstituencyVotes="206" ElectorVotes="206" />
+    </Candidates>
+    <Constituencies>
+      <Constituency Name="Alabama" Republican="9" />
+      <Constituency Name="Alaska" Republican="3" />
+      <Constituency Name="Arizona" Republican="11" />
+      <Constituency Name="Arkansas" Republican="6" />
+      <Constituency Name="California" Democratic="55" />
+      <Constituency Name="Colorado" Democratic="9" />
+      <Constituency Name="Connecticut" Democratic="7" />
+      <Constituency Name="Delaware" Democratic="3" />
+      <Constituency Name="District of Columbia" Democratic="3" />
+      <Constituency Name="Florida" Democratic="29" />
+      <Constituency Name="Georgia" Republican="16" />
+      <Constituency Name="Hawaii" Democratic="4" />
+      <Constituency Name="Idaho" Republican="4" />
+      <Constituency Name="Illinois" Democratic="20" />
+      <Constituency Name="Indiana" Republican="11" />
+      <Constituency Name="Iowa" Democratic="6" />
+      <Constituency Name="Kansas" Republican="6" />
+      <Constituency Name="Kentucky" Republican="8" />
+      <Constituency Name="Louisiana" Republican="8" />
+      <Constituency Name="Maine" Democratic="4" />
+      <Constituency Name="Maryland" Democratic="10" />
+      <Constituency Name="Massachusetts" Democratic="11" />
+      <Constituency Name="Michigan" Democratic="16" />
+      <Constituency Name="Minnesota" Democratic="10" />
+      <Constituency Name="Mississippi" Republican="6" />
+      <Constituency Name="Missouri" Republican="10" />
+      <Constituency Name="Montana" Republican="3" />
+      <Constituency Name="Nebraska" Republican="5" />
+      <Constituency Name="Nevada" Democratic="6" />
+      <Constituency Name="New Hampshire" Democratic="4" />
+      <Constituency Name="New Jersey" Democratic="14" />
+      <Constituency Name="New Mexico" Democratic="5" />
+      <Constituency Name="New York" Democratic="29" />
+      <Constituency Name="North Carolina" Republican="15" />
+      <Constituency Name="North Dakota" Republican="3" />
+      <Constituency Name="Ohio" Democratic="18" />
+      <Constituency Name="Oklahoma" Republican="7" />
+      <Constituency Name="Oregon" Democratic="7" />
+      <Constituency Name="Pennsylvania" Democratic="20" />
+      <Constituency Name="Rhode Island" Democratic="4" />
+      <Constituency Name="South Carolina" Republican="9" />
+      <Constituency Name="South Dakota" Republican="3" />
+      <Constituency Name="Tennessee" Republican="11" />
+      <Constituency Name="Texas" Republican="38" />
+      <Constituency Name="Utah" Republican="6" />
+      <Constituency Name="Vermont" Democratic="3" />
+      <Constituency Name="Virginia" Democratic="13" />
+      <Constituency Name="Washington" Democratic="12" />
+      <Constituency Name="West Virginia" Republican="5" />
+      <Constituency Name="Wisconsin" Democratic="10" />
+      <Constituency Name="Wyoming" Republican="3" />
+    </Constituencies>
+  </Input>
+</ConstituencyElection>

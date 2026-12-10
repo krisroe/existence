@@ -245,6 +245,9 @@ namespace Existence.Earth.Countries.UnitedStates
         DukakisMichael,
 
         [Gender(Gender.Male)]
+        EdwardsJohn,
+
+        [Gender(Gender.Male)]
         ElSayedAbdul,
 
         [Gender(Gender.Female)]
@@ -282,6 +285,12 @@ namespace Existence.Earth.Countries.UnitedStates
 
         [Gender(Gender.Male)]
         JohnsonGary,
+
+        [Gender(Gender.Male)]
+        KasichJohn,
+
+        [Gender(Gender.Male)]
+        KerryJohn,
 
         [Gender(Gender.Male)]
         KingAngus,
@@ -324,6 +333,9 @@ namespace Existence.Earth.Countries.UnitedStates
 
         [Gender(Gender.Female)]
         SinemaKyrsten,
+
+        [Gender(Gender.Female)]
+        SpottedEagleFaith,
 
         /// <summary>
         /// has had to face nonserious doppelganger candidate

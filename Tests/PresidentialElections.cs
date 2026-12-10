@@ -120,16 +120,23 @@ namespace Existence.Tests
         }
 
         /// <summary>
-        /// validates the 2024 United States presidential election against the constituency allocation of the 2020
-        /// census, without changing it
+        /// validates a United States presidential election against the constituency allocation its electoral votes
+        /// come from, without changing it
         /// </summary>
         [TestMethod]
-        public void ValidateUnitedStates2024()
+        [DataRow("2000-11-07", "BushGeorgeW", 2, 1)]
+        [DataRow("2004-11-02", "BushGeorgeW", 3, 0)]
+        [DataRow("2008-11-04", "ObamaBarack", 2, 0)]
+        [DataRow("2012-11-06", "ObamaBarack", 2, 0)]
+        [DataRow("2016-11-08", "TrumpDonald", 7, 0)]
+        [DataRow("2020-11-03", "BidenJoe", 2, 0)]
+        [DataRow("2024-11-05", "TrumpDonald", 2, 0)]
+        public void ValidateUnitedStates(string sDate, string sWinner, int iCandidates, int iAbstentions)
         {
             string? sDirectory = AppContext.BaseDirectory;
             while (sDirectory != null && !Directory.Exists(Path.Combine(sDirectory, "CalculateParliamentaryApportionment"))) sDirectory = Path.GetDirectoryName(sDirectory);
             Assert.IsNotNull(sDirectory, "couldn't find the CalculateParliamentaryApportionment folder");
-            string sPath = Path.Combine(sDirectory, "CalculateParliamentaryApportionment", "CountryLikeThings", "UnitedStates", "2024-11-05" + ApportionmentProgram.ConstituencyElectionFileSuffix);
+            string sPath = Path.Combine(sDirectory, "CalculateParliamentaryApportionment", "CountryLikeThings", "UnitedStates", sDate + ApportionmentProgram.ConstituencyElectionFileSuffix);
             string sBefore = File.ReadAllText(sPath);
             TextWriter original = Console.Error;
             StringWriter error = new StringWriter();
@@ -145,7 +152,9 @@ namespace Existence.Tests
             Assert.AreEqual(sBefore, File.ReadAllText(sPath));
             XDocument election = XDocument.Load(sPath);
             Assert.AreEqual(51, election.Descendants("Constituency").Count());
-            Assert.AreEqual("TrumpDonald", (string)election.Descendants("Candidate").First().Attribute("Name")!);
+            Assert.AreEqual(sWinner, (string)election.Descendants("Candidate").First().Attribute("Name")!);
+            Assert.AreEqual(iCandidates, election.Descendants("Candidate").Count());
+            Assert.AreEqual(iAbstentions, election.Descendants("Constituency").Sum(c => (int?)c.Attribute("ElectorAbstentions") ?? 0));
         }
 
         /// <summary>
