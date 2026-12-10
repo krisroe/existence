@@ -794,6 +794,27 @@ namespace Existence.Earth.Languages
         FrenchCreoleMauritius,
 
         /// <summary>
+        /// antillean creole, kréyòl, French-based creole of the lesser antilles, ISO 639-3 gcf (guadeloupe, martinique) and acf (saint lucia, dominica)
+        /// atlantic (caribbean) branch of the French creoles, formed on the french sugar islands in the 17th and 18th centuries
+        /// dominica and saint lucia changed hands between france and britain several times before becoming british for good (1763 and 1814),
+        /// and the creole outlived french there as the everyday language under english rule
+        /// the two ISO codes are kept as one language here because the varieties are highly intelligible, the differences are mostly vocabulary,
+        /// with english loanwords in saint lucia and dominica and french ones in guadeloupe and martinique
+        /// no official status, french is the only official language of france (constitution article 2), and dominica and saint lucia
+        /// have no official language by law, english is used in practice
+        /// saint lucia has moved furthest towards recognition, with a kwéyòl version of the national anthem and a national language policy bringing it into schools
+        /// speaker estimates vary widely (some cite figures in the millions, which are not credible), these ranges include the antillean diaspora in metropolitan france
+        /// </summary>
+        [NumberOfFluentSpeakers(1100000, 1500000)] //1.1-1.5 million
+        [NumberOfNativeSpeakers(900000, 1200000)] //0.9-1.2 million
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.High, WorldLanguages.FrenchCreoleGuiana)]
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.FrenchCreoleHaiti, WorldLanguages.FrenchCreoleLouisiana)]
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Limited, WorldLanguages.FrenchCreoleMauritius, WorldLanguages.FrenchCreoleSeychelles, WorldLanguages.FrenchCreoleReunion)]
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Limited, WorldLanguages.French)]
+        [WrittenInScripts(WritingScripts.Latin)]
+        FrenchCreoleAntilles,
+
+        /// <summary>
         /// kreol renyone, French-based creole of reunion (an overseas department of france), ISO 639-3 rcf
         /// the oldest of the indian ocean creoles, settled from 1665 with a long early period of small farms in which french settlers
         /// lived closely with malagasy and other workers, so its grammar is closer to <see cref="French"/> and some linguists call it a semi-creole
@@ -833,6 +854,22 @@ namespace Existence.Earth.Languages
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.Niuean)]
         [WrittenInScripts(WritingScripts.Latin)]
         Tongan,
+
+        /// <summary>
+        /// guianese creole, kriyòl gwiyanè, French-based creole of french guiana (an overseas department of france), ISO 639-3 gcr
+        /// atlantic (caribbean) branch of the French creoles, closely related to <see cref="FrenchCreoleAntilles"/>, with more portuguese and amerindian vocabulary
+        /// also spoken by small communities in neighbouring brazil (amapá) and suriname
+        /// the lingua franca of a very mixed population, so many of its speakers learn it as a second language, some alongside another creole such as <see cref="FrenchCreoleHaiti"/>
+        /// no official status, french is the only official language of france (constitution article 2), regional languages are recognised as heritage only (article 75-1)
+        /// speaker estimates vary widely between sources
+        /// </summary>
+        [NumberOfFluentSpeakers(150000, 250000)]
+        [NumberOfNativeSpeakers(60000, 135000)]
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.High, WorldLanguages.FrenchCreoleAntilles)]
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.FrenchCreoleHaiti)]
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Limited, WorldLanguages.French)]
+        [WrittenInScripts(WritingScripts.Latin)]
+        FrenchCreoleGuiana,
 
         /// <summary>
         /// kreol seselwa, French-based creole, ISO 639-3 crs

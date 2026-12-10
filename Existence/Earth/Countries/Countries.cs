@@ -866,6 +866,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.DominicaRoseau)]
         [NumberOfMembers(66000)] //66,000
         [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
+        [NoOfficialLanguageByLaw(WorldLanguages.English, WorldLanguages.FrenchCreoleAntilles)]
         Dominica,
 
         [UnitedNationsMembership(1945, 10, 24)]
@@ -1808,6 +1809,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.SaintLuciaCastries)]
         [NumberOfMembers(180000)] //180,000
         [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
+        [NoOfficialLanguageByLaw(WorldLanguages.English, WorldLanguages.FrenchCreoleAntilles)]
         SaintLucia,
 
         [UnitedNationsMembership(1980, 9, 16)]
@@ -2617,7 +2619,7 @@ namespace Existence.Earth.Countries
             /// the European Union. Slavery was abolished in 1794, restored by Napoleon in 1802, and
             /// abolished for good in 1848. The prefecture is the town of Basse-Terre, the largest commune is
             /// Les Abymes, and the economic center is Pointe-à-Pitre. French is the only official language,
-            /// and Antillean Creole is widely spoken. In 2009 a 44-day general strike led by the LKP
+            /// and <see cref="WorldLanguages.FrenchCreoleAntilles"/> is widely spoken. In 2009 a 44-day general strike led by the LKP
             /// collective over the cost of living shut down the island. Support for independence is small.
             /// </summary>
             [Capital((int)WorldCities.GuadeloupeBasseTerre)]
@@ -2632,7 +2634,7 @@ namespace Existence.Earth.Countries
             /// eruption of Mount Pelée destroyed the town of Saint-Pierre, then the island's largest, and killed
             /// about 28,000 people. In 2010 voters rejected more autonomy but approved merging the department
             /// and region into a single territorial collectivity, which took effect in 2015. French is the only
-            /// official language, and Antillean Creole is widely spoken. Support for independence is small.
+            /// official language, and <see cref="WorldLanguages.FrenchCreoleAntilles"/> is widely spoken. Support for independence is small.
             /// </summary>
             [Capital((int)WorldCities.MartiniqueFortDeFrance)]
             [LargestCity((int)WorldCities.MartiniqueFortDeFrance)]
@@ -2663,7 +2665,7 @@ namespace Existence.Earth.Countries
             /// Guiana Space Centre at Kourou is Europe's main spaceport. In 2010 voters rejected more autonomy but
             /// approved a single territorial collectivity, which took effect in 2015. A month-long general strike
             /// in 2017 protested crime and underinvestment. French is the only official language, alongside
-            /// Guianese Creole and many indigenous and Maroon languages. Support for independence is small.
+            /// <see cref="WorldLanguages.FrenchCreoleGuiana"/> and many indigenous and Maroon languages. Support for independence is small.
             /// </summary>
             [Capital((int)WorldCities.FrenchGuianaCayenne)]
             [LargestCity((int)WorldCities.FrenchGuianaCayenne)]
