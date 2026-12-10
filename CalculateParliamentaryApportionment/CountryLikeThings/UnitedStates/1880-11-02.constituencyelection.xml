@@ -1,0 +1,52 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ConstituencyElection>
+  <Input>
+    <Source Publisher="National Archives and Records Administration" Url="https://www.archives.gov/electoral-college/1880">The Certificates of Ascertainment and Certificates of Vote of the 1880 presidential election, counted by Congress in joint session on 9 February 1881. Every elector voted for the candidates they were pledged to. California's voters chose each elector by name, and elected 5 Hancock electors and 1 Garfield elector.</Source>
+    <ConstituencyAllocation Date="1876-08-01" />
+    <ElectoralVotes AddedToEachConstituency="2" BaseLaw="Number of Senators and Representatives to which the State may be entitled in the Congress (Article II, section 1)">Each state has as many electors as its Representatives under the constituency allocation plus its 2 Senators. The voters of each state choose all its electors, nearly always the whole slate pledged to the candidate who wins its popular vote, though where each elector is chosen by name a state's electors can be split.</ElectoralVotes>
+    <Candidates>
+      <Candidate Name="GarfieldJames" RunningMate="ArthurChester" Party="Republican" ConstituencyVotes="214" ElectorVotes="214" WonPopularVote="true" />
+      <Candidate Name="HancockWinfield" RunningMate="EnglishWilliam" Party="Democratic" ConstituencyVotes="155" ElectorVotes="155" />
+    </Candidates>
+    <Constituencies>
+      <Constituency Name="Alabama" Democratic="10" />
+      <Constituency Name="Arkansas" Democratic="6" />
+      <Constituency Name="California" Democratic="5" Republican="1" />
+      <Constituency Name="Colorado" Republican="3" />
+      <Constituency Name="Connecticut" Republican="6" />
+      <Constituency Name="Delaware" Democratic="3" />
+      <Constituency Name="Florida" Democratic="4" />
+      <Constituency Name="Georgia" Democratic="11" />
+      <Constituency Name="Illinois" Republican="21" />
+      <Constituency Name="Indiana" Republican="15" />
+      <Constituency Name="Iowa" Republican="11" />
+      <Constituency Name="Kansas" Republican="5" />
+      <Constituency Name="Kentucky" Democratic="12" />
+      <Constituency Name="Louisiana" Democratic="8" />
+      <Constituency Name="Maine" Republican="7" />
+      <Constituency Name="Maryland" Democratic="8" />
+      <Constituency Name="Massachusetts" Republican="13" />
+      <Constituency Name="Michigan" Republican="11" />
+      <Constituency Name="Minnesota" Republican="5" />
+      <Constituency Name="Mississippi" Democratic="8" />
+      <Constituency Name="Missouri" Democratic="15" />
+      <Constituency Name="Nebraska" Republican="3" />
+      <Constituency Name="Nevada" Democratic="3" />
+      <Constituency Name="New Hampshire" Republican="5" />
+      <Constituency Name="New Jersey" Democratic="9" />
+      <Constituency Name="New York" Republican="35" />
+      <Constituency Name="North Carolina" Democratic="10" />
+      <Constituency Name="Ohio" Republican="22" />
+      <Constituency Name="Oregon" Republican="3" />
+      <Constituency Name="Pennsylvania" Republican="29" />
+      <Constituency Name="Rhode Island" Republican="4" />
+      <Constituency Name="South Carolina" Democratic="7" />
+      <Constituency Name="Tennessee" Democratic="12" />
+      <Constituency Name="Texas" Democratic="8" />
+      <Constituency Name="Vermont" Republican="5" />
+      <Constituency Name="Virginia" Democratic="11" />
+      <Constituency Name="West Virginia" Democratic="5" />
+      <Constituency Name="Wisconsin" Republican="10" />
+    </Constituencies>
+  </Input>
+</ConstituencyElection>

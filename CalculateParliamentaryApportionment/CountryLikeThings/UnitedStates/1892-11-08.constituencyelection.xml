@@ -1,0 +1,59 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ConstituencyElection>
+  <Input>
+    <Source Publisher="National Archives and Records Administration" Url="https://www.archives.gov/electoral-college/1892">The Certificates of Ascertainment and Certificates of Vote of the 1892 presidential election, counted by Congress in joint session on 8 February 1893. Every elector voted for the candidates they were pledged to. The electoral votes come from the apportionment of the 1890 census. Michigan chose its electors by district, electing 9 Harrison electors and 5 Cleveland electors. California's, Ohio's, North Dakota's and Oregon's voters chose each elector by name: California elected 8 Cleveland electors and 1 Harrison elector, Ohio 22 Harrison electors and 1 Cleveland elector, North Dakota 1 Harrison elector and 2 electors on a joint slate of Democrats and Populists, of whom 1 was a Democrat pledged to Cleveland and 1 a Populist pledged to Weaver, and Oregon 3 Harrison electors and 1 Weaver elector, who was also on the Democratic slate.</Source>
+    <ConstituencyAllocation Date="1893-03-04" />
+    <ElectoralVotes AddedToEachConstituency="2" BaseLaw="Number of Senators and Representatives to which the State may be entitled in the Congress (Article II, section 1)">Each state has as many electors as its Representatives under the constituency allocation plus its 2 Senators. The voters of each state choose all its electors, nearly always the whole slate pledged to the candidate who wins its popular vote, though where each elector is chosen by name a state's electors can be split.</ElectoralVotes>
+    <Candidates>
+      <Candidate Name="ClevelandGrover" RunningMate="StevensonAdlaiI" Party="Democratic" ConstituencyVotes="277" ElectorVotes="277" WonPopularVote="true" />
+      <Candidate Name="HarrisonBenjamin" RunningMate="ReidWhitelaw" Party="Republican" ConstituencyVotes="145" ElectorVotes="145" Incumbent="true" />
+      <Candidate Name="WeaverJames" RunningMate="FieldJames" Party="Populist" ConstituencyVotes="22" ElectorVotes="22" />
+    </Candidates>
+    <Constituencies>
+      <Constituency Name="Alabama" Democratic="11" />
+      <Constituency Name="Arkansas" Democratic="8" />
+      <Constituency Name="California" Democratic="8" Republican="1" />
+      <Constituency Name="Colorado" Populist="4" />
+      <Constituency Name="Connecticut" Democratic="6" />
+      <Constituency Name="Delaware" Democratic="3" />
+      <Constituency Name="Florida" Democratic="4" />
+      <Constituency Name="Georgia" Democratic="13" />
+      <Constituency Name="Idaho" Populist="3" />
+      <Constituency Name="Illinois" Democratic="24" />
+      <Constituency Name="Indiana" Democratic="15" />
+      <Constituency Name="Iowa" Republican="13" />
+      <Constituency Name="Kansas" Populist="10" />
+      <Constituency Name="Kentucky" Democratic="13" />
+      <Constituency Name="Louisiana" Democratic="8" />
+      <Constituency Name="Maine" Republican="6" />
+      <Constituency Name="Maryland" Democratic="8" />
+      <Constituency Name="Massachusetts" Republican="15" />
+      <Constituency Name="Michigan" Republican="9" Democratic="5" />
+      <Constituency Name="Minnesota" Republican="9" />
+      <Constituency Name="Mississippi" Democratic="9" />
+      <Constituency Name="Missouri" Democratic="17" />
+      <Constituency Name="Montana" Republican="3" />
+      <Constituency Name="Nebraska" Republican="8" />
+      <Constituency Name="Nevada" Populist="3" />
+      <Constituency Name="New Hampshire" Republican="4" />
+      <Constituency Name="New Jersey" Democratic="10" />
+      <Constituency Name="New York" Democratic="36" />
+      <Constituency Name="North Carolina" Democratic="11" />
+      <Constituency Name="North Dakota" Democratic="1" Populist="1" Republican="1" />
+      <Constituency Name="Ohio" Republican="22" Democratic="1" />
+      <Constituency Name="Oregon" Republican="3" Populist="1" />
+      <Constituency Name="Pennsylvania" Republican="32" />
+      <Constituency Name="Rhode Island" Republican="4" />
+      <Constituency Name="South Carolina" Democratic="9" />
+      <Constituency Name="South Dakota" Republican="4" />
+      <Constituency Name="Tennessee" Democratic="12" />
+      <Constituency Name="Texas" Democratic="15" />
+      <Constituency Name="Vermont" Republican="4" />
+      <Constituency Name="Virginia" Democratic="12" />
+      <Constituency Name="Washington" Republican="4" />
+      <Constituency Name="West Virginia" Democratic="6" />
+      <Constituency Name="Wisconsin" Democratic="12" />
+      <Constituency Name="Wyoming" Republican="3" />
+    </Constituencies>
+  </Input>
+</ConstituencyElection>

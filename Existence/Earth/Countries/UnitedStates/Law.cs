@@ -207,6 +207,9 @@ namespace Existence.Earth.Countries.UnitedStates
         AgnewSpiro,
 
         [Gender(Gender.Male)]
+        ArthurChester,
+
+        [Gender(Gender.Male)]
         BarkleyAlben,
 
         [Gender(Gender.Male)]
@@ -214,6 +217,9 @@ namespace Existence.Earth.Countries.UnitedStates
 
         [Gender(Gender.Male)]
         BidenJoe,
+
+        [Gender(Gender.Male)]
+        BlaineJames,
 
         [Gender(Gender.Male)]
         BrickerJohn,
@@ -249,6 +255,9 @@ namespace Existence.Earth.Countries.UnitedStates
 
         [Gender(Gender.Female)]
         CollinsSusan,
+
+        [Gender(Gender.Male)]
+        ClevelandGrover,
 
         [Gender(Gender.Male)]
         ClintonBill,
@@ -299,16 +308,25 @@ namespace Existence.Earth.Countries.UnitedStates
         EmersonJoAnn,
 
         [Gender(Gender.Male)]
+        EnglishWilliam,
+
+        [Gender(Gender.Male)]
         FairbanksCharles,
 
         [Gender(Gender.Female)]
         FerraroGeraldine,
 
         [Gender(Gender.Male)]
+        FieldJames,
+
+        [Gender(Gender.Male)]
         FordGerald,
 
         [Gender(Gender.Male)]
         FrankenAl,
+
+        [Gender(Gender.Male)]
+        GarfieldJames,
 
         [Gender(Gender.Male)]
         GarnerJohn,
@@ -329,6 +347,9 @@ namespace Existence.Earth.Countries.UnitedStates
         GrahamLindsey,
 
         [Gender(Gender.Male)]
+        HancockWinfield,
+
+        [Gender(Gender.Male)]
         HardingWarren,
 
         [Gender(Gender.Female)]
@@ -342,6 +363,15 @@ namespace Existence.Earth.Countries.UnitedStates
 
         [Gender(Gender.Male)]
         JeffordsJim,
+
+        [Gender(Gender.Male)]
+        HarrisonBenjamin,
+
+        [Gender(Gender.Male)]
+        HendricksThomas,
+
+        [Gender(Gender.Male)]
+        HobartGarret,
 
         [Gender(Gender.Male)]
         HooverHerbert,
@@ -413,6 +443,9 @@ namespace Existence.Earth.Countries.UnitedStates
         LodgeHenryCabot,
 
         [Gender(Gender.Male)]
+        LoganJohn,
+
+        [Gender(Gender.Male)]
         MarshallThomas,
 
         [Gender(Gender.Male)]
@@ -432,6 +465,9 @@ namespace Existence.Earth.Countries.UnitedStates
 
         [Gender(Gender.Male)]
         MondaleWalter,
+
+        [Gender(Gender.Male)]
+        MortonLevi,
 
         [Gender(Gender.Male)]
         MuskieEdmund,
@@ -473,6 +509,9 @@ namespace Existence.Earth.Countries.UnitedStates
         ReaganRonald,
 
         [Gender(Gender.Male)]
+        ReidWhitelaw,
+
+        [Gender(Gender.Male)]
         RobinsonJoseph,
 
         [Gender(Gender.Male)]
@@ -492,6 +531,9 @@ namespace Existence.Earth.Countries.UnitedStates
 
         [Gender(Gender.Male)]
         SandersBernie,
+
+        [Gender(Gender.Male)]
+        SewallArthur,
 
         [Gender(Gender.Male)]
         ShelbyRichard,
@@ -533,6 +575,9 @@ namespace Existence.Earth.Countries.UnitedStates
         TalaricoJames,
 
         [Gender(Gender.Male)]
+        ThurmanAllen,
+
+        [Gender(Gender.Male)]
         ThurmondStrom,
 
         [Gender(Gender.Male)]
@@ -564,6 +609,9 @@ namespace Existence.Earth.Countries.UnitedStates
 
         [Gender(Gender.Male)]
         WashingtonGeorge,
+
+        [Gender(Gender.Male)]
+        WeaverJames,
 
         [Gender(Gender.Male)]
         WebsterDaniel,

@@ -1,0 +1,52 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ConstituencyElection>
+  <Input>
+    <Source Publisher="National Archives and Records Administration" Url="https://www.archives.gov/electoral-college/1884">The Certificates of Ascertainment and Certificates of Vote of the 1884 presidential election, counted by Congress in joint session on 11 February 1885. Every elector voted for the candidates they were pledged to.</Source>
+    <ConstituencyAllocation Date="1883-03-04" />
+    <ElectoralVotes AddedToEachConstituency="2" BaseLaw="Number of Senators and Representatives to which the State may be entitled in the Congress (Article II, section 1)">Each state has as many electors as its Representatives under the constituency allocation plus its 2 Senators. The voters of each state choose all its electors, nearly always the whole slate pledged to the candidate who wins its popular vote, though where each elector is chosen by name a state's electors can be split.</ElectoralVotes>
+    <Candidates>
+      <Candidate Name="ClevelandGrover" RunningMate="HendricksThomas" Party="Democratic" ConstituencyVotes="219" ElectorVotes="219" WonPopularVote="true" />
+      <Candidate Name="BlaineJames" RunningMate="LoganJohn" Party="Republican" ConstituencyVotes="182" ElectorVotes="182" />
+    </Candidates>
+    <Constituencies>
+      <Constituency Name="Alabama" Democratic="10" />
+      <Constituency Name="Arkansas" Democratic="7" />
+      <Constituency Name="California" Republican="8" />
+      <Constituency Name="Colorado" Republican="3" />
+      <Constituency Name="Connecticut" Democratic="6" />
+      <Constituency Name="Delaware" Democratic="3" />
+      <Constituency Name="Florida" Democratic="4" />
+      <Constituency Name="Georgia" Democratic="12" />
+      <Constituency Name="Illinois" Republican="22" />
+      <Constituency Name="Indiana" Democratic="15" />
+      <Constituency Name="Iowa" Republican="13" />
+      <Constituency Name="Kansas" Republican="9" />
+      <Constituency Name="Kentucky" Democratic="13" />
+      <Constituency Name="Louisiana" Democratic="8" />
+      <Constituency Name="Maine" Republican="6" />
+      <Constituency Name="Maryland" Democratic="8" />
+      <Constituency Name="Massachusetts" Republican="14" />
+      <Constituency Name="Michigan" Republican="13" />
+      <Constituency Name="Minnesota" Republican="7" />
+      <Constituency Name="Mississippi" Democratic="9" />
+      <Constituency Name="Missouri" Democratic="16" />
+      <Constituency Name="Nebraska" Republican="5" />
+      <Constituency Name="Nevada" Republican="3" />
+      <Constituency Name="New Hampshire" Republican="4" />
+      <Constituency Name="New Jersey" Democratic="9" />
+      <Constituency Name="New York" Democratic="36" />
+      <Constituency Name="North Carolina" Democratic="11" />
+      <Constituency Name="Ohio" Republican="23" />
+      <Constituency Name="Oregon" Republican="3" />
+      <Constituency Name="Pennsylvania" Republican="30" />
+      <Constituency Name="Rhode Island" Republican="4" />
+      <Constituency Name="South Carolina" Democratic="9" />
+      <Constituency Name="Tennessee" Democratic="12" />
+      <Constituency Name="Texas" Democratic="13" />
+      <Constituency Name="Vermont" Republican="4" />
+      <Constituency Name="Virginia" Democratic="12" />
+      <Constituency Name="West Virginia" Democratic="6" />
+      <Constituency Name="Wisconsin" Republican="11" />
+    </Constituencies>
+  </Input>
+</ConstituencyElection>

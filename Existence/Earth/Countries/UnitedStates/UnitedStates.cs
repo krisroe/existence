@@ -30,6 +30,10 @@ namespace Existence.Earth.Countries.UnitedStates
         /// La Follette ran for in 1924
         /// </summary>
         Progressive,
+        /// <summary>
+        /// the People's Party, the Populists, whose candidate won four states in 1892
+        /// </summary>
+        Populist,
     }
 
     public static class PotentialNewStates
