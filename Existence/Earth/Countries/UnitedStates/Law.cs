@@ -216,6 +216,9 @@ namespace Existence.Earth.Countries.UnitedStates
         BidenJoe,
 
         [Gender(Gender.Male)]
+        BrickerJohn,
+
+        [Gender(Gender.Male)]
         BrownSherrod,
 
         [Gender(Gender.Male)]
@@ -251,6 +254,9 @@ namespace Existence.Earth.Countries.UnitedStates
         CornynJohn,
 
         [Gender(Gender.Male)]
+        CurtisCharles,
+
+        [Gender(Gender.Male)]
         DeweyThomas,
 
         [Gender(Gender.Male)]
@@ -281,6 +287,9 @@ namespace Existence.Earth.Countries.UnitedStates
         FrankenAl,
 
         [Gender(Gender.Male)]
+        GarnerJohn,
+
+        [Gender(Gender.Male)]
         GoldwaterBarry,
 
         [Gender(Gender.Male)]
@@ -306,6 +315,9 @@ namespace Existence.Earth.Countries.UnitedStates
 
         [Gender(Gender.Male)]
         JeffordsJim,
+
+        [Gender(Gender.Male)]
+        HooverHerbert,
 
         [Gender(Gender.Male)]
         HospersJohn,
@@ -347,6 +359,12 @@ namespace Existence.Earth.Countries.UnitedStates
         KingAngus,
 
         [Gender(Gender.Male)]
+        KnoxFrank,
+
+        [Gender(Gender.Male)]
+        LandonAlf,
+
+        [Gender(Gender.Male)]
         LeMayCurtis,
 
         [Gender(Gender.Male)]
@@ -360,6 +378,9 @@ namespace Existence.Earth.Countries.UnitedStates
 
         [Gender(Gender.Male)]
         McGovernGeorge,
+
+        [Gender(Gender.Male)]
+        McNaryCharles,
 
         [Gender(Gender.Male)]
         MillerWilliam,
@@ -408,6 +429,9 @@ namespace Existence.Earth.Countries.UnitedStates
 
         [Gender(Gender.Male)]
         RomneyMitt,
+
+        [Gender(Gender.Male)]
+        RooseveltFranklin,
 
         [Gender(Gender.Male)]
         RyanPaul,
@@ -464,6 +488,9 @@ namespace Existence.Earth.Countries.UnitedStates
         WallaceGeorge,
 
         [Gender(Gender.Male)]
+        WallaceHenry,
+
+        [Gender(Gender.Male)]
         WalzTim,
 
         [Gender(Gender.Male)]
@@ -474,6 +501,9 @@ namespace Existence.Earth.Countries.UnitedStates
 
         [Gender(Gender.Male)]
         WebsterDaniel,
+
+        [Gender(Gender.Male)]
+        WillkieWendell,
 
         [Gender(Gender.Male)]
         WrightFielding,

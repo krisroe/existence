@@ -141,6 +141,10 @@ namespace Existence.Tests
         /// come from, without changing it
         /// </summary>
         [TestMethod]
+        [DataRow("1932-11-08", "RooseveltFranklin", 2, 0, "HooverHerbert")]
+        [DataRow("1936-11-03", "RooseveltFranklin", 2, 0, "RooseveltFranklin")]
+        [DataRow("1940-11-05", "RooseveltFranklin", 2, 0, "RooseveltFranklin")]
+        [DataRow("1944-11-07", "RooseveltFranklin", 2, 0, "RooseveltFranklin")]
         [DataRow("1948-11-02", "TrumanHarry", 3, 0, "TrumanHarry")]
         [DataRow("1952-11-04", "EisenhowerDwight", 2, 0, null)]
         [DataRow("1956-11-06", "EisenhowerDwight", 3, 0, "EisenhowerDwight")]
