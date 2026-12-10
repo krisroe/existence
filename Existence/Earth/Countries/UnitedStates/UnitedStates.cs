@@ -25,6 +25,11 @@ namespace Existence.Earth.Countries.UnitedStates
         /// the Dixiecrats, Strom Thurmond's party in 1948, which ran as the Democratic Party in four Southern states
         /// </summary>
         StatesRightsDemocratic,
+        /// <summary>
+        /// Theodore Roosevelt's party in 1912, the Bull Moose Party, and the separate party of the same name Robert
+        /// La Follette ran for in 1924
+        /// </summary>
+        Progressive,
     }
 
     public static class PotentialNewStates

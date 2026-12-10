@@ -1,0 +1,62 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ConstituencyElection>
+  <Input>
+    <Source Publisher="National Archives and Records Administration" Url="https://www.archives.gov/electoral-college/1920">The Certificates of Ascertainment and Certificates of Vote of the 1920 presidential election, counted by Congress in joint session on 9 February 1921. Every elector voted for the candidates they were pledged to.</Source>
+    <ConstituencyAllocation Date="1913-03-04" />
+    <ElectoralVotes AddedToEachConstituency="2" BaseLaw="Number of Senators and Representatives to which the State may be entitled in the Congress (Article II, section 1)">Each state has as many electors as its Representatives under the constituency allocation plus its 2 Senators. The voters of each state choose all its electors, nearly always the whole slate pledged to the candidate who wins its popular vote, though where each elector is chosen by name a state's electors can be split.</ElectoralVotes>
+    <Candidates>
+      <Candidate Name="HardingWarren" RunningMate="CoolidgeCalvin" Party="Republican" ConstituencyVotes="404" ElectorVotes="404" WonPopularVote="true" />
+      <Candidate Name="CoxJames" RunningMate="RooseveltFranklin" Party="Democratic" ConstituencyVotes="127" ElectorVotes="127" />
+    </Candidates>
+    <Constituencies>
+      <Constituency Name="Alabama" Democratic="12" />
+      <Constituency Name="Arizona" Republican="3" />
+      <Constituency Name="Arkansas" Democratic="9" />
+      <Constituency Name="California" Republican="13" />
+      <Constituency Name="Colorado" Republican="6" />
+      <Constituency Name="Connecticut" Republican="7" />
+      <Constituency Name="Delaware" Republican="3" />
+      <Constituency Name="Florida" Democratic="6" />
+      <Constituency Name="Georgia" Democratic="14" />
+      <Constituency Name="Idaho" Republican="4" />
+      <Constituency Name="Illinois" Republican="29" />
+      <Constituency Name="Indiana" Republican="15" />
+      <Constituency Name="Iowa" Republican="13" />
+      <Constituency Name="Kansas" Republican="10" />
+      <Constituency Name="Kentucky" Democratic="13" />
+      <Constituency Name="Louisiana" Democratic="10" />
+      <Constituency Name="Maine" Republican="6" />
+      <Constituency Name="Maryland" Republican="8" />
+      <Constituency Name="Massachusetts" Republican="18" />
+      <Constituency Name="Michigan" Republican="15" />
+      <Constituency Name="Minnesota" Republican="12" />
+      <Constituency Name="Mississippi" Democratic="10" />
+      <Constituency Name="Missouri" Republican="18" />
+      <Constituency Name="Montana" Republican="4" />
+      <Constituency Name="Nebraska" Republican="8" />
+      <Constituency Name="Nevada" Republican="3" />
+      <Constituency Name="New Hampshire" Republican="4" />
+      <Constituency Name="New Jersey" Republican="14" />
+      <Constituency Name="New Mexico" Republican="3" />
+      <Constituency Name="New York" Republican="45" />
+      <Constituency Name="North Carolina" Democratic="12" />
+      <Constituency Name="North Dakota" Republican="5" />
+      <Constituency Name="Ohio" Republican="24" />
+      <Constituency Name="Oklahoma" Republican="10" />
+      <Constituency Name="Oregon" Republican="5" />
+      <Constituency Name="Pennsylvania" Republican="38" />
+      <Constituency Name="Rhode Island" Republican="5" />
+      <Constituency Name="South Carolina" Democratic="9" />
+      <Constituency Name="South Dakota" Republican="5" />
+      <Constituency Name="Tennessee" Republican="12" />
+      <Constituency Name="Texas" Democratic="20" />
+      <Constituency Name="Utah" Republican="4" />
+      <Constituency Name="Vermont" Republican="4" />
+      <Constituency Name="Virginia" Democratic="12" />
+      <Constituency Name="Washington" Republican="7" />
+      <Constituency Name="West Virginia" Republican="8" />
+      <Constituency Name="Wisconsin" Republican="13" />
+      <Constituency Name="Wyoming" Republican="3" />
+    </Constituencies>
+  </Input>
+</ConstituencyElection>

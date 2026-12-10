@@ -1,0 +1,63 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ConstituencyElection>
+  <Input>
+    <Source Publisher="National Archives and Records Administration" Url="https://www.archives.gov/electoral-college/1912">The Certificates of Ascertainment and Certificates of Vote of the 1912 presidential election, counted by Congress in joint session on 12 February 1913. Every elector voted for the candidates they were pledged to. The electoral votes come from the apportionment of the 1910 census, including the seats it gave Arizona and New Mexico. California's voters chose each elector by name, and elected 11 Roosevelt electors and 2 Wilson electors. In California and South Dakota Roosevelt's electors were on the ballot as the Republican Party's, and Taft's weren't on the ballot. Sherman died a week before the election, and the Republican electors gave their votes for Vice President to Nicholas Murray Butler.</Source>
+    <ConstituencyAllocation Date="1913-03-04" />
+    <ElectoralVotes AddedToEachConstituency="2" BaseLaw="Number of Senators and Representatives to which the State may be entitled in the Congress (Article II, section 1)">Each state has as many electors as its Representatives under the constituency allocation plus its 2 Senators. The voters of each state choose all its electors, nearly always the whole slate pledged to the candidate who wins its popular vote, though where each elector is chosen by name a state's electors can be split.</ElectoralVotes>
+    <Candidates>
+      <Candidate Name="WilsonWoodrow" RunningMate="MarshallThomas" Party="Democratic" ConstituencyVotes="435" ElectorVotes="435" WonPopularVote="true" />
+      <Candidate Name="RooseveltTheodore" RunningMate="JohnsonHiram" Party="Progressive" ConstituencyVotes="88" ElectorVotes="88" />
+      <Candidate Name="TaftWilliam" RunningMate="ShermanJames" Party="Republican" ConstituencyVotes="8" ElectorVotes="8" Incumbent="true" />
+    </Candidates>
+    <Constituencies>
+      <Constituency Name="Alabama" Democratic="12" />
+      <Constituency Name="Arizona" Democratic="3" />
+      <Constituency Name="Arkansas" Democratic="9" />
+      <Constituency Name="California" Progressive="11" Democratic="2" />
+      <Constituency Name="Colorado" Democratic="6" />
+      <Constituency Name="Connecticut" Democratic="7" />
+      <Constituency Name="Delaware" Democratic="3" />
+      <Constituency Name="Florida" Democratic="6" />
+      <Constituency Name="Georgia" Democratic="14" />
+      <Constituency Name="Idaho" Democratic="4" />
+      <Constituency Name="Illinois" Democratic="29" />
+      <Constituency Name="Indiana" Democratic="15" />
+      <Constituency Name="Iowa" Democratic="13" />
+      <Constituency Name="Kansas" Democratic="10" />
+      <Constituency Name="Kentucky" Democratic="13" />
+      <Constituency Name="Louisiana" Democratic="10" />
+      <Constituency Name="Maine" Democratic="6" />
+      <Constituency Name="Maryland" Democratic="8" />
+      <Constituency Name="Massachusetts" Democratic="18" />
+      <Constituency Name="Michigan" Progressive="15" />
+      <Constituency Name="Minnesota" Progressive="12" />
+      <Constituency Name="Mississippi" Democratic="10" />
+      <Constituency Name="Missouri" Democratic="18" />
+      <Constituency Name="Montana" Democratic="4" />
+      <Constituency Name="Nebraska" Democratic="8" />
+      <Constituency Name="Nevada" Democratic="3" />
+      <Constituency Name="New Hampshire" Democratic="4" />
+      <Constituency Name="New Jersey" Democratic="14" />
+      <Constituency Name="New Mexico" Democratic="3" />
+      <Constituency Name="New York" Democratic="45" />
+      <Constituency Name="North Carolina" Democratic="12" />
+      <Constituency Name="North Dakota" Democratic="5" />
+      <Constituency Name="Ohio" Democratic="24" />
+      <Constituency Name="Oklahoma" Democratic="10" />
+      <Constituency Name="Oregon" Democratic="5" />
+      <Constituency Name="Pennsylvania" Progressive="38" />
+      <Constituency Name="Rhode Island" Democratic="5" />
+      <Constituency Name="South Carolina" Democratic="9" />
+      <Constituency Name="South Dakota" Progressive="5" />
+      <Constituency Name="Tennessee" Democratic="12" />
+      <Constituency Name="Texas" Democratic="20" />
+      <Constituency Name="Utah" Republican="4" />
+      <Constituency Name="Vermont" Republican="4" />
+      <Constituency Name="Virginia" Democratic="12" />
+      <Constituency Name="Washington" Progressive="7" />
+      <Constituency Name="West Virginia" Democratic="8" />
+      <Constituency Name="Wisconsin" Democratic="13" />
+      <Constituency Name="Wyoming" Democratic="3" />
+    </Constituencies>
+  </Input>
+</ConstituencyElection>
