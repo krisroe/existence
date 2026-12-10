@@ -34,7 +34,7 @@
       <Constituency Name="Maryland" Democratic="10" />
       <Constituency Name="Massachusetts" Democratic="12" />
       <Constituency Name="Michigan" Democratic="17" />
-      <Constituency Name="Minnesota" Democratic="10" />
+      <Constituency Name="Minnesota" Democratic="10" FaithlessElectors="1" />
       <Constituency Name="Mississippi" Republican="6" />
       <Constituency Name="Missouri" Republican="11" />
       <Constituency Name="Montana" Republican="3" />

@@ -59,7 +59,7 @@
       <Constituency Name="Vermont" Republican="3" />
       <Constituency Name="Virginia" Republican="12" />
       <Constituency Name="Washington" Democratic="10" />
-      <Constituency Name="West Virginia" Democratic="6" />
+      <Constituency Name="West Virginia" Democratic="6" FaithlessElectors="1" />
       <Constituency Name="Wisconsin" Democratic="11" />
       <Constituency Name="Wyoming" Republican="3" />
     </Constituencies>

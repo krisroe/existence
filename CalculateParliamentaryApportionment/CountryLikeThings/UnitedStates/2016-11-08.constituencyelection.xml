@@ -26,7 +26,7 @@
       <Constituency Name="District of Columbia" Democratic="3" />
       <Constituency Name="Florida" Republican="29" />
       <Constituency Name="Georgia" Republican="16" />
-      <Constituency Name="Hawaii" Democratic="4" />
+      <Constituency Name="Hawaii" Democratic="4" FaithlessElectors="1" />
       <Constituency Name="Idaho" Republican="4" />
       <Constituency Name="Illinois" Democratic="20" />
       <Constituency Name="Indiana" Republican="11" />
@@ -58,11 +58,11 @@
       <Constituency Name="South Carolina" Republican="9" />
       <Constituency Name="South Dakota" Republican="3" />
       <Constituency Name="Tennessee" Republican="11" />
-      <Constituency Name="Texas" Republican="38" />
+      <Constituency Name="Texas" Republican="38" FaithlessElectors="2" />
       <Constituency Name="Utah" Republican="6" />
       <Constituency Name="Vermont" Democratic="3" />
       <Constituency Name="Virginia" Democratic="13" />
-      <Constituency Name="Washington" Democratic="12" />
+      <Constituency Name="Washington" Democratic="12" FaithlessElectors="4" />
       <Constituency Name="West Virginia" Republican="5" />
       <Constituency Name="Wisconsin" Republican="10" />
       <Constituency Name="Wyoming" Republican="3" />

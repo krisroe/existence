@@ -57,7 +57,7 @@
       <Constituency Name="Texas" Republican="26" />
       <Constituency Name="Utah" Republican="4" />
       <Constituency Name="Vermont" Republican="3" />
-      <Constituency Name="Virginia" Republican="12" />
+      <Constituency Name="Virginia" Republican="12" FaithlessElectors="1" />
       <Constituency Name="Washington" Republican="9" />
       <Constituency Name="West Virginia" Republican="6" />
       <Constituency Name="Wisconsin" Republican="11" />

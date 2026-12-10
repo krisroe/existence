@@ -45,7 +45,7 @@
       <Constituency Name="North Carolina" Democratic="14" />
       <Constituency Name="North Dakota" Republican="4" />
       <Constituency Name="Ohio" Republican="25" />
-      <Constituency Name="Oklahoma" Republican="8" />
+      <Constituency Name="Oklahoma" Republican="8" FaithlessElectors="1" />
       <Constituency Name="Oregon" Republican="6" />
       <Constituency Name="Pennsylvania" Democratic="32" />
       <Constituency Name="Rhode Island" Democratic="4" />

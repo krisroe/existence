@@ -58,7 +58,7 @@
       <Constituency Name="Utah" Republican="4" />
       <Constituency Name="Vermont" Republican="3" />
       <Constituency Name="Virginia" Republican="12" />
-      <Constituency Name="Washington" Republican="9" />
+      <Constituency Name="Washington" Republican="9" FaithlessElectors="1" />
       <Constituency Name="West Virginia" Democratic="6" />
       <Constituency Name="Wisconsin" Democratic="11" />
       <Constituency Name="Wyoming" Republican="3" />

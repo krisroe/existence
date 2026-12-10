@@ -44,7 +44,7 @@
       <Constituency Name="New Jersey" Republican="17" />
       <Constituency Name="New Mexico" Republican="4" />
       <Constituency Name="New York" Democratic="43" />
-      <Constituency Name="North Carolina" Republican="13" />
+      <Constituency Name="North Carolina" Republican="13" FaithlessElectors="1" />
       <Constituency Name="North Dakota" Republican="4" />
       <Constituency Name="Ohio" Republican="26" />
       <Constituency Name="Oklahoma" Republican="8" />

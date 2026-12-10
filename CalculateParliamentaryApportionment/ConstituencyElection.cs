@@ -44,7 +44,13 @@ namespace CalculateParliamentaryApportionment
     ///   ElectorAbstentions attribute, after the parties, is how many of its electors didn't vote for anyone, 1 or
     ///   more and no more than its electoral votes; their votes still go to the parties here, as where they should
     ///   have gone, but not to any candidate's ElectorVotes, so the ElectorVotes and all the constituencies'
-    ///   ElectorAbstentions add up to all the electoral votes
+    ///   ElectorAbstentions add up to all the electoral votes. An optional FaithlessElectors attribute, after the
+    ///   parties, is how many of its electors voted for someone other than the candidate they were pledged to, 1 or
+    ///   more; with its ElectorAbstentions it can't be more than its pledged electors, its electoral votes less its
+    ///   UnpledgedElectors. All the constituencies' FaithlessElectors have to be at least the faithless votes the
+    ///   candidates show: the ElectorVotes the candidates with ConstituencyVotes fell short of them, less the
+    ///   ElectorAbstentions, and the ElectorVotes of the candidates without ConstituencyVotes, less the
+    ///   UnpledgedElectors. They can be more, as when two electors pledged to different candidates swap
     /// The program only checks it, leaving it as it is
     /// </summary>
     public partial class Program
@@ -70,6 +76,7 @@ namespace CalculateParliamentaryApportionment
         private const string IncumbentAttribute = "Incumbent";
         private const string ElectorAbstentionsAttribute = "ElectorAbstentions";
         private const string UnpledgedElectorsAttribute = "UnpledgedElectors";
+        private const string FaithlessElectorsAttribute = "FaithlessElectors";
 
         /// <summary>
         /// whether a file is a constituency election, by its name: ending in <see cref="ConstituencyElectionFileSuffix"/>
@@ -94,6 +101,7 @@ namespace CalculateParliamentaryApportionment
             HashSet<string> seen = new HashSet<string>();
             int iAbstentions = 0;
             int iUnpledged = 0;
+            int iFaithless = 0;
             foreach (XElement next in GetRequiredElement(input, ConstituenciesElement).Elements(ConstituencyElement))
             {
                 string sName = (string)GetRequiredAttribute(next, NameAttribute);
@@ -101,10 +109,15 @@ namespace CalculateParliamentaryApportionment
                 if (!electoralVotes.TryGetValue(sName, out int iConstituencyElectoralVotes)) throw new FormatException($"Constituency {sName} isn't in the constituency allocation of {version} or an {OtherConstituencyElement}");
                 int iVotes = 0;
                 (string Party, int Votes)? previous = null;
-                iAbstentions += ReadElectorCount(next, sName, ElectorAbstentionsAttribute, iConstituencyElectoralVotes);
+                int iConstituencyAbstentions = ReadElectorCount(next, sName, ElectorAbstentionsAttribute, iConstituencyElectoralVotes);
                 int iConstituencyUnpledged = ReadElectorCount(next, sName, UnpledgedElectorsAttribute, iConstituencyElectoralVotes);
+                int iConstituencyFaithless = ReadElectorCount(next, sName, FaithlessElectorsAttribute, iConstituencyElectoralVotes);
+                if (iConstituencyFaithless + iConstituencyAbstentions > iConstituencyElectoralVotes - iConstituencyUnpledged)
+                    throw new FormatException($"Constituency {sName} has {iConstituencyFaithless} {FaithlessElectorsAttribute} and {iConstituencyAbstentions} {ElectorAbstentionsAttribute}, more than its {iConstituencyElectoralVotes - iConstituencyUnpledged} pledged electors");
+                iAbstentions += iConstituencyAbstentions;
                 iUnpledged += iConstituencyUnpledged;
-                foreach (XAttribute attribute in next.Attributes().Where(at => at.Name != NameAttribute && at.Name != ElectorAbstentionsAttribute && at.Name != UnpledgedElectorsAttribute))
+                iFaithless += iConstituencyFaithless;
+                foreach (XAttribute attribute in next.Attributes().Where(at => at.Name != NameAttribute && at.Name != ElectorAbstentionsAttribute && at.Name != UnpledgedElectorsAttribute && at.Name != FaithlessElectorsAttribute))
                 {
                     string sParty = attribute.Name.LocalName;
                     if (!parties.ContainsKey(sParty)) throw new FormatException($"Constituency {sName} gives votes to {sParty}, which isn't the {PartyAttribute} of a {CandidateElement} with {ConstituencyVotesAttribute}");
@@ -130,6 +143,13 @@ namespace CalculateParliamentaryApportionment
             {
                 if (partyVotes[sParty] != iVotes) throw new FormatException($"Candidate {sName} has {ConstituencyVotesAttribute} of {iVotes}, but the constituencies give {sParty} {partyVotes[sParty]}");
             }
+            List<(int? ConstituencyVotes, int ElectorVotes)> votes = GetRequiredElement(input, CandidatesElement).Elements(CandidateElement)
+                .Select(c => ((int?)c.Attribute(ConstituencyVotesAttribute), (int)c.Attribute(ElectorVotesAttribute)!)).ToList();
+            int iShortfall = votes.Where(v => v.ConstituencyVotes != null).Sum(v => Math.Max(0, v.ConstituencyVotes!.Value - v.ElectorVotes)) - iAbstentions;
+            int iOffTicket = votes.Where(v => v.ConstituencyVotes == null).Sum(v => v.ElectorVotes) - iUnpledged;
+            int iLeastFaithless = Math.Max(iShortfall, iOffTicket);
+            if (iFaithless < iLeastFaithless)
+                throw new FormatException($"the candidates' votes show at least {iLeastFaithless} faithless electors, but the constituencies' {FaithlessElectorsAttribute} add up to {iFaithless}");
             return 0;
         }
 
