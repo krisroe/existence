@@ -557,6 +557,7 @@ namespace Existence.Earth.Languages
         /// </summary>
         [NumberOfFluentSpeakers(12000000, 13000000)] //12-13 million
         [NumberOfNativeSpeakers(12000000, 13000000)] //12-13 million
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.FrenchCreoleAntilles, WorldLanguages.FrenchCreoleGuiana, WorldLanguages.FrenchCreoleLouisiana)]
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Limited, WorldLanguages.French)]
         [WrittenInScripts(WritingScripts.Latin)]
         FrenchCreoleHaiti,
@@ -789,6 +790,7 @@ namespace Existence.Earth.Languages
         [NumberOfNativeSpeakers(1000000, 1150000)] //1-1.15 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.High, WorldLanguages.FrenchCreoleSeychelles)]
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.FrenchCreoleReunion)]
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Limited, WorldLanguages.FrenchCreoleAntilles, WorldLanguages.FrenchCreoleLouisiana)]
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Limited, WorldLanguages.French)]
         [WrittenInScripts(WritingScripts.Latin)]
         FrenchCreoleMauritius,
@@ -826,6 +828,7 @@ namespace Existence.Earth.Languages
         [NumberOfFluentSpeakers(750000, 850000)]
         [NumberOfNativeSpeakers(600000, 750000)]
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.FrenchCreoleMauritius, WorldLanguages.FrenchCreoleSeychelles)]
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Limited, WorldLanguages.FrenchCreoleAntilles, WorldLanguages.FrenchCreoleLouisiana)]
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.French)]
         [WrittenInScripts(WritingScripts.Latin)]
         FrenchCreoleReunion,
@@ -882,6 +885,7 @@ namespace Existence.Earth.Languages
         [NumberOfNativeSpeakers(90000, 100000)]
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.High, WorldLanguages.FrenchCreoleMauritius)]
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.FrenchCreoleReunion)]
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Limited, WorldLanguages.FrenchCreoleAntilles, WorldLanguages.FrenchCreoleLouisiana)]
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Limited, WorldLanguages.French)]
         [WrittenInScripts(WritingScripts.Latin)]
         FrenchCreoleSeychelles,
@@ -952,7 +956,7 @@ namespace Existence.Earth.Languages
         /// </summary>
         [NumberOfFluentSpeakers(6000, 10000)]
         [NumberOfNativeSpeakers(4000, 8000)]
-        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.FrenchCreoleHaiti)]
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.FrenchCreoleHaiti, WorldLanguages.FrenchCreoleAntilles)]
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Limited, WorldLanguages.FrenchCreoleMauritius, WorldLanguages.FrenchCreoleSeychelles, WorldLanguages.FrenchCreoleReunion)]
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Limited, WorldLanguages.French)]
         [WrittenInScripts(WritingScripts.Latin)]
