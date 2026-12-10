@@ -6,8 +6,8 @@
     <ElectoralVotes AddedToEachConstituency="2" BaseLaw="Number of Senators and Representatives to which the State may be entitled in the Congress (Article II, section 1)">Each state has as many electors as its Representatives under the constituency allocation plus its 2 Senators. Every state but Maine and Nebraska gives all its electors to the candidate who wins its popular vote. Maine and Nebraska give 2 to the statewide winner and 1 to the winner of each congressional district.</ElectoralVotes>
     <OtherConstituency Name="District of Columbia" Votes="3" NoMoreThanLeast="true" BaseLaw="A number of electors of President and Vice President equal to the whole number of Senators and Representatives in Congress to which the District would be entitled if it were a State, but in no event more than the least populous State (Twenty-third Amendment)" />
     <Candidates>
-      <Candidate Name="ObamaBarack" Party="Democratic" ConstituencyVotes="365" ElectorVotes="365" WonPopularVote="true" />
-      <Candidate Name="McCainJohn" Party="Republican" ConstituencyVotes="173" ElectorVotes="173" />
+      <Candidate Name="ObamaBarack" RunningMate="BidenJoe" Party="Democratic" ConstituencyVotes="365" ElectorVotes="365" WonPopularVote="true" />
+      <Candidate Name="McCainJohn" RunningMate="PalinSarah" Party="Republican" ConstituencyVotes="173" ElectorVotes="173" />
     </Candidates>
     <Constituencies>
       <Constituency Name="Alabama" Republican="9" />

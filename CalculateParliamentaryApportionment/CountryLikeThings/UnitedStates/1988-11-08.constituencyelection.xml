@@ -1,14 +1,14 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <ConstituencyElection>
   <Input>
-    <Source Publisher="National Archives and Records Administration" Url="https://www.archives.gov/electoral-college/1988">The Certificates of Ascertainment and Certificates of Vote of the 1988 presidential election, counted by Congress in joint session on 4 January 1989. A West Virginia elector pledged to Dukakis voted for Lloyd Bentsen, Dukakis's running mate, for President and for Dukakis for Vice President, in protest of the winner-take-all system. Bentsen was running for Vice President, not President.</Source>
+    <Source Publisher="National Archives and Records Administration" Url="https://www.archives.gov/electoral-college/1988">The Certificates of Ascertainment and Certificates of Vote of the 1988 presidential election, counted by Congress in joint session on 4 January 1989. A West Virginia elector pledged to Dukakis voted for Lloyd Bentsen, Dukakis's running mate, for President and for Dukakis for Vice President, in protest of the winner-take-all system. Bentsen was on the Democratic ticket as Dukakis's running mate.</Source>
     <ConstituencyAllocation Date="1983-01-03" />
     <ElectoralVotes AddedToEachConstituency="2" BaseLaw="Number of Senators and Representatives to which the State may be entitled in the Congress (Article II, section 1)">Each state has as many electors as its Representatives under the constituency allocation plus its 2 Senators. Every state but Maine gives all its electors to the candidate who wins its popular vote. Maine gives 2 to the statewide winner and 1 to the winner of each congressional district.</ElectoralVotes>
     <OtherConstituency Name="District of Columbia" Votes="3" NoMoreThanLeast="true" BaseLaw="A number of electors of President and Vice President equal to the whole number of Senators and Representatives in Congress to which the District would be entitled if it were a State, but in no event more than the least populous State (Twenty-third Amendment)" />
     <Candidates>
-      <Candidate Name="BushGeorgeHW" Party="Republican" ConstituencyVotes="426" ElectorVotes="426" WonPopularVote="true" />
-      <Candidate Name="DukakisMichael" Party="Democratic" ConstituencyVotes="112" ElectorVotes="111" />
-      <Candidate Name="BentsenLloyd" ElectorVotes="1" />
+      <Candidate Name="BushGeorgeHW" RunningMate="QuayleDan" Party="Republican" ConstituencyVotes="426" ElectorVotes="426" WonPopularVote="true" />
+      <Candidate Name="DukakisMichael" RunningMate="BentsenLloyd" Party="Democratic" ConstituencyVotes="112" ElectorVotes="111" />
+      <Candidate Name="BentsenLloyd" Party="Democratic" ElectorVotes="1" />
     </Candidates>
     <Constituencies>
       <Constituency Name="Alabama" Republican="9" />

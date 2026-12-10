@@ -42,8 +42,8 @@ namespace Existence.Tests
                 new XElement("ElectoralVotes", new XAttribute("AddedToEachConstituency", 2)),
                 new XElement("OtherConstituency", new XAttribute("Name", "Federal District"), new XAttribute("Votes", 3), new XAttribute("NoMoreThanLeast", true)),
                 new XElement("Candidates",
-                    new XElement("Candidate", new XAttribute("Name", "TrumpDonald"), new XAttribute("Party", "Republican"), new XAttribute("ConstituencyVotes", 10), new XAttribute("ElectorVotes", 10), new XAttribute("WonPopularVote", true)),
-                    new XElement("Candidate", new XAttribute("Name", "HarrisKamala"), new XAttribute("Party", "Democratic"), new XAttribute("ConstituencyVotes", 7), new XAttribute("ElectorVotes", 7))),
+                    new XElement("Candidate", new XAttribute("Name", "TrumpDonald"), new XAttribute("RunningMate", "VanceJD"), new XAttribute("Party", "Republican"), new XAttribute("ConstituencyVotes", 10), new XAttribute("ElectorVotes", 10), new XAttribute("WonPopularVote", true)),
+                    new XElement("Candidate", new XAttribute("Name", "HarrisKamala"), new XAttribute("RunningMate", "WalzTim"), new XAttribute("Party", "Democratic"), new XAttribute("ConstituencyVotes", 7), new XAttribute("ElectorVotes", 7))),
                 new XElement("Constituencies",
                     new XElement("Constituency", new XAttribute("Name", "Capital"), new XAttribute("Republican", 8)),
                     new XElement("Constituency", new XAttribute("Name", "Coast"), new XAttribute("Democratic", 4), new XAttribute("Republican", 2)),
@@ -124,19 +124,19 @@ namespace Existence.Tests
         /// come from, without changing it
         /// </summary>
         [TestMethod]
-        [DataRow("1980-11-04", "ReaganRonald", 2, 0)]
-        [DataRow("1984-11-06", "ReaganRonald", 2, 0)]
-        [DataRow("1988-11-08", "BushGeorgeHW", 3, 0)]
-        [DataRow("1992-11-03", "ClintonBill", 2, 0)]
-        [DataRow("1996-11-05", "ClintonBill", 2, 0)]
-        [DataRow("2000-11-07", "BushGeorgeW", 2, 1)]
-        [DataRow("2004-11-02", "BushGeorgeW", 3, 0)]
-        [DataRow("2008-11-04", "ObamaBarack", 2, 0)]
-        [DataRow("2012-11-06", "ObamaBarack", 2, 0)]
-        [DataRow("2016-11-08", "TrumpDonald", 7, 0)]
-        [DataRow("2020-11-03", "BidenJoe", 2, 0)]
-        [DataRow("2024-11-05", "TrumpDonald", 2, 0)]
-        public void ValidateUnitedStates(string sDate, string sWinner, int iCandidates, int iAbstentions)
+        [DataRow("1980-11-04", "ReaganRonald", 2, 0, "CarterJimmy")]
+        [DataRow("1984-11-06", "ReaganRonald", 2, 0, "ReaganRonald")]
+        [DataRow("1988-11-08", "BushGeorgeHW", 3, 0, null)]
+        [DataRow("1992-11-03", "ClintonBill", 2, 0, "BushGeorgeHW")]
+        [DataRow("1996-11-05", "ClintonBill", 2, 0, "ClintonBill")]
+        [DataRow("2000-11-07", "BushGeorgeW", 2, 1, null)]
+        [DataRow("2004-11-02", "BushGeorgeW", 3, 0, "BushGeorgeW")]
+        [DataRow("2008-11-04", "ObamaBarack", 2, 0, null)]
+        [DataRow("2012-11-06", "ObamaBarack", 2, 0, "ObamaBarack")]
+        [DataRow("2016-11-08", "TrumpDonald", 7, 0, null)]
+        [DataRow("2020-11-03", "BidenJoe", 2, 0, "TrumpDonald")]
+        [DataRow("2024-11-05", "TrumpDonald", 2, 0, null)]
+        public void ValidateUnitedStates(string sDate, string sWinner, int iCandidates, int iAbstentions, string? sIncumbent)
         {
             string? sDirectory = AppContext.BaseDirectory;
             while (sDirectory != null && !Directory.Exists(Path.Combine(sDirectory, "CalculateParliamentaryApportionment"))) sDirectory = Path.GetDirectoryName(sDirectory);
@@ -160,6 +160,8 @@ namespace Existence.Tests
             Assert.AreEqual(sWinner, (string)election.Descendants("Candidate").First().Attribute("Name")!);
             Assert.AreEqual(iCandidates, election.Descendants("Candidate").Count());
             Assert.AreEqual(iAbstentions, election.Descendants("Constituency").Sum(c => (int?)c.Attribute("ElectorAbstentions") ?? 0));
+            Assert.AreEqual(sIncumbent, (string?)election.Descendants("Candidate").SingleOrDefault(c => (bool?)c.Attribute("Incumbent") ?? false)?.Attribute("Name"));
+            foreach (XElement ticket in election.Descendants("Candidate").Where(c => c.Attribute("ConstituencyVotes") != null)) Assert.IsNotNull(ticket.Attribute("RunningMate"), (string)ticket.Attribute("Name")!);
         }
 
         /// <summary>
@@ -172,6 +174,11 @@ namespace Existence.Tests
         [DataRow("SameParty", "Candidates TrumpDonald and HarrisKamala can't both have ConstituencyVotes for Republican")]
         [DataRow("NoVotesAtAll", "Candidate PowellColin has to have ElectorVotes of 1 or more without ConstituencyVotes, not 0")]
         [DataRow("CandidateOrder", "the candidates have to be listed by ElectorVotes, most first, so Candidate TrumpDonald goes earlier")]
+        [DataRow("UnknownRunningMate", "Candidate TrumpDonald's RunningMate VanceJ isn't in UnitedStatesPoliticians")]
+        [DataRow("RunningMateWithoutConstituencyVotes", "Candidate PowellColin has a RunningMate, so it needs ConstituencyVotes")]
+        [DataRow("OwnRunningMate", "Candidate TrumpDonald can't be its own RunningMate")]
+        [DataRow("SharedRunningMate", "Candidates TrumpDonald and HarrisKamala can't both have VanceJD as RunningMate")]
+        [DataRow("TwoIncumbents", "Candidates TrumpDonald and HarrisKamala can't both have Incumbent true")]
         [DataRow("TwoPopularVoteWinners", "Candidates TrumpDonald and HarrisKamala can't both have WonPopularVote true")]
         [DataRow("ElectorVotesTotal", "the candidates' ElectorVotes add up to 16, but there are 17 electoral votes")]
         [DataRow("ConstituencyVotesTotal", "the candidates' ConstituencyVotes add up to 18, but there are 17 electoral votes")]
@@ -205,6 +212,11 @@ namespace Existence.Tests
                 case "SameParty": harris.Attribute("Party")!.Value = "Republican"; break;
                 case "NoVotesAtAll": election.Descendants("Candidates").Single().Add(new XElement("Candidate", new XAttribute("Name", "PowellColin"), new XAttribute("ElectorVotes", 0))); break;
                 case "CandidateOrder": trump.Remove(); election.Descendants("Candidates").Single().Add(trump); break;
+                case "UnknownRunningMate": trump.SetAttributeValue("RunningMate", "VanceJ"); break;
+                case "RunningMateWithoutConstituencyVotes": election.Descendants("Candidates").Single().Add(new XElement("Candidate", new XAttribute("Name", "PowellColin"), new XAttribute("RunningMate", "KempJack"), new XAttribute("ElectorVotes", 0))); break;
+                case "OwnRunningMate": trump.SetAttributeValue("RunningMate", "TrumpDonald"); break;
+                case "SharedRunningMate": trump.SetAttributeValue("RunningMate", "VanceJD"); harris.SetAttributeValue("RunningMate", "VanceJD"); break;
+                case "TwoIncumbents": trump.SetAttributeValue("Incumbent", true); harris.SetAttributeValue("Incumbent", true); break;
                 case "TwoPopularVoteWinners": harris.SetAttributeValue("WonPopularVote", true); break;
                 case "ElectorVotesTotal": trump.Attribute("ElectorVotes")!.Value = "9"; break;
                 case "ConstituencyVotesTotal": trump.Attribute("ConstituencyVotes")!.Value = "11"; break;

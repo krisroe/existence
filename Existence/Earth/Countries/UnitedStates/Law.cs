@@ -256,6 +256,9 @@ namespace Existence.Earth.Countries.UnitedStates
         [Gender(Gender.Female)]
         EmersonJoAnn,
 
+        [Gender(Gender.Female)]
+        FerraroGeraldine,
+
         [Gender(Gender.Male)]
         FrankenAl,
 
@@ -290,7 +293,13 @@ namespace Existence.Earth.Countries.UnitedStates
         JohnsonGary,
 
         [Gender(Gender.Male)]
+        KaineTim,
+
+        [Gender(Gender.Male)]
         KasichJohn,
+
+        [Gender(Gender.Male)]
+        KempJack,
 
         [Gender(Gender.Male)]
         KerryJohn,
@@ -311,7 +320,7 @@ namespace Existence.Earth.Countries.UnitedStates
         ObamaBarack,
 
         [Gender(Gender.Female)]
-        PeltolaMary,
+        PalinSarah,
 
         [Gender(Gender.Male)]
         PaulRon,
@@ -319,11 +328,20 @@ namespace Existence.Earth.Countries.UnitedStates
         [Gender(Gender.Male)]
         PaxtonKen,
 
+        [Gender(Gender.Female)]
+        PeltolaMary,
+
+        [Gender(Gender.Male)]
+        PenceMike,
+
         [Gender(Gender.Male)]
         PlatnerGraham,
 
         [Gender(Gender.Male)]
         PowellColin,
+
+        [Gender(Gender.Male)]
+        QuayleDan,
 
         [Gender(Gender.Male)]
         ReaganRonald,
@@ -333,6 +351,9 @@ namespace Existence.Earth.Countries.UnitedStates
 
         [Gender(Gender.Male)]
         RomneyMitt,
+
+        [Gender(Gender.Male)]
+        RyanPaul,
 
         [Gender(Gender.Male)]
         SandersBernie,
@@ -362,7 +383,13 @@ namespace Existence.Earth.Countries.UnitedStates
         TsongasPaul,
 
         [Gender(Gender.Male)]
+        VanceJD,
+
+        [Gender(Gender.Male)]
         WalkerScott,
+
+        [Gender(Gender.Male)]
+        WalzTim,
 
         [Gender(Gender.Male)]
         WashingtonGeorge,
