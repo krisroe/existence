@@ -22,6 +22,10 @@ namespace Existence.Earth.Languages
     /// <summary>
     /// the kind of law that makes a language official
     /// </summary>
+    /// <remarks>
+    /// a law counts when it calls the language the official, principal, national, or state language,
+    /// national and state only count when no other language is made official alongside it.
+    /// </remarks>
     public enum OfficialLanguageLawSource
     {
         Constitution,
@@ -576,6 +580,17 @@ namespace Existence.Earth.Languages
         [MutuallyIntelligibleWrittenWith(WritingScripts.Thai, LevelOfIntelligibility.Partial, WorldLanguages.Thai)]
         [MutuallyIntelligibleWrittenAcrossScripts(WritingScripts.Thai, LevelOfIntelligibility.Partial, WritingScripts.Lao)]
         LaoIsanThailand,
+
+        /// <summary>
+        /// senegal, the gambia, and southwestern mauritania, atlantic branch of niger-congo, ISO 639-3 wol
+        /// the main lingua franca of senegal, spoken natively by about 40% of senegalese and as a second language by most of the rest,
+        /// and the main language of urban gambia. gambian wolof differs slightly from senegalese (urban dakar) wolof, which borrows heavily from <see cref="French"/>
+        /// written in latin with an orthography set by senegalese decree (1971, revised 1985), and also in an arabic-based script (wolofal) with a long religious tradition
+        /// </summary>
+        [NumberOfFluentSpeakers(15000000, 22000000)] //15-22 million
+        [NumberOfNativeSpeakers(5500000, 7000000)] //5.5-7 million
+        [WrittenInScripts(WritingScripts.Latin, WritingScripts.Arabic)]
+        Wolof,
 
         [NumberOfFluentSpeakers(13000000, 15000000)] //13-15 million
         [NumberOfNativeSpeakers(12000000, 13000000)] //12-13 million

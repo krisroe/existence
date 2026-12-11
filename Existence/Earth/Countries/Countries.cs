@@ -1602,12 +1602,19 @@ namespace Existence.Earth.Countries
         [OfficialStatusLanguageByLaw(OfficialLanguageLawSource.Statute, WorldLanguages.Irish)]
         NorthernIreland,
 
+        /// <summary>
+        /// The constitution does not name an official, national, or principal language; Article 54 only commits the
+        /// state to protect "our language" and develop it. The Pyongyang Cultural Language Protection Act, adopted by the Supreme
+        /// People's Assembly in January 2023, makes the Pyongyang standard form of Korean (munhwaŏ) mandatory and
+        /// bans South Korean vocabulary and speech patterns.
+        /// </summary>
         [UnitedNationsMembership(1991, 9, 17)]
         [Capital((int)WorldCities.NorthKoreaPyongyang)]
         [LargestCity((int)WorldCities.NorthKoreaPyongyang)]
         [FullName("Democratic People's Republic of Korea")]
         [NumberOfMembers(26600000)] //26.6 million
         [ExecutivePowerType(ExecutivePowerTypes.OnePartyState)]
+        [NoOfficialLanguageByLaw(WorldLanguages.Korean)]
         NorthKorea,
 
         /// <summary>
@@ -1653,7 +1660,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.PakistanKarachi)]
         [NumberOfMembers(255000000)] //255 million
         [ExecutivePowerType(ExecutivePowerTypes.Autocracy)]
-        [OfficialLanguagesByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Urdu, WorldLanguages.English)]
+        [OfficialLanguagesByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.English, WorldLanguages.Urdu)]
         Pakistan,
 
         [UnitedNationsMembership(1994, 12, 15)]
@@ -1872,7 +1879,14 @@ namespace Existence.Earth.Countries
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.ProportionalWithConstituencyCompensated)]
         [OfficialStatusLanguageByLaw(OfficialLanguageLawSource.Statute, WorldLanguages.GaelicScottish)]
         Scotland,
-        
+
+        /// <summary>
+        /// Article 1 of the 2001 constitution makes <see cref="WorldLanguages.French"/> the official language and names
+        /// Diola, Malinké, Pular, Serer, Soninké, and <see cref="WorldLanguages.Wolof"/> as national languages, along with
+        /// any other language that is codified (over 20 have been). Wolof is the most widely spoken language and is used in
+        /// parliament with interpretation, but it is not an official language by law: national languages only count when no
+        /// other language is made official alongside them (see <see cref="OfficialLanguageLawSource"/>), and French is.
+        /// </summary>
         [UnitedNationsMembership(1960, 9, 28)]
         [Capital((int)WorldCities.SenegalDakar)]
         [LargestCity((int)WorldCities.SenegalDakar)]
@@ -1958,6 +1972,10 @@ namespace Existence.Earth.Countries
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
         SouthAfrica,
 
+        /// <summary>
+        /// The constitution does not name an official language. The Framework Act on the Korean Language (2005)
+        /// defines Korean as the national language and requires public documents to be written in it, in Hangul.
+        /// </summary>
         [UnitedNationsMembership(1991, 9, 17)]
         [Capital((int)WorldCities.SouthKoreaSeoul)]
         [LargestCity((int)WorldCities.SouthKoreaSeoul)]
@@ -1965,6 +1983,7 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(51700000)] //51.7 million
         [ExecutivePowerType(ExecutivePowerTypes.Presidential)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.ProportionalWithConstituencyParallel)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Statute, WorldLanguages.Korean)]
         SouthKorea,
 
         [UnitedNationsMembership(2011, 7, 14)]
