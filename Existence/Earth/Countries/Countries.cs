@@ -123,6 +123,45 @@ namespace Existence.Earth.Countries
     }
 
     /// <summary>
+    /// currently has nuclear weapons. the year is when it became a nuclear weapon state (usually its first nuclear test).
+    /// total warheads is the total inventory, including warheads retired and awaiting dismantlement; deployed warheads
+    /// are those on missiles or at bases with operational forces
+    /// </summary>
+    public class NuclearWeaponStateAttribute : Attribute
+    {
+        public int Year { get; set; }
+        public int TotalWarheads { get; set; }
+        public int DeployedWarheads { get; set; }
+        public NuclearWeaponStateAttribute(int Year, int TotalWarheads, int DeployedWarheads)
+        {
+            this.Year = Year;
+            this.TotalWarheads = TotalWarheads;
+            this.DeployedWarheads = DeployedWarheads;
+        }
+    }
+
+    /// <summary>
+    /// had nuclear weapons from <see cref="StartYear"/> to <see cref="EndYear"/>.
+    /// <see cref="TransferredTo"/> is the country like thing the weapons were handed over to, or null when they were dismantled
+    /// (attribute parameters can't be nullable, so leave it out to get null)
+    /// </summary>
+    public class FormerNuclearWeaponStateAttribute : Attribute
+    {
+        public int StartYear { get; set; }
+        public int EndYear { get; set; }
+        public CountryLikeThings? TransferredTo { get; set; }
+        public FormerNuclearWeaponStateAttribute(int StartYear, int EndYear)
+        {
+            this.StartYear = StartYear;
+            this.EndYear = EndYear;
+        }
+        public FormerNuclearWeaponStateAttribute(int StartYear, int EndYear, CountryLikeThings TransferredTo) : this(StartYear, EndYear)
+        {
+            this.TransferredTo = TransferredTo;
+        }
+    }
+
+    /// <summary>
     /// not a member or observer of the United Nations, but the UN Secretariat recognizes full treaty-making capacity,
     /// so it can join UN treaties and specialized agencies in its own right
     /// </summary>
@@ -553,6 +592,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.BelarusMinsk)]
         [NumberOfMembers(9100000)] //9.1 million
         [ExecutivePowerType(ExecutivePowerTypes.Autocracy)]
+        [FormerNuclearWeaponState(1991, 1996, Russia)] //inherited from the Soviet Union, last warheads transferred November 1996
         Belarus,
 
         [UnitedNationsMembership(1945, 12, 27)]
@@ -733,6 +773,7 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(1407000000)] //1.41 billion
         [ExecutivePowerType(ExecutivePowerTypes.OnePartyState)]
         [OfficialLanguageByLaw(OfficialLanguageLawSource.Statute, WorldLanguages.Mandarin)]
+        [NuclearWeaponState(1964, TotalWarheads: 620, DeployedWarheads: 34)] //Project 596; FAS, beginning of 2026
         China,
 
         [UnitedNationsMembership(1945, 11, 5)]
@@ -969,6 +1010,7 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(68600000)] //68.6 million
         [ExecutivePowerType(ExecutivePowerTypes.SemiPresidentialPremierPresidential)]
         [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.French)]
+        [NuclearWeaponState(1960, TotalWarheads: 370, DeployedWarheads: 280)] //Gerboise Bleue; FAS, beginning of 2026
         France,
 
         [UnitedNationsMembership(1960, 9, 20)]
@@ -1099,6 +1141,7 @@ namespace Existence.Earth.Countries
         [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
         [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Hindi)]
         [OfficialLanguageByLaw(OfficialLanguageLawSource.Statute, WorldLanguages.English)]
+        [NuclearWeaponState(1974, TotalWarheads: 190, DeployedWarheads: 0)] //Smiling Buddha; FAS, beginning of 2026
         India,
 
         [UnitedNationsMembership(1950, 9, 28)]
@@ -1143,6 +1186,7 @@ namespace Existence.Earth.Countries
         [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
         [OfficialLanguageByLaw(OfficialLanguageLawSource.ConstitutionUncodified, WorldLanguages.Hebrew)]
+        [NuclearWeaponState(1967, TotalWarheads: 90, DeployedWarheads: 0)] //never tested, believed to have had its first weapons by the Six-Day War; FAS, beginning of 2026
         Israel,
 
         [UnitedNationsMembership(1955, 12, 14)]
@@ -1193,6 +1237,7 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(20500000)] //20.5 million
         [ExecutivePowerType(ExecutivePowerTypes.Autocracy)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.ProportionalWithConstituencyParallel)]
+        [FormerNuclearWeaponState(1991, 1995, Russia)] //inherited from the Soviet Union, last warheads transferred April 1995
         Kazakhstan,
 
         [UnitedNationsMembership(1963, 12, 16)]
@@ -1615,6 +1660,7 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(26600000)] //26.6 million
         [ExecutivePowerType(ExecutivePowerTypes.OnePartyState)]
         [NoOfficialLanguageByLaw(WorldLanguages.Korean)]
+        [NuclearWeaponState(2006, TotalWarheads: 60, DeployedWarheads: 0)] //first test; FAS, beginning of 2026
         NorthKorea,
 
         /// <summary>
@@ -1661,6 +1707,7 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(255000000)] //255 million
         [ExecutivePowerType(ExecutivePowerTypes.Autocracy)]
         [OfficialLanguagesByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.English, WorldLanguages.Urdu)]
+        [NuclearWeaponState(1998, TotalWarheads: 170, DeployedWarheads: 0)] //Chagai-I; FAS, beginning of 2026
         Pakistan,
 
         [UnitedNationsMembership(1994, 12, 15)]
@@ -1789,6 +1836,11 @@ namespace Existence.Earth.Countries
         [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Romanian)]
         Romania,
 
+        /// <summary>
+        /// successor state to the Soviet Union, so some attributes carry Soviet dates, e.g. its United Nations membership
+        /// (the Soviet seat, taken over in December 1991) and the year it became a nuclear weapon state (the first Soviet test).
+        /// how to represent the Soviet Union itself hasn't been worked out yet
+        /// </summary>
         [UnitedNationsMembership(1945, 10, 24)]
         [Capital((int)WorldCities.RussiaMoscow)]
         [LargestCity((int)WorldCities.RussiaMoscow)]
@@ -1797,6 +1849,7 @@ namespace Existence.Earth.Countries
         [ExecutivePowerType(ExecutivePowerTypes.Autocracy)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.ProportionalWithConstituencyParallel)]
         [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Russian)]
+        [NuclearWeaponState(1949, TotalWarheads: 5420, DeployedWarheads: 1796)] //the Soviet Union's first test, Russia is its sole nuclear successor; FAS, beginning of 2026
         Russia,
 
         [UnitedNationsMembership(1962, 9, 18)]
@@ -1970,6 +2023,7 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(63100000)] //63.1 million
         [ExecutivePowerType(ExecutivePowerTypes.ParliamentElectedPresident)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
+        [FormerNuclearWeaponState(1982, 1991)] //first device completed; six built, all dismantled before joining the NPT in July 1991
         SouthAfrica,
 
         /// <summary>
@@ -2158,6 +2212,7 @@ namespace Existence.Earth.Countries
         [ExecutivePowerType(ExecutivePowerTypes.SemiPresidentialPremierPresidential)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
         [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Ukrainian)]
+        [FormerNuclearWeaponState(1991, 1996, Russia)] //inherited from the Soviet Union, last warheads transferred June 1996
         Ukraine,
 
         [UnitedNationsMembership(1971, 12, 9)]
@@ -2175,6 +2230,7 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(69300000)] //69.3 million
         [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
         [NoOfficialLanguageByLaw(WorldLanguages.English)]
+        [NuclearWeaponState(1952, TotalWarheads: 225, DeployedWarheads: 120)] //Operation Hurricane; FAS, beginning of 2026
         UnitedKingdom,
 
         [UnitedNationsMembership(1945, 10, 24)]
@@ -2184,6 +2240,7 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(341800000)] //341.8 million
         [ExecutivePowerType(ExecutivePowerTypes.Presidential)]
         [NoOfficialLanguageByLaw(WorldLanguages.English, WorldLanguages.Spanish)]
+        [NuclearWeaponState(1945, TotalWarheads: 5042, DeployedWarheads: 1770)] //Trinity test; FAS, beginning of 2026
         UnitedStates,
 
         [UnitedNationsMembership(1945, 12, 18)]
@@ -3726,84 +3783,6 @@ namespace Existence.Earth.Countries
         public static class SantasVillageAtTheNorthPole { }
     }
 
-    public static class NuclearWeaponStates
-    {
-        /// <summary>
-        /// 5044 total warheads, 1770 deployed warheads
-        /// </summary>
-        public static class UnitedStates { }
-
-        /// <summary>
-        /// 5580 total warheads, 1710 deployed warheads
-        /// sole nuclear successor of the Soviet Union
-        /// </summary>
-        public static class Russia { }
-
-        /// <summary>
-        /// 225 total warheads, 120 deployed warheads
-        /// </summary>
-        public static class UnitedKingdom { }
-
-        /// <summary>
-        /// 290 total warheads, 280 deployed warheads
-        /// </summary>
-        public static class France { }
-
-        /// <summary>
-        /// 500 total warheads, 24 deployed warheads
-        /// </summary>
-        public static class China { }
-
-        /// <summary>
-        /// 172 total warheads, none deployed
-        /// </summary>
-        public static class India { }
-
-        /// <summary>
-        /// 170 total warheads, none deployed
-        /// 
-        /// In December 2024, the United States imposed sanctions on entities involved in Pakistan's missile program, citing concerns over the development of long-range ballistic missiles 
-        /// capable of reaching U.S. targets. Pakistan denied these allegations, asserting that its nuclear and missile programs are intended solely as deterrents against Indian aggression.
-        /// </summary>
-        public static class Pakistan { }
-
-        /// <summary>
-        /// 90 total warheads, none deployed
-        /// </summary>
-        public static class Israel { }
-
-        /// <summary>
-        /// 50 total warheads, none deployed
-        /// </summary>
-        public static class NorthKorea { }
-
-        /// <summary>
-        /// 1970s–1980s: secretly developed nuclear weapons, producing six fully operational bombs.
-        /// 1989: President F.W. de Klerk orders the dismantling of the nuclear arsenal.
-        /// 1991: South Africa signs the Nuclear Non-Proliferation Treaty (NPT) and discloses 
-        /// its past nuclear program to the International Atomic Energy Agency (IAEA).
-        /// 1993: De Klerk publicly announces that South Africa had developed and voluntarily 
-        /// dismantled its nuclear weapons.
-        /// 
-        /// South Africa remains the only country to have developed nuclear weapons and then 
-        /// voluntarily dismantled them completely.
-        /// </summary>
-        public static class SouthAfrica { }
-
-        /// <summary>
-        /// 1992 – Lisbon Protocol: Ukraine, Belarus, and Kazakhstan agreed to join the Nuclear 
-        /// Non-Proliferation Treaty (NPT) as non-nuclear states and transfer their nuclear 
-        /// weapons to Russia.
-        /// 1994 – Budapest Memorandum:
-        /// In exchange for giving up nuclear weapons, Ukraine, Belarus, and Kazakhstan received 
-        /// security assurances from Russia, the U.S., and the U.K. (including respect for their 
-        /// sovereignty and borders).
-        /// 1995-1996 nuclear weapons transferred to Russia
-        /// Ukraine, Belarus, and Kazakhstan became non-nuclear states and joined the NPT.
-        /// </summary>
-        public static class UkraineBelarusKazahkstan { }
-    }
-
     public static class NuclearWeaponsCooperation
     {
         /// <summary>
@@ -3841,7 +3820,6 @@ namespace Existence.Earth.Countries
         {
             public static class SupportedByRussiaToSomeExtent { }
             public static class SupportedByChinaToSomeExtent { }
-            public static class PursuingNuclearWeapons { }
         }
         public static class SouthKorea
         {
