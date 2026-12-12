@@ -261,6 +261,22 @@ namespace Existence.Earth.Languages
     }
 
     /// <summary>
+    /// the year the last known fluent speaker of the language died, a range when only an estimate is known
+    /// can come before <see cref="LastKnownNativeSpeakerDiedAttribute"/> when the last native speakers had lost fluency,
+    /// or after it when second language speakers outlived them
+    /// </summary>
+    public class LastKnownFluentSpeakerDiedAttribute : YearRangeAttribute
+    {
+        public LastKnownFluentSpeakerDiedAttribute(int Year) : base(Year, Year)
+        {
+        }
+
+        public LastKnownFluentSpeakerDiedAttribute(int StartYear, int EndYear) : base(StartYear, EndYear)
+        {
+        }
+    }
+
+    /// <summary>
     /// what has happened to a language since its last known native speaker died (<see cref="LastKnownNativeSpeakerDiedAttribute"/>)
     /// </summary>
     public enum NoNativeSpeakersStatus
@@ -1721,13 +1737,15 @@ namespace Existence.Earth.Languages
 
         /// <summary>
         /// USA - Alaska (Innoko River, the village of Holikachuk moved to Grayling in the 1960s), ISO 639-3 hoi
-        /// Last known native speaker: Wilson "Tiny" Deacon
-        /// some sources instead give 2023 with the death of Mary Deacon, which is unconfirmed
+        /// Last known fluent speaker: Wilson "Tiny" Deacon
+        /// Last known native speaker: Mary Deacon
         /// athabaskan, one of alaska's 20 official alaska native languages under the 2014 state law, one of the least documented
+        /// revitalization rests on james kari's short 1978 dictionary and a learning course built by 7000 languages (Elizabeth Keating and linguist Giulia Oliverio)
         /// </summary>
         [LanguageFamily(WorldLanguageFamilies.NaDene)]
-        [LastKnownNativeSpeakerDied(2012)]
-        [NoNativeSpeakersStatus(NoNativeSpeakersStatus.Extinct)]
+        [LastKnownFluentSpeakerDied(2012)]
+        [LastKnownNativeSpeakerDied(2022, 2023)]
+        [NoNativeSpeakersStatus(NoNativeSpeakersStatus.RevitalizingLimited)]
         [NumberOfFluentSpeakers(0, 0)]
         [NumberOfNativeSpeakers(0, 0)]
         [WrittenInScripts(WritingScripts.Latin)]
