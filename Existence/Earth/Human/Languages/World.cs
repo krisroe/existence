@@ -494,6 +494,17 @@ namespace Existence.Earth.Languages
         [WrittenInScripts(WritingScripts.Latin)]
         Oromo,
 
+        /// <summary>
+        /// burma, a lolo-burmese (sino-tibetan) language, ISO 639-3 mya
+        /// spoken as a second language by many of burma's ethnic minorities (shan, karen, kachin, chin, mon, rakhine and others)
+        /// strongly diglossic, the formal written register differs from everyday speech in grammar particles and vocabulary
+        /// rakhine (arakanese) and the tavoyan and intha dialects are sometimes counted as separate languages
+        /// </summary>
+        [NumberOfFluentSpeakers(43000000, 50000000)] //43-50 million
+        [NumberOfNativeSpeakers(33000000, 38000000)] //33-38 million
+        [WrittenInScripts(WritingScripts.Myanmar)]
+        Burmese,
+
         [NumberOfFluentSpeakers(41000000, 48000000)] //41-48 million
         [NumberOfNativeSpeakers(40000000, 45000000)] //40-45 million
         [WrittenInScripts(WritingScripts.Latin)]
@@ -516,6 +527,19 @@ namespace Existence.Earth.Languages
         Ukrainian,
 
         /// <summary>
+        /// uzbekistan, a karluk turkic language, ISO 639-3 uzb (macrolanguage), northern uzbek uzn and southern uzbek uzs
+        /// includes southern uzbek, spoken by about 3-4 million people in northern afghanistan and written there in
+        /// <see cref="WritingScripts.Arabic"/>; it could be split out like <see cref="PunjabiWesternPakistan"/>
+        /// uzbekistan adopted <see cref="WritingScripts.Latin"/> in 1993 but the switch from <see cref="WritingScripts.Cyrillic"/>
+        /// is still unfinished, and cyrillic is widely used in print, signs and by older readers
+        /// also spoken by large minorities in tajikistan, kyrgyzstan, kazakhstan, turkmenistan and xinjiang
+        /// </summary>
+        [NumberOfFluentSpeakers(40000000, 50000000)] //40-50 million
+        [NumberOfNativeSpeakers(35000000, 45000000)] //35-45 million
+        [WrittenInScripts(WritingScripts.Latin, WritingScripts.Cyrillic, WritingScripts.Arabic)]
+        Uzbek,
+
+        /// <summary>
         /// india (punjab state) and diaspora, gurmukhi script, ISO 639-3 pan
         /// </summary>
         [NumberOfFluentSpeakers(35000000, 40000000)] //35-40 million
@@ -529,9 +553,22 @@ namespace Existence.Earth.Languages
         [WrittenInScripts(WritingScripts.Latin)]
         Romanian,
 
+        /// <summary>
+        /// nepal, an indo-aryan language, ISO 639-3 npi, also called gorkhali or khaskura
+        /// the lingua franca of nepal, spoken natively by about 45% of nepalis and as a second language by most of the rest
+        /// also spoken in india (sikkim, where it is official, the darjeeling hills of west bengal, and parts of the northeast),
+        /// where it is a scheduled language under the eighth schedule of the constitution, and in bhutan by the lhotshampa
+        /// </summary>
+        [NumberOfFluentSpeakers(25000000, 32000000)] //25-32 million
+        [NumberOfNativeSpeakers(16000000, 20000000)] //16-20 million
+        [WrittenInScripts(WritingScripts.Devanagari)]
+        Nepali,
+
         [NumberOfFluentSpeakers(27000000, 29000000)] //27-29 million
         [NumberOfNativeSpeakers(23000000, 24000000)] //23-24 million
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.High, WorldLanguages.Afrikaans)]
         [WrittenInScripts(WritingScripts.Latin)]
+        [MutuallyIntelligibleWrittenWith(WritingScripts.Latin, LevelOfIntelligibility.High, WorldLanguages.Afrikaans)]
         Dutch,
 
         /// <summary>
@@ -582,6 +619,31 @@ namespace Existence.Earth.Languages
         LaoIsanThailand,
 
         /// <summary>
+        /// sri lanka, an indo-aryan language that has been separate from the languages of the indian mainland for over two thousand years, ISO 639-3 sin
+        /// strongly diglossic, the literary written register differs a great deal from everyday speech
+        /// spoken natively by about three quarters of sri lankans, official alongside <see cref="Tamil"/>
+        /// dhivehi (maldives) is its closest relative
+        /// </summary>
+        [NumberOfFluentSpeakers(18000000, 20000000)] //18-20 million
+        [NumberOfNativeSpeakers(16000000, 17000000)] //16-17 million
+        [WrittenInScripts(WritingScripts.Sinhala)]
+        Sinhala,
+
+        /// <summary>
+        /// south africa and namibia, a west germanic language that developed from 17th century <see cref="Dutch"/> at the cape, ISO 639-3 afr
+        /// standardised in the late 19th and early 20th centuries, replaced dutch as an official language of south africa in 1925
+        /// native speakers are split roughly evenly between white afrikaners and coloured south africans, and it is the main lingua franca of namibia,
+        /// where it was official until independence in 1990
+        /// dutch speakers understand it more easily than afrikaans speakers understand dutch, because afrikaans has simplified dutch grammar
+        /// </summary>
+        [NumberOfFluentSpeakers(15000000, 23000000)] //15-23 million
+        [NumberOfNativeSpeakers(6500000, 7200000)] //6.5-7.2 million
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.Dutch)]
+        [WrittenInScripts(WritingScripts.Latin)]
+        [MutuallyIntelligibleWrittenWith(WritingScripts.Latin, LevelOfIntelligibility.High, WorldLanguages.Dutch)]
+        Afrikaans,
+
+        /// <summary>
         /// senegal, the gambia, and southwestern mauritania, atlantic branch of niger-congo, ISO 639-3 wol
         /// the main lingua franca of senegal, spoken natively by about 40% of senegalese and as a second language by most of the rest,
         /// and the main language of urban gambia. gambian wolof differs slightly from senegalese (urban dakar) wolof, which borrows heavily from <see cref="French"/>
@@ -607,9 +669,25 @@ namespace Existence.Earth.Languages
         [WrittenInScripts(WritingScripts.Hebrew)]
         Hebrew,
 
+        /// <summary>
+        /// azerbaijan, north azerbaijani, an oghuz turkic language, ISO 639-3 azj
+        /// written in <see cref="WritingScripts.Latin"/> since 1991 (after arabic until 1929, a first latin alphabet 1929-1939, and cyrillic 1939-1991)
+        /// south azerbaijani (ISO 639-3 azb), spoken by 15-20 million people in northwestern iran, is highly intelligible with it
+        /// but written in <see cref="WritingScripts.Arabic"/>, so by the grouping rule it is a separate language, not yet added
+        /// also spoken in georgia and in dagestan (russia), where it is one of the republic's official languages
+        /// partially intelligible with <see cref="Turkish"/>, more so for azerbaijanis because of exposure to turkish media
+        /// </summary>
+        [NumberOfFluentSpeakers(11000000, 13000000)] //11-13 million
+        [NumberOfNativeSpeakers(9000000, 11000000)] //9-11 million
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.Turkish)]
+        [WrittenInScripts(WritingScripts.Latin)]
+        AzerbaijaniNorthAzerbaijan,
+
         [NumberOfFluentSpeakers(10500000, 11500000)] //10.5-11.5 million
         [NumberOfNativeSpeakers(10000000, 10700000)] //10-10.7 million
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.High, WorldLanguages.Slovak)]
         [WrittenInScripts(WritingScripts.Latin)]
+        [MutuallyIntelligibleWrittenWith(WritingScripts.Latin, LevelOfIntelligibility.High, WorldLanguages.Slovak)]
         Czech,
 
         [NumberOfFluentSpeakers(10000000, 12000000)] //10-12 million
@@ -634,6 +712,18 @@ namespace Existence.Earth.Languages
         [NumberOfNativeSpeakers(7000000, 8000000)] //7-8 million
         [WrittenInScripts(WritingScripts.Geez)]
         Tigrinya,
+
+        /// <summary>
+        /// pakistan (balochistan), iran (sistan and baluchestan) and southwestern afghanistan (nimruz, helmand), a northwestern iranian language, ISO 639-3 bal (macrolanguage)
+        /// main varieties are eastern (pakistan's sulaiman hills), southern (makran, coastal pakistan and iran) and western (rakhshani, afghanistan, iran, and the north of pakistani balochistan),
+        /// with partial intelligibility between eastern and the others; also spoken by communities in oman, the gulf states and turkmenistan
+        /// written in an extended <see cref="WritingScripts.Arabic"/> script, with no single agreed standard
+        /// no national official status anywhere, regional official status under afghanistan's 2004 constitution
+        /// </summary>
+        [NumberOfFluentSpeakers(8000000, 10000000)] //8-10 million
+        [NumberOfNativeSpeakers(7000000, 9000000)] //7-9 million
+        [WrittenInScripts(WritingScripts.Arabic)]
+        Balochi,
 
         /// <summary>
         /// bulgaria, a south slavic language, ISO 639-3 bul. old church slavonic, the first slavic literary
@@ -662,6 +752,16 @@ namespace Existence.Earth.Languages
         Serbian,
 
         /// <summary>
+        /// turkmenistan, an oghuz turkic language, ISO 639-3 tuk
+        /// written in <see cref="WritingScripts.Latin"/> in turkmenistan since 1993 (cyrillic before that), and in <see cref="WritingScripts.Arabic"/>
+        /// by the turkmen of northeastern iran (about 1-2 million) and northwestern afghanistan (about 1.5 million)
+        /// </summary>
+        [NumberOfFluentSpeakers(7000000, 9000000)] //7-9 million
+        [NumberOfNativeSpeakers(6500000, 8000000)] //6.5-8 million
+        [WrittenInScripts(WritingScripts.Latin, WritingScripts.Arabic, WritingScripts.Cyrillic)]
+        Turkmen,
+
+        /// <summary>
         /// albania, kosovo, north macedonia, an indo-european language forming its own branch, ISO 639-3 sqi.
         /// two main dialect groups, gheg in the north (and kosovo and north macedonia) and tosk in the south, about
         /// as far apart as the boundary between dialects and separate languages. the standard language, set by the
@@ -672,6 +772,18 @@ namespace Existence.Earth.Languages
         [NumberOfNativeSpeakers(6000000, 7500000)] //6-7.5 million
         [WrittenInScripts(WritingScripts.Latin)]
         Albanian,
+
+        /// <summary>
+        /// armenia, an indo-european language forming its own branch, ISO 639-3 hye
+        /// two standard forms, eastern armenian (armenia, iran, russia) and western armenian (the diaspora descended from ottoman armenians,
+        /// in lebanon, syria, france, the united states), which are largely mutually intelligible but differ in pronunciation, some grammar,
+        /// and orthography (see <see cref="WritingScripts.Armenian"/>); western armenian is classed as endangered
+        /// more than half of all armenian speakers live outside armenia
+        /// </summary>
+        [NumberOfFluentSpeakers(6000000, 7000000)] //6-7 million
+        [NumberOfNativeSpeakers(5000000, 6500000)] //5-6.5 million
+        [WrittenInScripts(WritingScripts.Armenian)]
+        Armenian,
 
         [NumberOfFluentSpeakers(6000000, 6500000)] //6-6.5 million
         [NumberOfNativeSpeakers(5500000, 6000000)] //5.5-6 million
@@ -687,6 +799,19 @@ namespace Existence.Earth.Languages
         [WrittenInScripts(WritingScripts.Latin)]
         [MutuallyIntelligibleWrittenWith(WritingScripts.Latin, LevelOfIntelligibility.Full, WorldLanguages.Bosnian, WorldLanguages.Serbian)]
         Croatian,
+
+        /// <summary>
+        /// slovakia, a west slavic language, ISO 639-3 slk
+        /// highly intelligible with <see cref="Czech"/>, helped by the shared czechoslovak state (1918-1992) and czech media still widely followed in slovakia,
+        /// slovaks tend to understand czech more easily than the reverse
+        /// also spoken by minorities in serbia (vojvodina, where it is one of the province's official languages), hungary, romania and the czech republic
+        /// </summary>
+        [NumberOfFluentSpeakers(5500000, 6000000)] //5.5-6 million
+        [NumberOfNativeSpeakers(5000000, 5200000)] //5-5.2 million
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.High, WorldLanguages.Czech)]
+        [WrittenInScripts(WritingScripts.Latin)]
+        [MutuallyIntelligibleWrittenWith(WritingScripts.Latin, LevelOfIntelligibility.High, WorldLanguages.Czech)]
+        Slovak,
 
         [NumberOfFluentSpeakers(5300000, 5600000)] //5.3-5.6 million
         [NumberOfNativeSpeakers(5000000, 5300000)] //5-5.3 million
@@ -737,6 +862,16 @@ namespace Existence.Earth.Languages
         [MutuallyIntelligibleWrittenAcrossScripts(WritingScripts.Cyrillic, LevelOfIntelligibility.Limited, WritingScripts.Mongolian)]
         MongolianKhalkhaMongolia,
 
+        /// <summary>
+        /// lithuania, an east baltic language, ISO 639-3 lit
+        /// known for keeping many archaic indo-european features, including a pitch accent and a rich noun case system
+        /// related to <see cref="Latvian"/> but not mutually intelligible with it
+        /// </summary>
+        [NumberOfFluentSpeakers(3000000, 3200000)] //3-3.2 million
+        [NumberOfNativeSpeakers(2800000, 3000000)] //2.8-3 million
+        [WrittenInScripts(WritingScripts.Latin)]
+        Lithuanian,
+
         [NumberOfFluentSpeakers(2500000, 3200000)] //2.5-3.2 million
         [NumberOfNativeSpeakers(2300000, 3000000)] //2.3-3 million
         [WrittenInScripts(WritingScripts.Latin)]
@@ -779,6 +914,16 @@ namespace Existence.Earth.Languages
         Bosnian,
 
         /// <summary>
+        /// slovenia, a south slavic language, ISO 639-3 slv
+        /// has an unusually large number of dialects for its size (often counted as 40-50), and keeps the dual number
+        /// also spoken by minorities in italy (friuli-venezia giulia), austria (carinthia, styria) and hungary
+        /// </summary>
+        [NumberOfFluentSpeakers(2300000, 2500000)] //2.3-2.5 million
+        [NumberOfNativeSpeakers(2000000, 2300000)] //2-2.3 million
+        [WrittenInScripts(WritingScripts.Latin)]
+        Slovene,
+
+        /// <summary>
         /// north macedonia, a south slavic language, ISO 639-3 mkd. standardized in 1945 on the basis of west-central
         /// dialects (prilep, bitola, veles), written in its own cyrillic alphabet. part of a dialect continuum with
         /// <see cref="Bulgarian"/>, with high mutual intelligibility; bulgaria has long regarded it as a dialect of bulgarian, a
@@ -791,6 +936,17 @@ namespace Existence.Earth.Languages
         [WrittenInScripts(WritingScripts.Cyrillic)]
         [MutuallyIntelligibleWrittenWith(WritingScripts.Cyrillic, LevelOfIntelligibility.High, WorldLanguages.Bulgarian)]
         Macedonian,
+
+        /// <summary>
+        /// latvia, an east baltic language, ISO 639-3 lvs (standard latvian; lav is the macrolanguage including latgalian)
+        /// latgalian, spoken in eastern latvia, has its own written standard and is protected by the official language law as a historical variety of latvian
+        /// fluent speaker numbers include most of latvia's russian-speaking minority, who learn it as a second language
+        /// related to <see cref="Lithuanian"/> but not mutually intelligible with it
+        /// </summary>
+        [NumberOfFluentSpeakers(2000000, 2200000)] //2-2.2 million
+        [NumberOfNativeSpeakers(1300000, 1500000)] //1.3-1.5 million
+        [WrittenInScripts(WritingScripts.Latin)]
+        Latvian,
 
         /// <summary>
         /// kreol morisien, French-based creole, ISO 639-3 mfe
@@ -853,6 +1009,17 @@ namespace Existence.Earth.Languages
         [WrittenInScripts(WritingScripts.Hebrew)]
         Yiddish,
 
+        /// <summary>
+        /// eastern afghanistan (laghman, kunar, nangarhar, kapisa, kabul), a dardic (indo-aryan) language, ISO 639-3 aee, glh, dda and psh for its four main varieties
+        /// the varieties are only partially intelligible with each other and are grouped here under the name used in afghanistan's 2004 constitution,
+        /// like <see cref="Tamazight"/> they could be split into separate entries
+        /// rarely written, with a small literature and school materials in <see cref="WritingScripts.Arabic"/> script; nearly all speakers also speak <see cref="Pashto"/> or <see cref="Persian"/>
+        /// </summary>
+        [NumberOfFluentSpeakers(450000, 650000)]
+        [NumberOfNativeSpeakers(400000, 600000)]
+        [WrittenInScripts(WritingScripts.Arabic)]
+        Pashayi,
+
         [NumberOfFluentSpeakers(300000, 560000)]
         [NumberOfNativeSpeakers(150000, 250000)]
         [WrittenInScripts(WritingScripts.Latin)]
@@ -862,6 +1029,31 @@ namespace Existence.Earth.Languages
         [NumberOfNativeSpeakers(320000, 360000)]
         [WrittenInScripts(WritingScripts.Latin)]
         Icelandic,
+
+        /// <summary>
+        /// the pamir languages, a group within the eastern iranian branch, under the name used for them in afghanistan's 2004 constitution
+        /// spoken in the pamir mountains of afghanistan (badakhshan), tajikistan (gorno-badakhshan), pakistan (gilgit-baltistan, chitral) and china (tashkurgan, xinjiang)
+        /// not a single language, the main ones are shughni (ISO 639-3 sgh, with rushani and bartangi), wakhi (wbl), sarikoli (srh), yazghulami (yah),
+        /// ishkashimi and sanglechi (sgy), and munji (mnj), with limited intelligibility between them, so like <see cref="Tamazight"/> they could be split into separate entries
+        /// mostly unwritten, written in <see cref="WritingScripts.Cyrillic"/> in tajikistan, <see cref="WritingScripts.Arabic"/> in afghanistan and pakistan, and <see cref="WritingScripts.Latin"/> in some materials
+        /// nearly all speakers also speak <see cref="Persian"/> or <see cref="Tajik"/>, the main written language of the region
+        /// </summary>
+        [NumberOfFluentSpeakers(200000, 300000)]
+        [NumberOfNativeSpeakers(200000, 300000)]
+        [WrittenInScripts(WritingScripts.Cyrillic, WritingScripts.Arabic, WritingScripts.Latin)]
+        Pamiri,
+
+        /// <summary>
+        /// the nuristani languages, a separate branch of indo-iranian alongside indo-aryan and iranian, under the name used for them in afghanistan's 2004 constitution
+        /// spoken in nuristan and neighbouring parts of kunar and laghman in eastern afghanistan, with a small community (kamkata-viri, as kati) in chitral, pakistan
+        /// not a single language, the main ones are kamkata-viri (ISO 639-3 bsh), ashkun (ask), waigali (wbk), vasi-vari or prasuni (prn) and tregami (trm),
+        /// which are not mutually intelligible, so like <see cref="Tamazight"/> they could be split into separate entries
+        /// rarely written, with a few materials in <see cref="WritingScripts.Arabic"/> script; most speakers also speak <see cref="Pashto"/> or <see cref="Persian"/>
+        /// </summary>
+        [NumberOfFluentSpeakers(120000, 220000)]
+        [NumberOfNativeSpeakers(100000, 200000)]
+        [WrittenInScripts(WritingScripts.Arabic)]
+        Nuristani,
 
         /// <summary>
         /// tonga, also spoken by the diaspora in new zealand, australia and the united states, ISO 639-3 ton

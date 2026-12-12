@@ -142,6 +142,25 @@ namespace Existence.Earth.Languages
         [UnicodeEncodingDetail("Fully encoded. Added in Unicode 4.1 (2005), with later additions. Covers IRCAM Neo-Tifinagh and Tuareg letters, but support in common fonts is limited.")]
         [WritingScriptDirection(WritingDirections.LeftToRight)]
         Tifinagh,
+
+        /// <summary>
+        /// created by mesrop mashtots around 405, used for <see cref="WorldLanguages.Armenian"/>, eastern and western armenian
+        /// differ in orthography (western armenian keeps the classical spelling, soviet armenia reformed it in the 1920s and 1940s)
+        /// </summary>
+        [UnicodeEncodingDetail("Fully encoded, in Unicode since 1.0 (1991). The dram currency sign was added in Unicode 6.1 (2012) and the eternity signs in Unicode 7.0 (2014). A few ligatures are kept only as compatibility characters.")]
+        [WritingScriptDirection(WritingDirections.LeftToRight)]
+        Armenian,
+
+        /// <summary>
+        /// burmese script, used for <see cref="WorldLanguages.Burmese"/> and adapted for shan, mon, karen and other languages of burma
+        /// </summary>
+        [UnicodeEncodingDetail($"Fully encoded, added in Unicode 3.0 (1999), but for years most {nameof(WorldLanguages.Burmese)} text used the Zawgyi font, which put letters on Unicode code points in a non-standard way, so the same bytes display wrongly without the matching font. Burma officially switched to standard Unicode in 2019, and older text still needs converting.")]
+        [WritingScriptDirection(WritingDirections.LeftToRight)]
+        Myanmar,
+
+        [UnicodeEncodingDetail("Fully encoded, added in Unicode 3.0 (1999). Conjuncts and touching letters are formed when rendering, some of them requested with a zero-width joiner, so correct display depends on the font and shaping engine.")]
+        [WritingScriptDirection(WritingDirections.LeftToRight)]
+        Sinhala,
     }
 
     public enum WritingDirections

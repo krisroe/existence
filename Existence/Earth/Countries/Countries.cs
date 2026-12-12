@@ -449,6 +449,7 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(43800000)] //43.8 million
         [ExecutivePowerType(ExecutivePowerTypes.Theocratic)]
         [OfficialLanguagesByLaw(OfficialLanguageLawSource.ConstitutionPrevious, WorldLanguages.Pashto, WorldLanguages.Persian)]
+        [OfficialStatusLanguagesByLaw(OfficialLanguageLawSource.ConstitutionPrevious, WorldLanguages.Uzbek, WorldLanguages.Turkmen, WorldLanguages.Pashayi, WorldLanguages.Nuristani, WorldLanguages.Balochi, WorldLanguages.Pamiri)] //article 16, third official language where the majority speak it
         Afghanistan,
 
         /// <summary>
@@ -531,6 +532,7 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(3000000)] //3 million
         [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Armenian)]
         Armenia,
 
         [UnitedNationsMembership(1945, 11, 1)]
@@ -555,6 +557,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.AzerbaijanBaku)]
         [NumberOfMembers(10200000)] //10.2 million
         [ExecutivePowerType(ExecutivePowerTypes.Autocracy)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.AzerbaijaniNorthAzerbaijan)]
         Azerbaijan,
 
         [UnitedNationsMembership(1973, 9, 18)]
@@ -699,6 +702,7 @@ namespace Existence.Earth.Countries
         [LocalName("Myanmar")]
         [NumberOfMembers(54900000)] //54.9 million
         [ExecutivePowerType(ExecutivePowerTypes.MilitaryJunta)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Burmese)]
         Burma,
 
         [UnitedNationsMembership(1962, 9, 18)]
@@ -1286,6 +1290,7 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(1860000)] //1.86 million
         [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Latvian)]
         Latvia,
 
         [UnitedNationsMembership(1945, 10, 24)]
@@ -1359,6 +1364,7 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(2890000)] //2.89 million
         [ExecutivePowerType(ExecutivePowerTypes.SemiPresidentialPremierPresidential)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.ProportionalWithConstituencyParallel)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Lithuanian)]
         Lithuania,
 
         [UnitedNationsMembership(1945, 10, 24)]
@@ -1551,6 +1557,7 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(29600000)] //29.6 million
         [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.ProportionalWithConstituencyParallel)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Nepali)]
         Nepal,
 
         [UnitedNationsMembership(1945, 12, 10)]
@@ -1990,6 +1997,7 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(5420000)] //5.42 million
         [ExecutivePowerType(ExecutivePowerTypes.ParliamentaryWithPaperPresident)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Slovak)]
         Slovakia,
 
         [UnitedNationsMembership(1992, 5, 22)]
@@ -1998,6 +2006,8 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(2130000)] //2.13 million
         [ExecutivePowerType(ExecutivePowerTypes.ParliamentaryWithPaperPresident)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Slovene)]
+        [OfficialStatusLanguagesByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Italian, WorldLanguages.Hungarian)] //article 11, in the municipalities where the italian and hungarian national communities live
         Slovenia,
 
         [UnitedNationsMembership(1978, 9, 19)]
@@ -2063,6 +2073,7 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(21800000)] //21.8 million
         [ExecutivePowerType(ExecutivePowerTypes.SemiPresidentialPresidentParliamentary)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
+        [OfficialLanguagesByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Sinhala, WorldLanguages.Tamil)] //article 18, english is the link language
         SriLanka,
 
         [UnitedNationsMembership(1956, 11, 12)]
@@ -2188,6 +2199,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.TurkmenistanAshgabat)]
         [NumberOfMembers(7100000)] //7.1 million
         [ExecutivePowerType(ExecutivePowerTypes.Autocracy)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Turkmen)]
         Turkmenistan,
 
         [UnitedNationsMembership(2000, 9, 5)]
@@ -2257,6 +2269,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.UzbekistanTashkent)]
         [NumberOfMembers(38000000)] //38 million
         [ExecutivePowerType(ExecutivePowerTypes.Autocracy)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Uzbek)]
         Uzbekistan,
 
         [UnitedNationsMembership(1981, 9, 15)]
