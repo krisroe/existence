@@ -325,6 +325,17 @@ namespace Existence.Earth.Languages
     /// <see cref="WorldLanguages.Urdu"/>, Persian and Tajik).
     /// That rule can be broken when a country's law gives a language primary legal status, e.g. <see cref="WorldLanguages.Bosnian"/>,
     /// <see cref="WorldLanguages.Croatian"/> and <see cref="WorldLanguages.Serbian"/>. The boundaries of this exception are not settled yet.
+    ///
+    /// Values are ordered primarily by the current number of fluent speakers (<see cref="NumberOfFluentSpeakersAttribute"/>), most first.
+    /// Speaker counts are hard to pin down, so the high end of the range is usually the number that matters. When two languages have a
+    /// similar number of fluent speakers, the number of native speakers (<see cref="NumberOfNativeSpeakersAttribute"/>, also generally the
+    /// high end) can decide between them. The order does not have to be exact, as long as the general pattern of more speakers higher up holds.
+    /// Ordering gets harder near the bottom, where many small languages sit close together and the counts are least reliable.
+    /// When a language has no fluent speakers, the number of native speakers is the only number left to order by.
+    /// Languages with no speakers at all come last, ordered by the year the last known native speaker died
+    /// (<see cref="LastKnownNativeSpeakerDiedAttribute"/>), most recent first. Those dates can be ambiguous (a range of years), and the last
+    /// fluent speaker (<see cref="LastKnownFluentSpeakerDiedAttribute"/>) can die in a different year than the last native speaker,
+    /// so that part of the order is the least settled.
     /// </summary>
     [TODO("Ladino/Bukhori, Get all languages supported by Google Translate on this list, all wikipedia wikis would be better but any improvement is valuable")]
     public enum WorldLanguages
@@ -655,21 +666,6 @@ namespace Existence.Earth.Languages
         Uzbek,
 
         /// <summary>
-        /// China - Xinjiang, also spoken by minorities in kazakhstan, kyrgyzstan and uzbekistan and by the diaspora in turkey, ISO 639-3 uig
-        /// karluk branch of turkic, its closest relative is <see cref="Uzbek"/>
-        /// official in the xinjiang uyghur autonomous region alongside <see cref="Mandarin"/>, but since the late 2010s schooling in xinjiang has moved
-        /// largely to mandarin and uyghur-language teaching and publishing have been cut back
-        /// written in a reformed <see cref="WritingScripts.Arabic"/> alphabet (uyghur ereb yéziqi) in china that writes all vowels, in
-        /// <see cref="WritingScripts.Cyrillic"/> in central asia, and in a <see cref="WritingScripts.Latin"/> alphabet (uyghur latin yéziqi) mostly online and in the diaspora
-        /// </summary>
-        [LanguageFamily(WorldLanguageFamilies.Turkic)]
-        [NumberOfFluentSpeakers(11000000, 12000000)] //11-12 million
-        [NumberOfNativeSpeakers(10000000, 11500000)] //10-11.5 million
-        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.Uzbek)]
-        [WrittenInScripts(WritingScripts.Arabic, WritingScripts.Cyrillic, WritingScripts.Latin)]
-        Uyghur,
-
-        /// <summary>
         /// india (punjab state) and diaspora, gurmukhi script, ISO 639-3 pan
         /// </summary>
         [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
@@ -736,20 +732,6 @@ namespace Existence.Earth.Languages
         [NumberOfNativeSpeakers(20000000, 24000000)] //20-24 million
         [WrittenInScripts(WritingScripts.Latin)]
         Somali,
-
-        /// <summary>
-        /// kreyol ayisyen, French-based creole, ISO 639-3 hat
-        /// the largest creole language, spoken by nearly all of haiti plus a large diaspora in the united states, canada, france and the dominican republic
-        /// standard orthography from 1979 (made official in 1980)
-        /// intelligibility with <see cref="French"/> is limited, and with the indian ocean creoles (<see cref="FrenchCreoleMauritius"/>) is low because they formed separately
-        /// </summary>
-        [Creole(WorldLanguages.French)]
-        [NumberOfFluentSpeakers(12000000, 13000000)] //12-13 million
-        [NumberOfNativeSpeakers(12000000, 13000000)] //12-13 million
-        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.FrenchCreoleAntilles, WorldLanguages.FrenchCreoleGuiana, WorldLanguages.FrenchCreoleLouisiana)]
-        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Limited, WorldLanguages.French)]
-        [WrittenInScripts(WritingScripts.Latin)]
-        FrenchCreoleHaiti,
 
         /// <summary>
         /// isan, northeastern thailand, a lao language that thai linguists and the thai state treat as a dialect of thai, ISO 639-3 tts
@@ -831,6 +813,20 @@ namespace Existence.Earth.Languages
         [WrittenInScripts(WritingScripts.Greek)]
         Greek,
 
+        /// <summary>
+        /// kreyol ayisyen, French-based creole, ISO 639-3 hat
+        /// the largest creole language, spoken by nearly all of haiti plus a large diaspora in the united states, canada, france and the dominican republic
+        /// standard orthography from 1979 (made official in 1980)
+        /// intelligibility with <see cref="French"/> is limited, and with the indian ocean creoles (<see cref="FrenchCreoleMauritius"/>) is low because they formed separately
+        /// </summary>
+        [Creole(WorldLanguages.French)]
+        [NumberOfFluentSpeakers(12000000, 13000000)] //12-13 million
+        [NumberOfNativeSpeakers(12000000, 13000000)] //12-13 million
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.FrenchCreoleAntilles, WorldLanguages.FrenchCreoleGuiana, WorldLanguages.FrenchCreoleLouisiana)]
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Limited, WorldLanguages.French)]
+        [WrittenInScripts(WritingScripts.Latin)]
+        FrenchCreoleHaiti,
+
         [LanguageFamily(WorldLanguageFamilies.AfroAsiatic)]
         [NumberOfFluentSpeakers(11000000, 13000000)] //11-13 million
         [NumberOfNativeSpeakers(9000000, 10000000)] //9-10 million
@@ -851,6 +847,21 @@ namespace Existence.Earth.Languages
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.Turkish)]
         [WrittenInScripts(WritingScripts.Latin)]
         AzerbaijaniNorthAzerbaijan,
+
+        /// <summary>
+        /// China - Xinjiang, also spoken by minorities in kazakhstan, kyrgyzstan and uzbekistan and by the diaspora in turkey, ISO 639-3 uig
+        /// karluk branch of turkic, its closest relative is <see cref="Uzbek"/>
+        /// official in the xinjiang uyghur autonomous region alongside <see cref="Mandarin"/>, but since the late 2010s schooling in xinjiang has moved
+        /// largely to mandarin and uyghur-language teaching and publishing have been cut back
+        /// written in a reformed <see cref="WritingScripts.Arabic"/> alphabet (uyghur ereb yéziqi) in china that writes all vowels, in
+        /// <see cref="WritingScripts.Cyrillic"/> in central asia, and in a <see cref="WritingScripts.Latin"/> alphabet (uyghur latin yéziqi) mostly online and in the diaspora
+        /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.Turkic)]
+        [NumberOfFluentSpeakers(11000000, 12000000)] //11-12 million
+        [NumberOfNativeSpeakers(10000000, 11500000)] //10-11.5 million
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.Uzbek)]
+        [WrittenInScripts(WritingScripts.Arabic, WritingScripts.Cyrillic, WritingScripts.Latin)]
+        Uyghur,
 
         [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [NumberOfFluentSpeakers(10500000, 11500000)] //10.5-11.5 million
@@ -898,6 +909,22 @@ namespace Existence.Earth.Languages
         [NumberOfNativeSpeakers(7000000, 9000000)] //7-9 million
         [WrittenInScripts(WritingScripts.Arabic)]
         Balochi,
+
+        /// <summary>
+        /// andorra, spain (catalonia, valencia, balearic islands, la franja in aragon), france (roussillon), and
+        /// alghero in sardinia, a romance language, ISO 639-3 cat. the sole official language of andorra, and
+        /// co-official with <see cref="Spanish"/> in catalonia, the balearic islands, and valencia. valencian is
+        /// the name used in valencia, where its own academy (AVL) sets a standard that differs only slightly from the
+        /// institut d'estudis catalans standard. most closely related to occitan. suppressed in public life under
+        /// franco, revived since the 1980s through immersion schooling in catalonia. nearly all native speakers
+        /// also speak spanish or french. not an official language of the european union, though it can be used in
+        /// some of its institutions
+        /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
+        [NumberOfFluentSpeakers(9000000, 10000000)] //9-10 million
+        [NumberOfNativeSpeakers(4000000, 4500000)] //4-4.5 million
+        [WrittenInScripts(WritingScripts.Latin)]
+        Catalan,
 
         /// <summary>
         /// the quechuan languages of the andes, under the name used for them in the laws of peru and bolivia, ISO 639-3 que (macrolanguage, over 40 codes)
@@ -1067,22 +1094,6 @@ namespace Existence.Earth.Languages
         [NumberOfNativeSpeakers(4000000, 5000000)] //4-5 million
         [WrittenInScripts(WritingScripts.Latin, WritingScripts.PahawhHmong)]
         Hmong,
-
-        /// <summary>
-        /// andorra, spain (catalonia, valencia, balearic islands, la franja in aragon), france (roussillon), and
-        /// alghero in sardinia, a romance language, ISO 639-3 cat. the sole official language of andorra, and
-        /// co-official with <see cref="Spanish"/> in catalonia, the balearic islands, and valencia. valencian is
-        /// the name used in valencia, where its own academy (AVL) sets a standard that differs only slightly from the
-        /// institut d'estudis catalans standard. most closely related to occitan. suppressed in public life under
-        /// franco, revived since the 1980s through immersion schooling in catalonia. nearly all native speakers
-        /// also speak spanish or french. not an official language of the european union, though it can be used in
-        /// some of its institutions
-        /// </summary>
-        [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
-        [NumberOfFluentSpeakers(9000000, 10000000)] //9-10 million
-        [NumberOfNativeSpeakers(4000000, 4500000)] //4-4.5 million
-        [WrittenInScripts(WritingScripts.Latin)]
-        Catalan,
 
         /// <summary>
         /// laos, ISO 639-3 lao
@@ -1292,6 +1303,18 @@ namespace Existence.Earth.Languages
         FrenchCreoleAntilles,
 
         /// <summary>
+        /// Vietnam - northern provinces (lạng sơn, cao bằng), with smaller communities in china and the diaspora, ISO 639-3 nut
+        /// central tai branch of kra-dai, close to tày (largely mutually intelligible with it) and to the zhuang languages of southern china
+        /// written in a <see cref="WritingScripts.Latin"/> tày-nùng alphabet based on vietnamese spelling (1961), and traditionally in sawndip, chinese-derived characters
+        /// not to be confused with the unrelated <see cref="Nung"/> (anong) of yunnan and myanmar, which is tibeto-burman
+        /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.KraDai)]
+        [NumberOfFluentSpeakers(900000, 1100000)] //0.9-1.1 million
+        [NumberOfNativeSpeakers(850000, 1000000)] //0.85-1 million
+        [WrittenInScripts(WritingScripts.Latin)]
+        Nùng,
+
+        /// <summary>
         /// kreol renyone, French-based creole of reunion (an overseas department of france), ISO 639-3 rcf
         /// the oldest of the indian ocean creoles, settled from 1665 with a long early period of small farms in which french settlers
         /// lived closely with malagasy and other workers, so its grammar is closer to <see cref="French"/> and some linguists call it a semi-creole
@@ -1341,6 +1364,18 @@ namespace Existence.Earth.Languages
         [WrittenInScripts(WritingScripts.Arabic)]
         Pashayi,
 
+        /// <summary>
+        /// samoa and american samoa, also spoken by the large diaspora in new zealand, australia and the united states, ISO 639-3 smo
+        /// samoic branch of polynesian, more closely related to <see cref="Maori"/> and <see cref="MaoriCookIslands"/> than to <see cref="Tongan"/>
+        /// declared an official language of samoa by the samoan language commission act 2014, english is also used in government, courts and schools
+        /// has a formal register (tautala lelei, with t and n) and an everyday colloquial register (tautala leaga, which replaces them with k and ng)
+        /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.Austronesian)]
+        [NumberOfFluentSpeakers(450000, 550000)]
+        [NumberOfNativeSpeakers(400000, 510000)]
+        [WrittenInScripts(WritingScripts.Latin)]
+        Samoan,
+
         [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [NumberOfFluentSpeakers(300000, 560000)]
         [NumberOfNativeSpeakers(150000, 250000)]
@@ -1371,21 +1406,6 @@ namespace Existence.Earth.Languages
         [WrittenInScripts(WritingScripts.Latin)]
         [MutuallyIntelligibleWrittenWith(WritingScripts.Latin, LevelOfIntelligibility.Partial, WorldLanguages.Faroese)]
         Icelandic,
-
-        /// <summary>
-        /// faroe islands, also spoken by faroese living in denmark, ISO 639-3 fao
-        /// west nordic, its closest living relative is <see cref="Icelandic"/>. written faroese is fairly readable for icelanders, but
-        /// pronunciation has drifted much further from the spelling, so speech is hard to follow
-        /// the written standard was created in 1846 by v. u. hammershaimb, with an etymological spelling closer to old norse than to how it is spoken
-        /// recognized as the principal language by the 1948 home rule act, <see cref="Danish"/> must still be taught and may be used in public affairs
-        /// </summary>
-        [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
-        [NumberOfFluentSpeakers(65000, 75000)]
-        [NumberOfNativeSpeakers(60000, 70000)]
-        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Limited, WorldLanguages.Icelandic)]
-        [WrittenInScripts(WritingScripts.Latin)]
-        [MutuallyIntelligibleWrittenWith(WritingScripts.Latin, LevelOfIntelligibility.Partial, WorldLanguages.Icelandic)]
-        Faroese,
 
         /// <summary>
         /// the pamir languages, a group within the eastern iranian branch, under the name used for them in afghanistan's 2004 constitution
@@ -1424,33 +1444,6 @@ namespace Existence.Earth.Languages
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.Niuean)]
         [WrittenInScripts(WritingScripts.Latin)]
         Tongan,
-
-        /// <summary>
-        /// samoa and american samoa, also spoken by the large diaspora in new zealand, australia and the united states, ISO 639-3 smo
-        /// samoic branch of polynesian, more closely related to <see cref="Maori"/> and <see cref="MaoriCookIslands"/> than to <see cref="Tongan"/>
-        /// declared an official language of samoa by the samoan language commission act 2014, english is also used in government, courts and schools
-        /// has a formal register (tautala lelei, with t and n) and an everyday colloquial register (tautala leaga, which replaces them with k and ng)
-        /// </summary>
-        [LanguageFamily(WorldLanguageFamilies.Austronesian)]
-        [NumberOfFluentSpeakers(450000, 550000)]
-        [NumberOfNativeSpeakers(400000, 510000)]
-        [WrittenInScripts(WritingScripts.Latin)]
-        Samoan,
-
-        /// <summary>
-        /// hawaii, ISO 639-3 haw
-        /// eastern polynesian, closely related to <see cref="Maori"/>, <see cref="MaoriCookIslands"/> and tahitian
-        /// an official language of the state of hawaii, alongside english, under the 1978 amendments to the state constitution (article XV, section 4)
-        /// banned as a medium of instruction in schools in 1896, by the 1980s native speakers were mostly elderly, apart from the small community on ni'ihau
-        /// revived through pūnana leo preschools (from 1984) and hawaiian immersion schools, so most native speakers are now immersion-raised children and young adults
-        /// the census counts about 18,000 people who speak it at home, many of them learners, native speaker estimates vary widely
-        /// </summary>
-        [LanguageFamily(WorldLanguageFamilies.Austronesian)]
-        [NumberOfFluentSpeakers(5000, 18000)]
-        [NumberOfNativeSpeakers(1000, 2000)]
-        [WrittenInScripts(WritingScripts.Latin)]
-        [AlsoKnownAs("ʻŌlelo Hawaiʻi")]
-        Hawaiian,
 
         /// <summary>
         /// guianese creole, kriyòl gwiyanè, French-based creole of french guiana (an overseas department of france), ISO 639-3 gcr
@@ -1546,6 +1539,21 @@ namespace Existence.Earth.Languages
         Navajo,
 
         /// <summary>
+        /// faroe islands, also spoken by faroese living in denmark, ISO 639-3 fao
+        /// west nordic, its closest living relative is <see cref="Icelandic"/>. written faroese is fairly readable for icelanders, but
+        /// pronunciation has drifted much further from the spelling, so speech is hard to follow
+        /// the written standard was created in 1846 by v. u. hammershaimb, with an etymological spelling closer to old norse than to how it is spoken
+        /// recognized as the principal language by the 1948 home rule act, <see cref="Danish"/> must still be taught and may be used in public affairs
+        /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
+        [NumberOfFluentSpeakers(65000, 75000)]
+        [NumberOfNativeSpeakers(60000, 70000)]
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Limited, WorldLanguages.Icelandic)]
+        [WrittenInScripts(WritingScripts.Latin)]
+        [MutuallyIntelligibleWrittenWith(WritingScripts.Latin, LevelOfIntelligibility.Partial, WorldLanguages.Icelandic)]
+        Faroese,
+
+        /// <summary>
         /// scotland, mainly the highlands and western isles
         /// </summary>
         [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
@@ -1553,6 +1561,19 @@ namespace Existence.Earth.Languages
         [NumberOfNativeSpeakers(20000, 35000)]
         [WrittenInScripts(WritingScripts.Latin)]
         GaelicScottish,
+
+        /// <summary>
+        /// greenland, also spoken by greenlanders in denmark, ISO 639-3 kal
+        /// the sole official language of greenland since the 2009 self-government act, <see cref="Danish"/> is still widely used in government, business and higher education
+        /// the standard language is based on west greenlandic, east greenlandic (tunumiisut) and the inuktun of the far northwest (thule) are distinct varieties
+        /// the most-spoken eskimo-aleut language, part of the inuit dialect continuum that runs across arctic canada to alaska's iñupiaq
+        /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.EskimoAleut)]
+        [NumberOfFluentSpeakers(50000, 57000)]
+        [NumberOfNativeSpeakers(45000, 50000)]
+        [WrittenInScripts(WritingScripts.Latin)]
+        [AlsoKnownAs("Kalaallisut")]
+        Greenlandic,
 
         /// <summary>
         /// most successful constructed (planned) language in the world. Created in 1887.
@@ -1575,6 +1596,21 @@ namespace Existence.Earth.Languages
         MaoriCookIslands,
 
         /// <summary>
+        /// hawaii, ISO 639-3 haw
+        /// eastern polynesian, closely related to <see cref="Maori"/>, <see cref="MaoriCookIslands"/> and tahitian
+        /// an official language of the state of hawaii, alongside english, under the 1978 amendments to the state constitution (article XV, section 4)
+        /// banned as a medium of instruction in schools in 1896, by the 1980s native speakers were mostly elderly, apart from the small community on ni'ihau
+        /// revived through pūnana leo preschools (from 1984) and hawaiian immersion schools, so most native speakers are now immersion-raised children and young adults
+        /// the census counts about 18,000 people who speak it at home, many of them learners, native speaker estimates vary widely
+        /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.Austronesian)]
+        [NumberOfFluentSpeakers(5000, 18000)]
+        [NumberOfNativeSpeakers(1000, 2000)]
+        [WrittenInScripts(WritingScripts.Latin)]
+        [AlsoKnownAs("ʻŌlelo Hawaiʻi")]
+        Hawaiian,
+
+        /// <summary>
         /// Alaska Native language, spoken mainly in western Alaska.
         /// </summary>
         [LanguageFamily(WorldLanguageFamilies.EskimoAleut)]
@@ -1582,19 +1618,6 @@ namespace Existence.Earth.Languages
         [WrittenInScripts(WritingScripts.Latin)]
         [AlsoKnownAs("Yup'ik")]
         Yupik,
-
-        /// <summary>
-        /// greenland, also spoken by greenlanders in denmark, ISO 639-3 kal
-        /// the sole official language of greenland since the 2009 self-government act, <see cref="Danish"/> is still widely used in government, business and higher education
-        /// the standard language is based on west greenlandic, east greenlandic (tunumiisut) and the inuktun of the far northwest (thule) are distinct varieties
-        /// the most-spoken eskimo-aleut language, part of the inuit dialect continuum that runs across arctic canada to alaska's iñupiaq
-        /// </summary>
-        [LanguageFamily(WorldLanguageFamilies.EskimoAleut)]
-        [NumberOfFluentSpeakers(50000, 57000)]
-        [NumberOfNativeSpeakers(45000, 50000)]
-        [WrittenInScripts(WritingScripts.Latin)]
-        [AlsoKnownAs("Kalaallisut")]
-        Greenlandic,
 
         /// <summary>
         /// louisiana creole, kouri-vini, French-based creole, ISO 639-3 lou
@@ -1629,6 +1652,21 @@ namespace Existence.Earth.Languages
         Niuean,
 
         /// <summary>
+        /// China - Xinjiang (around Hotan, Kashgar and Yarkand), ISO 639-3 aib
+        /// a secret language (cryptolect) of the äynu (abdal), a small, historically stigmatized and itinerant group, used so outsiders cannot follow
+        /// <see cref="Uyghur"/> grammar with mostly <see cref="Persian"/> core vocabulary, so it is classed as turkic, some linguists call it a mixed language
+        /// speakers use ordinary uyghur at home and among outsiders, so it is learned alongside uyghur rather than as a first language, used mostly by older men
+        /// the äynu are not a recognized ethnic group in china and are counted as uyghurs
+        /// not to be confused with the unrelated <see cref="Ainu"/> of japan
+        /// </summary>
+        [Cryptolect(WorldLanguages.Uyghur)]
+        [LanguageFamily(WorldLanguageFamilies.Turkic)]
+        [NumberOfSpeakers(2000, 7000)]
+        [WritingSystemUnknown]
+        [AlsoKnownAs("Aynu")]
+        Äynu,
+
+        /// <summary>
         /// Athabaskan family, spoken in Arizona, New Mexico.
         /// </summary>
         [LanguageFamily(WorldLanguageFamilies.NaDene)]
@@ -1653,6 +1691,20 @@ namespace Existence.Earth.Languages
         Cherokee,
 
         /// <summary>
+        /// China - Yunnan (gongshan, along the nu river) and Myanmar - Kachin State, ISO 639-3 nun
+        /// nungish branch of tibeto-burman, closely related to rawang
+        /// in china most anong have shifted to lisu, leaving a few hundred speakers, the number of speakers in myanmar is uncertain because
+        /// they are often counted with the rawang
+        /// written in a <see cref="WritingScripts.Latin"/> alphabet
+        /// not to be confused with the unrelated <see cref="Nùng"/> of vietnam, which is kra-dai
+        /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.SinoTibetan)]
+        [NumberOfNativeSpeakers(400, 10000)]
+        [WrittenInScripts(WritingScripts.Latin)]
+        [AlsoKnownAs("Anong")]
+        Nung,
+
+        /// <summary>
         /// Siouan language family
         /// </summary>
         [LanguageFamily(WorldLanguageFamilies.Siouan)]
@@ -1670,6 +1722,22 @@ namespace Existence.Earth.Languages
         [NumberOfSpeakers(100, 100)]
         [WrittenInScripts(WritingScripts.Latin)]
         HoChunk,
+
+        /// <summary>
+        /// Japan - Hokkaido, ISO 639-3 ain
+        /// usually treated as an isolate, hokkaido, sakhalin and kuril ainu are sometimes counted as separate languages of a small ainu family,
+        /// sakhalin and kuril ainu are extinct
+        /// assimilation policies from the meiji era on pushed the ainu to <see cref="Japanese"/>, by the late 20th century only a few elderly native speakers
+        /// remained, and whether any are still alive is unclear
+        /// japan recognized the ainu as an indigenous people in 2008 and passed the ainu promotion act in 2019, which supports the language but does not make it official
+        /// revitalization through classes, radio lessons, dictionaries and the upopoy national ainu museum (2020), with a small number of second language speakers
+        /// written in <see cref="WritingScripts.Katakana"/>, with small katakana for final consonants (Katakana Phonetic Extensions block), and in <see cref="WritingScripts.Latin"/>
+        /// </summary>
+        [Isolate]
+        [NumberOfFluentSpeakers(10, 100)]
+        [NumberOfNativeSpeakers(0, 10)]
+        [WrittenInScripts(WritingScripts.Katakana, WritingScripts.Latin)]
+        Ainu,
 
         /// <summary>
         /// USA - Alaska (Eagle, Fairbanks) and Canada - Yukon (Dawson City), ISO 639-3 haa
@@ -1714,35 +1782,20 @@ namespace Existence.Earth.Languages
         Taushiro,
 
         /// <summary>
-        /// Japan - Hokkaido, ISO 639-3 ain
-        /// usually treated as an isolate, hokkaido, sakhalin and kuril ainu are sometimes counted as separate languages of a small ainu family,
-        /// sakhalin and kuril ainu are extinct
-        /// assimilation policies from the meiji era on pushed the ainu to <see cref="Japanese"/>, by the late 20th century only a few elderly native speakers
-        /// remained, and whether any are still alive is unclear
-        /// japan recognized the ainu as an indigenous people in 2008 and passed the ainu promotion act in 2019, which supports the language but does not make it official
-        /// revitalization through classes, radio lessons, dictionaries and the upopoy national ainu museum (2020), with a small number of second language speakers
-        /// written in <see cref="WritingScripts.Katakana"/>, with small katakana for final consonants (Katakana Phonetic Extensions block), and in <see cref="WritingScripts.Latin"/>
+        /// USA - Alaska (Innoko River, the village of Holikachuk moved to Grayling in the 1960s), ISO 639-3 hoi
+        /// Last known fluent speaker: Wilson "Tiny" Deacon
+        /// Last known native speaker: Mary Deacon
+        /// athabaskan, one of alaska's 20 official alaska native languages under the 2014 state law, one of the least documented
+        /// revitalization rests on james kari's short 1978 dictionary and a learning course built by 7000 languages (Elizabeth Keating and linguist Giulia Oliverio)
         /// </summary>
-        [Isolate]
-        [NumberOfFluentSpeakers(10, 100)]
-        [NumberOfNativeSpeakers(0, 10)]
-        [WrittenInScripts(WritingScripts.Katakana, WritingScripts.Latin)]
-        Ainu,
-
-        /// <summary>
-        /// China - Xinjiang (around Hotan, Kashgar and Yarkand), ISO 639-3 aib
-        /// a secret language (cryptolect) of the äynu (abdal), a small, historically stigmatized and itinerant group, used so outsiders cannot follow
-        /// <see cref="Uyghur"/> grammar with mostly <see cref="Persian"/> core vocabulary, so it is classed as turkic, some linguists call it a mixed language
-        /// speakers use ordinary uyghur at home and among outsiders, so it is learned alongside uyghur rather than as a first language, used mostly by older men
-        /// the äynu are not a recognized ethnic group in china and are counted as uyghurs
-        /// not to be confused with the unrelated <see cref="Ainu"/> of japan
-        /// </summary>
-        [Cryptolect(WorldLanguages.Uyghur)]
-        [LanguageFamily(WorldLanguageFamilies.Turkic)]
-        [NumberOfSpeakers(2000, 7000)]
-        [WritingSystemUnknown]
-        [AlsoKnownAs("Aynu")]
-        Äynu,
+        [LanguageFamily(WorldLanguageFamilies.NaDene)]
+        [LastKnownFluentSpeakerDied(2012)]
+        [LastKnownNativeSpeakerDied(2022, 2023)]
+        [NoNativeSpeakersStatus(NoNativeSpeakersStatus.RevitalizingLimited)]
+        [NumberOfFluentSpeakers(0, 0)]
+        [NumberOfNativeSpeakers(0, 0)]
+        [WrittenInScripts(WritingScripts.Latin)]
+        Holikachuk,
 
         /// <summary>
         /// USA - California
@@ -1781,22 +1834,6 @@ namespace Existence.Earth.Languages
         [NumberOfNativeSpeakers(0, 0)]
         [WrittenInScripts(WritingScripts.Latin)]
         Klallam,
-
-        /// <summary>
-        /// USA - Alaska (Innoko River, the village of Holikachuk moved to Grayling in the 1960s), ISO 639-3 hoi
-        /// Last known fluent speaker: Wilson "Tiny" Deacon
-        /// Last known native speaker: Mary Deacon
-        /// athabaskan, one of alaska's 20 official alaska native languages under the 2014 state law, one of the least documented
-        /// revitalization rests on james kari's short 1978 dictionary and a learning course built by 7000 languages (Elizabeth Keating and linguist Giulia Oliverio)
-        /// </summary>
-        [LanguageFamily(WorldLanguageFamilies.NaDene)]
-        [LastKnownFluentSpeakerDied(2012)]
-        [LastKnownNativeSpeakerDied(2022, 2023)]
-        [NoNativeSpeakersStatus(NoNativeSpeakersStatus.RevitalizingLimited)]
-        [NumberOfFluentSpeakers(0, 0)]
-        [NumberOfNativeSpeakers(0, 0)]
-        [WrittenInScripts(WritingScripts.Latin)]
-        Holikachuk,
 
         /// <summary>
         /// Andaman Islands, India
