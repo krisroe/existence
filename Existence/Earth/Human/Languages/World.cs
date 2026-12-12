@@ -601,11 +601,16 @@ namespace Existence.Earth.Languages
         /// includes iranian persian (farsi) and dari (afghanistan), excludes <see cref="Tajik"/> (cyrillic script)
         /// ISO 639-3 fas macrolanguage (pes, prs)
         /// speaker numbers may include tajik speakers, check before relying on them
+        /// fertility pulls in both directions: high in afghanistan (dari), below replacement in iran, where speakers of other languages
+        /// (azerbaijani, kurdish, and others) also shift to persian, the only language of schooling
         /// </summary>
         [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [NumberOfFluentSpeakers(125000000, 140000000)] //125-140 million
         [NumberOfNativeSpeakers(75000000, 80000000)] //75-80 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.High, WorldLanguages.Tajik)]
+        [SpeakerTrend(SpeakerTrend.Growing)]
+        [SpeakerTrendDriver(SpeakerTrend.Growing, SpeakerTrendDrivers.Fertility | SpeakerTrendDrivers.LanguageShift | SpeakerTrendDrivers.LanguagePolicy)]
+        [SpeakerTrendDriver(SpeakerTrend.Shrinking, SpeakerTrendDrivers.Fertility | SpeakerTrendDrivers.Emigration)]
         [WrittenInScripts(WritingScripts.Arabic)]
         Persian,
 
@@ -653,6 +658,9 @@ namespace Existence.Earth.Languages
         [LanguageFamily(WorldLanguageFamilies.Turkic)]
         [NumberOfFluentSpeakers(88000000, 93000000)] //88-93 million
         [NumberOfNativeSpeakers(85000000, 88000000)] //85-88 million
+        [SpeakerTrend(SpeakerTrend.Stable)]
+        [SpeakerTrendDriver(SpeakerTrend.Growing, SpeakerTrendDrivers.LanguageShift | SpeakerTrendDrivers.Immigration)]
+        [SpeakerTrendDriver(SpeakerTrend.Shrinking, SpeakerTrendDrivers.Fertility | SpeakerTrendDrivers.Emigration)]
         [WrittenInScripts(WritingScripts.Latin)]
         Turkish,
 
@@ -682,12 +690,18 @@ namespace Existence.Earth.Languages
         [LanguageFamily(WorldLanguageFamilies.Dravidian)]
         [NumberOfFluentSpeakers(85000000, 100000000)] //85-100 million
         [NumberOfNativeSpeakers(82000000, 95000000)] //82-95 million
+        [SpeakerTrend(SpeakerTrend.Stable)]
+        [SpeakerTrendDriver(SpeakerTrend.Growing, SpeakerTrendDrivers.LanguagePolicy)]
+        [SpeakerTrendDriver(SpeakerTrend.Shrinking, SpeakerTrendDrivers.Fertility | SpeakerTrendDrivers.LanguageShift)]
         [WrittenInScripts(WritingScripts.Telugu)]
         Telugu,
 
         [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [NumberOfFluentSpeakers(86000000, 90000000)] //86-90 million
         [NumberOfNativeSpeakers(83000000, 85000000)] //83-85 million
+        [SpeakerTrend(SpeakerTrend.Growing)]
+        [SpeakerTrendDriver(SpeakerTrend.Growing, SpeakerTrendDrivers.LanguagePolicy | SpeakerTrendDrivers.Immigration)]
+        [SpeakerTrendDriver(SpeakerTrend.Shrinking, SpeakerTrendDrivers.Fertility | SpeakerTrendDrivers.LanguageShift)]
         [WrittenInScripts(WritingScripts.Devanagari)]
         Marathi,
 
@@ -715,6 +729,9 @@ namespace Existence.Earth.Languages
         [LanguageFamily(WorldLanguageFamilies.Dravidian)]
         [NumberOfFluentSpeakers(85000000, 90000000)] //85-90 million
         [NumberOfNativeSpeakers(75000000, 80000000)] //75-80 million
+        [SpeakerTrend(SpeakerTrend.Stable)]
+        [SpeakerTrendDriver(SpeakerTrend.Growing, SpeakerTrendDrivers.LanguagePolicy)]
+        [SpeakerTrendDriver(SpeakerTrend.Shrinking, SpeakerTrendDrivers.Fertility | SpeakerTrendDrivers.LanguageShift | SpeakerTrendDrivers.Emigration)]
         [WrittenInScripts(WritingScripts.Tamil)]
         Tamil,
 
@@ -770,6 +787,9 @@ namespace Existence.Earth.Languages
         [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [NumberOfFluentSpeakers(60000000, 65000000)] //60-65 million
         [NumberOfNativeSpeakers(56000000, 60000000)] //56-60 million
+        [SpeakerTrend(SpeakerTrend.Growing)]
+        [SpeakerTrendDriver(SpeakerTrend.Growing, SpeakerTrendDrivers.Fertility)]
+        [SpeakerTrendDriver(SpeakerTrend.Shrinking, SpeakerTrendDrivers.LanguageShift | SpeakerTrendDrivers.Emigration)]
         [WrittenInScripts(WritingScripts.Gujarati)]
         Gujarati,
 
@@ -872,6 +892,9 @@ namespace Existence.Earth.Languages
         [LanguageFamily(WorldLanguageFamilies.Dravidian)]
         [NumberOfFluentSpeakers(36000000, 40000000)] //36-40 million
         [NumberOfNativeSpeakers(35000000, 38000000)] //35-38 million
+        [SpeakerTrend(SpeakerTrend.Stable)]
+        [SpeakerTrendDriver(SpeakerTrend.Growing, SpeakerTrendDrivers.LanguagePolicy | SpeakerTrendDrivers.Immigration)]
+        [SpeakerTrendDriver(SpeakerTrend.Shrinking, SpeakerTrendDrivers.Fertility | SpeakerTrendDrivers.LanguageShift | SpeakerTrendDrivers.Emigration)]
         [WrittenInScripts(WritingScripts.Malayalam)]
         Malayalam,
 
@@ -1606,9 +1629,19 @@ namespace Existence.Earth.Languages
         [WrittenInScripts(WritingScripts.Latin)]
         Samoan,
 
+        /// <summary>
+        /// wales, with a small community in patagonia (y wladfa, chubut province, argentina), ISO 639-3 cym
+        /// the trend is unclear because the two main sources disagree: the census counted fewer speakers aged 3 and over in 2021 (about 538,000, 17.8%)
+        /// than in 2011 (about 562,000, 19.0%), while the annual population survey reports far more people who say they can speak welsh, and a rise
+        /// welsh-medium schooling and the welsh government's cymraeg 2050 target of a million speakers add learners, while the traditional heartlands
+        /// in the north and west lose speakers to language shift and to young people moving away
+        /// </summary>
         [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [NumberOfFluentSpeakers(300000, 560000)]
         [NumberOfNativeSpeakers(150000, 250000)]
+        [SpeakerTrend(SpeakerTrend.Unclear)]
+        [SpeakerTrendDriver(SpeakerTrend.Growing, SpeakerTrendDrivers.LanguagePolicy | SpeakerTrendDrivers.Revitalization)]
+        [SpeakerTrendDriver(SpeakerTrend.Shrinking, SpeakerTrendDrivers.LanguageShift | SpeakerTrendDrivers.Emigration)]
         [WrittenInScripts(WritingScripts.Latin)]
         Welsh,
 
