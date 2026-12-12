@@ -1698,6 +1698,22 @@ namespace Existence.Earth.Languages
         Taushiro,
 
         /// <summary>
+        /// Japan - Hokkaido, ISO 639-3 ain
+        /// usually treated as an isolate, hokkaido, sakhalin and kuril ainu are sometimes counted as separate languages of a small ainu family,
+        /// sakhalin and kuril ainu are extinct
+        /// assimilation policies from the meiji era on pushed the ainu to <see cref="Japanese"/>, by the late 20th century only a few elderly native speakers
+        /// remained, and whether any are still alive is unclear
+        /// japan recognized the ainu as an indigenous people in 2008 and passed the ainu promotion act in 2019, which supports the language but does not make it official
+        /// revitalization through classes, radio lessons, dictionaries and the upopoy national ainu museum (2020), with a small number of second language speakers
+        /// written in <see cref="WritingScripts.Katakana"/>, with small katakana for final consonants (Katakana Phonetic Extensions block), and in <see cref="WritingScripts.Latin"/>
+        /// </summary>
+        [Isolate]
+        [NumberOfFluentSpeakers(10, 100)]
+        [NumberOfNativeSpeakers(0, 10)]
+        [WrittenInScripts(WritingScripts.Katakana, WritingScripts.Latin)]
+        Ainu,
+
+        /// <summary>
         /// USA - California
         /// Last known native speaker: Marie Wilcox
         /// She did not maintain fluency thoughout her entire life, she lost fluency and gained it back later
