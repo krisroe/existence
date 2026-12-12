@@ -276,7 +276,7 @@ namespace Existence.Tests
 
         /// <summary>
         /// validates that in each Knesset where any political party has a T attribute, every political party that didn't
-        /// withdraw from the election and that needsAttribute accepts has one, and that the seats they give add up to the
+        /// withdraw from the election or split from a list after it and that needsAttribute accepts has one, and that the seats they give add up to the
         /// number of members of the Knesset. getNumberOfSeats reads the seats from the attribute, since the seat attributes
         /// share no base class
         /// </summary>
@@ -289,7 +289,7 @@ namespace Existence.Tests
                 Type? politicalParties = knesset.GetNestedType("PoliticalParties");
                 if (politicalParties == null) continue;
                 List<FieldInfo> fields = politicalParties.GetFields(BindingFlags.Public | BindingFlags.Static)
-                    .Where(f => f.GetCustomAttribute<WithdrewAttribute>() == null && needsAttribute(f))
+                    .Where(f => f.GetCustomAttribute<WithdrewAttribute>() == null && f.GetCustomAttribute<SplitFromListAfterElectionAttribute>() == null && needsAttribute(f))
                     .ToList();
                 if (!fields.Any(f => f.GetCustomAttribute<T>() != null)) continue;
                 iKnessets++;

@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<GovernmentFormation Election="2026-10-27.election.xml" PrimeMinister="EisenkotGadi">
+  <ConfidenceVote Date="2026-12-10" VotesFor="58" VotesAgainst="50" Abstained="11" Absent="1" />
+  <SeatChanges>
+    <SeatChange Date="2026-12-05" FromParty="Together" ToParty="Yashar" Seats="6" />
+    <SeatChange Date="2026-12-05" FromParty="Together" ToParty="Yesh Atid" Seats="5" />
+  </SeatChanges>
+  <Parties>
+    <Party Name="Likud" SeatsAfterElection="27" SeatsAtFormation="27" VotesFor="0" VotesAgainst="26" Abstained="0" Absent="1" />
+    <Party Name="Yashar" SeatsAfterElection="21" SeatsAtFormation="27" VotesFor="26" VotesAgainst="1" Abstained="0" Absent="0" InGovernment="true" />
+    <Party Name="Together" SeatsAfterElection="12" SeatsAtFormation="1" VotesFor="0" VotesAgainst="1" Abstained="0" Absent="0" SingleMember="BennettNaftali" />
+    <Party Name="Yesh Atid" SeatsAfterElection="0" SeatsAtFormation="5" VotesFor="5" VotesAgainst="0" Abstained="0" Absent="0" InGovernment="true" />
+    <Party Name="Joint List" SeatsAfterElection="11" SeatsAtFormation="11" VotesFor="0" VotesAgainst="0" Abstained="11" Absent="0" />
+    <Party Name="The Democrats" SeatsAfterElection="8" SeatsAtFormation="8" VotesFor="8" VotesAgainst="0" Abstained="0" Absent="0" InGovernment="true" />
+    <Party Name="Ra'am" SeatsAfterElection="8" SeatsAtFormation="8" VotesFor="8" VotesAgainst="0" Abstained="0" Absent="0" ConfidenceAndSupply="true" />
+    <Party Name="Yisrael Beiteinu" SeatsAfterElection="7" SeatsAtFormation="7" VotesFor="6" VotesAgainst="1" Abstained="0" Absent="0" InGovernment="true" />
+    <Party Name="Otzma Yehudit" SeatsAfterElection="7" SeatsAtFormation="7" VotesFor="0" VotesAgainst="7" Abstained="0" Absent="0" />
+    <Party Name="United Torah Judaism" SeatsAfterElection="7" SeatsAtFormation="7" VotesFor="5" VotesAgainst="2" Abstained="0" Absent="0" InGovernment="true" />
+    <Party Name="Shas" SeatsAfterElection="6" SeatsAtFormation="6" VotesFor="0" VotesAgainst="6" Abstained="0" Absent="0" />
+    <Party Name="Religious Zionism – Zehut" SeatsAfterElection="6" SeatsAtFormation="6" VotesFor="0" VotesAgainst="6" Abstained="0" Absent="0" />
+  </Parties>
+</GovernmentFormation>

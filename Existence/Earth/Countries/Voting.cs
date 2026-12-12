@@ -217,6 +217,17 @@ namespace Existence.Earth.Countries
     }
 
     /// <summary>
+    /// the political party didn't run on its own list in the election, but became its own faction in the parliament on
+    /// this date by splitting from the list it ran on, so its seats are counted in that list's election results
+    /// </summary>
+    public class SplitFromListAfterElectionAttribute : YearDateAttribute
+    {
+        public SplitFromListAfterElectionAttribute(int Year, int Month, int Day) : base(Year, Month, Day)
+        {
+        }
+    }
+
+    /// <summary>
     /// the politician was prime minister over the date range. EndDate is null while still in office
     /// </summary>
     public class PrimeMinisterAttribute : Attribute

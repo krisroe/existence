@@ -95,7 +95,9 @@ namespace Existence.Earth.Countries.Israel.Politics
         BenGvirItamar,
 
         /// <summary>
-        /// parents were American immigrants from San Francisco
+        /// parents were American immigrants from San Francisco. Ran in 2026 on Together, a joint list he formed with Yesh
+        /// Atid, then oddly refused to back an Eisenkot government relying on the Joint List, so six of his seven MKs left
+        /// for Yashar and Yesh Atid split off, leaving him as Together's only member
         /// </summary>
         [Gender(Gender.Male)]
         [EthnicGroups((int)JewishEthnicDivisionsLevel1.Ashkenazi)]
@@ -113,6 +115,7 @@ namespace Existence.Earth.Countries.Israel.Politics
         /// </summary>
         [Gender(Gender.Male)]
         [EthnicGroups((int)JewishEthnicDivisionsLevel2.Moroccan)]
+        [CurrentPrimeMinister]
         EisenkotGadi,
 
         /// <summary>
@@ -214,7 +217,6 @@ namespace Existence.Earth.Countries.Israel.Politics
         /// </summary>
         [Gender(Gender.Male)]
         [EthnicGroups((int)JewishEthnicDivisionsLevel2.Litvak)]
-        [CurrentPrimeMinister]
         NetanyahuBenjamin,
 
         [Gender(Gender.Male)]
@@ -421,9 +423,16 @@ namespace Existence.Earth.Countries.Israel.Politics
         [PrimeMinister((int)IsraeliPoliticians.LapidYair, 2022, 7, 1, 2022, 12, 29)]
         public static class v21 { }
 
-        [PrimeMinister((int)IsraeliPoliticians.NetanyahuBenjamin, 2022, 12, 29)]
-        [CurrentPrimeMinister]
+        [PrimeMinister((int)IsraeliPoliticians.NetanyahuBenjamin, 2022, 12, 29, 2026, 12, 10)]
         public static class v22 { }
+
+        /// <summary>
+        /// 38th government, a minority coalition approved 58-50 with Ra'am's support from outside it and the Joint List
+        /// abstaining
+        /// </summary>
+        [PrimeMinister((int)IsraeliPoliticians.EisenkotGadi, 2026, 12, 10)]
+        [CurrentPrimeMinister]
+        public static class v23 { }
     }
 
     /// <summary>
@@ -783,76 +792,6 @@ namespace Existence.Earth.Countries.Israel.Politics
                 [JointListNumberOfSeats(7)]
                 UnitedTorahJudaism,
             }
-
-            /// <summary>
-            /// how the leftover seats were distributed. Surplus vote agreements come first, ordered by the combined votes
-            /// of both sides, with one PoliticalParties attribute per side listing every party on that side's list.
-            /// Lists that passed the threshold without an agreement follow, ordered by votes. Under the Bader-Ofer
-            /// method, the lists that passed the threshold had 4,347,342 votes between them, for a quota of about
-            /// 36,228 votes per seat. Whole quotas filled 113 seats, and the 7 leftover seats went one at a time to the
-            /// list (or pair of lists in an agreement) with the highest votes per seat if it got one more, then within
-            /// a pair to the list with the higher average:
-            /// 114th: Shas + UTJ -> Shas
-            /// 115th: Yesh Atid + National Unity -> National Unity
-            /// 116th: Likud + Religious Zionism -> Likud
-            /// 117th: Hadash-Ta'al (no agreement)
-            /// 118th: Yisrael Beiteinu (no agreement)
-            /// 119th: Yesh Atid + National Unity -> Yesh Atid
-            /// 120th: Likud + Religious Zionism -> Likud
-            /// Without any agreements, the 120th seat would have gone to Labor instead of Likud.
-            /// </summary>
-            public static class LeftoverSeatDistribution
-            {
-                /// <summary>
-                /// surplus vote agreement, 1,631,806 combined votes. Both leftover seats (116th and 120th) went to Likud:
-                /// Likud 30 -> 32, Religious Zionism stayed at 14
-                /// </summary>
-                [PoliticalParties((int)PoliticalParties.Likud)]
-                [PoliticalParties((int)PoliticalParties.ReligiousZionistParty, (int)PoliticalParties.OtzmaYehudit, (int)PoliticalParties.Noam)]
-                public static class No1 { }
-
-                /// <summary>
-                /// surplus vote agreement, 1,279,917 combined votes. One leftover seat each: National Unity 11 -> 12
-                /// (115th), Yesh Atid 23 -> 24 (119th)
-                /// </summary>
-                [PoliticalParties((int)PoliticalParties.YeshAtid)]
-                [PoliticalParties((int)PoliticalParties.BlueAndWhiteNationalUnity, (int)PoliticalParties.NewHope)]
-                public static class No2 { }
-
-                /// <summary>
-                /// surplus vote agreement, 673,158 combined votes. One leftover seat (114th) went to Shas: Shas 10 -> 11,
-                /// UTJ stayed at 7
-                /// </summary>
-                [PoliticalParties((int)PoliticalParties.Shas)]
-                [PoliticalParties((int)PoliticalParties.UnitedTorahJudaism)]
-                public static class No3 { }
-
-                /// <summary>
-                /// surplus vote agreement, 326,785 combined votes. Annulled when Meretz fell below the threshold, so Labor
-                /// competed for leftover seats alone and got none, staying at 4
-                /// </summary>
-                [PoliticalParties((int)PoliticalParties.Labor)]
-                [PoliticalParties((int)PoliticalParties.Meretz)]
-                public static class No4 { }
-
-                /// <summary>
-                /// no agreement, 213,687 votes. Got one leftover seat (118th): 5 -> 6
-                /// </summary>
-                [PoliticalParties((int)PoliticalParties.YisraelBeiteinu)]
-                public static class No5 { }
-
-                /// <summary>
-                /// no agreement, 194,047 votes. Got no leftover seat, staying at 5
-                /// </summary>
-                [PoliticalParties((int)PoliticalParties.UnitedArabList)]
-                public static class No6 { }
-
-                /// <summary>
-                /// no agreement, 178,735 votes. Got one leftover seat (117th): 4 -> 5
-                /// </summary>
-                [PoliticalParties((int)PoliticalParties.HadashTaʼal)]
-                public static class No7 { }
-            }
         }
 
         [ElectionDate(2026, 10, 27)]
@@ -863,7 +802,8 @@ namespace Existence.Earth.Countries.Israel.Politics
         {
             /// <summary>
             /// major lists running in the 2026 election, one entry per list on the ballot. The component parties of joint
-            /// lists are in Factions. Minor lists not expected to pass the threshold are left out
+            /// lists are in Factions. Minor lists not expected to pass the threshold are left out. Parties that split from a
+            /// list into their own Knesset faction after the election are added, with SplitFromListAfterElection
             /// </summary>
             public enum PoliticalParties
             {
@@ -962,6 +902,7 @@ namespace Existence.Earth.Countries.Israel.Politics
                 [NumberOfSeatsIPredicted(6, Correctness.Incorrect, Constants.MY_NUMBERS_WERE_BASED_ON_EXIT_POLLING_THAT_WAS_INACCURATE)]
                 [NumberOfSeats(8)]
                 [VotePercentage(6.44)]
+                [Government]
                 TheDemocrats,
 
                 /// <summary>
@@ -990,6 +931,7 @@ namespace Existence.Earth.Countries.Israel.Politics
                 [NumberOfSeatsIPredicted(6, Correctness.Incorrect, Constants.MY_NUMBERS_WERE_BASED_ON_EXIT_POLLING_THAT_WAS_INACCURATE)]
                 [NumberOfSeats(7)]
                 [VotePercentage(5.49)]
+                [Government]
                 UnitedTorahJudaism,
 
                 /// <summary>
@@ -1002,7 +944,19 @@ namespace Existence.Earth.Countries.Israel.Politics
                 [NumberOfSeatsIPredicted(21, Correctness.Correct)]
                 [NumberOfSeats(21)]
                 [VotePercentage(16.05)]
+                [Government]
                 Yashar,
+
+                /// <summary>
+                /// ran as part of Together, then split off as its own faction under its own name, so its seats are counted
+                /// in Together's
+                /// </summary>
+                [Zionist]
+                [ZionistType(ZionistTypes.Ideological)]
+                [PoliticalPartyLeader((int)IsraeliPoliticians.LapidYair)]
+                [SplitFromListAfterElection(2026, 12, 5)]
+                [Government]
+                YeshAtid,
 
                 [Zionist]
                 [ZionistType(ZionistTypes.Ideological)]
@@ -1010,6 +964,7 @@ namespace Existence.Earth.Countries.Israel.Politics
                 [NumberOfSeatsIPredicted(10, Correctness.Incorrect, Constants.MY_NUMBERS_WERE_BASED_ON_EXIT_POLLING_THAT_WAS_INACCURATE)]
                 [NumberOfSeats(7)]
                 [VotePercentage(5.93)]
+                [Government]
                 YisraelBeiteinu,
             }
 
@@ -1148,7 +1103,6 @@ namespace Existence.Earth.Countries.Israel.Politics
                 UnitedTorahJudaism,
             }
 
-            //Found predicted number of seats on wikipedia
             /// <summary>
             /// my personal, simplified view of how the 2026 election shakes out: the change coalition, which I guess ends
             /// up winning, the conservative opposition (Likud and its allies, out of power after the election in my view),
@@ -1244,71 +1198,6 @@ namespace Existence.Earth.Countries.Israel.Politics
                 [AfterPoliticalPartiesAndFactions(PoliticalParties.Raʼam)]
                 [AfterPreviousElectionVotePercentage(4.07)]
                 UnitedArabList,
-            }
-
-            /// <summary>
-            /// how the leftover seats were distributed. Surplus vote agreements signed by the 2026-10-16 deadline come
-            /// first, ordered by the combined votes of both sides, with one PoliticalParties attribute per side. Lists
-            /// that passed the threshold without an agreement follow, ordered by votes. The agreement between two minor
-            /// lists (Eternal Covenant and Fixing the Electoral and Governing System) is left out, since neither is in
-            /// PoliticalParties and both fell below the threshold. Under the Bader-Ofer method, the lists that passed the
-            /// threshold had 5,384,948 votes between them, for a quota of about 44,875 votes per seat. Whole quotas filled
-            /// 115 seats, and the 5 leftover seats went one at a time to the list (or pair of lists in an agreement) with
-            /// the highest votes per seat if it got one more, then within a pair to the list with the higher average:
-            /// 116th: UTJ + Shas -> UTJ
-            /// 117th: Together + Yisrael Beiteinu -> Together
-            /// 118th: Likud + Religious Zionist Party-Zehut -> Likud
-            /// 119th: Yashar + The Democrats -> Yashar
-            /// 120th: Joint List + Ra'am -> Ra'am
-            /// Without any agreements, the 120th seat would have gone to Shas instead of Ra'am.
-            /// </summary>
-            public static class LeftoverSeatDistribution
-            {
-                /// <summary>
-                /// surplus vote agreement, 1,458,140 combined votes. One leftover seat (118th) went to Likud: Likud 26 -> 27,
-                /// Religious Zionist Party-Zehut stayed at 6
-                /// </summary>
-                [PoliticalParties((int)PoliticalParties.Likud)]
-                [PoliticalParties((int)PoliticalParties.ReligiousZionistPartyZehut)]
-                public static class No1 { }
-
-                /// <summary>
-                /// surplus vote agreement, 1,279,907 combined votes. One leftover seat (119th) went to Yashar: Yashar 20 -> 21,
-                /// The Democrats stayed at 8
-                /// </summary>
-                [PoliticalParties((int)PoliticalParties.Yashar)]
-                [PoliticalParties((int)PoliticalParties.TheDemocrats)]
-                public static class No2 { }
-
-                /// <summary>
-                /// surplus vote agreement, 869,468 combined votes. One leftover seat (117th) went to Together: Together
-                /// 11 -> 12, Yisrael Beiteinu stayed at 7
-                /// </summary>
-                [PoliticalParties((int)PoliticalParties.Together)]
-                [PoliticalParties((int)PoliticalParties.YisraelBeiteinu)]
-                public static class No3 { }
-
-                /// <summary>
-                /// surplus vote agreement, 838,475 combined votes. One leftover seat (120th) went to Ra'am: Ra'am 7 -> 8,
-                /// Joint List stayed at 11
-                /// </summary>
-                [PoliticalParties((int)PoliticalParties.JointList)]
-                [PoliticalParties((int)PoliticalParties.Raʼam)]
-                public static class No4 { }
-
-                /// <summary>
-                /// surplus vote agreement, 612,165 combined votes. One leftover seat (116th) went to UTJ: UTJ 6 -> 7, Shas
-                /// stayed at 6
-                /// </summary>
-                [PoliticalParties((int)PoliticalParties.Shas)]
-                [PoliticalParties((int)PoliticalParties.UnitedTorahJudaism)]
-                public static class No5 { }
-
-                /// <summary>
-                /// no agreement, 326,793 votes. Got no leftover seat, staying at 7
-                /// </summary>
-                [PoliticalParties((int)PoliticalParties.OtzmaYehudit)]
-                public static class No6 { }
             }
         }
     }
