@@ -1,7 +1,4 @@
-﻿using System;
-using Existence.Earth.Alphabet;
-
-namespace Existence.Earth.Languages
+﻿namespace Existence.Earth.Languages
 {
     /// <summary>
     /// writing systems that can be used to write a <see cref="WorldLanguages"/> value
@@ -205,86 +202,5 @@ namespace Existence.Earth.Languages
         [UnicodeEncodingDetail("Fully encoded, added in Unicode 7.0 (2014). Font and keyboard support is limited.")]
         [WritingScriptDirection(WritingDirections.LeftToRight)]
         PahawhHmong,
-    }
-
-    public enum WritingDirections
-    {
-        /// <summary>
-        /// characters run left to right in horizontal lines, lines progress top to bottom
-        /// </summary>
-        LeftToRight,
-
-        /// <summary>
-        /// characters run right to left in horizontal lines, numbers and embedded left to right text still run left to right
-        /// </summary>
-        RightToLeft,
-
-        /// <summary>
-        /// characters run top to bottom in vertical columns, columns progress right to left (Chinese, Japanese, Korean)
-        /// </summary>
-        TopToBottomColumnsRightToLeft,
-
-        /// <summary>
-        /// characters run top to bottom in vertical columns, columns progress left to right (Mongolian)
-        /// </summary>
-        TopToBottomColumnsLeftToRight,
-    }
-
-    public class WritingScriptDirectionAttribute : Attribute
-    {
-        public WritingDirections Direction { get; set; }
-        public WritingScriptDirectionAttribute(WritingDirections Direction)
-        {
-            this.Direction = Direction;
-        }
-    }
-
-    /// <summary>
-    /// the directions a script can be written in, most commonly used first
-    /// </summary>
-    public class WritingScriptDirectionsAttribute : Attribute
-    {
-        public WritingDirections[] Directions { get; set; }
-        public WritingScriptDirectionsAttribute(params WritingDirections[] Directions)
-        {
-            this.Directions = Directions;
-        }
-    }
-
-    public class UnicodeEncodingDetailAttribute : TextAttribute
-    {
-        public string Detail
-        {
-            get
-            {
-                return base.Text;
-            }
-            set
-            {
-                base.Text = value;
-            }
-        }
-        public UnicodeEncodingDetailAttribute(string Detail) : base(Detail)
-        {
-        }
-    }
-
-    /// <summary>
-    /// the scripts a language can be written in, most commonly used first
-    /// </summary>
-    public class WrittenInScriptsAttribute : Attribute
-    {
-        public WritingScripts[] Scripts { get; set; }
-        public WrittenInScriptsAttribute(params WritingScripts[] Scripts)
-        {
-            this.Scripts = Scripts;
-        }
-    }
-
-    /// <summary>
-    /// no known writing system of its own, e.g. only recorded in linguists' phonetic transcriptions
-    /// </summary>
-    public class WritingSystemUnknownAttribute : Attribute
-    {
     }
 }
