@@ -124,6 +124,33 @@ namespace Existence.Earth.Languages
     }
 
     /// <summary>
+    /// a cryptolect, or secret language: a way of speaking that a group uses so that outsiders cannot follow what is said
+    /// it is usually not a full language of its own, speakers keep the grammar of the BaseLanguage, the everyday language around them,
+    /// and swap in vocabulary outsiders do not know, borrowed from another language, made up, or disguised by changing the shape of base language words
+    /// typically used by marginalized, itinerant or criminal groups and trades
+    /// speakers grow up in the base language and learn the secret vocabulary alongside it, so they rarely have native speakers of their own
+    /// <see cref="LanguageFamilyAttribute"/> is still applied, following the family of the BaseLanguage whose grammar it keeps
+    /// </summary>
+    public class CryptolectAttribute : Attribute
+    {
+        public WorldLanguages BaseLanguage { get; set; }
+        public CryptolectAttribute(WorldLanguages BaseLanguage)
+        {
+            this.BaseLanguage = BaseLanguage;
+        }
+    }
+
+    /// <summary>
+    /// the same concept as <see cref="CryptolectAttribute"/>, which is the term used on <see cref="WorldLanguages"/> values
+    /// </summary>
+    public class SecretLanguageAttribute : CryptolectAttribute
+    {
+        public SecretLanguageAttribute(WorldLanguages BaseLanguage) : base(BaseLanguage)
+        {
+        }
+    }
+
+    /// <summary>
     /// a language deliberately created by a person or group rather than descended from an earlier language
     /// </summary>
     public class ConstructedAttribute : Attribute

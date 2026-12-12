@@ -650,8 +650,24 @@ namespace Existence.Earth.Languages
         [LanguageFamily(WorldLanguageFamilies.Turkic)]
         [NumberOfFluentSpeakers(40000000, 50000000)] //40-50 million
         [NumberOfNativeSpeakers(35000000, 45000000)] //35-45 million
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.Uyghur)]
         [WrittenInScripts(WritingScripts.Latin, WritingScripts.Cyrillic, WritingScripts.Arabic)]
         Uzbek,
+
+        /// <summary>
+        /// China - Xinjiang, also spoken by minorities in kazakhstan, kyrgyzstan and uzbekistan and by the diaspora in turkey, ISO 639-3 uig
+        /// karluk branch of turkic, its closest relative is <see cref="Uzbek"/>
+        /// official in the xinjiang uyghur autonomous region alongside <see cref="Mandarin"/>, but since the late 2010s schooling in xinjiang has moved
+        /// largely to mandarin and uyghur-language teaching and publishing have been cut back
+        /// written in a reformed <see cref="WritingScripts.Arabic"/> alphabet (uyghur ereb yéziqi) in china that writes all vowels, in
+        /// <see cref="WritingScripts.Cyrillic"/> in central asia, and in a <see cref="WritingScripts.Latin"/> alphabet (uyghur latin yéziqi) mostly online and in the diaspora
+        /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.Turkic)]
+        [NumberOfFluentSpeakers(11000000, 12000000)] //11-12 million
+        [NumberOfNativeSpeakers(10000000, 11500000)] //10-11.5 million
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.Uzbek)]
+        [WrittenInScripts(WritingScripts.Arabic, WritingScripts.Cyrillic, WritingScripts.Latin)]
+        Uyghur,
 
         /// <summary>
         /// india (punjab state) and diaspora, gurmukhi script, ISO 639-3 pan
@@ -1716,11 +1732,12 @@ namespace Existence.Earth.Languages
         /// <summary>
         /// China - Xinjiang (around Hotan, Kashgar and Yarkand), ISO 639-3 aib
         /// a secret language (cryptolect) of the äynu (abdal), a small, historically stigmatized and itinerant group, used so outsiders cannot follow
-        /// uyghur grammar with mostly persian core vocabulary, so it is classed as turkic, some linguists call it a mixed language
+        /// <see cref="Uyghur"/> grammar with mostly <see cref="Persian"/> core vocabulary, so it is classed as turkic, some linguists call it a mixed language
         /// speakers use ordinary uyghur at home and among outsiders, so it is learned alongside uyghur rather than as a first language, used mostly by older men
         /// the äynu are not a recognized ethnic group in china and are counted as uyghurs
         /// not to be confused with the unrelated <see cref="Ainu"/> of japan
         /// </summary>
+        [Cryptolect(WorldLanguages.Uyghur)]
         [LanguageFamily(WorldLanguageFamilies.Turkic)]
         [NumberOfSpeakers(2000, 7000)]
         [WritingSystemUnknown]
