@@ -343,11 +343,18 @@ namespace Existence.Earth.Languages
         /// shrinking by more than about 5% a decade
         /// </summary>
         Shrinking,
+
+        /// <summary>
+        /// strong forces are known to be acting on the language, but their net effect on the number of speakers cannot be measured,
+        /// e.g. because reliable data is not available (<see cref="WorldLanguages.Uyghur"/>)
+        /// </summary>
+        Unclear,
     }
 
     /// <summary>
     /// specific reasons driving a <see cref="SpeakerTrend"/>, only listed when one stands out,
-    /// for <see cref="SpeakerTrend.Stable"/> they are the forces that offset each other (e.g. low fertility offset by immigration)
+    /// for <see cref="SpeakerTrend.Stable"/> they are the forces that offset each other (e.g. low fertility offset by immigration),
+    /// for <see cref="SpeakerTrend.Unclear"/> they are the forces known to be acting on the language
     /// </summary>
     [Flags]
     public enum SpeakerTrendDrivers
@@ -415,7 +422,7 @@ namespace Existence.Earth.Languages
 
     /// <summary>
     /// the general trend of a language when its native and fluent speaker counts are moving in the same direction,
-    /// left off when the data is too thin to tell
+    /// left off when the trend has not been looked into yet, <see cref="SpeakerTrend.Unclear"/> is for when it has been and no direction can be given
     /// </summary>
     public class SpeakerTrendAttribute : SpeakerTrendAttributeBase
     {
@@ -804,8 +811,8 @@ namespace Existence.Earth.Languages
         [WrittenInScripts(WritingScripts.Latin)]
         Igbo,
 
-        [FluentSpeakerTrend(SpeakerTrend.Stable, SpeakerTrendDrivers.LanguageShift | SpeakerTrendDrivers.LanguagePolicy)]
         [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
+        [FluentSpeakerTrend(SpeakerTrend.Stable, SpeakerTrendDrivers.LanguageShift | SpeakerTrendDrivers.LanguagePolicy)]
         [NativeSpeakerTrend(SpeakerTrend.Shrinking, SpeakerTrendDrivers.Fertility | SpeakerTrendDrivers.Emigration)]
         [NumberOfFluentSpeakers(40000000, 50000000)] //40-50 million
         [NumberOfNativeSpeakers(30000000, 35000000)] //30-35 million
@@ -1035,6 +1042,7 @@ namespace Existence.Earth.Languages
         [NumberOfFluentSpeakers(11000000, 12000000)] //11-12 million
         [NumberOfNativeSpeakers(10000000, 11500000)] //10-11.5 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.Uzbek)]
+        [SpeakerTrend(SpeakerTrend.Unclear, SpeakerTrendDrivers.Fertility | SpeakerTrendDrivers.Suppression)]
         [WrittenInScripts(WritingScripts.Arabic, WritingScripts.Cyrillic, WritingScripts.Latin)]
         Uyghur,
 
@@ -1100,8 +1108,8 @@ namespace Existence.Earth.Languages
         /// also speak spanish or french. not an official language of the european union, though it can be used in
         /// some of its institutions
         /// </summary>
-        [FluentSpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.LanguagePolicy | SpeakerTrendDrivers.SecondLanguageLearning)]
         [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
+        [FluentSpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.LanguagePolicy | SpeakerTrendDrivers.SecondLanguageLearning)]
         [NativeSpeakerTrend(SpeakerTrend.Stable)]
         [NumberOfFluentSpeakers(9000000, 10000000)] //9-10 million
         [NumberOfNativeSpeakers(4000000, 4500000)] //4-4.5 million
@@ -1542,8 +1550,8 @@ namespace Existence.Earth.Languages
         /// standard basque (euskara batua) was set by the basque language academy (euskaltzaindia) from 1968, the dialects can differ a great deal
         /// suppressed in public life under franco, revived since the 1980s through basque-medium schooling, so many speakers learned it as a second language
         /// </summary>
-        [FluentSpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.Revitalization | SpeakerTrendDrivers.LanguagePolicy)]
         [Isolate]
+        [FluentSpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.Revitalization | SpeakerTrendDrivers.LanguagePolicy)]
         [NativeSpeakerTrend(SpeakerTrend.Stable)]
         [NumberOfFluentSpeakers(850000, 950000)]
         [NumberOfNativeSpeakers(400000, 500000)]
@@ -1754,8 +1762,8 @@ namespace Existence.Earth.Languages
         [WrittenInScripts(WritingScripts.Latin)]
         FrenchCreoleSeychelles,
 
-        [FluentSpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.Revitalization | SpeakerTrendDrivers.LanguagePolicy)]
         [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
+        [FluentSpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.Revitalization | SpeakerTrendDrivers.LanguagePolicy)]
         [NativeSpeakerTrend(SpeakerTrend.Shrinking, SpeakerTrendDrivers.LanguageShift)]
         [NumberOfFluentSpeakers(150000, 200000)]
         [NumberOfNativeSpeakers(40000, 80000)]
@@ -1765,8 +1773,8 @@ namespace Existence.Earth.Languages
         /// <summary>
         /// new zealand, te reo māori, written with macrons for long vowels, ISO 639-3 mri
         /// </summary>
-        [FluentSpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.Revitalization | SpeakerTrendDrivers.LanguagePolicy)]
         [LanguageFamily(WorldLanguageFamilies.Austronesian)]
+        [FluentSpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.Revitalization | SpeakerTrendDrivers.LanguagePolicy)]
         [NumberOfFluentSpeakers(150000, 190000)]
         [NumberOfNativeSpeakers(20000, 50000)]
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.MaoriCookIslands)]
@@ -1789,9 +1797,9 @@ namespace Existence.Earth.Languages
         /// kuno meyer and other 19th century scholars traced the disguised vocabulary to irish, some of it preserves older irish forms, so the language is likely several centuries old
         /// often kept hidden from outsiders, so speaker counts are rough; ireland recognized irish travellers as an ethnic minority in 2017
         /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [AlsoKnownAs("Gammon")]
         [Cryptolect(WorldLanguages.English)]
-        [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [NumberOfFluentSpeakers(30000, 86000)]
         [NumberOfNativeSpeakers(30000, 86000)]
         [WrittenInScripts(WritingScripts.Latin)]
@@ -1816,8 +1824,8 @@ namespace Existence.Earth.Languages
         /// <summary>
         /// scotland, mainly the highlands and western isles
         /// </summary>
-        [FluentSpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.Revitalization)]
         [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
+        [FluentSpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.Revitalization)]
         [NativeSpeakerTrend(SpeakerTrend.Shrinking, SpeakerTrendDrivers.LanguageShift)]
         [NumberOfFluentSpeakers(57000, 70000)]
         [NumberOfNativeSpeakers(20000, 35000)]
@@ -1925,8 +1933,8 @@ namespace Existence.Earth.Languages
         /// the äynu are not a recognized ethnic group in china and are counted as uyghurs
         /// not to be confused with the unrelated <see cref="Ainu"/> of japan
         /// </summary>
-        [Cryptolect(WorldLanguages.Uyghur)]
         [LanguageFamily(WorldLanguageFamilies.Turkic)]
+        [Cryptolect(WorldLanguages.Uyghur)]
         [NumberOfSpeakers(2000, 7000)]
         [WritingSystemUnknown]
         [AlsoKnownAs("Aynu")]
@@ -2003,9 +2011,9 @@ namespace Existence.Earth.Languages
         /// some words passed into british english (naff, zhoosh); since the 2000s it has had a small revival as heritage, but no reliable count of speakers exists
         /// placed with the smallest living languages rather than with the languages whose last native speaker has died
         /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [AlsoKnownAs("Parlyaree")]
         [Cryptolect(WorldLanguages.English)]
-        [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [NoNativeSpeakersStatus(NoNativeSpeakersStatus.NeverHadNativeSpeakers)]
         [WrittenInScripts(WritingScripts.Latin)]
         Polari,
