@@ -647,6 +647,17 @@ namespace Existence.Earth.Languages
         [WrittenInScripts(WritingScripts.Gurmukhi)]
         PunjabiEasternIndia,
 
+        /// <summary>
+        /// kerala, lakshadweep and mahé (puducherry) in india, and the large keralite diaspora in the persian gulf states, ISO 639-3 mal
+        /// the official language of kerala and one of the 22 languages of india's eighth schedule, declared a classical language of india in 2013
+        /// split from <see cref="Tamil"/> around the 9th-13th centuries, and has absorbed far more sanskrit vocabulary than tamil
+        /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.Dravidian)]
+        [NumberOfFluentSpeakers(36000000, 40000000)] //36-40 million
+        [NumberOfNativeSpeakers(35000000, 38000000)] //35-38 million
+        [WrittenInScripts(WritingScripts.Malayalam)]
+        Malayalam,
+
         [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [NumberOfFluentSpeakers(28000000, 32000000)] //28-32 million
         [NumberOfNativeSpeakers(24000000, 26000000)] //24-26 million

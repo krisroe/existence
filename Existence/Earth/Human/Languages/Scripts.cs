@@ -68,6 +68,13 @@ namespace Existence.Earth.Languages
         [WritingScriptDirection(WritingDirections.LeftToRight)]
         Telugu,
 
+        /// <summary>
+        /// kerala, a 1971 spelling reform simplified many conjunct consonants, but the traditional forms are still common in print and fonts
+        /// </summary>
+        [UnicodeEncodingDetail("Fully encoded. Chillu letters (vowelless final consonants) were given their own code points in Unicode 5.1 (2008), before which they were written as a consonant plus virama plus zero width joiner, so the same word can be stored two ways. Whether conjuncts appear in traditional or reformed shapes depends on the font.")]
+        [WritingScriptDirection(WritingDirections.LeftToRight)]
+        Malayalam,
+
         [UnicodeEncodingDetail("Fully encoded. Words are written without spaces between them, so line breaking and word search need a dictionary rather than just the encoding.")]
         [WritingScriptDirection(WritingDirections.LeftToRight)]
         Thai,
