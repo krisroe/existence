@@ -328,6 +328,8 @@ namespace Existence.Earth.Languages
         [WrittenInScripts(WritingScripts.Latin)]
         [MutuallyIntelligibleWrittenWith(WritingScripts.Latin, LevelOfIntelligibility.High, WorldLanguages.Spanish)]
         [MutuallyIntelligibleWrittenWith(WritingScripts.Latin, LevelOfIntelligibility.Partial, WorldLanguages.Italian)]
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.High, WorldLanguages.Galician)]
+        [MutuallyIntelligibleWrittenWith(WritingScripts.Latin, LevelOfIntelligibility.High, WorldLanguages.Galician)]
         Portuguese,
 
         /// <summary>
@@ -1065,6 +1067,22 @@ namespace Existence.Earth.Languages
         Slovene,
 
         /// <summary>
+        /// galicia in northwestern spain, a romance language, ISO 639-3 glg
+        /// galician and <see cref="Portuguese"/> descend from medieval galician-portuguese and are still highly intelligible;
+        /// reintegrationists regard galician as a variety of portuguese and write it in portuguese spelling, but the official standard
+        /// of the royal galician academy (RAG) uses a spelling closer to <see cref="Spanish"/>
+        /// co-official with spanish in galicia under its statute of autonomy (1981), also spoken in neighbouring parts of asturias, león and zamora
+        /// nearly all speakers also speak spanish, and the share who use it as their main language has been falling, especially in cities and among younger people
+        /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
+        [NumberOfFluentSpeakers(2200000, 2600000)] //2.2-2.6 million
+        [NumberOfNativeSpeakers(1800000, 2200000)] //1.8-2.2 million
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.High, WorldLanguages.Portuguese)]
+        [WrittenInScripts(WritingScripts.Latin)]
+        [MutuallyIntelligibleWrittenWith(WritingScripts.Latin, LevelOfIntelligibility.High, WorldLanguages.Portuguese)]
+        Galician,
+
+        /// <summary>
         /// north macedonia, a south slavic language, ISO 639-3 mkd. standardized in 1945 on the basis of west-central
         /// dialects (prilep, bitola, veles), written in its own cyrillic alphabet. part of a dialect continuum with
         /// <see cref="Bulgarian"/>, with high mutual intelligibility; bulgaria has long regarded it as a dialect of bulgarian, a
@@ -1215,6 +1233,23 @@ namespace Existence.Earth.Languages
         [NumberOfNativeSpeakers(150000, 250000)]
         [WrittenInScripts(WritingScripts.Latin)]
         Welsh,
+
+        /// <summary>
+        /// southern france, the occitan valleys of italy's piedmont, and the val d'aran in catalonia, a romance language, ISO 639-3 oci
+        /// includes aranese, the variety of gascon spoken in the val d'aran (about 4,000-5,000 speakers), which catalonia's 2006 statute of autonomy
+        /// makes official throughout catalonia as "the occitan language, called aranese in aran"; grouped here because the dialects are largely intelligible
+        /// main dialects are provençal, languedocien, gascon, limousin, auvergnat and vivaro-alpine; written with the classical norm (based on alibert, 1935)
+        /// or, for provençal, the mistralian norm based on french spelling
+        /// no official status in france (constitution article 2), the medieval language of the troubadours, it declined sharply in the 20th century,
+        /// most native speakers are elderly, and speaker estimates vary widely
+        /// closely related to <see cref="Catalan"/>
+        /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
+        [NumberOfFluentSpeakers(200000, 500000)]
+        [NumberOfNativeSpeakers(100000, 200000)]
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.Catalan)]
+        [WrittenInScripts(WritingScripts.Latin)]
+        Occitan,
 
         [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [NumberOfFluentSpeakers(350000, 400000)]

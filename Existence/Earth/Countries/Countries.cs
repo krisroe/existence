@@ -2065,6 +2065,12 @@ namespace Existence.Earth.Countries
         [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.English)]
         SouthSudan,
 
+        /// <summary>
+        /// article 3 of the constitution lets the other languages of spain be co-official in their autonomous communities under their statutes of autonomy:
+        /// <see cref="WorldLanguages.Catalan"/> in catalonia, the balearic islands and valencia (as valencian),
+        /// <see cref="WorldLanguages.Basque"/> in the basque autonomous community and the basque-speaking zone of navarre,
+        /// <see cref="WorldLanguages.Galician"/> in galicia, and <see cref="WorldLanguages.Occitan"/> (called aranese) in catalonia
+        /// </summary>
         [UnitedNationsMembership(1955, 12, 14)]
         [Capital((int)WorldCities.SpainMadrid)]
         [LargestCity((int)WorldCities.SpainMadrid)]
