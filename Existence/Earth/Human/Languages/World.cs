@@ -1,5 +1,6 @@
 ﻿using System;
 using Existence.Earth.Alphabet;
+using Existence.Earth.Countries;
 using Existence.Earth.Human;
 using Existence.Time;
 
@@ -465,12 +466,20 @@ namespace Existence.Earth.Languages
     /// one force acting on a language's number of speakers and the direction it pulls, applied once per direction when forces pull
     /// in different directions (e.g. <see cref="WorldLanguages.Welsh"/>, where language policy adds speakers and language shift removes them),
     /// the overall result goes in <see cref="SpeakerTrendAttribute"/> (or <see cref="NativeSpeakerTrendAttribute"/> and <see cref="FluentSpeakerTrendAttribute"/>)
+    /// <see cref="Country"/> is where the force applies, when it applies in only one of the places the language is spoken
+    /// (e.g. <see cref="WorldLanguages.Persian"/>, with fertility above replacement in afghanistan and below replacement in iran),
+    /// or null when it applies everywhere (attribute parameters can't be nullable, so leave it out to get null)
     /// </summary>
     [AttributeUsage(AttributeTargets.All, AllowMultiple = true)]
     public class SpeakerTrendDriverAttribute : SpeakerTrendAttributeBase
     {
+        public CountryLikeThings? Country { get; set; }
         public SpeakerTrendDriverAttribute(SpeakerTrend Trend, SpeakerTrendDrivers Drivers) : base(Trend, Drivers)
         {
+        }
+        public SpeakerTrendDriverAttribute(SpeakerTrend Trend, SpeakerTrendDrivers Drivers, CountryLikeThings Country) : this(Trend, Drivers)
+        {
+            this.Country = Country;
         }
     }
 
@@ -555,6 +564,15 @@ namespace Existence.Earth.Languages
         [OfficialLanguageOf(OfficialLanguageContext.UnitedNations)]
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.Portuguese, WorldLanguages.Italian)]
         [SpeakerTrend(SpeakerTrend.Growing)]
+        [SpeakerTrendDriver(SpeakerTrend.Growing, SpeakerTrendDrivers.PopulationMomentumIncreasing, CountryLikeThings.Mexico)]
+        [SpeakerTrendDriver(SpeakerTrend.Shrinking, SpeakerTrendDrivers.FertilityBelowReplacement, CountryLikeThings.Mexico)]
+        [SpeakerTrendDriver(SpeakerTrend.Growing, SpeakerTrendDrivers.Immigration, CountryLikeThings.UnitedStates)]
+        [SpeakerTrendDriver(SpeakerTrend.Shrinking, SpeakerTrendDrivers.LanguageShiftAway, CountryLikeThings.UnitedStates)]
+        [SpeakerTrendDriver(SpeakerTrend.Growing, SpeakerTrendDrivers.Immigration, CountryLikeThings.Spain)]
+        [SpeakerTrendDriver(SpeakerTrend.Shrinking, SpeakerTrendDrivers.FertilityBelowReplacement, CountryLikeThings.Spain)]
+        [SpeakerTrendDriver(SpeakerTrend.Growing, SpeakerTrendDrivers.FertilityAboveReplacement | SpeakerTrendDrivers.LanguageShiftTowards, CountryLikeThings.Guatemala)]
+        [SpeakerTrendDriver(SpeakerTrend.Growing, SpeakerTrendDrivers.LanguageShiftTowards, CountryLikeThings.Peru)]
+        [SpeakerTrendDriver(SpeakerTrend.Growing, SpeakerTrendDrivers.LanguageShiftTowards, CountryLikeThings.Bolivia)]
         [WrittenInScripts(WritingScripts.Latin)]
         [MutuallyIntelligibleWrittenWith(WritingScripts.Latin, LevelOfIntelligibility.High, WorldLanguages.Portuguese)]
         [MutuallyIntelligibleWrittenWith(WritingScripts.Latin, LevelOfIntelligibility.Partial, WorldLanguages.Italian)]
@@ -572,7 +590,12 @@ namespace Existence.Earth.Languages
         [NumberOfFluentSpeakers(300000000, 390000000)] //300-390 million
         [NumberOfNativeSpeakers(80000000, 90000000)] //80-90 million
         [OfficialLanguageOf(OfficialLanguageContext.UnitedNations)]
-        [SpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.FertilityAboveReplacement | SpeakerTrendDrivers.SecondLanguageLearning)]
+        [SpeakerTrend(SpeakerTrend.Growing)]
+        [SpeakerTrendDriver(SpeakerTrend.Growing, SpeakerTrendDrivers.FertilityAboveReplacement | SpeakerTrendDrivers.SecondLanguageLearning, CountryLikeThings.Zaire)]
+        [SpeakerTrendDriver(SpeakerTrend.Growing, SpeakerTrendDrivers.FertilityAboveReplacement | SpeakerTrendDrivers.SecondLanguageLearning | SpeakerTrendDrivers.LanguageShiftTowards, CountryLikeThings.IvoryCoast)]
+        [SpeakerTrendDriver(SpeakerTrend.Growing, SpeakerTrendDrivers.FertilityAboveReplacement | SpeakerTrendDrivers.SecondLanguageLearning, CountryLikeThings.Cameroon)]
+        [SpeakerTrendDriver(SpeakerTrend.Growing, SpeakerTrendDrivers.Immigration, CountryLikeThings.France)]
+        [SpeakerTrendDriver(SpeakerTrend.Shrinking, SpeakerTrendDrivers.FertilityBelowReplacement, CountryLikeThings.France)]
         [WrittenInScripts(WritingScripts.Latin)]
         French,
 
@@ -588,7 +611,13 @@ namespace Existence.Earth.Languages
         [NumberOfNativeSpeakers(150000000, 160000000)] //150-160 million
         [OfficialLanguageOf(OfficialLanguageContext.UnitedNations)]
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.Ukrainian)]
-        [SpeakerTrend(SpeakerTrend.Shrinking, SpeakerTrendDrivers.FertilityBelowReplacement | SpeakerTrendDrivers.LanguageShiftAway)]
+        [SpeakerTrend(SpeakerTrend.Shrinking)]
+        [SpeakerTrendDriver(SpeakerTrend.Growing, SpeakerTrendDrivers.Immigration, CountryLikeThings.Russia)]
+        [SpeakerTrendDriver(SpeakerTrend.Shrinking, SpeakerTrendDrivers.FertilityBelowReplacement | SpeakerTrendDrivers.Emigration, CountryLikeThings.Russia)]
+        [SpeakerTrendDriver(SpeakerTrend.Shrinking, SpeakerTrendDrivers.LanguageShiftAway | SpeakerTrendDrivers.LanguagePolicyAway, CountryLikeThings.Ukraine)]
+        [SpeakerTrendDriver(SpeakerTrend.Shrinking, SpeakerTrendDrivers.LanguagePolicyAway, CountryLikeThings.Latvia)]
+        [SpeakerTrendDriver(SpeakerTrend.Shrinking, SpeakerTrendDrivers.LanguagePolicyAway, CountryLikeThings.Estonia)]
+        [SpeakerTrendDriver(SpeakerTrend.Shrinking, SpeakerTrendDrivers.LanguageShiftAway | SpeakerTrendDrivers.Emigration, CountryLikeThings.Kazakhstan)]
         [WrittenInScripts(WritingScripts.Cyrillic)]
         [MutuallyIntelligibleWrittenWith(WritingScripts.Cyrillic, LevelOfIntelligibility.Partial, WorldLanguages.Ukrainian)]
         Russian,
@@ -598,7 +627,12 @@ namespace Existence.Earth.Languages
         [NumberOfNativeSpeakers(235000000, 250000000)] //235-250 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.High, WorldLanguages.Spanish)]
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.Italian)]
-        [SpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.FertilityAboveReplacement)]
+        [SpeakerTrend(SpeakerTrend.Growing)]
+        [SpeakerTrendDriver(SpeakerTrend.Growing, SpeakerTrendDrivers.FertilityAboveReplacement | SpeakerTrendDrivers.LanguageShiftTowards, CountryLikeThings.Angola)]
+        [SpeakerTrendDriver(SpeakerTrend.Growing, SpeakerTrendDrivers.FertilityAboveReplacement | SpeakerTrendDrivers.LanguageShiftTowards | SpeakerTrendDrivers.SecondLanguageLearning, CountryLikeThings.Mozambique)]
+        [SpeakerTrendDriver(SpeakerTrend.Growing, SpeakerTrendDrivers.PopulationMomentumIncreasing, CountryLikeThings.Brazil)]
+        [SpeakerTrendDriver(SpeakerTrend.Shrinking, SpeakerTrendDrivers.FertilityBelowReplacement, CountryLikeThings.Brazil)]
+        [SpeakerTrendDriver(SpeakerTrend.Shrinking, SpeakerTrendDrivers.FertilityBelowReplacement, CountryLikeThings.Portugal)]
         [WrittenInScripts(WritingScripts.Latin)]
         [MutuallyIntelligibleWrittenWith(WritingScripts.Latin, LevelOfIntelligibility.High, WorldLanguages.Spanish)]
         [MutuallyIntelligibleWrittenWith(WritingScripts.Latin, LevelOfIntelligibility.Partial, WorldLanguages.Italian)]
@@ -638,8 +672,10 @@ namespace Existence.Earth.Languages
         [NumberOfNativeSpeakers(75000000, 80000000)] //75-80 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.High, WorldLanguages.Tajik)]
         [SpeakerTrend(SpeakerTrend.Growing)]
-        [SpeakerTrendDriver(SpeakerTrend.Growing, SpeakerTrendDrivers.FertilityAboveReplacement | SpeakerTrendDrivers.LanguageShiftTowards | SpeakerTrendDrivers.LanguagePolicyTowards)]
-        [SpeakerTrendDriver(SpeakerTrend.Shrinking, SpeakerTrendDrivers.FertilityBelowReplacement | SpeakerTrendDrivers.Emigration)]
+        [SpeakerTrendDriver(SpeakerTrend.Growing, SpeakerTrendDrivers.FertilityAboveReplacement, CountryLikeThings.Afghanistan)]
+        [SpeakerTrendDriver(SpeakerTrend.Growing, SpeakerTrendDrivers.LanguageShiftTowards | SpeakerTrendDrivers.LanguagePolicyTowards, CountryLikeThings.Iran)]
+        [SpeakerTrendDriver(SpeakerTrend.Shrinking, SpeakerTrendDrivers.FertilityBelowReplacement, CountryLikeThings.Iran)]
+        [SpeakerTrendDriver(SpeakerTrend.Shrinking, SpeakerTrendDrivers.Emigration)]
         [WrittenInScripts(WritingScripts.Arabic)]
         Persian,
 
@@ -760,8 +796,11 @@ namespace Existence.Earth.Languages
         [NumberOfFluentSpeakers(85000000, 90000000)] //85-90 million
         [NumberOfNativeSpeakers(75000000, 80000000)] //75-80 million
         [SpeakerTrend(SpeakerTrend.Stable)]
-        [SpeakerTrendDriver(SpeakerTrend.Growing, SpeakerTrendDrivers.LanguagePolicyTowards)]
-        [SpeakerTrendDriver(SpeakerTrend.Shrinking, SpeakerTrendDrivers.FertilityBelowReplacement | SpeakerTrendDrivers.LanguageShiftAway | SpeakerTrendDrivers.Emigration)]
+        [SpeakerTrendDriver(SpeakerTrend.Growing, SpeakerTrendDrivers.LanguagePolicyTowards, CountryLikeThings.India)]
+        [SpeakerTrendDriver(SpeakerTrend.Shrinking, SpeakerTrendDrivers.FertilityBelowReplacement | SpeakerTrendDrivers.LanguageShiftAway, CountryLikeThings.India)]
+        [SpeakerTrendDriver(SpeakerTrend.Shrinking, SpeakerTrendDrivers.Emigration, CountryLikeThings.SriLanka)]
+        [SpeakerTrendDriver(SpeakerTrend.Shrinking, SpeakerTrendDrivers.LanguageShiftAway, CountryLikeThings.Singapore)]
+        [SpeakerTrendDriver(SpeakerTrend.Shrinking, SpeakerTrendDrivers.LanguageShiftAway, CountryLikeThings.Malaysia)]
         [WrittenInScripts(WritingScripts.Tamil)]
         Tamil,
 
@@ -1052,7 +1091,11 @@ namespace Existence.Earth.Languages
         [LanguageFamily(WorldLanguageFamilies.Uralic)]
         [NumberOfFluentSpeakers(13000000, 15000000)] //13-15 million
         [NumberOfNativeSpeakers(12000000, 13000000)] //12-13 million
-        [SpeakerTrend(SpeakerTrend.Shrinking, SpeakerTrendDrivers.FertilityBelowReplacement | SpeakerTrendDrivers.Emigration)]
+        [SpeakerTrend(SpeakerTrend.Shrinking)]
+        [SpeakerTrendDriver(SpeakerTrend.Shrinking, SpeakerTrendDrivers.FertilityBelowReplacement | SpeakerTrendDrivers.Emigration, CountryLikeThings.Hungary)]
+        [SpeakerTrendDriver(SpeakerTrend.Shrinking, SpeakerTrendDrivers.LanguageShiftAway | SpeakerTrendDrivers.Emigration, CountryLikeThings.Romania)]
+        [SpeakerTrendDriver(SpeakerTrend.Shrinking, SpeakerTrendDrivers.LanguageShiftAway, CountryLikeThings.Slovakia)]
+        [SpeakerTrendDriver(SpeakerTrend.Shrinking, SpeakerTrendDrivers.LanguageShiftAway | SpeakerTrendDrivers.Emigration, CountryLikeThings.Serbia)]
         [WrittenInScripts(WritingScripts.Latin)]
         Hungarian,
 
@@ -1627,6 +1670,8 @@ namespace Existence.Earth.Languages
         [NativeSpeakerTrend(SpeakerTrend.Stable)]
         [NumberOfFluentSpeakers(850000, 950000)]
         [NumberOfNativeSpeakers(400000, 500000)]
+        [SpeakerTrendDriver(SpeakerTrend.Growing, SpeakerTrendDrivers.Revitalization | SpeakerTrendDrivers.LanguagePolicyTowards, CountryLikeThings.Spain)]
+        [SpeakerTrendDriver(SpeakerTrend.Shrinking, SpeakerTrendDrivers.LanguageShiftAway, CountryLikeThings.France)]
         [WrittenInScripts(WritingScripts.Latin)]
         Basque,
 
