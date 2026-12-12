@@ -1,7 +1,19 @@
-﻿using System;
+﻿using Existence.Beyond.Infrastructure;
+using Existence.Time;
+using System;
 
 namespace Existence.Beyond.Definitions
 {
+    /// <summary>
+    /// version history for intergalactic pulsar time and future related concepts
+    /// </summary>
+    public enum VersionHistory
+    {
+        [BeyondObjectVersion(1, 0, 0, 0)]
+        [YearDate(2026, 12, 11)]
+        IntergalacticPulsarTimeCodeFileUnderVersionControl,
+    }
+
     /// <summary>
     /// Alien civilizations have the ability to synchronize time by using a common visible pulsar
     /// (ideally a highly stable millisecond pulsar). The period of the chosen pulsar would be used as a 
