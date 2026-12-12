@@ -1430,13 +1430,13 @@ namespace Existence.Earth.Languages
 
         /// <summary>
         /// new zealand, te reo māori, written with macrons for long vowels, ISO 639-3 mri
-        /// cook islands māori is a separate language
         /// </summary>
         [LanguageFamily(WorldLanguageFamilies.Austronesian)]
         [NumberOfFluentSpeakers(150000, 190000)]
         [NumberOfNativeSpeakers(20000, 50000)]
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.MaoriCookIslands)]
         [WrittenInScripts(WritingScripts.Latin)]
+        [AlsoKnownAs("Māori")]
         Maori,
 
         [LanguageFamily(WorldLanguageFamilies.NaDene)]
@@ -1482,6 +1482,19 @@ namespace Existence.Earth.Languages
         [WrittenInScripts(WritingScripts.Latin)]
         [AlsoKnownAs("Yup'ik")]
         Yupik,
+
+        /// <summary>
+        /// greenland, also spoken by greenlanders in denmark, ISO 639-3 kal
+        /// the sole official language of greenland since the 2009 self-government act, <see cref="Danish"/> is still widely used in government, business and higher education
+        /// the standard language is based on west greenlandic, east greenlandic (tunumiisut) and the inuktun of the far northwest (thule) are distinct varieties
+        /// the most-spoken eskimo-aleut language, part of the inuit dialect continuum that runs across arctic canada to alaska's iñupiaq
+        /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.EskimoAleut)]
+        [NumberOfFluentSpeakers(50000, 57000)]
+        [NumberOfNativeSpeakers(45000, 50000)]
+        [WrittenInScripts(WritingScripts.Latin)]
+        [AlsoKnownAs("Kalaallisut")]
+        Greenlandic,
 
         /// <summary>
         /// louisiana creole, kouri-vini, French-based creole, ISO 639-3 lou

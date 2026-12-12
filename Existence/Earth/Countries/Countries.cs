@@ -2911,12 +2911,15 @@ namespace Existence.Earth.Countries
             /// more control over its natural resources and economic affairs. The issue has gained 
             /// traction due to climate change and Greenland's importance in global geopolitics.
             /// While full independence has not yet been achieved, there has been growing support for 
-            /// greater self-determination. In 2009, Greenland's Home Rule Act gave the region more 
-            /// autonomy, and a referendum on independence could take place in the future, depending 
-            /// on political developments.
+            /// greater self-determination. Home rule began in 1979 under the 1978 Home Rule Act. The 2009
+            /// Self-Government Act replaced it, giving Greenland more autonomy, including control over its
+            /// natural resources, and setting out a path to independence: a referendum in Greenland and the
+            /// consent of the Danish parliament. It also made <see cref="WorldLanguages.Greenlandic"/> the
+            /// official language.
             /// </summary>
             [Capital((int)WorldCities.GreenlandNuuk)]
             [LargestCity((int)WorldCities.GreenlandNuuk)]
+            [OfficialLanguageByLaw(OfficialLanguageLawSource.Statute, WorldLanguages.Greenlandic)]
             [PopulationEstimate(56542)]
             public static class Greenland { }
 
