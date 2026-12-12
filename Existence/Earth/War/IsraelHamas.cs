@@ -199,7 +199,7 @@ namespace Existence.Earth.War
     }
 
     /// <summary>
-    /// primary ranks of the Israel Defence Forces, lowest to highest; the ranks are shared by the army, navy and air force
+    /// primary ranks of the <see cref="IsraeliDefenceAgency.IsraelDefenceForces"/>, lowest to highest; the ranks are shared by the army, navy and air force
     /// (only the insignia differ). Specialist ranks (e.g. academic officer) are not included.
     /// </summary>
     /// <remarks>English names for the senior non-commissioned officer ranks vary between sources, the Hebrew names are noted on each value</remarks>
@@ -330,6 +330,31 @@ namespace Existence.Earth.War
         [MilitaryRankCategory(MilitaryRankCategory.Officer)]
         [Texts("Rav Aluf", "רב אלוף")]
         LieutenantGeneral,
+    }
+
+    /// <summary>
+    /// agencies collectively responsible for Israel's defence
+    /// </summary>
+    public enum IsraeliDefenceAgency
+    {
+        /// <summary>
+        /// the military (army, air force and navy under one command), answering to the Minister of Defence
+        /// </summary>
+        [Texts("Tsahal", "צה״ל")]
+        IsraelDefenceForces,
+
+        /// <summary>
+        /// the internal security service (officially the Israel Security Agency), answering to the Prime Minister's Office:
+        /// counterterrorism and counterintelligence inside Israel, the West Bank and Gaza
+        /// </summary>
+        [Texts("Shabak", "שב״כ")]
+        ShinBet,
+
+        /// <summary>
+        /// the foreign intelligence service, answering to the Prime Minister's Office: intelligence and covert operations abroad
+        /// </summary>
+        [Texts("HaMossad", "המוסד")]
+        Mossad,
     }
 
     /// <summary>
@@ -2580,7 +2605,7 @@ namespace Existence.Earth.War
             }
 
             /// <summary>
-            /// The IDF and Shin Bet announce they have recovered the body of deceased hostage in recent days
+            /// The IDF and <see cref="IsraeliDefenceAgency.ShinBet"/> announce they have recovered the body of deceased hostage in recent days
             /// </summary>
             [Number(1)]
             [Hostages(HostageList.TzarfatiOfir)]
@@ -2626,7 +2651,7 @@ namespace Existence.Earth.War
             public static class December15A { }
 
             /// <summary>
-            /// During the Battle of Shuja'iyya, Israeli Defense Forces (IDF) mistakenly identified three Israeli hostages
+            /// During the Battle of Shuja'iyya, the <see cref="IsraeliDefenceAgency.IsraelDefenceForces"/> (IDF) mistakenly identified three Israeli hostages
             /// and opened fire, resulting in their deaths. The hostages were reportedly waving a white flag at the time. 
             /// </summary>
             [Number(3)]
@@ -2676,7 +2701,7 @@ namespace Existence.Earth.War
             public static class May18 { }
 
             /// <summary>
-            /// The Israel Defense Forces has recovered the bodies of three more hostages from the northern Gaza Strip in an overnight operation.
+            /// The <see cref="IsraeliDefenceAgency.IsraelDefenceForces"/> has recovered the bodies of three more hostages from the northern Gaza Strip in an overnight operation.
             /// </summary>
             [Number(3)]
             [Hostages(HostageList.RadouxOriónHernández, HostageList.YablonkaHanan, HostageList.NisenbaumMichel)]
@@ -2728,7 +2753,7 @@ namespace Existence.Earth.War
             public static class August1920 { }
 
             /// <summary>
-            /// rescued in a tunnel in southern Gaza during a joint op by IDF and Shin Bet
+            /// rescued in a tunnel in southern Gaza during a joint op by IDF and <see cref="IsraeliDefenceAgency.ShinBet"/>
             /// </summary>
             [Number(1)]
             [Hostages(HostageList.AlkadiQaidFarhan)]
@@ -3886,7 +3911,7 @@ internal class AssassinatedPriorToOctober7Attribute : AssassinatedAttribute
 }
 
 /// <summary>
-/// date a death was first reported, where the report came from the Israel Defence Forces (alone or jointly with the Shin Bet)
+/// date a death was first reported, where the report came from the <see cref="IsraeliDefenceAgency.IsraelDefenceForces"/> (alone or jointly with <see cref="IsraeliDefenceAgency.ShinBet"/>)
 /// </summary>
 internal class DeathDateReportedByIDFAttribute : DeathDateReportedAttribute
 {
@@ -3985,7 +4010,7 @@ internal enum IsraeliAssassinationTarget : byte
     AbiyarSaeed,
 
     /// <summary>
-    /// Killed in an IDF airstrike based on Shin Bet and military intelligence. The IDF said he commanded
+    /// Killed in an IDF airstrike based on <see cref="IsraeliDefenceAgency.ShinBet"/> and military intelligence. The IDF said he commanded
     /// the October 7 attacks on <see cref="IsraeliKibbutz.Erez"/> and <see cref="IsraeliMoshav.NetivHaAsara"/>. Previously commanded
     /// Hamas's aerial forces (<see cref="PalestinianMilitantSpecialty.Aerial"/>), working on its drones and paragliders.
     /// </summary>
@@ -4086,7 +4111,7 @@ internal enum IsraeliAssassinationTarget : byte
     AbuObeida,
 
     /// <summary>
-    /// Succeeded <see cref="ShabanaMuhammad"/> as brigade commander. Killed by an IDF and Shin Bet drone strike
+    /// Succeeded <see cref="ShabanaMuhammad"/> as brigade commander. Killed by an IDF and <see cref="IsraeliDefenceAgency.ShinBet"/> drone strike
     /// in southern Gaza. Succeeded by <see cref="AbuYounisSamir"/>.
     /// </summary>
     [Country(CountryLikeThings.PalestineGaza)]
@@ -4147,7 +4172,7 @@ internal enum IsraeliAssassinationTarget : byte
 
     /// <summary>
     /// Commander of Hamas's Rafah Brigade for about two months, succeeding <see cref="AbuObeidNael"/>. Killed by an IDF and
-    /// Shin Bet drone strike in southern Gaza; Hamas confirmed his death.
+    /// <see cref="IsraeliDefenceAgency.ShinBet"/> drone strike in southern Gaza; Hamas confirmed his death.
     /// </summary>
     [Country(CountryLikeThings.PalestineGaza)]
     [EthnicGroup(WorldEthnicGroups.Arab)]
@@ -4198,7 +4223,7 @@ internal enum IsraeliAssassinationTarget : byte
     AlAmoudiAli,
 
     /// <summary>
-    /// Captured wounded in a Shin Bet special forces raid in Gaza City and taken to Israel for questioning; his wife was killed
+    /// Captured wounded in a <see cref="IsraeliDefenceAgency.ShinBet"/> special forces raid in Gaza City and taken to Israel for questioning; his wife was killed
     /// and two of his sons were wounded, according to Palestinian reports. Hamas said he was a lower-ranking security officer rather
     /// than the head of the apparatus. Succeeded by <see cref="AbuNahelNaeem"/>.
     /// </summary>
@@ -4320,7 +4345,7 @@ internal enum IsraeliAssassinationTarget : byte
     AlKedraBillal,
 
     /// <summary>
-    /// A colonel. Killed with <see cref="AbuZureiqRamezTawfiq"/> in an Israeli airstrike on their car; the IDF and Shin Bet confirmed the strike the next day.
+    /// A colonel. Killed with <see cref="AbuZureiqRamezTawfiq"/> in an Israeli airstrike on their car; the IDF and <see cref="IsraeliDefenceAgency.ShinBet"/> confirmed the strike the next day.
     /// </summary>
     [Country(CountryLikeThings.PalestineGaza)]
     [EthnicGroup(WorldEthnicGroups.Arab)]
@@ -4428,7 +4453,7 @@ internal enum IsraeliAssassinationTarget : byte
     AlTawilWissam,
 
     /// <summary>
-    /// Killed by Israeli Air Force fighter jets under Shin Bet guidance, according to the IDF and Shin Bet.
+    /// Killed by Israeli Air Force fighter jets under <see cref="IsraeliDefenceAgency.ShinBet"/> guidance, according to the IDF and <see cref="IsraeliDefenceAgency.ShinBet"/>.
     /// The same statement announced the killing of <see cref="HijaziAkram"/>.
     /// </summary>
     [Country(CountryLikeThings.PalestineGaza)]
@@ -4483,7 +4508,7 @@ internal enum IsraeliAssassinationTarget : byte
     AslimImadHassanHussein,
 
     /// <summary>
-    /// Killed in a joint IDF and Shin Bet airstrike on a building in the Jabalia refugee camp, based on specific
+    /// Killed in a joint IDF and <see cref="IsraeliDefenceAgency.ShinBet"/> airstrike on a building in the Jabalia refugee camp, based on specific
     /// intelligence according to the IDF. Planned Hamas's anti-tank missile attacks, according to Israeli sources.
     /// </summary>
     [Country(CountryLikeThings.PalestineGaza)]
@@ -4694,7 +4719,7 @@ internal enum IsraeliAssassinationTarget : byte
 
     /// <summary>
     /// Weapons dealer, financier and coordinator of attacks in Israel, and active in Hamas's naval operations. Killed by the IDF
-    /// under Shin Bet guidance, according to the IDF and Shin Bet, who announced his death in the same statement as
+    /// under <see cref="IsraeliDefenceAgency.ShinBet"/> guidance, according to the IDF and <see cref="IsraeliDefenceAgency.ShinBet"/>, who announced his death in the same statement as
     /// that of <see cref="AlwadiaMohammed"/>.
     /// </summary>
     [Country(CountryLikeThings.PalestineGaza)]
@@ -4856,9 +4881,9 @@ internal enum IsraeliAssassinationTarget : byte
 
     /// <summary>
     /// Former Hamas Political Bureau chairman. Reported (unconfirmed) target of the Doha strike.
-    /// 1997: Mossad agents, acting on the orders of <see cref="IsraeliPoliticians.NetanyahuBenjamin"/>
+    /// 1997: <see cref="IsraeliDefenceAgency.Mossad"/> agents, acting on the orders of <see cref="IsraeliPoliticians.NetanyahuBenjamin"/>
     /// and travelling on fake Canadian passports, poisoned him outside
-    /// the Hamas office in Amman. Two agents were captured and he fell into a coma; he survived after King Hussein of Jordan,
+    /// the Hamas office in Amman. Two agents were captured and he fell into a coma; he survived after the king of Jordan,
     /// backed by <see cref="UnitedStatesPoliticians.ClintonBill"/>, forced Israel to hand over the antidote. Israel also released <see cref="YassinAhmed"/> to get the
     /// rest of the team back.
     /// </summary>
@@ -5002,7 +5027,7 @@ internal enum IsraeliAssassinationTarget : byte
 
     /// <summary>
     /// Killed in a joint IDF and
-    /// Shin Bet strike in northern Gaza together with <see cref="MushtahaRawhi"/> and <see cref="AlSarrajSameh"/>.
+    /// <see cref="IsraeliDefenceAgency.ShinBet"/> strike in northern Gaza together with <see cref="MushtahaRawhi"/> and <see cref="AlSarrajSameh"/>.
     /// Succeeded by <see cref="JahjouhRashid"/>.
     /// </summary>
     [Country(CountryLikeThings.PalestineGaza)]
