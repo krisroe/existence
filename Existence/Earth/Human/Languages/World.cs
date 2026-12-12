@@ -1382,6 +1382,21 @@ namespace Existence.Earth.Languages
         Samoan,
 
         /// <summary>
+        /// hawaii, ISO 639-3 haw
+        /// eastern polynesian, closely related to <see cref="Maori"/>, <see cref="MaoriCookIslands"/> and tahitian
+        /// an official language of the state of hawaii, alongside english, under the 1978 amendments to the state constitution (article XV, section 4)
+        /// banned as a medium of instruction in schools in 1896, by the 1980s native speakers were mostly elderly, apart from the small community on ni'ihau
+        /// revived through pūnana leo preschools (from 1984) and hawaiian immersion schools, so most native speakers are now immersion-raised children and young adults
+        /// the census counts about 18,000 people who speak it at home, many of them learners, native speaker estimates vary widely
+        /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.Austronesian)]
+        [NumberOfFluentSpeakers(5000, 18000)]
+        [NumberOfNativeSpeakers(1000, 2000)]
+        [WrittenInScripts(WritingScripts.Latin)]
+        [AlsoKnownAs("ʻŌlelo Hawaiʻi")]
+        Hawaiian,
+
+        /// <summary>
         /// guianese creole, kriyòl gwiyanè, French-based creole of french guiana (an overseas department of france), ISO 639-3 gcr
         /// atlantic (caribbean) branch of the French creoles, closely related to <see cref="FrenchCreoleAntilles"/>, with more portuguese and amerindian vocabulary
         /// also spoken by small communities in neighbouring brazil (amapá) and suriname
