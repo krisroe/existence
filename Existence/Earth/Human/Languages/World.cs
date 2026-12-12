@@ -1714,6 +1714,20 @@ namespace Existence.Earth.Languages
         Ainu,
 
         /// <summary>
+        /// China - Xinjiang (around Hotan, Kashgar and Yarkand), ISO 639-3 aib
+        /// a secret language (cryptolect) of the äynu (abdal), a small, historically stigmatized and itinerant group, used so outsiders cannot follow
+        /// uyghur grammar with mostly persian core vocabulary, so it is classed as turkic, some linguists call it a mixed language
+        /// speakers use ordinary uyghur at home and among outsiders, so it is learned alongside uyghur rather than as a first language, used mostly by older men
+        /// the äynu are not a recognized ethnic group in china and are counted as uyghurs
+        /// not to be confused with the unrelated <see cref="Ainu"/> of japan
+        /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.Turkic)]
+        [NumberOfSpeakers(2000, 7000)]
+        [WritingSystemUnknown]
+        [AlsoKnownAs("Aynu")]
+        Äynu,
+
+        /// <summary>
         /// USA - California
         /// Last known native speaker: Marie Wilcox
         /// She did not maintain fluency thoughout her entire life, she lost fluency and gained it back later
