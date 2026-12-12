@@ -851,6 +851,24 @@ namespace Existence.Earth.Languages
         Norwegian,
 
         /// <summary>
+        /// hmong, a hmong-mien language, ISO 639-3 hmn (macrolanguage), the chuanqiandian cluster of the hmongic branch
+        /// spoken in southern china (guizhou, yunnan, sichuan, guangxi), northern vietnam, laos and northern thailand, and by a refugee diaspora
+        /// that left laos after 1975, mainly in the united states (about 220,000-240,000 home speakers), france, australia and french guiana
+        /// includes the two main varieties in the diaspora, hmong daw (white hmong, mww) and mong leng (green hmong, hnj), which are highly intelligible,
+        /// and the hmong varieties of china, where they are classed as part of the miao language;
+        /// the wider hmongic branch (miao), including hmu and xong which are not intelligible with it, has about 9 million speakers
+        /// written mostly in <see cref="WritingScripts.Latin"/>, the romanized popular alphabet (RPA, laos 1953) in the diaspora, laos and thailand,
+        /// a pinyin-based orthography in china, and a vietnamese-based orthography in vietnam; tone is marked by a final consonant letter in RPA;
+        /// <see cref="WritingScripts.PahawhHmong"/> is used by a minority
+        /// no official status in any country
+        /// speaker numbers depend on how much of china's miao is counted
+        /// </summary>
+        [NumberOfFluentSpeakers(4200000, 5500000)] //4.2-5.5 million
+        [NumberOfNativeSpeakers(4000000, 5000000)] //4-5 million
+        [WrittenInScripts(WritingScripts.Latin, WritingScripts.PahawhHmong)]
+        Hmong,
+
+        /// <summary>
         /// andorra, spain (catalonia, valencia, balearic islands, la franja in aragon), france (roussillon), and
         /// alghero in sardinia, a romance language, ISO 639-3 cat. the sole official language of andorra, and
         /// co-official with <see cref="Spanish"/> in catalonia, the balearic islands, and valencia. valencian is

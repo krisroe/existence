@@ -161,6 +161,14 @@ namespace Existence.Earth.Languages
         [UnicodeEncodingDetail("Fully encoded, added in Unicode 3.0 (1999). Conjuncts and touching letters are formed when rendering, some of them requested with a zero-width joiner, so correct display depends on the font and shaping engine.")]
         [WritingScriptDirection(WritingDirections.LeftToRight)]
         Sinhala,
+
+        /// <summary>
+        /// created in laos in 1959 by shong lue yang for <see cref="WorldLanguages.Hmong"/>, a semi-syllabary that writes the rhyme before the onset,
+        /// revised several times (the fourth stage is the one mostly used), used by a minority of hmong, mainly for religious and community purposes
+        /// </summary>
+        [UnicodeEncodingDetail("Fully encoded, added in Unicode 7.0 (2014). Font and keyboard support is limited.")]
+        [WritingScriptDirection(WritingDirections.LeftToRight)]
+        PahawhHmong,
     }
 
     public enum WritingDirections
