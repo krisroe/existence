@@ -762,6 +762,9 @@ namespace Existence.Earth.Languages
         [WrittenInScripts(WritingScripts.Telugu)]
         Telugu,
 
+        /// <summary>
+        /// made compulsory in schools in Maharashtra Compulsory Teaching and Learning of Marathi Language in Schools Act, 2020
+        /// </summary>
         [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [NumberOfFluentSpeakers(86000000, 90000000)] //86-90 million
         [NumberOfNativeSpeakers(83000000, 85000000)] //83-85 million
