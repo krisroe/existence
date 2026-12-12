@@ -813,6 +813,20 @@ namespace Existence.Earth.Languages
         [MutuallyIntelligibleWrittenWith(WritingScripts.Latin, LevelOfIntelligibility.High, WorldLanguages.Czech)]
         Slovak,
 
+        /// <summary>
+        /// finland, a finnic (uralic) language, ISO 639-3 fin
+        /// a national language of finland alongside <see cref="Swedish"/>, spoken natively by about 85% of finns, and learned by most swedish-speaking finns
+        /// also spoken in sweden by the sweden finns, where it is one of five national minority languages, and in russian karelia
+        /// meänkieli (sweden, ISO 639-3 fit) and kven (norway, fkv) are close relatives with their own standards and are not grouped in
+        /// related to <see cref="Estonian"/>; <see cref="Hungarian"/> is a distant relative in the same family, not intelligible
+        /// </summary>
+        [NumberOfFluentSpeakers(5500000, 6000000)] //5.5-6 million
+        [NumberOfNativeSpeakers(5000000, 5400000)] //5-5.4 million
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Limited, WorldLanguages.Estonian)]
+        [WrittenInScripts(WritingScripts.Latin)]
+        [MutuallyIntelligibleWrittenWith(WritingScripts.Latin, LevelOfIntelligibility.Partial, WorldLanguages.Estonian)]
+        Finnish,
+
         [NumberOfFluentSpeakers(5300000, 5600000)] //5.3-5.6 million
         [NumberOfNativeSpeakers(5000000, 5300000)] //5-5.3 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.High, WorldLanguages.Danish, WorldLanguages.Swedish)]
@@ -947,6 +961,20 @@ namespace Existence.Earth.Languages
         [NumberOfNativeSpeakers(1300000, 1500000)] //1.3-1.5 million
         [WrittenInScripts(WritingScripts.Latin)]
         Latvian,
+
+        /// <summary>
+        /// estonia, a finnic (uralic) language, ISO 639-3 ekk (standard estonian; est is the macrolanguage including võro)
+        /// võro and seto in the southeast are sometimes counted as separate languages, and võro has its own written standard
+        /// fluent speaker numbers include part of estonia's russian-speaking minority, who learn it as a second language
+        /// related to <see cref="Finnish"/>; estonians, especially in the north, understand finnish better than finns understand estonian,
+        /// helped by finnish television being widely watched in soviet-era estonia
+        /// </summary>
+        [NumberOfFluentSpeakers(1100000, 1300000)] //1.1-1.3 million
+        [NumberOfNativeSpeakers(1000000, 1100000)] //1-1.1 million
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.Finnish)]
+        [WrittenInScripts(WritingScripts.Latin)]
+        [MutuallyIntelligibleWrittenWith(WritingScripts.Latin, LevelOfIntelligibility.Partial, WorldLanguages.Finnish)]
+        Estonian,
 
         /// <summary>
         /// kreol morisien, French-based creole, ISO 639-3 mfe

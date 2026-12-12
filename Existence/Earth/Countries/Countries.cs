@@ -982,6 +982,7 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(1370000)] //1.37 million
         [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Estonian)]
         Estonia,
 
         [UnitedNationsMembership(1945, 11, 13)]
@@ -1006,6 +1007,7 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(5640000)] //5.64 million
         [ExecutivePowerType(ExecutivePowerTypes.ParliamentaryWithPaperPresident)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
+        [OfficialLanguagesByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Finnish, WorldLanguages.Swedish)] //section 17, both are national languages with equal standing
         Finland,
 
         [UnitedNationsMembership(1945, 10, 24)]
