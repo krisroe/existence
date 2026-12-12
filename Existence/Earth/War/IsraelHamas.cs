@@ -4299,7 +4299,7 @@ internal enum IsraeliAssassinationTarget : byte
     /// <summary>
     /// Hamas chief negotiator.
     /// 2007: an Israeli strike on his home in Gaza City killed seven or eight of his relatives; he survived.
-    /// 2025: survived the strike on the Hamas compound in Doha, which killed his son Himam and his office director.
+    /// 2025: survived the strike on the Hamas compound in Doha, which killed his son and his office director.
     /// Other sons were killed by Israeli strikes in 2008, 2014 and 2026.
     /// </summary>
     [Country(CountryLikeThings.PalestineGaza)]
@@ -4623,7 +4623,7 @@ internal enum IsraeliAssassinationTarget : byte
 
     /// <summary>
     /// Killed in an airstrike on the family home of <see cref="SalamaRafa"/> in al-Mawasi, a camp for displaced people near Khan Yunis,
-    /// which also killed Salama and at least 90 others. Hamas denied his death for over six months before confirming it on 2025-01-30.
+    /// which also killed <see cref="SalamaRafa"/> and at least 90 others. Hamas denied his death for over six months before confirming it on 2025-01-30.
     /// One of the planners of the October 7 attacks. Survived at least seven earlier Israeli assassination attempts since 2001;
     /// his wife, infant son and three-year-old daughter were killed in an Israeli airstrike in 2014.
     /// </summary>
@@ -4694,8 +4694,8 @@ internal enum IsraeliAssassinationTarget : byte
     HalifaFarsan,
 
     /// <summary>
-    /// Killed with his bodyguard in his room at an IRGC-run guesthouse in Tehran, after attending the inauguration of Iranian
-    /// president Masoud Pezeshkian. Accounts differ on whether a missile or an explosive device hidden in the room killed him; Iran's
+    /// Killed with his bodyguard in his room at an IRGC-run guesthouse in Tehran, after attending the inauguration of the Iranian
+    /// president. Accounts differ on whether a missile or an explosive device hidden in the room killed him; Iran's
     /// investigation led to more than two dozen arrests. The highest-ranking Hamas political leader killed in the war; formerly prime
     /// minister of the Palestinian Authority and Hamas chief in Gaza.
     /// </summary>
@@ -4732,9 +4732,9 @@ internal enum IsraeliAssassinationTarget : byte
 
     /// <summary>
     /// Killed in an Israeli airstrike in Nuseirat in central Gaza. Second-in-command to <see cref="DeifMohammed"/> and closely
-    /// involved in planning the October 7 attacks; one of Israel's three most wanted Hamas militants with Deif and
+    /// involved in planning the October 7 attacks; one of Israel's three most wanted Hamas militants with <see cref="DeifMohammed"/> and
     /// <see cref="SinwarYahya"/>. Survived earlier Israeli assassination attempts: seriously wounded in a 2006 strike on a meeting
-    /// also attended by Deif, and his house was destroyed in 2014 and again in 2021, killing his brother. A son was killed in an
+    /// also attended by <see cref="DeifMohammed"/>, and his house was destroyed in 2014 and again in 2021, killing his brother. A son was killed in an
     /// Israeli airstrike in central Gaza in December 2023.
     /// </summary>
     [Country(CountryLikeThings.PalestineGaza)]
@@ -4922,7 +4922,7 @@ internal enum IsraeliAssassinationTarget : byte
     MohagheghHassan,
 
     /// <summary>
-    /// Chief of Staff of Iran's Armed Forces (succeeded Bagheri)
+    /// Chief of Staff of Iran's Armed Forces (succeeded <see cref="BagheriMohammad"/>)
     /// </summary>
     [Country(CountryLikeThings.Iran)]
     [Assassinated(CountryLikeThings.Iran, WorldCities.IranTehran)]
@@ -5178,7 +5178,7 @@ internal enum IsraeliAssassinationTarget : byte
     /// <summary>
     /// Killed with <see cref="SinwarMohammed"/> and <see cref="QuaraMahdi"/> in the strike on a tunnel under the European Hospital
     /// in Khan Yunis, which killed 26 people according to the Gaza Health Ministry; his body was reportedly recovered from the tunnel
-    /// with Sinwar's. The IDF confirmed his death on 2025-05-31 and Hamas on 2025-12-29.
+    /// with that of <see cref="SinwarMohammed"/>. The IDF confirmed his death on 2025-05-31 and Hamas on 2025-12-29.
     /// According to Palestinian reports he survived two earlier attempts: a strike on his family home in eastern Rafah on 2023-12-20,
     /// and a strike on a tunnel complex where he was believed to be hiding on 2024-05-24. Two of his sons were killed in the first days
     /// of the war and a third in fighting in Rafah in 2024.
@@ -5244,7 +5244,7 @@ internal enum IsraeliAssassinationTarget : byte
     ShamaliAhmed,
 
     /// <summary>
-    /// Adviser to Khamenei and Secretary of the Defense Council
+    /// Adviser to <see cref="KhameneiAli"/> and Secretary of the Defense Council
     /// </summary>
     [Country(CountryLikeThings.Iran)]
     [EthnicGroup(WorldEthnicGroups.Arab)]
@@ -5264,7 +5264,7 @@ internal enum IsraeliAssassinationTarget : byte
     SharifFatah,
 
     /// <summary>
-    /// Chief of Khamenei's military bureau
+    /// Chief of the military bureau of <see cref="KhameneiAli"/>
     /// </summary>
     [Country(CountryLikeThings.Iran)]
     [Assassinated(CountryLikeThings.Iran, WorldCities.IranTehran)]
