@@ -127,7 +127,7 @@ namespace Existence.Earth.Languages.English
         /// pronounced ECKS-ray
         /// </summary>
         [AlsoKnownAs("X-ray")]
-        public static class XRay { }
+        public static class Xray { }
 
         /// <summary>
         /// pronounced YANG-key
@@ -192,7 +192,7 @@ namespace Existence.Earth.Languages.English
         public static class William { }
 
         [AlsoKnownAs("X-ray")]
-        public static class XRay { }
+        public static class Xray { }
 
         public static class Yoke { }
 
