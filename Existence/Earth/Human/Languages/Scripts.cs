@@ -80,6 +80,13 @@ namespace Existence.Earth.Languages
         Lao,
 
         /// <summary>
+        /// cambodia, an abugida descended from the pallava script of southern india, old khmer script is the ancestor of the <see cref="Thai"/> and <see cref="Lao"/> scripts
+        /// </summary>
+        [UnicodeEncodingDetail("Fully encoded in the Khmer block plus the Khmer Symbols block. A consonant written below another (a subscript, or coeng) is stored as the invisible COENG sign followed by the consonant, and words are written without spaces between them.")]
+        [WritingScriptDirection(WritingDirections.LeftToRight)]
+        Khmer,
+
+        /// <summary>
         /// aksara jawa / hanacaraka
         /// </summary>
         [UnicodeEncodingDetail("Fully encoded, added in Unicode 5.2 (2009). Font support is still limited.")]

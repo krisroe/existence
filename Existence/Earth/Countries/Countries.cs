@@ -719,6 +719,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.CambodiaPhnomPenh)]
         [NumberOfMembers(17800000)] //17.8 million
         [ExecutivePowerType(ExecutivePowerTypes.Autocracy)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Khmer)]
         Cambodia,
 
         [UnitedNationsMembership(1960, 9, 20)]

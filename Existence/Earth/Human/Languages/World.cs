@@ -737,6 +737,19 @@ namespace Existence.Earth.Languages
         Sinhala,
 
         /// <summary>
+        /// cambodia, also spoken by the khmer krom of southern vietnam, northern khmer speakers in northeastern thailand, and the diaspora
+        /// in the united states (long beach, lowell) and france, ISO 639-3 khm
+        /// the official language of cambodia under the 1993 constitution (article 5), the most-spoken austroasiatic language after <see cref="Vietnamese"/>
+        /// unlike its neighbours <see cref="Thai"/>, <see cref="LaoLaos"/> and <see cref="Vietnamese"/>, it is not tonal
+        /// has many sanskrit and pali loanwords, and has lent many words to thai and lao
+        /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.Austroasiatic)]
+        [NumberOfFluentSpeakers(17000000, 19000000)] //17-19 million
+        [NumberOfNativeSpeakers(16000000, 18000000)] //16-18 million
+        [WrittenInScripts(WritingScripts.Khmer)]
+        Khmer,
+
+        /// <summary>
         /// south africa and namibia, a west germanic language that developed from 17th century <see cref="Dutch"/> at the cape, ISO 639-3 afr
         /// standardised in the late 19th and early 20th centuries, replaced dutch as an official language of south africa in 1925
         /// native speakers are split roughly evenly between white afrikaners and coloured south africans, and it is the main lingua franca of namibia,
