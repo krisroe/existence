@@ -352,7 +352,8 @@ namespace Existence.Earth.Languages
     }
 
     /// <summary>
-    /// specific reasons driving a <see cref="SpeakerTrend"/>, only listed when one stands out,
+    /// specific reasons driving a <see cref="SpeakerTrend"/>, only listed when one stands out, each one pulls in a single direction
+    /// (fertility, population momentum, language shift and language policy are split by direction), so conflicting forces can be listed together in one attribute,
     /// for <see cref="SpeakerTrend.Stable"/> they are the forces that offset each other (e.g. low fertility offset by immigration),
     /// for <see cref="SpeakerTrend.Unclear"/> they are the forces known to be acting on the language
     /// </summary>
@@ -365,44 +366,72 @@ namespace Existence.Earth.Languages
         None = 0,
 
         /// <summary>
-        /// births in the speaker population, high fertility for a growing language, low fertility for a shrinking one
+        /// more than about 2.1 children per woman in the speaker population, so each generation is larger than the last
         /// </summary>
-        Fertility = 1,
+        FertilityAboveReplacement = 1,
 
         /// <summary>
-        /// speakers or their children switching to another language, or speakers of other languages switching to this one
+        /// fewer than about 2.1 children per woman in the speaker population, so each generation is smaller than the last
         /// </summary>
-        LanguageShift = 2,
+        FertilityBelowReplacement = 2,
+
+        /// <summary>
+        /// a young speaker population keeps growing for decades after fertility falls below replacement,
+        /// because many people are still entering their childbearing years
+        /// </summary>
+        PopulationMomentumIncreasing = 4,
+
+        /// <summary>
+        /// an old speaker population keeps shrinking, with deaths outnumbering births, even if fertility were to recover to replacement,
+        /// because few people are left in their childbearing years
+        /// </summary>
+        PopulationMomentumDecreasing = 8,
+
+        /// <summary>
+        /// speakers of other languages, or their children, switching to this language
+        /// </summary>
+        LanguageShiftTowards = 16,
+
+        /// <summary>
+        /// speakers of this language, or their children, switching to another language
+        /// </summary>
+        LanguageShiftAway = 32,
 
         /// <summary>
         /// people learning it as a second language, through schooling, use as a lingua franca, or economic pull
         /// </summary>
-        SecondLanguageLearning = 4,
+        SecondLanguageLearning = 64,
 
         /// <summary>
         /// immigrants and their children learning the language where it is spoken, or speakers arriving from elsewhere
         /// </summary>
-        Immigration = 8,
+        Immigration = 128,
 
         /// <summary>
         /// speakers leaving the places where the language is spoken, often shifting to another language within a generation or two
         /// </summary>
-        Emigration = 16,
+        Emigration = 256,
 
         /// <summary>
         /// official status, schooling in the language, or other government promotion of it
         /// </summary>
-        LanguagePolicy = 32,
+        LanguagePolicyTowards = 512,
+
+        /// <summary>
+        /// government promotion of another language in place of this one (e.g. as the language of schooling or broadcasting),
+        /// without restricting this language outright (that is <see cref="Suppression"/>)
+        /// </summary>
+        LanguagePolicyAway = 1024,
 
         /// <summary>
         /// government restriction of the language, in schools, media or public life
         /// </summary>
-        Suppression = 64,
+        Suppression = 2048,
 
         /// <summary>
         /// a deliberate effort to bring back an endangered language (immersion schools, courses, community programs)
         /// </summary>
-        Revitalization = 128,
+        Revitalization = 4096,
     }
 
     /// <summary>
@@ -434,7 +463,7 @@ namespace Existence.Earth.Languages
 
     /// <summary>
     /// one force acting on a language's number of speakers and the direction it pulls, applied once per direction when forces pull
-    /// in different directions (e.g. <see cref="WorldLanguages.Javanese"/>, where fertility adds speakers and language shift removes them),
+    /// in different directions (e.g. <see cref="WorldLanguages.Welsh"/>, where language policy adds speakers and language shift removes them),
     /// the overall result goes in <see cref="SpeakerTrendAttribute"/> (or <see cref="NativeSpeakerTrendAttribute"/> and <see cref="FluentSpeakerTrendAttribute"/>)
     /// </summary>
     [AttributeUsage(AttributeTargets.All, AllowMultiple = true)]
@@ -505,7 +534,7 @@ namespace Existence.Earth.Languages
         [NumberOfNativeSpeakers(940000000, 1000000000)] //0.94-1 billion
         [OfficialLanguageOf(OfficialLanguageContext.UnitedNations)]
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Limited, WorldLanguages.Cantonese)]
-        [SpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.LanguageShift | SpeakerTrendDrivers.LanguagePolicy)]
+        [SpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.LanguageShiftTowards | SpeakerTrendDrivers.LanguagePolicyTowards)]
         [WrittenInScripts(WritingScripts.HanSimplified, WritingScripts.HanTraditional)]
         [MutuallyIntelligibleWrittenWith(WritingScripts.HanTraditional, LevelOfIntelligibility.Partial, WorldLanguages.Cantonese)]
         [MutuallyIntelligibleWrittenAcrossScripts(WritingScripts.HanSimplified, LevelOfIntelligibility.High, WritingScripts.HanTraditional)]
@@ -516,7 +545,7 @@ namespace Existence.Earth.Languages
         [NumberOfFluentSpeakers(600000000, 700000000)] //600-700 million
         [NumberOfNativeSpeakers(345000000, 370000000)] //345-370 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Full, WorldLanguages.Urdu)]
-        [SpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.Fertility | SpeakerTrendDrivers.LanguageShift)]
+        [SpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.FertilityAboveReplacement | SpeakerTrendDrivers.LanguageShiftTowards)]
         [WrittenInScripts(WritingScripts.Devanagari)]
         Hindi,
 
@@ -535,7 +564,7 @@ namespace Existence.Earth.Languages
         [NumberOfFluentSpeakers(390000000, 460000000)] //390-460 million
         [NumberOfNativeSpeakers(360000000, 400000000)] //360-400 million
         [OfficialLanguageOf(OfficialLanguageContext.UnitedNations)]
-        [SpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.Fertility)]
+        [SpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.FertilityAboveReplacement)]
         [WrittenInScripts(WritingScripts.Arabic)]
         Arabic,
 
@@ -543,14 +572,14 @@ namespace Existence.Earth.Languages
         [NumberOfFluentSpeakers(300000000, 390000000)] //300-390 million
         [NumberOfNativeSpeakers(80000000, 90000000)] //80-90 million
         [OfficialLanguageOf(OfficialLanguageContext.UnitedNations)]
-        [SpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.Fertility | SpeakerTrendDrivers.SecondLanguageLearning)]
+        [SpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.FertilityAboveReplacement | SpeakerTrendDrivers.SecondLanguageLearning)]
         [WrittenInScripts(WritingScripts.Latin)]
         French,
 
         [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [NumberOfFluentSpeakers(260000000, 290000000)] //260-290 million
         [NumberOfNativeSpeakers(230000000, 250000000)] //230-250 million
-        [SpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.Fertility)]
+        [SpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.FertilityBelowReplacement | SpeakerTrendDrivers.PopulationMomentumIncreasing)]
         [WrittenInScripts(WritingScripts.Bengali)]
         Bengali,
 
@@ -559,7 +588,7 @@ namespace Existence.Earth.Languages
         [NumberOfNativeSpeakers(150000000, 160000000)] //150-160 million
         [OfficialLanguageOf(OfficialLanguageContext.UnitedNations)]
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.Ukrainian)]
-        [SpeakerTrend(SpeakerTrend.Shrinking, SpeakerTrendDrivers.Fertility | SpeakerTrendDrivers.LanguageShift)]
+        [SpeakerTrend(SpeakerTrend.Shrinking, SpeakerTrendDrivers.FertilityBelowReplacement | SpeakerTrendDrivers.LanguageShiftAway)]
         [WrittenInScripts(WritingScripts.Cyrillic)]
         [MutuallyIntelligibleWrittenWith(WritingScripts.Cyrillic, LevelOfIntelligibility.Partial, WorldLanguages.Ukrainian)]
         Russian,
@@ -569,7 +598,7 @@ namespace Existence.Earth.Languages
         [NumberOfNativeSpeakers(235000000, 250000000)] //235-250 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.High, WorldLanguages.Spanish)]
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.Italian)]
-        [SpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.Fertility)]
+        [SpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.FertilityAboveReplacement)]
         [WrittenInScripts(WritingScripts.Latin)]
         [MutuallyIntelligibleWrittenWith(WritingScripts.Latin, LevelOfIntelligibility.High, WorldLanguages.Spanish)]
         [MutuallyIntelligibleWrittenWith(WritingScripts.Latin, LevelOfIntelligibility.Partial, WorldLanguages.Italian)]
@@ -583,7 +612,7 @@ namespace Existence.Earth.Languages
         [LanguageFamily(WorldLanguageFamilies.Austronesian)]
         [NumberOfFluentSpeakers(250000000, 270000000)] //250-270 million
         [NumberOfNativeSpeakers(60000000, 70000000)] //60-70 million
-        [SpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.LanguageShift | SpeakerTrendDrivers.LanguagePolicy)]
+        [SpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.LanguageShiftTowards | SpeakerTrendDrivers.LanguagePolicyTowards)]
         [WrittenInScripts(WritingScripts.Latin, WritingScripts.Arabic)]
         [MutuallyIntelligibleWrittenAcrossScripts(WritingScripts.Latin, LevelOfIntelligibility.Limited, WritingScripts.Arabic)]
         [MutuallyIntelligibleWrittenAcrossScripts(WritingScripts.Arabic, LevelOfIntelligibility.Full, WritingScripts.Latin)]
@@ -593,7 +622,7 @@ namespace Existence.Earth.Languages
         [NumberOfFluentSpeakers(230000000, 270000000)] //230-270 million
         [NumberOfNativeSpeakers(70000000, 100000000)] //70-100 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Full, WorldLanguages.Hindi)]
-        [SpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.Fertility | SpeakerTrendDrivers.SecondLanguageLearning)]
+        [SpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.FertilityAboveReplacement | SpeakerTrendDrivers.SecondLanguageLearning)]
         [WrittenInScripts(WritingScripts.Arabic)]
         Urdu,
 
@@ -609,15 +638,15 @@ namespace Existence.Earth.Languages
         [NumberOfNativeSpeakers(75000000, 80000000)] //75-80 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.High, WorldLanguages.Tajik)]
         [SpeakerTrend(SpeakerTrend.Growing)]
-        [SpeakerTrendDriver(SpeakerTrend.Growing, SpeakerTrendDrivers.Fertility | SpeakerTrendDrivers.LanguageShift | SpeakerTrendDrivers.LanguagePolicy)]
-        [SpeakerTrendDriver(SpeakerTrend.Shrinking, SpeakerTrendDrivers.Fertility | SpeakerTrendDrivers.Emigration)]
+        [SpeakerTrendDriver(SpeakerTrend.Growing, SpeakerTrendDrivers.FertilityAboveReplacement | SpeakerTrendDrivers.LanguageShiftTowards | SpeakerTrendDrivers.LanguagePolicyTowards)]
+        [SpeakerTrendDriver(SpeakerTrend.Shrinking, SpeakerTrendDrivers.FertilityBelowReplacement | SpeakerTrendDrivers.Emigration)]
         [WrittenInScripts(WritingScripts.Arabic)]
         Persian,
 
         [LanguageFamily(WorldLanguageFamilies.Japonic)]
         [NumberOfFluentSpeakers(121000000, 127000000)] //121-127 million
         [NumberOfNativeSpeakers(120000000, 125000000)] //120-125 million
-        [SpeakerTrend(SpeakerTrend.Shrinking, SpeakerTrendDrivers.Fertility)]
+        [SpeakerTrend(SpeakerTrend.Shrinking, SpeakerTrendDrivers.FertilityBelowReplacement | SpeakerTrendDrivers.PopulationMomentumDecreasing)]
         [WrittenInScripts(WritingScripts.Kanji, WritingScripts.Hiragana, WritingScripts.Katakana)]
         Japanese,
 
@@ -626,14 +655,14 @@ namespace Existence.Earth.Languages
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Limited, WorldLanguages.Plautdietsch)]
         [NumberOfFluentSpeakers(90000000, 135000000)] //90-135 million
         [NumberOfNativeSpeakers(75000000, 80000000)] //75-80 million
-        [SpeakerTrend(SpeakerTrend.Stable, SpeakerTrendDrivers.Fertility | SpeakerTrendDrivers.Immigration)]
+        [SpeakerTrend(SpeakerTrend.Stable, SpeakerTrendDrivers.FertilityBelowReplacement | SpeakerTrendDrivers.Immigration)]
         [WrittenInScripts(WritingScripts.Latin)]
         German,
 
         [LanguageFamily(WorldLanguageFamilies.NigerCongo)]
         [NumberOfFluentSpeakers(80000000, 120000000)] //80-120 million
         [NumberOfNativeSpeakers(16000000, 20000000)] //16-20 million
-        [SpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.Fertility | SpeakerTrendDrivers.SecondLanguageLearning)]
+        [SpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.FertilityAboveReplacement | SpeakerTrendDrivers.SecondLanguageLearning)]
         [WrittenInScripts(WritingScripts.Latin)]
         Swahili,
 
@@ -641,7 +670,7 @@ namespace Existence.Earth.Languages
         [NumberOfFluentSpeakers(90000000, 110000000)] //90-110 million
         [NumberOfNativeSpeakers(85000000, 100000000)] //85-100 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Limited, WorldLanguages.Mandarin)]
-        [SpeakerTrend(SpeakerTrend.Shrinking, SpeakerTrendDrivers.LanguageShift | SpeakerTrendDrivers.LanguagePolicy | SpeakerTrendDrivers.Emigration)]
+        [SpeakerTrend(SpeakerTrend.Shrinking, SpeakerTrendDrivers.LanguageShiftAway | SpeakerTrendDrivers.Emigration | SpeakerTrendDrivers.LanguagePolicyAway)]
         [WrittenInScripts(WritingScripts.HanTraditional, WritingScripts.HanSimplified)]
         [MutuallyIntelligibleWrittenWith(WritingScripts.HanTraditional, LevelOfIntelligibility.Full, WorldLanguages.Mandarin)]
         [MutuallyIntelligibleWrittenAcrossScripts(WritingScripts.HanTraditional, LevelOfIntelligibility.High, WritingScripts.HanSimplified)]
@@ -659,8 +688,8 @@ namespace Existence.Earth.Languages
         [NumberOfFluentSpeakers(88000000, 93000000)] //88-93 million
         [NumberOfNativeSpeakers(85000000, 88000000)] //85-88 million
         [SpeakerTrend(SpeakerTrend.Stable)]
-        [SpeakerTrendDriver(SpeakerTrend.Growing, SpeakerTrendDrivers.LanguageShift | SpeakerTrendDrivers.Immigration)]
-        [SpeakerTrendDriver(SpeakerTrend.Shrinking, SpeakerTrendDrivers.Fertility | SpeakerTrendDrivers.Emigration)]
+        [SpeakerTrendDriver(SpeakerTrend.Growing, SpeakerTrendDrivers.LanguageShiftTowards | SpeakerTrendDrivers.Immigration)]
+        [SpeakerTrendDriver(SpeakerTrend.Shrinking, SpeakerTrendDrivers.FertilityBelowReplacement | SpeakerTrendDrivers.Emigration)]
         [WrittenInScripts(WritingScripts.Latin)]
         Turkish,
 
@@ -672,16 +701,17 @@ namespace Existence.Earth.Languages
         [NumberOfFluentSpeakers(88000000, 95000000)] //88-95 million
         [NumberOfNativeSpeakers(85000000, 90000000)] //85-90 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Full, WorldLanguages.PunjabiEasternIndia)]
-        [SpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.Fertility)]
+        [SpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.FertilityAboveReplacement)]
         [WrittenInScripts(WritingScripts.Arabic)]
         PunjabiWesternPakistan,
 
+        /// <summary>
+        /// fertility above replacement is borderline
+        /// </summary>
         [LanguageFamily(WorldLanguageFamilies.Austronesian)]
         [NumberOfFluentSpeakers(85000000, 100000000)] //85-100 million
         [NumberOfNativeSpeakers(84000000, 95000000)] //84-95 million
-        [SpeakerTrend(SpeakerTrend.Unclear)]
-        [SpeakerTrendDriver(SpeakerTrend.Growing, SpeakerTrendDrivers.Fertility)]
-        [SpeakerTrendDriver(SpeakerTrend.Shrinking, SpeakerTrendDrivers.LanguageShift)]
+        [SpeakerTrend(SpeakerTrend.Unclear, SpeakerTrendDrivers.FertilityAboveReplacement | SpeakerTrendDrivers.LanguageShiftAway)]
         [WrittenInScripts(WritingScripts.Latin, WritingScripts.Javanese)]
         [MutuallyIntelligibleWrittenAcrossScripts(WritingScripts.Latin, LevelOfIntelligibility.Limited, WritingScripts.Javanese)]
         [MutuallyIntelligibleWrittenAcrossScripts(WritingScripts.Javanese, LevelOfIntelligibility.Full, WritingScripts.Latin)]
@@ -691,8 +721,8 @@ namespace Existence.Earth.Languages
         [NumberOfFluentSpeakers(85000000, 100000000)] //85-100 million
         [NumberOfNativeSpeakers(82000000, 95000000)] //82-95 million
         [SpeakerTrend(SpeakerTrend.Stable)]
-        [SpeakerTrendDriver(SpeakerTrend.Growing, SpeakerTrendDrivers.LanguagePolicy)]
-        [SpeakerTrendDriver(SpeakerTrend.Shrinking, SpeakerTrendDrivers.Fertility | SpeakerTrendDrivers.LanguageShift)]
+        [SpeakerTrendDriver(SpeakerTrend.Growing, SpeakerTrendDrivers.LanguagePolicyTowards)]
+        [SpeakerTrendDriver(SpeakerTrend.Shrinking, SpeakerTrendDrivers.FertilityBelowReplacement | SpeakerTrendDrivers.LanguageShiftAway)]
         [WrittenInScripts(WritingScripts.Telugu)]
         Telugu,
 
@@ -700,15 +730,15 @@ namespace Existence.Earth.Languages
         [NumberOfFluentSpeakers(86000000, 90000000)] //86-90 million
         [NumberOfNativeSpeakers(83000000, 85000000)] //83-85 million
         [SpeakerTrend(SpeakerTrend.Growing)]
-        [SpeakerTrendDriver(SpeakerTrend.Growing, SpeakerTrendDrivers.LanguagePolicy | SpeakerTrendDrivers.Immigration)]
-        [SpeakerTrendDriver(SpeakerTrend.Shrinking, SpeakerTrendDrivers.Fertility | SpeakerTrendDrivers.LanguageShift)]
+        [SpeakerTrendDriver(SpeakerTrend.Growing, SpeakerTrendDrivers.LanguagePolicyTowards | SpeakerTrendDrivers.Immigration)]
+        [SpeakerTrendDriver(SpeakerTrend.Shrinking, SpeakerTrendDrivers.FertilityBelowReplacement | SpeakerTrendDrivers.LanguageShiftAway)]
         [WrittenInScripts(WritingScripts.Devanagari)]
         Marathi,
 
         [LanguageFamily(WorldLanguageFamilies.KraDai)]
         [NumberOfFluentSpeakers(80000000, 100000000)] //80-100 million
         [NumberOfNativeSpeakers(60000000, 70000000)] //60-70 million
-        [SpeakerTrend(SpeakerTrend.Stable, SpeakerTrendDrivers.Fertility | SpeakerTrendDrivers.LanguageShift)]
+        [SpeakerTrend(SpeakerTrend.Stable, SpeakerTrendDrivers.FertilityBelowReplacement | SpeakerTrendDrivers.LanguageShiftTowards)]
         [WrittenInScripts(WritingScripts.Thai)]
         Thai,
 
@@ -722,7 +752,7 @@ namespace Existence.Earth.Languages
         [NumberOfFluentSpeakers(75000000, 120000000)] //75-120 million
         [NumberOfNativeSpeakers(5000000, 10000000)] //5-10 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.English)]
-        [SpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.Fertility | SpeakerTrendDrivers.SecondLanguageLearning)]
+        [SpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.FertilityAboveReplacement | SpeakerTrendDrivers.SecondLanguageLearning)]
         [WrittenInScripts(WritingScripts.Latin)]
         EnglishPidginNigeria,
         
@@ -730,15 +760,15 @@ namespace Existence.Earth.Languages
         [NumberOfFluentSpeakers(85000000, 90000000)] //85-90 million
         [NumberOfNativeSpeakers(75000000, 80000000)] //75-80 million
         [SpeakerTrend(SpeakerTrend.Stable)]
-        [SpeakerTrendDriver(SpeakerTrend.Growing, SpeakerTrendDrivers.LanguagePolicy)]
-        [SpeakerTrendDriver(SpeakerTrend.Shrinking, SpeakerTrendDrivers.Fertility | SpeakerTrendDrivers.LanguageShift | SpeakerTrendDrivers.Emigration)]
+        [SpeakerTrendDriver(SpeakerTrend.Growing, SpeakerTrendDrivers.LanguagePolicyTowards)]
+        [SpeakerTrendDriver(SpeakerTrend.Shrinking, SpeakerTrendDrivers.FertilityBelowReplacement | SpeakerTrendDrivers.LanguageShiftAway | SpeakerTrendDrivers.Emigration)]
         [WrittenInScripts(WritingScripts.Tamil)]
         Tamil,
 
         [LanguageFamily(WorldLanguageFamilies.Koreanic)]
         [NumberOfFluentSpeakers(78000000, 82000000)] //78-82 million
         [NumberOfNativeSpeakers(77000000, 80000000)] //77-80 million
-        [SpeakerTrend(SpeakerTrend.Shrinking, SpeakerTrendDrivers.Fertility)]
+        [SpeakerTrend(SpeakerTrend.Shrinking, SpeakerTrendDrivers.FertilityBelowReplacement | SpeakerTrendDrivers.PopulationMomentumDecreasing)]
         [WrittenInScripts(WritingScripts.Hangul)]
         Korean,
 
@@ -749,7 +779,7 @@ namespace Existence.Earth.Languages
         [LanguageFamily(WorldLanguageFamilies.AfroAsiatic)]
         [NumberOfFluentSpeakers(80000000, 100000000)] //80-100 million
         [NumberOfNativeSpeakers(50000000, 60000000)] //50-60 million
-        [SpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.Fertility | SpeakerTrendDrivers.SecondLanguageLearning)]
+        [SpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.FertilityAboveReplacement | SpeakerTrendDrivers.SecondLanguageLearning)]
         [WrittenInScripts(WritingScripts.Latin, WritingScripts.Arabic)]
         Hausa,
 
@@ -759,7 +789,7 @@ namespace Existence.Earth.Languages
         [LanguageFamily(WorldLanguageFamilies.Austronesian)]
         [NumberOfFluentSpeakers(75000000, 80000000)] //75-80 million
         [NumberOfNativeSpeakers(28000000, 30000000)] //28-30 million
-        [SpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.LanguagePolicy | SpeakerTrendDrivers.SecondLanguageLearning)]
+        [SpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.LanguagePolicyTowards | SpeakerTrendDrivers.SecondLanguageLearning)]
         [WrittenInScripts(WritingScripts.Latin)]
         Tagalog,
 
@@ -769,7 +799,7 @@ namespace Existence.Earth.Languages
         [OfficialLanguageOf(OfficialLanguageContext.Vatican)]
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.Spanish)]
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Limited, WorldLanguages.Portuguese)]
-        [SpeakerTrend(SpeakerTrend.Shrinking, SpeakerTrendDrivers.Fertility | SpeakerTrendDrivers.Emigration)]
+        [SpeakerTrend(SpeakerTrend.Shrinking, SpeakerTrendDrivers.FertilityBelowReplacement | SpeakerTrendDrivers.PopulationMomentumDecreasing | SpeakerTrendDrivers.Emigration)]
         [WrittenInScripts(WritingScripts.Latin)]
         [MutuallyIntelligibleWrittenWith(WritingScripts.Latin, LevelOfIntelligibility.Partial, WorldLanguages.Spanish, WorldLanguages.Portuguese)]
         Italian,
@@ -780,7 +810,7 @@ namespace Existence.Earth.Languages
         [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [NumberOfFluentSpeakers(60000000, 70000000)] //60-70 million
         [NumberOfNativeSpeakers(55000000, 65000000)] //55-65 million
-        [SpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.Fertility)]
+        [SpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.FertilityAboveReplacement)]
         [WrittenInScripts(WritingScripts.Arabic)]
         Pashto,
 
@@ -788,8 +818,8 @@ namespace Existence.Earth.Languages
         [NumberOfFluentSpeakers(60000000, 65000000)] //60-65 million
         [NumberOfNativeSpeakers(56000000, 60000000)] //56-60 million
         [SpeakerTrend(SpeakerTrend.Growing)]
-        [SpeakerTrendDriver(SpeakerTrend.Growing, SpeakerTrendDrivers.Fertility)]
-        [SpeakerTrendDriver(SpeakerTrend.Shrinking, SpeakerTrendDrivers.LanguageShift | SpeakerTrendDrivers.Emigration)]
+        [SpeakerTrendDriver(SpeakerTrend.Growing, SpeakerTrendDrivers.PopulationMomentumIncreasing)]
+        [SpeakerTrendDriver(SpeakerTrend.Shrinking, SpeakerTrendDrivers.FertilityBelowReplacement | SpeakerTrendDrivers.LanguageShiftAway | SpeakerTrendDrivers.Emigration)]
         [WrittenInScripts(WritingScripts.Gujarati)]
         Gujarati,
 
@@ -800,21 +830,21 @@ namespace Existence.Earth.Languages
         [LanguageFamily(WorldLanguageFamilies.NigerCongo)]
         [NumberOfFluentSpeakers(48000000, 55000000)] //48-55 million
         [NumberOfNativeSpeakers(42000000, 48000000)] //42-48 million
-        [SpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.Fertility)]
+        [SpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.FertilityAboveReplacement)]
         [WrittenInScripts(WritingScripts.Latin)]
         Yoruba,
 
         [LanguageFamily(WorldLanguageFamilies.AfroAsiatic)]
         [NumberOfFluentSpeakers(55000000, 60000000)] //55-60 million
         [NumberOfNativeSpeakers(33000000, 38000000)] //33-38 million
-        [SpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.Fertility | SpeakerTrendDrivers.SecondLanguageLearning)]
+        [SpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.FertilityAboveReplacement | SpeakerTrendDrivers.SecondLanguageLearning)]
         [WrittenInScripts(WritingScripts.Geez)]
         Amharic,
 
         [LanguageFamily(WorldLanguageFamilies.AfroAsiatic)]
         [NumberOfFluentSpeakers(40000000, 50000000)] //40-50 million
         [NumberOfNativeSpeakers(37000000, 45000000)] //37-45 million
-        [SpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.Fertility | SpeakerTrendDrivers.LanguagePolicy)]
+        [SpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.FertilityAboveReplacement | SpeakerTrendDrivers.LanguagePolicyTowards)]
         [WrittenInScripts(WritingScripts.Latin)]
         Oromo,
 
@@ -833,7 +863,7 @@ namespace Existence.Earth.Languages
         [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [NumberOfFluentSpeakers(41000000, 48000000)] //41-48 million
         [NumberOfNativeSpeakers(40000000, 45000000)] //40-45 million
-        [SpeakerTrend(SpeakerTrend.Shrinking, SpeakerTrendDrivers.Fertility | SpeakerTrendDrivers.Emigration)]
+        [SpeakerTrend(SpeakerTrend.Shrinking, SpeakerTrendDrivers.FertilityBelowReplacement | SpeakerTrendDrivers.Emigration)]
         [WrittenInScripts(WritingScripts.Latin)]
         Polish,
 
@@ -844,13 +874,13 @@ namespace Existence.Earth.Languages
         [LanguageFamily(WorldLanguageFamilies.NigerCongo)]
         [NumberOfFluentSpeakers(32000000, 42000000)] //32-42 million
         [NumberOfNativeSpeakers(30000000, 40000000)] //30-40 million
-        [SpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.Fertility)]
+        [SpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.FertilityAboveReplacement)]
         [WrittenInScripts(WritingScripts.Latin)]
         Igbo,
 
         [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
-        [FluentSpeakerTrend(SpeakerTrend.Stable, SpeakerTrendDrivers.LanguageShift | SpeakerTrendDrivers.LanguagePolicy)]
-        [NativeSpeakerTrend(SpeakerTrend.Shrinking, SpeakerTrendDrivers.Fertility | SpeakerTrendDrivers.Emigration)]
+        [FluentSpeakerTrend(SpeakerTrend.Stable, SpeakerTrendDrivers.LanguageShiftTowards | SpeakerTrendDrivers.LanguagePolicyTowards)]
+        [NativeSpeakerTrend(SpeakerTrend.Shrinking, SpeakerTrendDrivers.FertilityBelowReplacement | SpeakerTrendDrivers.Emigration)]
         [NumberOfFluentSpeakers(40000000, 50000000)] //40-50 million
         [NumberOfNativeSpeakers(30000000, 35000000)] //30-35 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.High, WorldLanguages.Russian)]
@@ -870,7 +900,7 @@ namespace Existence.Earth.Languages
         [NumberOfFluentSpeakers(40000000, 50000000)] //40-50 million
         [NumberOfNativeSpeakers(35000000, 45000000)] //35-45 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.Uyghur)]
-        [SpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.Fertility)]
+        [SpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.FertilityAboveReplacement)]
         [WrittenInScripts(WritingScripts.Latin, WritingScripts.Cyrillic, WritingScripts.Arabic)]
         Uzbek,
 
@@ -893,15 +923,15 @@ namespace Existence.Earth.Languages
         [NumberOfFluentSpeakers(36000000, 40000000)] //36-40 million
         [NumberOfNativeSpeakers(35000000, 38000000)] //35-38 million
         [SpeakerTrend(SpeakerTrend.Stable)]
-        [SpeakerTrendDriver(SpeakerTrend.Growing, SpeakerTrendDrivers.LanguagePolicy | SpeakerTrendDrivers.Immigration)]
-        [SpeakerTrendDriver(SpeakerTrend.Shrinking, SpeakerTrendDrivers.Fertility | SpeakerTrendDrivers.LanguageShift | SpeakerTrendDrivers.Emigration)]
+        [SpeakerTrendDriver(SpeakerTrend.Growing, SpeakerTrendDrivers.LanguagePolicyTowards | SpeakerTrendDrivers.Immigration)]
+        [SpeakerTrendDriver(SpeakerTrend.Shrinking, SpeakerTrendDrivers.FertilityBelowReplacement | SpeakerTrendDrivers.LanguageShiftAway | SpeakerTrendDrivers.Emigration)]
         [WrittenInScripts(WritingScripts.Malayalam)]
         Malayalam,
 
         [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [NumberOfFluentSpeakers(28000000, 32000000)] //28-32 million
         [NumberOfNativeSpeakers(24000000, 26000000)] //24-26 million
-        [SpeakerTrend(SpeakerTrend.Shrinking, SpeakerTrendDrivers.Fertility | SpeakerTrendDrivers.Emigration)]
+        [SpeakerTrend(SpeakerTrend.Shrinking, SpeakerTrendDrivers.FertilityBelowReplacement | SpeakerTrendDrivers.Emigration)]
         [WrittenInScripts(WritingScripts.Latin)]
         Romanian,
 
@@ -914,7 +944,7 @@ namespace Existence.Earth.Languages
         [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [NumberOfFluentSpeakers(25000000, 32000000)] //25-32 million
         [NumberOfNativeSpeakers(16000000, 20000000)] //16-20 million
-        [SpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.LanguageShift | SpeakerTrendDrivers.SecondLanguageLearning)]
+        [SpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.LanguageShiftTowards | SpeakerTrendDrivers.SecondLanguageLearning)]
         [WrittenInScripts(WritingScripts.Devanagari)]
         Nepali,
 
@@ -922,7 +952,7 @@ namespace Existence.Earth.Languages
         [NumberOfFluentSpeakers(27000000, 29000000)] //27-29 million
         [NumberOfNativeSpeakers(23000000, 24000000)] //23-24 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.High, WorldLanguages.Afrikaans)]
-        [SpeakerTrend(SpeakerTrend.Stable, SpeakerTrendDrivers.Fertility | SpeakerTrendDrivers.Immigration)]
+        [SpeakerTrend(SpeakerTrend.Stable, SpeakerTrendDrivers.FertilityBelowReplacement | SpeakerTrendDrivers.Immigration)]
         [WrittenInScripts(WritingScripts.Latin)]
         [MutuallyIntelligibleWrittenWith(WritingScripts.Latin, LevelOfIntelligibility.High, WorldLanguages.Afrikaans)]
         Dutch,
@@ -945,7 +975,7 @@ namespace Existence.Earth.Languages
         [LanguageFamily(WorldLanguageFamilies.AfroAsiatic)]
         [NumberOfFluentSpeakers(22000000, 26000000)] //22-26 million
         [NumberOfNativeSpeakers(20000000, 24000000)] //20-24 million
-        [SpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.Fertility)]
+        [SpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.FertilityAboveReplacement)]
         [WrittenInScripts(WritingScripts.Latin)]
         Somali,
 
@@ -987,7 +1017,7 @@ namespace Existence.Earth.Languages
         [LanguageFamily(WorldLanguageFamilies.Austroasiatic)]
         [NumberOfFluentSpeakers(17000000, 19000000)] //17-19 million
         [NumberOfNativeSpeakers(16000000, 18000000)] //16-18 million
-        [SpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.Fertility)]
+        [SpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.FertilityAboveReplacement)]
         [WrittenInScripts(WritingScripts.Khmer)]
         Khmer,
 
@@ -1015,21 +1045,21 @@ namespace Existence.Earth.Languages
         [LanguageFamily(WorldLanguageFamilies.NigerCongo)]
         [NumberOfFluentSpeakers(15000000, 22000000)] //15-22 million
         [NumberOfNativeSpeakers(5500000, 7000000)] //5.5-7 million
-        [SpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.Fertility | SpeakerTrendDrivers.LanguageShift | SpeakerTrendDrivers.SecondLanguageLearning)]
+        [SpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.FertilityAboveReplacement | SpeakerTrendDrivers.LanguageShiftTowards | SpeakerTrendDrivers.SecondLanguageLearning)]
         [WrittenInScripts(WritingScripts.Latin, WritingScripts.Arabic)]
         Wolof,
 
         [LanguageFamily(WorldLanguageFamilies.Uralic)]
         [NumberOfFluentSpeakers(13000000, 15000000)] //13-15 million
         [NumberOfNativeSpeakers(12000000, 13000000)] //12-13 million
-        [SpeakerTrend(SpeakerTrend.Shrinking, SpeakerTrendDrivers.Fertility | SpeakerTrendDrivers.Emigration)]
+        [SpeakerTrend(SpeakerTrend.Shrinking, SpeakerTrendDrivers.FertilityBelowReplacement | SpeakerTrendDrivers.Emigration)]
         [WrittenInScripts(WritingScripts.Latin)]
         Hungarian,
 
         [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [NumberOfFluentSpeakers(13000000, 15000000)] //13-15 million
         [NumberOfNativeSpeakers(12000000, 13000000)] //12-13 million
-        [SpeakerTrend(SpeakerTrend.Shrinking, SpeakerTrendDrivers.Fertility | SpeakerTrendDrivers.Emigration)]
+        [SpeakerTrend(SpeakerTrend.Shrinking, SpeakerTrendDrivers.FertilityBelowReplacement | SpeakerTrendDrivers.Emigration)]
         [WrittenInScripts(WritingScripts.Greek)]
         Greek,
 
@@ -1044,14 +1074,14 @@ namespace Existence.Earth.Languages
         [NumberOfNativeSpeakers(12000000, 13000000)] //12-13 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.FrenchCreoleAntilles, WorldLanguages.FrenchCreoleGuiana, WorldLanguages.FrenchCreoleLouisiana)]
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Limited, WorldLanguages.French)]
-        [SpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.Fertility)]
+        [SpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.FertilityAboveReplacement)]
         [WrittenInScripts(WritingScripts.Latin)]
         FrenchCreoleHaiti,
 
         [LanguageFamily(WorldLanguageFamilies.AfroAsiatic)]
         [NumberOfFluentSpeakers(11000000, 13000000)] //11-13 million
         [NumberOfNativeSpeakers(9000000, 10000000)] //9-10 million
-        [SpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.Fertility | SpeakerTrendDrivers.Immigration)]
+        [SpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.FertilityAboveReplacement | SpeakerTrendDrivers.Immigration)]
         [WrittenInScripts(WritingScripts.Hebrew)]
         Hebrew,
 
@@ -1075,6 +1105,8 @@ namespace Existence.Earth.Languages
         /// karluk branch of turkic, its closest relative is <see cref="Uzbek"/>
         /// official in the xinjiang uyghur autonomous region alongside <see cref="Mandarin"/>, but since the late 2010s schooling in xinjiang has moved
         /// largely to mandarin and uyghur-language teaching and publishing have been cut back
+        /// uyghur fertility was historically above replacement, but birth rates in xinjiang fell sharply around 2017-2019 under enforced birth control,
+        /// and current uyghur fertility is not reliably known, so no fertility driver is given and the overall trend is unclear
         /// written in a reformed <see cref="WritingScripts.Arabic"/> alphabet (uyghur ereb yéziqi) in china that writes all vowels, in
         /// <see cref="WritingScripts.Cyrillic"/> in central asia, and in a <see cref="WritingScripts.Latin"/> alphabet (uyghur latin yéziqi) mostly online and in the diaspora
         /// </summary>
@@ -1082,7 +1114,7 @@ namespace Existence.Earth.Languages
         [NumberOfFluentSpeakers(11000000, 12000000)] //11-12 million
         [NumberOfNativeSpeakers(10000000, 11500000)] //10-11.5 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.Uzbek)]
-        [SpeakerTrend(SpeakerTrend.Unclear, SpeakerTrendDrivers.Fertility | SpeakerTrendDrivers.Suppression)]
+        [SpeakerTrend(SpeakerTrend.Unclear, SpeakerTrendDrivers.Suppression)]
         [WrittenInScripts(WritingScripts.Arabic, WritingScripts.Cyrillic, WritingScripts.Latin)]
         Uyghur,
 
@@ -1100,7 +1132,7 @@ namespace Existence.Earth.Languages
         [NumberOfNativeSpeakers(9000000, 10000000)] //9-10 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.High, WorldLanguages.Norwegian)]
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.Danish)]
-        [SpeakerTrend(SpeakerTrend.Stable, SpeakerTrendDrivers.Fertility | SpeakerTrendDrivers.Immigration)]
+        [SpeakerTrend(SpeakerTrend.Stable, SpeakerTrendDrivers.FertilityBelowReplacement | SpeakerTrendDrivers.Immigration)]
         [WrittenInScripts(WritingScripts.Latin)]
         [MutuallyIntelligibleWrittenWith(WritingScripts.Latin, LevelOfIntelligibility.High, WorldLanguages.Norwegian, WorldLanguages.Danish)]
         Swedish,
@@ -1113,14 +1145,14 @@ namespace Existence.Earth.Languages
         [NumberOfFluentSpeakers(9000000, 11000000)] //9-11 million
         [NumberOfNativeSpeakers(8000000, 10000000)] //8-10 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.High, WorldLanguages.Persian)]
-        [SpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.Fertility)]
+        [SpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.FertilityAboveReplacement)]
         [WrittenInScripts(WritingScripts.Cyrillic)]
         Tajik,
 
         [LanguageFamily(WorldLanguageFamilies.AfroAsiatic)]
         [NumberOfFluentSpeakers(8000000, 10000000)] //8-10 million
         [NumberOfNativeSpeakers(7000000, 8000000)] //7-8 million
-        [SpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.Fertility)]
+        [SpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.FertilityAboveReplacement)]
         [WrittenInScripts(WritingScripts.Geez)]
         Tigrinya,
 
@@ -1134,7 +1166,7 @@ namespace Existence.Earth.Languages
         [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [NumberOfFluentSpeakers(8000000, 10000000)] //8-10 million
         [NumberOfNativeSpeakers(7000000, 9000000)] //7-9 million
-        [SpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.Fertility)]
+        [SpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.FertilityAboveReplacement)]
         [WrittenInScripts(WritingScripts.Arabic)]
         Balochi,
 
@@ -1149,7 +1181,7 @@ namespace Existence.Earth.Languages
         /// some of its institutions
         /// </summary>
         [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
-        [FluentSpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.LanguagePolicy | SpeakerTrendDrivers.SecondLanguageLearning)]
+        [FluentSpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.LanguagePolicyTowards | SpeakerTrendDrivers.SecondLanguageLearning)]
         [NativeSpeakerTrend(SpeakerTrend.Stable)]
         [NumberOfFluentSpeakers(9000000, 10000000)] //9-10 million
         [NumberOfNativeSpeakers(4000000, 4500000)] //4-4.5 million
@@ -1169,7 +1201,7 @@ namespace Existence.Earth.Languages
         [LanguageFamily(WorldLanguageFamilies.Quechuan)]
         [NumberOfFluentSpeakers(7000000, 9000000)] //7-9 million
         [NumberOfNativeSpeakers(6000000, 8000000)] //6-8 million
-        [SpeakerTrend(SpeakerTrend.Shrinking, SpeakerTrendDrivers.LanguageShift)]
+        [SpeakerTrend(SpeakerTrend.Shrinking, SpeakerTrendDrivers.LanguageShiftAway)]
         [WrittenInScripts(WritingScripts.Latin)]
         Quechua,
 
@@ -1186,7 +1218,7 @@ namespace Existence.Earth.Languages
         [NumberOfFluentSpeakers(8000000, 9000000)] //8-9 million
         [NumberOfNativeSpeakers(7000000, 8000000)] //7-8 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.High, WorldLanguages.Macedonian)]
-        [SpeakerTrend(SpeakerTrend.Shrinking, SpeakerTrendDrivers.Fertility | SpeakerTrendDrivers.Emigration)]
+        [SpeakerTrend(SpeakerTrend.Shrinking, SpeakerTrendDrivers.FertilityBelowReplacement | SpeakerTrendDrivers.Emigration)]
         [WrittenInScripts(WritingScripts.Cyrillic)]
         [MutuallyIntelligibleWrittenWith(WritingScripts.Cyrillic, LevelOfIntelligibility.High, WorldLanguages.Macedonian)]
         Bulgarian,
@@ -1195,7 +1227,7 @@ namespace Existence.Earth.Languages
         [NumberOfFluentSpeakers(7500000, 9000000)] //7.5-9 million
         [NumberOfNativeSpeakers(6500000, 8000000)] //6.5-8 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Full, WorldLanguages.Bosnian, WorldLanguages.Croatian)]
-        [SpeakerTrend(SpeakerTrend.Shrinking, SpeakerTrendDrivers.Fertility | SpeakerTrendDrivers.Emigration)]
+        [SpeakerTrend(SpeakerTrend.Shrinking, SpeakerTrendDrivers.FertilityBelowReplacement | SpeakerTrendDrivers.Emigration)]
         [WrittenInScripts(WritingScripts.Cyrillic, WritingScripts.Latin)]
         [MutuallyIntelligibleWrittenWith(WritingScripts.Latin, LevelOfIntelligibility.Full, WorldLanguages.Bosnian, WorldLanguages.Croatian)]
         [MutuallyIntelligibleWrittenWith(WritingScripts.Cyrillic, LevelOfIntelligibility.Full, WorldLanguages.Bosnian)]
@@ -1211,7 +1243,7 @@ namespace Existence.Earth.Languages
         [LanguageFamily(WorldLanguageFamilies.Turkic)]
         [NumberOfFluentSpeakers(7000000, 9000000)] //7-9 million
         [NumberOfNativeSpeakers(6500000, 8000000)] //6.5-8 million
-        [SpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.Fertility)]
+        [SpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.FertilityAboveReplacement)]
         [WrittenInScripts(WritingScripts.Latin, WritingScripts.Arabic, WritingScripts.Cyrillic)]
         Turkmen,
 
@@ -1270,7 +1302,7 @@ namespace Existence.Earth.Languages
         [NumberOfFluentSpeakers(5500000, 6500000)] //5.5-6.5 million
         [NumberOfNativeSpeakers(5000000, 5600000)] //5-5.6 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Full, WorldLanguages.Bosnian, WorldLanguages.Serbian)]
-        [SpeakerTrend(SpeakerTrend.Shrinking, SpeakerTrendDrivers.Fertility | SpeakerTrendDrivers.Emigration)]
+        [SpeakerTrend(SpeakerTrend.Shrinking, SpeakerTrendDrivers.FertilityBelowReplacement | SpeakerTrendDrivers.Emigration)]
         [WrittenInScripts(WritingScripts.Latin)]
         [MutuallyIntelligibleWrittenWith(WritingScripts.Latin, LevelOfIntelligibility.Full, WorldLanguages.Bosnian, WorldLanguages.Serbian)]
         Croatian,
@@ -1308,7 +1340,7 @@ namespace Existence.Earth.Languages
         [NumberOfFluentSpeakers(5300000, 5600000)] //5.3-5.6 million
         [NumberOfNativeSpeakers(5000000, 5300000)] //5-5.3 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.High, WorldLanguages.Danish, WorldLanguages.Swedish)]
-        [SpeakerTrend(SpeakerTrend.Stable, SpeakerTrendDrivers.Fertility | SpeakerTrendDrivers.Immigration)]
+        [SpeakerTrend(SpeakerTrend.Stable, SpeakerTrendDrivers.FertilityBelowReplacement | SpeakerTrendDrivers.Immigration)]
         [WrittenInScripts(WritingScripts.Latin)]
         [MutuallyIntelligibleWrittenWith(WritingScripts.Latin, LevelOfIntelligibility.Full, WorldLanguages.Danish)]
         [MutuallyIntelligibleWrittenWith(WritingScripts.Latin, LevelOfIntelligibility.High, WorldLanguages.Swedish)]
@@ -1344,7 +1376,7 @@ namespace Existence.Earth.Languages
         [NumberOfNativeSpeakers(3500000, 4500000)] //3.5-4.5 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Full, WorldLanguages.LaoIsanThailand)]
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.Thai)]
-        [SpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.Fertility)]
+        [SpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.FertilityAboveReplacement)]
         [WrittenInScripts(WritingScripts.Lao)]
         [MutuallyIntelligibleWrittenAcrossScripts(WritingScripts.Lao, LevelOfIntelligibility.Partial, WritingScripts.Thai)]
         LaoLaos,
@@ -1358,7 +1390,7 @@ namespace Existence.Earth.Languages
         [NumberOfFluentSpeakers(3300000, 3600000)] //3.3-3.6 million
         [NumberOfNativeSpeakers(3200000, 3400000)] //3.2-3.4 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Full, WorldLanguages.MongolianInnerChina)]
-        [SpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.Fertility)]
+        [SpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.FertilityAboveReplacement)]
         [WrittenInScripts(WritingScripts.Cyrillic, WritingScripts.Mongolian)]
         [MutuallyIntelligibleWrittenAcrossScripts(WritingScripts.Cyrillic, LevelOfIntelligibility.Limited, WritingScripts.Mongolian)]
         MongolianKhalkhaMongolia,
@@ -1371,14 +1403,14 @@ namespace Existence.Earth.Languages
         [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [NumberOfFluentSpeakers(3000000, 3200000)] //3-3.2 million
         [NumberOfNativeSpeakers(2800000, 3000000)] //2.8-3 million
-        [SpeakerTrend(SpeakerTrend.Shrinking, SpeakerTrendDrivers.Fertility | SpeakerTrendDrivers.Emigration)]
+        [SpeakerTrend(SpeakerTrend.Shrinking, SpeakerTrendDrivers.FertilityBelowReplacement | SpeakerTrendDrivers.Emigration)]
         [WrittenInScripts(WritingScripts.Latin)]
         Lithuanian,
 
         [LanguageFamily(WorldLanguageFamilies.AfroAsiatic)]
         [NumberOfFluentSpeakers(2500000, 3200000)] //2.5-3.2 million
         [NumberOfNativeSpeakers(2300000, 3000000)] //2.3-3 million
-        [SpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.Fertility)]
+        [SpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.FertilityAboveReplacement)]
         [WrittenInScripts(WritingScripts.Latin)]
         Afar,
 
@@ -1390,7 +1422,7 @@ namespace Existence.Earth.Languages
         [NumberOfFluentSpeakers(2500000, 3200000)] //2.5-3.2 million
         [NumberOfNativeSpeakers(2300000, 3000000)] //2.3-3 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Full, WorldLanguages.MongolianKhalkhaMongolia)]
-        [SpeakerTrend(SpeakerTrend.Shrinking, SpeakerTrendDrivers.LanguageShift | SpeakerTrendDrivers.Suppression)]
+        [SpeakerTrend(SpeakerTrend.Shrinking, SpeakerTrendDrivers.LanguageShiftAway | SpeakerTrendDrivers.Suppression)]
         [WrittenInScripts(WritingScripts.Mongolian)]
         MongolianInnerChina,
 
@@ -1415,7 +1447,7 @@ namespace Existence.Earth.Languages
         [NumberOfFluentSpeakers(2500000, 3000000)] //2.5-3 million
         [NumberOfNativeSpeakers(2000000, 2700000)] //2-2.7 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Full, WorldLanguages.Croatian, WorldLanguages.Serbian)]
-        [SpeakerTrend(SpeakerTrend.Shrinking, SpeakerTrendDrivers.Fertility | SpeakerTrendDrivers.Emigration)]
+        [SpeakerTrend(SpeakerTrend.Shrinking, SpeakerTrendDrivers.FertilityBelowReplacement | SpeakerTrendDrivers.Emigration)]
         [WrittenInScripts(WritingScripts.Latin, WritingScripts.Cyrillic)]
         [MutuallyIntelligibleWrittenWith(WritingScripts.Latin, LevelOfIntelligibility.Full, WorldLanguages.Croatian, WorldLanguages.Serbian)]
         [MutuallyIntelligibleWrittenWith(WritingScripts.Cyrillic, LevelOfIntelligibility.Full, WorldLanguages.Serbian)]
@@ -1447,7 +1479,7 @@ namespace Existence.Earth.Languages
         [NumberOfFluentSpeakers(2200000, 2600000)] //2.2-2.6 million
         [NumberOfNativeSpeakers(1800000, 2200000)] //1.8-2.2 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.High, WorldLanguages.Portuguese)]
-        [SpeakerTrend(SpeakerTrend.Shrinking, SpeakerTrendDrivers.Fertility | SpeakerTrendDrivers.LanguageShift)]
+        [SpeakerTrend(SpeakerTrend.Shrinking, SpeakerTrendDrivers.FertilityBelowReplacement | SpeakerTrendDrivers.LanguageShiftAway)]
         [WrittenInScripts(WritingScripts.Latin)]
         [MutuallyIntelligibleWrittenWith(WritingScripts.Latin, LevelOfIntelligibility.High, WorldLanguages.Portuguese)]
         Galician,
@@ -1463,7 +1495,7 @@ namespace Existence.Earth.Languages
         [NumberOfFluentSpeakers(2000000, 2500000)] //2-2.5 million
         [NumberOfNativeSpeakers(1400000, 1700000)] //1.4-1.7 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.High, WorldLanguages.Bulgarian)]
-        [SpeakerTrend(SpeakerTrend.Shrinking, SpeakerTrendDrivers.Fertility | SpeakerTrendDrivers.Emigration)]
+        [SpeakerTrend(SpeakerTrend.Shrinking, SpeakerTrendDrivers.FertilityBelowReplacement | SpeakerTrendDrivers.Emigration)]
         [WrittenInScripts(WritingScripts.Cyrillic)]
         [MutuallyIntelligibleWrittenWith(WritingScripts.Cyrillic, LevelOfIntelligibility.High, WorldLanguages.Bulgarian)]
         Macedonian,
@@ -1477,7 +1509,7 @@ namespace Existence.Earth.Languages
         [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [NumberOfFluentSpeakers(2000000, 2200000)] //2-2.2 million
         [NumberOfNativeSpeakers(1300000, 1500000)] //1.3-1.5 million
-        [SpeakerTrend(SpeakerTrend.Shrinking, SpeakerTrendDrivers.Fertility | SpeakerTrendDrivers.Emigration)]
+        [SpeakerTrend(SpeakerTrend.Shrinking, SpeakerTrendDrivers.FertilityBelowReplacement | SpeakerTrendDrivers.Emigration)]
         [WrittenInScripts(WritingScripts.Latin)]
         Latvian,
 
@@ -1491,7 +1523,7 @@ namespace Existence.Earth.Languages
         [LanguageFamily(WorldLanguageFamilies.Aymaran)]
         [NumberOfFluentSpeakers(1700000, 2200000)] //1.7-2.2 million
         [NumberOfNativeSpeakers(1500000, 2000000)] //1.5-2 million
-        [SpeakerTrend(SpeakerTrend.Shrinking, SpeakerTrendDrivers.LanguageShift)]
+        [SpeakerTrend(SpeakerTrend.Shrinking, SpeakerTrendDrivers.LanguageShiftAway)]
         [WrittenInScripts(WritingScripts.Latin)]
         Aymara,
 
@@ -1591,7 +1623,7 @@ namespace Existence.Earth.Languages
         /// suppressed in public life under franco, revived since the 1980s through basque-medium schooling, so many speakers learned it as a second language
         /// </summary>
         [Isolate]
-        [FluentSpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.Revitalization | SpeakerTrendDrivers.LanguagePolicy)]
+        [FluentSpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.Revitalization | SpeakerTrendDrivers.LanguagePolicyTowards)]
         [NativeSpeakerTrend(SpeakerTrend.Stable)]
         [NumberOfFluentSpeakers(850000, 950000)]
         [NumberOfNativeSpeakers(400000, 500000)]
@@ -1601,7 +1633,7 @@ namespace Existence.Earth.Languages
         [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [NumberOfFluentSpeakers(700000, 950000)]
         [NumberOfNativeSpeakers(600000, 750000)]
-        [SpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.Fertility)]
+        [SpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.FertilityAboveReplacement)]
         [WrittenInScripts(WritingScripts.Hebrew)]
         Yiddish,
 
@@ -1640,8 +1672,8 @@ namespace Existence.Earth.Languages
         [NumberOfFluentSpeakers(300000, 560000)]
         [NumberOfNativeSpeakers(150000, 250000)]
         [SpeakerTrend(SpeakerTrend.Unclear)]
-        [SpeakerTrendDriver(SpeakerTrend.Growing, SpeakerTrendDrivers.LanguagePolicy | SpeakerTrendDrivers.Revitalization)]
-        [SpeakerTrendDriver(SpeakerTrend.Shrinking, SpeakerTrendDrivers.LanguageShift | SpeakerTrendDrivers.Emigration)]
+        [SpeakerTrendDriver(SpeakerTrend.Growing, SpeakerTrendDrivers.LanguagePolicyTowards | SpeakerTrendDrivers.Revitalization)]
+        [SpeakerTrendDriver(SpeakerTrend.Shrinking, SpeakerTrendDrivers.LanguageShiftAway | SpeakerTrendDrivers.Emigration)]
         [WrittenInScripts(WritingScripts.Latin)]
         Welsh,
 
@@ -1659,7 +1691,7 @@ namespace Existence.Earth.Languages
         [NumberOfFluentSpeakers(200000, 500000)]
         [NumberOfNativeSpeakers(100000, 200000)]
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.Catalan)]
-        [SpeakerTrend(SpeakerTrend.Shrinking, SpeakerTrendDrivers.LanguageShift)]
+        [SpeakerTrend(SpeakerTrend.Shrinking, SpeakerTrendDrivers.LanguageShiftAway)]
         [WrittenInScripts(WritingScripts.Latin)]
         Occitan,
 
@@ -1676,7 +1708,7 @@ namespace Existence.Earth.Languages
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Limited, WorldLanguages.German)]
         [NumberOfFluentSpeakers(300000, 450000)]
         [NumberOfNativeSpeakers(300000, 400000)]
-        [SpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.Fertility)]
+        [SpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.FertilityAboveReplacement)]
         [WrittenInScripts(WritingScripts.Latin)]
         Plautdietsch,
 
@@ -1692,7 +1724,7 @@ namespace Existence.Earth.Languages
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.German)]
         [NumberOfFluentSpeakers(300000, 400000)]
         [NumberOfNativeSpeakers(300000, 380000)]
-        [SpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.Fertility)]
+        [SpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.FertilityAboveReplacement)]
         [WrittenInScripts(WritingScripts.Latin)]
         PennsylvaniaDutch,
 
@@ -1813,8 +1845,8 @@ namespace Existence.Earth.Languages
         FrenchCreoleSeychelles,
 
         [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
-        [FluentSpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.Revitalization | SpeakerTrendDrivers.LanguagePolicy)]
-        [NativeSpeakerTrend(SpeakerTrend.Shrinking, SpeakerTrendDrivers.LanguageShift)]
+        [FluentSpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.Revitalization | SpeakerTrendDrivers.LanguagePolicyTowards)]
+        [NativeSpeakerTrend(SpeakerTrend.Shrinking, SpeakerTrendDrivers.LanguageShiftAway)]
         [NumberOfFluentSpeakers(150000, 200000)]
         [NumberOfNativeSpeakers(40000, 80000)]
         [WrittenInScripts(WritingScripts.Latin)]
@@ -1824,7 +1856,7 @@ namespace Existence.Earth.Languages
         /// new zealand, te reo māori, written with macrons for long vowels, ISO 639-3 mri
         /// </summary>
         [LanguageFamily(WorldLanguageFamilies.Austronesian)]
-        [FluentSpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.Revitalization | SpeakerTrendDrivers.LanguagePolicy)]
+        [FluentSpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.Revitalization | SpeakerTrendDrivers.LanguagePolicyTowards)]
         [NumberOfFluentSpeakers(150000, 190000)]
         [NumberOfNativeSpeakers(20000, 50000)]
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.MaoriCookIslands)]
@@ -1835,7 +1867,7 @@ namespace Existence.Earth.Languages
         [LanguageFamily(WorldLanguageFamilies.NaDene)]
         [NumberOfFluentSpeakers(120000, 170000)]
         [NumberOfNativeSpeakers(100000, 120000)]
-        [SpeakerTrend(SpeakerTrend.Shrinking, SpeakerTrendDrivers.LanguageShift)]
+        [SpeakerTrend(SpeakerTrend.Shrinking, SpeakerTrendDrivers.LanguageShiftAway)]
         [WrittenInScripts(WritingScripts.Latin)]
         Navajo,
 
@@ -1866,7 +1898,7 @@ namespace Existence.Earth.Languages
         [NumberOfFluentSpeakers(65000, 75000)]
         [NumberOfNativeSpeakers(60000, 70000)]
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Limited, WorldLanguages.Icelandic)]
-        [SpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.Fertility)]
+        [SpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.FertilityAboveReplacement)]
         [WrittenInScripts(WritingScripts.Latin)]
         [MutuallyIntelligibleWrittenWith(WritingScripts.Latin, LevelOfIntelligibility.Partial, WorldLanguages.Icelandic)]
         Faroese,
@@ -1876,7 +1908,7 @@ namespace Existence.Earth.Languages
         /// </summary>
         [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [FluentSpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.Revitalization)]
-        [NativeSpeakerTrend(SpeakerTrend.Shrinking, SpeakerTrendDrivers.LanguageShift)]
+        [NativeSpeakerTrend(SpeakerTrend.Shrinking, SpeakerTrendDrivers.LanguageShiftAway)]
         [NumberOfFluentSpeakers(57000, 70000)]
         [NumberOfNativeSpeakers(20000, 35000)]
         [WrittenInScripts(WritingScripts.Latin)]
@@ -1937,7 +1969,7 @@ namespace Existence.Earth.Languages
         /// </summary>
         [LanguageFamily(WorldLanguageFamilies.EskimoAleut)]
         [NumberOfSpeakers(10000, 13000)]
-        [SpeakerTrend(SpeakerTrend.Shrinking, SpeakerTrendDrivers.LanguageShift)]
+        [SpeakerTrend(SpeakerTrend.Shrinking, SpeakerTrendDrivers.LanguageShiftAway)]
         [WrittenInScripts(WritingScripts.Latin)]
         [AlsoKnownAs("Yup'ik")]
         Yupik,
@@ -1959,7 +1991,7 @@ namespace Existence.Earth.Languages
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.FrenchCreoleHaiti, WorldLanguages.FrenchCreoleAntilles)]
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Limited, WorldLanguages.FrenchCreoleMauritius, WorldLanguages.FrenchCreoleSeychelles, WorldLanguages.FrenchCreoleReunion)]
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Limited, WorldLanguages.French)]
-        [SpeakerTrend(SpeakerTrend.Shrinking, SpeakerTrendDrivers.LanguageShift)]
+        [SpeakerTrend(SpeakerTrend.Shrinking, SpeakerTrendDrivers.LanguageShiftAway)]
         [WrittenInScripts(WritingScripts.Latin)]
         FrenchCreoleLouisiana,
 
@@ -1995,7 +2027,7 @@ namespace Existence.Earth.Languages
         /// </summary>
         [LanguageFamily(WorldLanguageFamilies.NaDene)]
         [NumberOfSpeakers(2000, 3000)]
-        [SpeakerTrend(SpeakerTrend.Shrinking, SpeakerTrendDrivers.LanguageShift)]
+        [SpeakerTrend(SpeakerTrend.Shrinking, SpeakerTrendDrivers.LanguageShiftAway)]
         [WrittenInScripts(WritingScripts.Latin)]
         Apache,
 
@@ -2004,7 +2036,7 @@ namespace Existence.Earth.Languages
         /// </summary>
         [LanguageFamily(WorldLanguageFamilies.Siouan)]
         [NumberOfSpeakers(2000, 2000)]
-        [SpeakerTrend(SpeakerTrend.Shrinking, SpeakerTrendDrivers.LanguageShift)]
+        [SpeakerTrend(SpeakerTrend.Shrinking, SpeakerTrendDrivers.LanguageShiftAway)]
         [WrittenInScripts(WritingScripts.Latin)]
         Lakota,
 
@@ -2013,7 +2045,7 @@ namespace Existence.Earth.Languages
         /// </summary>
         [LanguageFamily(WorldLanguageFamilies.Iroquoian)]
         [NumberOfSpeakers(1500, 2000)]
-        [SpeakerTrend(SpeakerTrend.Shrinking, SpeakerTrendDrivers.LanguageShift)]
+        [SpeakerTrend(SpeakerTrend.Shrinking, SpeakerTrendDrivers.LanguageShiftAway)]
         [WrittenInScripts(WritingScripts.CherokeeSyllabary, WritingScripts.Latin)]
         Cherokee,
 
@@ -2027,7 +2059,7 @@ namespace Existence.Earth.Languages
         /// </summary>
         [LanguageFamily(WorldLanguageFamilies.SinoTibetan)]
         [NumberOfNativeSpeakers(400, 10000)]
-        [SpeakerTrend(SpeakerTrend.Shrinking, SpeakerTrendDrivers.LanguageShift)]
+        [SpeakerTrend(SpeakerTrend.Shrinking, SpeakerTrendDrivers.LanguageShiftAway)]
         [WrittenInScripts(WritingScripts.Latin)]
         [AlsoKnownAs("Anong")]
         Nung,
@@ -2037,7 +2069,7 @@ namespace Existence.Earth.Languages
         /// </summary>
         [LanguageFamily(WorldLanguageFamilies.Siouan)]
         [NumberOfSpeakers(290, 300)]
-        [SpeakerTrend(SpeakerTrend.Shrinking, SpeakerTrendDrivers.LanguageShift)]
+        [SpeakerTrend(SpeakerTrend.Shrinking, SpeakerTrendDrivers.LanguageShiftAway)]
         [WrittenInScripts(WritingScripts.Latin)]
         Dakota,
 
@@ -2049,7 +2081,7 @@ namespace Existence.Earth.Languages
         /// </summary>
         [LanguageFamily(WorldLanguageFamilies.Siouan)]
         [NumberOfSpeakers(100, 100)]
-        [SpeakerTrend(SpeakerTrend.Shrinking, SpeakerTrendDrivers.LanguageShift)]
+        [SpeakerTrend(SpeakerTrend.Shrinking, SpeakerTrendDrivers.LanguageShiftAway)]
         [WrittenInScripts(WritingScripts.Latin)]
         HoChunk,
 
@@ -2091,7 +2123,7 @@ namespace Existence.Earth.Languages
         /// </summary>
         [LanguageFamily(WorldLanguageFamilies.NaDene)]
         [NumberOfNativeSpeakers(5, 12)]
-        [SpeakerTrend(SpeakerTrend.Shrinking, SpeakerTrendDrivers.LanguageShift)]
+        [SpeakerTrend(SpeakerTrend.Shrinking, SpeakerTrendDrivers.LanguageShiftAway)]
         [WrittenInScripts(WritingScripts.Latin)]
         [AlsoKnownAs("Han")]
         Hän,
@@ -2103,7 +2135,7 @@ namespace Existence.Earth.Languages
         /// </summary>
         [LanguageFamily(WorldLanguageFamilies.NaDene)]
         [NumberOfNativeSpeakers(2, 15)]
-        [SpeakerTrend(SpeakerTrend.Shrinking, SpeakerTrendDrivers.LanguageShift)]
+        [SpeakerTrend(SpeakerTrend.Shrinking, SpeakerTrendDrivers.LanguageShiftAway)]
         [WrittenInScripts(WritingScripts.Latin)]
         UpperKuskokwim,
 
@@ -2115,7 +2147,7 @@ namespace Existence.Earth.Languages
         /// </summary>
         [LanguageFamily(WorldLanguageFamilies.MixeZoquean)]
         [NumberOfNativeSpeakers(2, 2)]
-        [SpeakerTrend(SpeakerTrend.Shrinking, SpeakerTrendDrivers.LanguageShift)]
+        [SpeakerTrend(SpeakerTrend.Shrinking, SpeakerTrendDrivers.LanguageShiftAway)]
         [WrittenInScripts(WritingScripts.Latin)]
         Ayapaneco,
 
@@ -2126,7 +2158,7 @@ namespace Existence.Earth.Languages
         /// </summary>
         [Isolate]
         [NumberOfNativeSpeakers(1, 1)]
-        [SpeakerTrend(SpeakerTrend.Shrinking, SpeakerTrendDrivers.LanguageShift)]
+        [SpeakerTrend(SpeakerTrend.Shrinking, SpeakerTrendDrivers.LanguageShiftAway)]
         [WritingSystemUnknown]
         Taushiro,
 
