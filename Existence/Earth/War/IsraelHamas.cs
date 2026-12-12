@@ -4650,8 +4650,8 @@ internal enum IsraeliAssassinationTarget : byte
 
     /// <summary>
     /// Killed in an IDF airstrike. The IDF said his battalion led the October 7 attack on Nahal Oz, and blamed him for a 2014
-    /// incident in Shuja'iyya in which seven IDF soldiers were killed, including <see cref="HostageList.ShaulOron"/>. Son of Umm Nidal; three of his brothers
-    /// were also killed for their Hamas activities.
+    /// incident in Shuja'iyya in which seven IDF soldiers were killed, including <see cref="HostageList.ShaulOron"/>. Son of a
+    /// noted Palestinian woman known as the "Khansaa of Palestine". Three of his brothers were also killed for their Hamas activities.
     /// </summary>
     [Country(CountryLikeThings.PalestineGaza)]
     [EthnicGroup(WorldEthnicGroups.Arab)]
@@ -5365,7 +5365,7 @@ internal enum IsraeliAssassinationTarget : byte
     SrourMuhammadHussein,
 
     /// <summary>
-    /// Senior Hezbollah commander and chief of staff to Naim Qassem
+    /// Senior Hezbollah commander and chief of staff to the secretary-general
     /// </summary>
     [Country(CountryLikeThings.Lebanon)]
     [EthnicGroup(WorldEthnicGroups.Arab)]
