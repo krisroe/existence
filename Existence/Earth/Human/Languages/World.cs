@@ -1,6 +1,7 @@
 ﻿using System;
 using Existence.Earth.Alphabet;
 using Existence.Earth.Human;
+using Existence.Time;
 
 namespace Existence.Earth.Languages
 {
@@ -240,6 +241,21 @@ namespace Existence.Earth.Languages
     public class NumberOfSomewhatFunctionalSpeakers : NumberOfSpeakersAttribute
     {
         public NumberOfSomewhatFunctionalSpeakers(long LowEstimate, long HighEstimate) : base(LowEstimate, HighEstimate)
+        {
+        }
+    }
+
+    /// <summary>
+    /// the year the last known native speaker of the language died,
+    /// a range when only an estimate is known (e.g. <see cref="WorldLanguages.Latin"/>)
+    /// </summary>
+    public class LastKnownNativeSpeakerDiedAttribute : YearRangeAttribute
+    {
+        public LastKnownNativeSpeakerDiedAttribute(int Year) : base(Year, Year)
+        {
+        }
+
+        public LastKnownNativeSpeakerDiedAttribute(int StartYear, int EndYear) : base(StartYear, EndYear)
         {
         }
     }
@@ -1423,6 +1439,7 @@ namespace Existence.Earth.Languages
         [LanguageFamily(WorldLanguageFamilies.EskimoAleut)]
         [NumberOfSpeakers(10000, 13000)]
         [WrittenInScripts(WritingScripts.Latin)]
+        [AlsoKnownAs("Yup'ik")]
         Yupik,
 
         /// <summary>
@@ -1523,12 +1540,13 @@ namespace Existence.Earth.Languages
 
         /// <summary>
         /// USA - California
-        /// Last known fluent speaker Marie Wilcox died in 2021
+        /// Last known native speaker: Marie Wilcox
         /// She did not maintain fluency thoughout her entire life, she lost fluency and gained it back later
         /// Language family (Yokutsan)
         /// Chance of "Hidden" Native speakers: Extremely unlikely
         /// </summary>
         [LanguageFamily(WorldLanguageFamilies.Yokutsan)]
+        [LastKnownNativeSpeakerDied(2021)]
         [NumberOfFluentSpeakers(0, 0)]
         [NumberOfNativeSpeakers(0, 0)]
         [WrittenInScripts(WritingScripts.Latin)]
@@ -1536,10 +1554,11 @@ namespace Existence.Earth.Languages
 
         /// <summary>
         /// USA - North Dakota
-        /// Last known native speaker: Edwin Benson (died 2016)
+        /// Last known native speaker: Edwin Benson
         /// Functionally extinct as a native language, though limited revitalization.
         /// </summary>
         [LanguageFamily(WorldLanguageFamilies.Siouan)]
+        [LastKnownNativeSpeakerDied(2016)]
         [NumberOfFluentSpeakers(0, 0)]
         [NumberOfNativeSpeakers(0, 0)]
         [WrittenInScripts(WritingScripts.Latin)]
@@ -1547,10 +1566,11 @@ namespace Existence.Earth.Languages
 
         /// <summary>
         /// USA (Washington State)
-        /// Last known native speaker: Hazel Sampson (died 2014)
+        /// Last known native speaker: Hazel Sampson
         /// Extinct as a native language, but actively taught and being revitalized. Culturally alive.
         /// </summary>
         [LanguageFamily(WorldLanguageFamilies.Salishan)]
+        [LastKnownNativeSpeakerDied(2014)]
         [NumberOfFluentSpeakers(0, 0)]
         [NumberOfNativeSpeakers(0, 0)]
         [WrittenInScripts(WritingScripts.Latin)]
@@ -1558,10 +1578,11 @@ namespace Existence.Earth.Languages
 
         /// <summary>
         /// Andaman Islands, India
-        /// Last Known Native Speaker: Boa Sr. (died 2010)
+        /// Last Known Native Speaker: Boa Sr.
         /// Completely extinct. Bo is considered fully dead. One of the clearest modern examples of language extinction.
         /// </summary>
         [LanguageFamily(WorldLanguageFamilies.GreatAndamanese)]
+        [LastKnownNativeSpeakerDied(2010)]
         [NumberOfFluentSpeakers(0, 0)]
         [NumberOfNativeSpeakers(0, 0)]
         [WritingSystemUnknown]
@@ -1569,10 +1590,11 @@ namespace Existence.Earth.Languages
 
         /// <summary>
         /// USA  - Alaska
-        /// Last Known Native Speaker: Marie Smith Jones (died 2008)
+        /// Last Known Native Speaker: Marie Smith Jones
         /// Extinct as a native language, but revitalization is active. Language learners but no native speakers.
         /// </summary>
         [LanguageFamily(WorldLanguageFamilies.NaDene)]
+        [LastKnownNativeSpeakerDied(2008)]
         [NumberOfFluentSpeakers(0, 0)]
         [NumberOfNativeSpeakers(0, 0)]
         [WrittenInScripts(WritingScripts.Latin)]
@@ -1580,10 +1602,11 @@ namespace Existence.Earth.Languages
 
         /// <summary>
         /// Caucasus/Turkey
-        /// Last Known Native Speaker: Tevfik Esenç (died 1992)
+        /// Last Known Native Speaker: Tevfik Esenç
         /// Fully extinct, though well-documented by linguists like Georges Dumézil.
         /// </summary>
         [LanguageFamily(WorldLanguageFamilies.NorthwestCaucasian)]
+        [LastKnownNativeSpeakerDied(1992)]
         [NumberOfFluentSpeakers(0, 0)]
         [NumberOfNativeSpeakers(0, 0)]
         [WritingSystemUnknown]
@@ -1591,11 +1614,12 @@ namespace Existence.Earth.Languages
 
         /// <summary>
         /// USA - California
-        /// Last Known Native Speaker: Laura Fish Somersal (died 1990)
+        /// Last Known Native Speaker: Laura Fish Somersal
         /// Completely extinct.
         /// not given <see cref="LanguageFamilyAttribute"/> or <see cref="IsolateAttribute"/>: usually treated as an isolate, but a relationship with
         /// the extinct yuki language of california (yuki-wappo) has been proposed and is still debated, and it is sometimes placed in the disputed hokan grouping
         /// </summary>
+        [LastKnownNativeSpeakerDied(1990)]
         [NumberOfFluentSpeakers(0, 0)]
         [NumberOfNativeSpeakers(0, 0)]
         [WritingSystemUnknown]
@@ -1603,12 +1627,13 @@ namespace Existence.Earth.Languages
 
         /// <summary>
         /// USA - California
-        /// Last Known Native Speaker: Ishi (died 1916)
+        /// Last Known Native Speaker: Ishi
         /// Fully extinct. One of the earliest and best-documented "last speaker" cases
         /// not given <see cref="LanguageFamilyAttribute"/> or <see cref="IsolateAttribute"/>: yana and its dialects (northern, central and southern yana, and yahi, ishi's dialect)
         /// make up the small yanan family, which is often placed in the disputed hokan grouping, so it is either a one-language family or an isolate depending on
         /// whether the dialects are counted as separate languages
         /// </summary>
+        [LastKnownNativeSpeakerDied(1916)]
         [NumberOfFluentSpeakers(0, 0)]
         [NumberOfNativeSpeakers(0, 0)]
         [WritingSystemUnknown]
@@ -1617,12 +1642,12 @@ namespace Existence.Earth.Languages
         /// <summary>
         /// vulgar latin vs classical latin (modern speakers are trained on the older classical latin)
         /// most functional latin speakers today are academics
-        /// the pope(s)' latin capabilities are functionl, not conversational
-        /// There might not be any true native speakers of classical latin, as it was an artificial, formal, high register langue, maybe some aristocratic
-        /// or elites might have gotten the closest
-        /// last native speaking latin speaker died: 800-900 CE
+        /// the pope(s)' latin capabilities are functional, not conversational
+        /// There might not have been any true native speakers of classical latin, as it was an artificial, formal, high register langue, 
+        /// maybe some aristocratic or elites might have gotten the closest
         /// </summary>
         [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
+        [LastKnownNativeSpeakerDied(800, 900)]
         [NumberOfFluentSpeakers(0, 0)]
         [NumberOfNativeSpeakers(0, 0)]
         [NumberOfSomewhatFunctionalSpeakers(1000, 5000)]
