@@ -453,6 +453,8 @@ namespace Existence.Earth.Languages
         Japanese,
 
         [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.PennsylvaniaDutch)]
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Limited, WorldLanguages.Plautdietsch)]
         [NumberOfFluentSpeakers(90000000, 135000000)] //90-135 million
         [NumberOfNativeSpeakers(75000000, 80000000)] //75-80 million
         [WrittenInScripts(WritingScripts.Latin)]
@@ -1398,6 +1400,37 @@ namespace Existence.Earth.Languages
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.Catalan)]
         [WrittenInScripts(WritingScripts.Latin)]
         Occitan,
+
+        /// <summary>
+        /// plautdietsch, mennonite low german, ISO 639-3 pdt
+        /// an east low german language that formed among mennonites in the vistula delta (now poland) from the 16th century, with dutch and frisian influence,
+        /// carried to the russian empire (chortitza 1789, molotschna 1804), then to canada (1870s) and from there to mexico (1922), paraguay (1927),
+        /// bolivia and belize (1950s), with smaller groups in the united states, brazil and argentina, and many russian mennonite descendants in germany
+        /// most speakers are old colony and other conservative mennonites, who use standard <see cref="German"/> for church and scripture,
+        /// so speaker estimates vary widely
+        /// not intelligible with <see cref="PennsylvaniaDutch"/>, which comes from high (palatine) german
+        /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Limited, WorldLanguages.German)]
+        [NumberOfFluentSpeakers(300000, 450000)]
+        [NumberOfNativeSpeakers(300000, 400000)]
+        [WrittenInScripts(WritingScripts.Latin)]
+        Plautdietsch,
+
+        /// <summary>
+        /// pennsylvania dutch, deitsch, the united states (pennsylvania, ohio, indiana and other amish and old order mennonite settlements) and ontario, ISO 639-3 pdc
+        /// "dutch" comes from deitsch (german), it is not related to <see cref="Dutch"/> beyond both being west germanic
+        /// developed from the palatine german dialects of 18th century immigrants to pennsylvania, with heavy english borrowing
+        /// spoken by nearly all old order amish and old order mennonites, who use standard <see cref="German"/> for scripture and hymns;
+        /// the number of speakers grows with those communities, without immigration or a revitalization program
+        /// no standard spelling, writers use german-based or english-based spellings
+        /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.German)]
+        [NumberOfFluentSpeakers(300000, 400000)]
+        [NumberOfNativeSpeakers(300000, 380000)]
+        [WrittenInScripts(WritingScripts.Latin)]
+        PennsylvaniaDutch,
 
         [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [NumberOfFluentSpeakers(350000, 400000)]
