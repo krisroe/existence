@@ -277,7 +277,8 @@ namespace Existence.Earth.Languages
     }
 
     /// <summary>
-    /// what has happened to a language since its last known native speaker died (<see cref="LastKnownNativeSpeakerDiedAttribute"/>)
+    /// why a language has no native speakers: what has happened to it since its last known native speaker died (<see cref="LastKnownNativeSpeakerDiedAttribute"/>),
+    /// or that it never had any (<see cref="NeverHadNativeSpeakers"/>), in which case no native speaker death date applies
     /// </summary>
     public enum NoNativeSpeakersStatus
     {
@@ -303,10 +304,16 @@ namespace Existence.Earth.Languages
         /// e.g. <see cref="WorldLanguages.Latin"/>
         /// </summary>
         ContinuedAsSecondLanguage,
+
+        /// <summary>
+        /// the language was only ever learned as a second language, so there was never a native speaker to lose
+        /// and <see cref="LastKnownNativeSpeakerDiedAttribute"/> does not apply, e.g. <see cref="WorldLanguages.Polari"/>
+        /// </summary>
+        NeverHadNativeSpeakers,
     }
 
     /// <summary>
-    /// explains the current status of a language with no native speakers remaining (e.g. extinct or revitalizing)
+    /// explains the current status of a language with no native speakers, either none remaining (e.g. extinct or revitalizing) or never any
     /// </summary>
     public class NoNativeSpeakersStatusAttribute : Attribute
     {
@@ -332,6 +339,8 @@ namespace Existence.Earth.Languages
     /// high end) can decide between them. The order does not have to be exact, as long as the general pattern of more speakers higher up holds.
     /// Ordering gets harder near the bottom, where many small languages sit close together and the counts are least reliable.
     /// When a language has no fluent speakers, the number of native speakers is the only number left to order by.
+    /// A language that never had native speakers (<see cref="NoNativeSpeakersStatus.NeverHadNativeSpeakers"/>) but is still used
+    /// is ordered with the living languages by its number of speakers.
     /// Languages with no speakers at all come last, ordered by the year the last known native speaker died
     /// (<see cref="LastKnownNativeSpeakerDiedAttribute"/>), most recent first. Those dates can be ambiguous (a range of years), and the last
     /// fluent speaker (<see cref="LastKnownFluentSpeakerDiedAttribute"/>) can die in a different year than the last native speaker,
@@ -1572,6 +1581,22 @@ namespace Existence.Earth.Languages
         Navajo,
 
         /// <summary>
+        /// ireland, britain and the united states, the language of the irish travellers, ISO 639-3 sth
+        /// a secret language (cryptolect) with <see cref="English"/> (hiberno-english) grammar and much of its vocabulary taken from <see cref="Irish"/>
+        /// and deliberately disguised by reversing words, swapping or adding sounds, and switching syllables
+        /// unusual among cryptolects because traveller children learn it at home alongside english, so it has native speakers
+        /// kuno meyer and other 19th century scholars traced the disguised vocabulary to irish, some of it preserves older irish forms, so the language is likely several centuries old
+        /// often kept hidden from outsiders, so speaker counts are rough; ireland recognized irish travellers as an ethnic minority in 2017
+        /// </summary>
+        [AlsoKnownAs("Gammon")]
+        [Cryptolect(WorldLanguages.English)]
+        [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
+        [NumberOfFluentSpeakers(30000, 86000)]
+        [NumberOfNativeSpeakers(30000, 86000)]
+        [WrittenInScripts(WritingScripts.Latin)]
+        Shelta,
+
+        /// <summary>
         /// faroe islands, also spoken by faroese living in denmark, ISO 639-3 fao
         /// west nordic, its closest living relative is <see cref="Icelandic"/>. written faroese is fairly readable for icelanders, but
         /// pronunciation has drifted much further from the spelling, so speech is hard to follow
@@ -1755,6 +1780,21 @@ namespace Existence.Earth.Languages
         [NumberOfSpeakers(100, 100)]
         [WrittenInScripts(WritingScripts.Latin)]
         HoChunk,
+
+        /// <summary>
+        /// britain, a secret language (cryptolect) used mostly by gay men from about the 1930s to the 1960s, ISO 639-3 pld
+        /// <see cref="English"/> grammar with vocabulary from <see cref="Italian"/>, romani, <see cref="Yiddish"/>, thieves' cant, back slang, circus, theatre and sailors' slang
+        /// let speakers recognize each other and talk in public while homosexuality was a crime in england and wales (until 1967)
+        /// lost its secrecy when the bbc radio comedy round the horne (1965-1968) brought it to a national audience, and declined after decriminalization
+        /// some words passed into british english (naff, zhoosh); since the 2000s it has had a small revival as heritage, but no reliable count of speakers exists
+        /// placed with the smallest living languages rather than with the languages whose last native speaker has died
+        /// </summary>
+        [AlsoKnownAs("Parlyaree")]
+        [Cryptolect(WorldLanguages.English)]
+        [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
+        [NoNativeSpeakersStatus(NoNativeSpeakersStatus.NeverHadNativeSpeakers)]
+        [WrittenInScripts(WritingScripts.Latin)]
+        Polari,
 
         /// <summary>
         /// Japan - Hokkaido, ISO 639-3 ain
