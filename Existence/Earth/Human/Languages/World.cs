@@ -554,6 +554,8 @@ namespace Existence.Earth.Languages
         [NumberOfFluentSpeakers(600000000, 700000000)] //600-700 million
         [NumberOfNativeSpeakers(345000000, 370000000)] //345-370 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Full, WorldLanguages.Urdu)]
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.Bhojpuri)]
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.Maithili)]
         [SpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.FertilityAboveReplacement | SpeakerTrendDrivers.LanguageShiftTowards)]
         [WrittenInScripts(WritingScripts.Devanagari)]
         Hindi,
@@ -602,6 +604,7 @@ namespace Existence.Earth.Languages
         [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [NumberOfFluentSpeakers(260000000, 290000000)] //260-290 million
         [NumberOfNativeSpeakers(230000000, 250000000)] //230-250 million
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.Assamese)]
         [SpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.FertilityBelowReplacement | SpeakerTrendDrivers.PopulationMomentumIncreasing)]
         [WrittenInScripts(WritingScripts.Bengali)]
         Bengali,
@@ -866,6 +869,40 @@ namespace Existence.Earth.Languages
         Gujarati,
 
         /// <summary>
+        /// karnataka in india, with speakers in neighbouring maharashtra, tamil nadu, andhra pradesh, telangana, kerala and goa, ISO 639-3 kan
+        /// the official language of karnataka and one of the 22 languages of india's eighth schedule, declared a classical language of india in 2008
+        /// the halmidi inscription (about the 5th century) is the oldest known kannada inscription, followed by a large medieval literature,
+        /// including jain poets and the 12th century vachana poetry of the lingayat movement
+        /// its script and the <see cref="WritingScripts.Telugu"/> script descend from the same parent and look very much alike,
+        /// the spoken languages are related but not readily mutually intelligible
+        /// bengaluru draws large numbers of migrants who often do not learn kannada, which has led to state rules requiring kannada in schools and on signs
+        /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.Dravidian)]
+        [NumberOfFluentSpeakers(59000000, 66000000)] //59-66 million
+        [NumberOfNativeSpeakers(44000000, 50000000)] //44-50 million
+        [SpeakerTrend(SpeakerTrend.Stable, SpeakerTrendDrivers.LanguagePolicyTowards | SpeakerTrendDrivers.FertilityBelowReplacement)]
+        [WrittenInScripts(WritingScripts.Kannada)]
+        Kannada,
+
+        /// <summary>
+        /// western bihar, eastern uttar pradesh and northwestern jharkhand in india, and the madhesh region of nepal, ISO 639-3 bho
+        /// an eastern indo-aryan language of the bihari group with <see cref="Maithili"/> and magahi, closer to <see cref="Bengali"/> than to <see cref="Hindi"/> in its grammar,
+        /// but india's census files it under hindi because it is not one of the 22 languages of the eighth schedule
+        /// (about 50.6 million people named it as their mother tongue in 2011); <see cref="Hindi"/>'s native speaker numbers here leave those speakers out
+        /// speakers mostly read, write and go to school in hindi, and use bhojpuri for speech, music and film; an additional official language of jharkhand since 2018
+        /// carried by 19th century indentured labourers to mauritius, fiji, guyana, trinidad and suriname, where it survives to varying degrees
+        /// historically written in kaithi, now in devanagari
+        /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.Hindi)]
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.Maithili)]
+        [NumberOfFluentSpeakers(50000000, 63000000)] //50-63 million
+        [NumberOfNativeSpeakers(50000000, 63000000)] //50-63 million
+        [SpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.FertilityAboveReplacement | SpeakerTrendDrivers.LanguageShiftAway)]
+        [WrittenInScripts(WritingScripts.Devanagari)]
+        Bhojpuri,
+
+        /// <summary>
         /// volta-niger branch of niger-congo, southwestern nigeria, benin and togo, ISO 639-3 yor
         /// tonal, written in latin with diacritics marking tone
         /// </summary>
@@ -908,6 +945,18 @@ namespace Existence.Earth.Languages
         [SpeakerTrend(SpeakerTrend.Shrinking, SpeakerTrendDrivers.FertilityBelowReplacement | SpeakerTrendDrivers.Emigration)]
         [WrittenInScripts(WritingScripts.Latin)]
         Polish,
+
+        /// <summary>
+        /// odisha in india, with speakers in neighbouring west bengal, jharkhand, chhattisgarh and andhra pradesh, ISO 639-3 ory (macrolanguage ori)
+        /// an eastern indo-aryan language, the official language of odisha and one of the 22 languages of india's eighth schedule, declared a classical language of india in 2014
+        /// spelled oriya in english until 2011
+        /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
+        [NumberOfFluentSpeakers(38000000, 45000000)] //38-45 million
+        [NumberOfNativeSpeakers(37000000, 42000000)] //37-42 million
+        [SpeakerTrend(SpeakerTrend.Stable, SpeakerTrendDrivers.PopulationMomentumIncreasing | SpeakerTrendDrivers.FertilityBelowReplacement)]
+        [WrittenInScripts(WritingScripts.Odia)]
+        Odia,
 
         /// <summary>
         /// volta-niger branch of niger-congo, southeastern nigeria, ISO 639-3 ibo
@@ -970,6 +1019,20 @@ namespace Existence.Earth.Languages
         [WrittenInScripts(WritingScripts.Malayalam)]
         Malayalam,
 
+        /// <summary>
+        /// sindh province in pakistan, and india (mostly descendants of hindu sindhis who left sindh at partition in 1947, in gujarat, maharashtra and rajasthan), ISO 639-3 snd
+        /// an indo-aryan language, a provincial official language of sindh, and one of the 22 languages of india's eighth schedule (added in 1967) though it has no state of its own in india
+        /// written in pakistan in a perso-arabic alphabet standardized under british rule in 1853, with extra letters for sindhi sounds; in india in both that alphabet and devanagari
+        /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
+        [NumberOfFluentSpeakers(32000000, 40000000)] //32-40 million
+        [NumberOfNativeSpeakers(30000000, 36000000)] //30-36 million
+        [SpeakerTrend(SpeakerTrend.Growing)]
+        [SpeakerTrendDriver(SpeakerTrend.Growing, SpeakerTrendDrivers.FertilityAboveReplacement, CountryLikeThings.Pakistan)]
+        [SpeakerTrendDriver(SpeakerTrend.Shrinking, SpeakerTrendDrivers.LanguageShiftAway, CountryLikeThings.India)]
+        [WrittenInScripts(WritingScripts.Arabic, WritingScripts.Devanagari)]
+        Sindhi,
+
         [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [NumberOfFluentSpeakers(28000000, 32000000)] //28-32 million
         [NumberOfNativeSpeakers(24000000, 26000000)] //24-26 million
@@ -1020,6 +1083,36 @@ namespace Existence.Earth.Languages
         [SpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.FertilityAboveReplacement)]
         [WrittenInScripts(WritingScripts.Latin)]
         Somali,
+
+        /// <summary>
+        /// assam in india, also a lingua franca across much of northeastern india, ISO 639-3 asm
+        /// an eastern indo-aryan language, the official language of assam and one of the 22 languages of india's eighth schedule, declared a classical language of india in 2024
+        /// written in the eastern nagari script it shares with <see cref="Bengali"/>, with a few letters of its own
+        /// partly intelligible with bengali, the two have a long and politically charged history over language and identity in assam;
+        /// many descendants of bengali-speaking muslim migrants (the na-asamiya) now report assamese as their mother tongue
+        /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.Bengali)]
+        [NumberOfFluentSpeakers(20000000, 25000000)] //20-25 million
+        [NumberOfNativeSpeakers(15000000, 18000000)] //15-18 million
+        [SpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.LanguageShiftTowards | SpeakerTrendDrivers.PopulationMomentumIncreasing)]
+        [WrittenInScripts(WritingScripts.Bengali)]
+        Assamese,
+
+        /// <summary>
+        /// northern bihar (mithila) in india and the madhesh province of nepal, ISO 639-3 mai
+        /// an eastern indo-aryan language of the bihari group with <see cref="Bhojpuri"/> and magahi, added to india's eighth schedule in 2003,
+        /// after which india's census counted it separately from <see cref="Hindi"/>; the second most spoken language of nepal after <see cref="Nepali"/>
+        /// a literary tradition going back to the poet vidyapati (14th-15th century), historically written in its own tirhuta (mithilakshar) script, now mostly in devanagari
+        /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.Bhojpuri)]
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.Hindi)]
+        [NumberOfFluentSpeakers(17000000, 22000000)] //17-22 million
+        [NumberOfNativeSpeakers(17000000, 21000000)] //17-21 million
+        [SpeakerTrend(SpeakerTrend.Growing, SpeakerTrendDrivers.FertilityAboveReplacement | SpeakerTrendDrivers.LanguageShiftAway)]
+        [WrittenInScripts(WritingScripts.Devanagari)]
+        Maithili,
 
         /// <summary>
         /// isan, northeastern thailand, a lao language that thai linguists and the thai state treat as a dialect of thai, ISO 639-3 tts

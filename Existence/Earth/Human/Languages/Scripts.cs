@@ -50,6 +50,13 @@ namespace Existence.Earth.Languages
         Bengali,
 
         /// <summary>
+        /// odisha, its rounded letter tops are said to come from writing on palm leaves, where straight horizontal strokes would split the leaf
+        /// </summary>
+        [UnicodeEncodingDetail("Fully encoded. Conjunct consonants are formed from letter sequences when rendering, so correct display depends on the font and shaping engine.")]
+        [WritingScriptDirection(WritingDirections.LeftToRight)]
+        Odia,
+
+        /// <summary>
         /// punjabi in india
         /// </summary>
         [UnicodeEncodingDetail("Fully encoded. Subjoined consonants are formed from letter sequences when rendering, so correct display depends on the font and shaping engine.")]
@@ -67,6 +74,13 @@ namespace Existence.Earth.Languages
         [UnicodeEncodingDetail("Fully encoded. Conjunct consonants are formed from letter sequences when rendering, so correct display depends on the font and shaping engine.")]
         [WritingScriptDirection(WritingDirections.LeftToRight)]
         Telugu,
+
+        /// <summary>
+        /// karnataka, descends from the same parent as the <see cref="Telugu"/> script and looks very much like it
+        /// </summary>
+        [UnicodeEncodingDetail("Fully encoded. Conjunct consonants are formed from letter sequences when rendering, so correct display depends on the font and shaping engine.")]
+        [WritingScriptDirection(WritingDirections.LeftToRight)]
+        Kannada,
 
         /// <summary>
         /// kerala, a 1971 spelling reform simplified many conjunct consonants, but the traditional forms are still common in print and fonts
