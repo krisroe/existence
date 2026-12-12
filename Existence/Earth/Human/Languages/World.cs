@@ -407,7 +407,8 @@ namespace Existence.Earth.Languages
 
     /// <summary>
     /// shared base for the speaker trend attributes, a language uses either <see cref="SpeakerTrendAttribute"/>
-    /// or <see cref="NativeSpeakerTrendAttribute"/> and <see cref="FluentSpeakerTrendAttribute"/>, never both
+    /// or <see cref="NativeSpeakerTrendAttribute"/> and <see cref="FluentSpeakerTrendAttribute"/>, never both,
+    /// optionally alongside <see cref="SpeakerTrendDriverAttribute"/> when forces pull the language in different directions
     /// </summary>
     public abstract class SpeakerTrendAttributeBase : Attribute
     {
@@ -427,6 +428,19 @@ namespace Existence.Earth.Languages
     public class SpeakerTrendAttribute : SpeakerTrendAttributeBase
     {
         public SpeakerTrendAttribute(SpeakerTrend Trend, SpeakerTrendDrivers Drivers = SpeakerTrendDrivers.None) : base(Trend, Drivers)
+        {
+        }
+    }
+
+    /// <summary>
+    /// one force acting on a language's number of speakers and the direction it pulls, applied once per direction when forces pull
+    /// in different directions (e.g. <see cref="WorldLanguages.Javanese"/>, where fertility adds speakers and language shift removes them),
+    /// the overall result goes in <see cref="SpeakerTrendAttribute"/> (or <see cref="NativeSpeakerTrendAttribute"/> and <see cref="FluentSpeakerTrendAttribute"/>)
+    /// </summary>
+    [AttributeUsage(AttributeTargets.All, AllowMultiple = true)]
+    public class SpeakerTrendDriverAttribute : SpeakerTrendAttributeBase
+    {
+        public SpeakerTrendDriverAttribute(SpeakerTrend Trend, SpeakerTrendDrivers Drivers) : base(Trend, Drivers)
         {
         }
     }
@@ -657,6 +671,9 @@ namespace Existence.Earth.Languages
         [LanguageFamily(WorldLanguageFamilies.Austronesian)]
         [NumberOfFluentSpeakers(85000000, 100000000)] //85-100 million
         [NumberOfNativeSpeakers(84000000, 95000000)] //84-95 million
+        [SpeakerTrend(SpeakerTrend.Unclear)]
+        [SpeakerTrendDriver(SpeakerTrend.Growing, SpeakerTrendDrivers.Fertility)]
+        [SpeakerTrendDriver(SpeakerTrend.Shrinking, SpeakerTrendDrivers.LanguageShift)]
         [WrittenInScripts(WritingScripts.Latin, WritingScripts.Javanese)]
         [MutuallyIntelligibleWrittenAcrossScripts(WritingScripts.Latin, LevelOfIntelligibility.Limited, WritingScripts.Javanese)]
         [MutuallyIntelligibleWrittenAcrossScripts(WritingScripts.Javanese, LevelOfIntelligibility.Full, WritingScripts.Latin)]
