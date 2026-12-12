@@ -9,6 +9,7 @@ using Existence.Earth.Human.EthnicGroups;
 using Existence.Earth.Human.People;
 using Existence.Earth.Time;
 using Existence.Earth.War;
+using Existence.Earth.War.Library;
 using Existence.Song;
 using Existence.Time;
 using System;
@@ -30,64 +31,6 @@ namespace Existence.Earth.War
     }
 
     /// <summary>
-    /// contains the outcome of a hostage situation
-    /// </summary>
-    public class HostageOutcomeAttribute : Attribute
-    {
-        /// <summary>
-        /// outcome type
-        /// </summary>
-        public HostageOutcome Outcome { get; set; }
-
-        /// <summary>
-        /// country where the outcome took place (general rule being this is where the transfer away from the hostage-taker took place)
-        /// 1. Released body or released alive, this is where the transfer happened
-        /// 2. Remains identified: This is where the remains were found
-        /// 3. Recovered or rescued: This is where the recovery or rescue tookplace
-        /// </summary>
-        public CountryLikeThings? Country { get; set; }
-
-        /// <summary>
-        /// city where the outcome took place
-        /// </summary>
-        /// <remarks>see country documentation for the rules around city assignment</remarks>
-        public WorldCities? City { get; set; }
-
-        /// <summary>
-        /// constructor
-        /// </summary>
-        /// <param name="Outcome">outcome of the hostage situation</param>
-        public HostageOutcomeAttribute(HostageOutcome Outcome)
-        {
-            this.Outcome = Outcome;
-            this.Country = null;
-            this.City = null;
-        }
-
-        /// <summary>
-        /// constructor for a country
-        /// </summary>
-        /// <param name="Outcome">outcome of the hostage situation</param>
-        /// <param name="Country">country where the outcome took place</param>
-        public HostageOutcomeAttribute(HostageOutcome Outcome, CountryLikeThings Country) : this(Outcome)
-        {
-            this.Country = Country;
-        }
-
-        /// <summary>
-        /// constructor for a country and city
-        /// </summary>
-        /// <param name="Outcome">outcome of the hostage situation</param>
-        /// <param name="Country">country where the outcome took place</param>
-        /// <param name="City">city where the outcome took place</param>
-        public HostageOutcomeAttribute(HostageOutcome Outcome, CountryLikeThings Country, WorldCities City) : this (Outcome, Country)
-        {
-            this.City = City;
-        }
-
-    }
-
-    /// <summary>
     /// marks a class grouping hostage outcomes that took place under an agreement negotiated between Israel and Hamas
     /// </summary>
     public class IsraeliHamasHostageAgreementAttribute : Attribute
@@ -97,16 +40,6 @@ namespace Existence.Earth.War
         {
             this.Agreement = Agreement;
         }
-    }
-
-    public enum HostageOutcome
-    {
-        ReleasedBody,
-        ReleasedAlive,
-        RemainsIdentified,
-        RecoveredBody,
-        RecoveredBodyKilledByIsrael,
-        RescuedAlive,
     }
 
     /// <summary>
@@ -262,39 +195,6 @@ namespace Existence.Earth.War
             this.Low = Low;
             this.High = High;
             this.Source = Source;
-        }
-    }
-
-    /// <summary>
-    /// category of a military rank
-    /// </summary>
-    public enum MilitaryRankCategory
-    {
-        /// <summary>
-        /// enlisted personnel below the non-commissioned officer ranks
-        /// </summary>
-        Enlisted,
-
-        /// <summary>
-        /// non-commissioned officer
-        /// </summary>
-        NonCommissionedOfficer,
-
-        /// <summary>
-        /// commissioned officer
-        /// </summary>
-        Officer,
-    }
-
-    /// <summary>
-    /// category of a military rank (enlisted, non-commissioned officer, officer)
-    /// </summary>
-    public class MilitaryRankCategoryAttribute : Attribute
-    {
-        public MilitaryRankCategory Category { get; set; }
-        public MilitaryRankCategoryAttribute(MilitaryRankCategory Category)
-        {
-            this.Category = Category;
         }
     }
 
@@ -2454,7 +2354,7 @@ namespace Existence.Earth.War
             /// </summary>
             [Hostages(HostageList.KatzEfrat)]
             [Number(1)]
-            [HostageOutcome(HostageOutcome.RecoveredBodyKilledByIsrael, CountryLikeThings.Israel)]
+            [HostageOutcome(HostageOutcome.RecoveredBodyKilledByOpponentOfHostageTaker, CountryLikeThings.Israel)]
             public static class October7 { }
 
             [Hostages(HostageList.RaananJudith, HostageList.RaananNatalie)]
@@ -2717,7 +2617,7 @@ namespace Existence.Earth.War
             /// bodies were not recovered until December 15th
             /// </summary>
             [Number(3)]
-            [HostageOutcome(HostageOutcome.RecoveredBodyKilledByIsrael, CountryLikeThings.PalestineGaza, WorldCities.GazaJabalia)]
+            [HostageOutcome(HostageOutcome.RecoveredBodyKilledByOpponentOfHostageTaker, CountryLikeThings.PalestineGaza, WorldCities.GazaJabalia)]
             [Hostages(
                 HostageList.ShermanRon,
                 HostageList.BeizerNik,
@@ -2730,7 +2630,7 @@ namespace Existence.Earth.War
             /// and opened fire, resulting in their deaths. The hostages were reportedly waving a white flag at the time. 
             /// </summary>
             [Number(3)]
-            [HostageOutcome(HostageOutcome.RecoveredBodyKilledByIsrael, CountryLikeThings.PalestineGaza, WorldCities.GazaGazaCity)]
+            [HostageOutcome(HostageOutcome.RecoveredBodyKilledByOpponentOfHostageTaker, CountryLikeThings.PalestineGaza, WorldCities.GazaGazaCity)]
             [Hostages(
                 HostageList.ShamrizAlon,
                 HostageList.HaimYotam,
@@ -3376,7 +3276,7 @@ internal class HamasMostWantedAttribute : Attribute
 /// brigades of Palestinian militant factions' military wings in the Gaza Strip from the 2023-10-07 attacks on: each faction's
 /// military wing as a whole (<see cref="AlQassam"/> for Hamas, <see cref="AlQuds"/> for Palestinian Islamic Jihad), and the
 /// regional brigades. Both factions organize their Gaza forces by the same regions, so the regional brigades are combined with
-/// a faction (e.g. in <see cref="PalestinianMilitantAttribute"/>) to identify a particular faction's brigade
+/// a faction (e.g. in <see cref="PalestinianMilitantDetailAttribute"/>) to identify a particular faction's brigade
 /// </summary>
 /// <remarks>
 /// regional brigades follow the Institute for the Study of War order of battle for the Qassam Brigades, as summarized at
@@ -3616,9 +3516,10 @@ internal enum HamasMilitaryBattalion
 /// <remarks>
 /// base for <see cref="PalestinianMilitantCommanderAttribute"/>, <see cref="PalestinianMilitantCommanderDeputyAttribute"/> and
 /// <see cref="PalestinianMilitantSpokespersonAttribute"/>; a lookup of this attribute returns all of them.
-/// Battalions are only modelled for Hamas
+/// Battalions are only modelled for Hamas.
+/// Inherits from the generic <see cref="PalestinianMilitantAttribute"/>, so a lookup of that attribute returns these too
 /// </remarks>
-internal class PalestinianMilitantAttribute : Attribute
+internal class PalestinianMilitantDetailAttribute : PalestinianMilitantAttribute
 {
     /// <summary>
     /// faction whose military wing the unit belongs to
@@ -3640,7 +3541,7 @@ internal class PalestinianMilitantAttribute : Attribute
     /// </summary>
     /// <param name="Faction">faction whose military wing the unit belongs to</param>
     /// <param name="Brigade">the whole military wing or a regional brigade</param>
-    public PalestinianMilitantAttribute(PalestinianMilitantGroups Faction, PalestinianGazaMilitaryBrigade Brigade)
+    public PalestinianMilitantDetailAttribute(PalestinianMilitantGroups Faction, PalestinianGazaMilitaryBrigade Brigade)
     {
         this.Faction = Faction;
         this.Brigade = Brigade;
@@ -3653,7 +3554,7 @@ internal class PalestinianMilitantAttribute : Attribute
     /// <param name="Faction">faction whose military wing the unit belongs to</param>
     /// <param name="Brigade">brigade the battalion belongs to</param>
     /// <param name="Battalion">the battalion</param>
-    public PalestinianMilitantAttribute(PalestinianMilitantGroups Faction, PalestinianGazaMilitaryBrigade Brigade, HamasMilitaryBattalion Battalion)
+    public PalestinianMilitantDetailAttribute(PalestinianMilitantGroups Faction, PalestinianGazaMilitaryBrigade Brigade, HamasMilitaryBattalion Battalion)
     {
         this.Faction = Faction;
         this.Brigade = Brigade;
@@ -3669,7 +3570,7 @@ internal class PalestinianMilitantAttribute : Attribute
 /// a lookup of this attribute also returns deputies, so check <see cref="IsDeputy"/> to tell them apart.
 /// Heads of functional branches (e.g. the rocket array) use <see cref="PalestinianMilitantSpecialtyHeadAttribute"/> instead
 /// </remarks>
-internal class PalestinianMilitantCommanderAttribute : PalestinianMilitantAttribute
+internal class PalestinianMilitantCommanderAttribute : PalestinianMilitantDetailAttribute
 {
     /// <summary>
     /// true for a deputy commander rather than the commander
@@ -3731,7 +3632,7 @@ internal class PalestinianMilitantCommanderDeputyAttribute : PalestinianMilitant
 /// <summary>
 /// unit a person was the public spokesperson of at the time of their assassination, assassination attempt or death
 /// </summary>
-internal class PalestinianMilitantSpokespersonAttribute : PalestinianMilitantAttribute
+internal class PalestinianMilitantSpokespersonAttribute : PalestinianMilitantDetailAttribute
 {
     /// <summary>
     /// constructor for a spokesperson of a whole brigade or military wing
@@ -3791,7 +3692,7 @@ internal enum PalestinianMilitantSpecialty
 /// of their assassination, assassination attempt or death
 /// </summary>
 /// <remarks>
-/// separate from <see cref="PalestinianMilitantAttribute"/>, so a person can hold both a regional command and a functional branch.
+/// separate from <see cref="PalestinianMilitantDetailAttribute"/>, so a person can hold both a regional command and a functional branch.
 /// Deputy heads use the derived <see cref="PalestinianMilitantSpecialtyHeadDeputyAttribute"/>, which sets <see cref="IsDeputy"/>.
 /// Earlier posts are described in the person's documentation instead
 /// </remarks>
@@ -3879,7 +3780,7 @@ internal class HamasPoliticalBureauAttribute : Attribute
 /// capture or death
 /// </summary>
 /// <remarks>
-/// the security services are separate from the Qassam Brigades' military structure (<see cref="PalestinianMilitantAttribute"/>).
+/// the security services are separate from the Qassam Brigades' military structure (<see cref="PalestinianMilitantDetailAttribute"/>).
 /// Use <see cref="HamasInteriorMinistryInternalSecurityAttribute"/> or <see cref="HamasGeneralSecurityAttribute"/> when sources
 /// say which service the person belonged to, and this attribute directly when they do not, or disagree. The police are not included
 /// </remarks>
@@ -3933,7 +3834,7 @@ internal class HamasGeneralSecurityAttribute : HamasSecurityAttribute
 /// Palestinian militant group a person is specifically associated with (as a member, leader or financier)
 /// </summary>
 /// <remarks>
-/// not used on people who have a <see cref="PalestinianMilitantAttribute"/> role (commander, deputy commander or spokesperson)
+/// not used on people who have a <see cref="PalestinianMilitantDetailAttribute"/> role (commander, deputy commander or spokesperson)
 /// or a <see cref="PalestinianMilitantSpecialtyHeadAttribute"/>, whose Faction already names the group
 /// </remarks>
 internal class PalestinianMilitantGroupAttribute : Attribute
@@ -3985,105 +3886,6 @@ internal class AssassinatedPriorToOctober7Attribute : AssassinatedAttribute
 }
 
 /// <summary>
-/// a target who was killed during the war, where it is not known whether they were the target of an assassination
-/// or a casualty of the wider fighting
-/// </summary>
-/// <remarks>
-/// deliberately does not inherit from <see cref="AssassinatedAttribute"/>, and is not counted in the
-/// <see cref="TotalAssassinationAttemptsStemmingFrom2023OctoberAttacksAttribute"/>
-/// </remarks>
-internal class KilledButMayHaveBeenWarOrAssassinationCasualtyAttribute : Attribute
-{
-    /// <summary>
-    /// country where the death took place
-    /// </summary>
-    public CountryLikeThings? Country { get; set; }
-
-    /// <summary>
-    /// constructor for when the country is unknown
-    /// </summary>
-    public KilledButMayHaveBeenWarOrAssassinationCasualtyAttribute()
-    {
-        this.Country = null;
-    }
-
-    /// <summary>
-    /// constructor for when the country is known
-    /// </summary>
-    /// <param name="Country">country where the death took place</param>
-    public KilledButMayHaveBeenWarOrAssassinationCasualtyAttribute(CountryLikeThings Country)
-    {
-        this.Country = Country;
-    }
-}
-
-/// <summary>
-/// a target who was killed by the party trying to assassinate them, but not in an assassination
-/// (e.g. killed in a chance encounter rather than a planned strike)
-/// </summary>
-/// <remarks>
-/// deliberately does not inherit from <see cref="AssassinatedAttribute"/> so that it is not treated as an assassination,
-/// but it is counted in the <see cref="TotalAssassinationAttemptsStemmingFrom2023OctoberAttacksAttribute"/>
-/// </remarks>
-internal class AssassinatedButNotActuallyAssassinatedAttribute : Attribute
-{
-    /// <summary>
-    /// country where the death took place
-    /// </summary>
-    public CountryLikeThings Country { get; set; }
-
-    /// <summary>
-    /// city where the death took place
-    /// </summary>
-    public WorldCities City { get; set; }
-
-    /// <summary>
-    /// constructor
-    /// </summary>
-    /// <param name="Country">country where the death took place</param>
-    /// <param name="City">city where the death took place</param>
-    public AssassinatedButNotActuallyAssassinatedAttribute(CountryLikeThings Country, WorldCities City)
-    {
-        this.Country = Country;
-        this.City = City;
-    }
-}
-
-/// <summary>
-/// a target who was captured alive by Israeli forces rather than killed
-/// </summary>
-/// <remarks>
-/// not an assassination or assassination attempt, so it is not counted in the
-/// <see cref="TotalAssassinationAttemptsStemmingFrom2023OctoberAttacksAttribute"/>
-/// </remarks>
-internal class CapturedByIsraelAttribute : YearDateAttribute
-{
-    /// <summary>
-    /// country where the capture took place
-    /// </summary>
-    public CountryLikeThings Country { get; set; }
-
-    /// <summary>
-    /// city where the capture took place
-    /// </summary>
-    public WorldCities City { get; set; }
-
-    /// <summary>
-    /// constructor
-    /// </summary>
-    /// <param name="Year">year of the capture</param>
-    /// <param name="Month">month of the capture</param>
-    /// <param name="Day">day of the capture</param>
-    /// <param name="Country">country where the capture took place</param>
-    /// <param name="City">city where the capture took place</param>
-    public CapturedByIsraelAttribute(int Year, int Month, int Day, CountryLikeThings Country, WorldCities City) : base(Year, Month, Day)
-    {
-        this.Country = Country;
-        this.City = City;
-    }
-}
-
-/// <summary>
 /// date a death was first reported, where the report came from the Israel Defence Forces (alone or jointly with the Shin Bet)
 /// </summary>
 internal class DeathDateReportedByIDFAttribute : DeathDateReportedAttribute
@@ -4112,39 +3914,6 @@ internal class SurvivedTheEndOfNetanyahusPostOctober7AttacksTermAttribute : Attr
 }
 
 /// <summary>
-/// a target where it has not been confirmed whether they are still alive
-/// </summary>
-internal class UnclearIfStillAliveAttribute : Attribute
-{
-}
-
-/// <summary>
-/// range of how many targets on a list could have survived
-/// </summary>
-/// <remarks>
-/// the low end is the number of targets marked <see cref="SurvivedTheEndOfNetanyahusPostOctober7AttacksTermAttribute"/>;
-/// the high end adds the targets marked <see cref="UnclearIfStillAliveAttribute"/>
-/// </remarks>
-internal class SurvivorCountRangeAttribute : Attribute
-{
-    /// <summary>
-    /// number of targets known to have survived
-    /// </summary>
-    public int Low { get; set; }
-
-    /// <summary>
-    /// number of targets who could have survived, counting those whose fate is unconfirmed
-    /// </summary>
-    public int High { get; set; }
-
-    public SurvivorCountRangeAttribute(int Low, int High)
-    {
-        this.Low = Low;
-        this.High = High;
-    }
-}
-
-/// <summary>
 /// number of Israeli assassinations, survived assassination attempts and other killings of assassination targets
 /// made after the 2023-10-07 attacks
 /// </summary>
@@ -4155,7 +3924,7 @@ internal class SurvivorCountRangeAttribute : Attribute
 /// (<see cref="AssassinatedPriorToOctober7Attribute"/>, <see cref="AttemptedAssassinationPriorToOctober7Attribute"/>),
 /// and deaths that may have been war casualties rather than assassinations
 /// (<see cref="KilledButMayHaveBeenWarOrAssassinationCasualtyAttribute"/>), which are not currently included,
-/// and captures (<see cref="CapturedByIsraelAttribute"/>)
+/// and captures (<see cref="CapturedAttribute"/>)
 /// </remarks>
 internal class TotalAssassinationAttemptsStemmingFrom2023OctoberAttacksAttribute : TotalAttribute
 {
@@ -4178,7 +3947,7 @@ internal class TotalAssassinationAttemptsStemmingFrom2023OctoberAttacksAttribute
 /// <see cref="KilledButMayHaveBeenWarOrAssassinationCasualtyAttribute"/>. Those deaths (currently 17) are not currently included
 /// in the <see cref="TotalAssassinationAttemptsStemmingFrom2023OctoberAttacksAttribute"/>; they could be added to it later
 /// if they are confirmed as assassinations.
-/// Targets captured alive by Israeli forces are also included, marked with <see cref="CapturedByIsraelAttribute"/>
+/// Targets captured alive by Israeli forces are also included, marked with <see cref="CapturedAttribute"/>
 /// </remarks>
 [TotalAssassinationAttemptsStemmingFrom2023OctoberAttacks(122)]
 [SurvivorCountRange(6, 7)]
@@ -4437,7 +4206,7 @@ internal enum IsraeliAssassinationTarget : byte
     [EthnicGroup(WorldEthnicGroups.Arab)]
     [PalestinianMilitantGroup(PalestinianMilitantGroups.Hamas)]
     [HamasInteriorMinistryInternalSecurity("Head in Gaza")]
-    [CapturedByIsrael(2026, 9, 1, CountryLikeThings.PalestineGaza, WorldCities.GazaGazaCity)]
+    [Captured(2026, 9, 1, CountryLikeThings.PalestineGaza, WorldCities.GazaGazaCity)]
     [SurvivedTheEndOfNetanyahusPostOctober7AttacksTerm]
     AlArabidMuein,
 
