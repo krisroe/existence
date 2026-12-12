@@ -1311,8 +1311,25 @@ namespace Existence.Earth.Languages
         [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [NumberOfFluentSpeakers(350000, 400000)]
         [NumberOfNativeSpeakers(320000, 360000)]
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Limited, WorldLanguages.Faroese)]
         [WrittenInScripts(WritingScripts.Latin)]
+        [MutuallyIntelligibleWrittenWith(WritingScripts.Latin, LevelOfIntelligibility.Partial, WorldLanguages.Faroese)]
         Icelandic,
+
+        /// <summary>
+        /// faroe islands, also spoken by faroese living in denmark, ISO 639-3 fao
+        /// west nordic, its closest living relative is <see cref="Icelandic"/>. written faroese is fairly readable for icelanders, but
+        /// pronunciation has drifted much further from the spelling, so speech is hard to follow
+        /// the written standard was created in 1846 by v. u. hammershaimb, with an etymological spelling closer to old norse than to how it is spoken
+        /// recognized as the principal language by the 1948 home rule act, <see cref="Danish"/> must still be taught and may be used in public affairs
+        /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
+        [NumberOfFluentSpeakers(65000, 75000)]
+        [NumberOfNativeSpeakers(60000, 70000)]
+        [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Limited, WorldLanguages.Icelandic)]
+        [WrittenInScripts(WritingScripts.Latin)]
+        [MutuallyIntelligibleWrittenWith(WritingScripts.Latin, LevelOfIntelligibility.Partial, WorldLanguages.Icelandic)]
+        Faroese,
 
         /// <summary>
         /// the pamir languages, a group within the eastern iranian branch, under the name used for them in afghanistan's 2004 constitution

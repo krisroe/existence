@@ -2929,10 +2929,13 @@ namespace Existence.Earth.Countries
             /// to develop as an autonomous region, and there are periodic discussions about full 
             /// independence. The Independence Party in the Faroe Islands advocates for a future 
             /// referendum on independence, although the majority of the population still favors 
-            /// maintaining ties with Denmark, at least for the time being.
+            /// maintaining ties with Denmark, at least for the time being. The 1948 Home Rule Act
+            /// recognized <see cref="WorldLanguages.Faroese"/> as the principal language, while Danish must
+            /// still be taught and may be used in public affairs.
             /// </summary>
             [Capital((int)WorldCities.FaroeIslandsTórshavn)]
             [LargestCity((int)WorldCities.FaroeIslandsTórshavn)]
+            [OfficialLanguageByLaw(OfficialLanguageLawSource.Statute, WorldLanguages.Faroese)]
             [PopulationEstimate(55000)]
             public static class FaroeIslands { }
         }
