@@ -1370,6 +1370,18 @@ namespace Existence.Earth.Languages
         Tongan,
 
         /// <summary>
+        /// samoa and american samoa, also spoken by the large diaspora in new zealand, australia and the united states, ISO 639-3 smo
+        /// samoic branch of polynesian, more closely related to <see cref="Maori"/> and <see cref="MaoriCookIslands"/> than to <see cref="Tongan"/>
+        /// declared an official language of samoa by the samoan language commission act 2014, english is also used in government, courts and schools
+        /// has a formal register (tautala lelei, with t and n) and an everyday colloquial register (tautala leaga, which replaces them with k and ng)
+        /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.Austronesian)]
+        [NumberOfFluentSpeakers(450000, 550000)]
+        [NumberOfNativeSpeakers(400000, 510000)]
+        [WrittenInScripts(WritingScripts.Latin)]
+        Samoan,
+
+        /// <summary>
         /// guianese creole, kriyòl gwiyanè, French-based creole of french guiana (an overseas department of france), ISO 639-3 gcr
         /// atlantic (caribbean) branch of the French creoles, closely related to <see cref="FrenchCreoleAntilles"/>, with more portuguese and amerindian vocabulary
         /// also spoken by small communities in neighbouring brazil (amapá) and suriname

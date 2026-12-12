@@ -1901,6 +1901,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.SamoaApia)]
         [NumberOfMembers(220000)] //220,000
         [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Statute, WorldLanguages.Samoan)]
         Samoa,
 
         [UnitedNationsMembership(1992, 3, 2)]
