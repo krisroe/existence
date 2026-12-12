@@ -1447,6 +1447,22 @@ namespace Existence.Earth.Languages
         Croatian,
 
         /// <summary>
+        /// the tibetan plateau in china (the tibet autonomous region, qinghai, and western sichuan, gansu and yunnan), and the exile community in india and nepal, ISO 639-3 bod, adx, khg
+        /// groups central tibetan (ü-tsang, including the lhasa standard), amdo tibetan and khams tibetan, which are often not mutually intelligible in speech
+        /// but share classical tibetan as a written language, like <see cref="Pashayi"/> and <see cref="Tamazight"/> they could be split into separate entries
+        /// related tibetic languages not counted here include dzongkha (the national language of bhutan), ladakhi and balti
+        /// tibeto-burman branch of sino-tibetan, with <see cref="Burmese"/>
+        /// since the late 2010s china has moved tibetan children into mandarin-medium boarding schools and cut back tibetan-language teaching,
+        /// while urban tibetans shift to <see cref="Mandarin"/>, reliable figures on the effect are not available
+        /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.SinoTibetan)]
+        [NumberOfFluentSpeakers(5000000, 6000000)] //5-6 million
+        [NumberOfNativeSpeakers(5000000, 6000000)] //5-6 million
+        [SpeakerTrend(SpeakerTrend.Unclear, SpeakerTrendDrivers.Suppression | SpeakerTrendDrivers.LanguageShiftAway)]
+        [WrittenInScripts(WritingScripts.Tibetan)]
+        Tibetan,
+
+        /// <summary>
         /// slovakia, a west slavic language, ISO 639-3 slk
         /// highly intelligible with <see cref="Czech"/>, helped by the shared czechoslovak state (1918-1992) and czech media still widely followed in slovakia,
         /// slovaks tend to understand czech more easily than the reverse

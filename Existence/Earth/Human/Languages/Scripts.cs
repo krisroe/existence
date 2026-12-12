@@ -83,6 +83,14 @@ namespace Existence.Earth.Languages
         Kannada,
 
         /// <summary>
+        /// tibet, an abugida descended from the brahmi scripts of india, traditionally created in the 7th century by thonmi sambhota,
+        /// also used for dzongkha (bhutan), ladakhi, balti and sikkimese
+        /// </summary>
+        [UnicodeEncodingDetail("Fully encoded. Stacked consonant clusters are stored as a base letter followed by subjoined consonant characters, so correct display depends on the font and shaping engine.")]
+        [WritingScriptDirection(WritingDirections.LeftToRight)]
+        Tibetan,
+
+        /// <summary>
         /// kerala, a 1971 spelling reform simplified many conjunct consonants, but the traditional forms are still common in print and fonts
         /// </summary>
         [UnicodeEncodingDetail("Fully encoded. Chillu letters (vowelless final consonants) were given their own code points in Unicode 5.1 (2008), before which they were written as a consonant plus virama plus zero width joiner, so the same word can be stored two ways. Whether conjuncts appear in traditional or reformed shapes depends on the font.")]
