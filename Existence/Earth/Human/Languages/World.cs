@@ -1640,6 +1640,27 @@ namespace Existence.Earth.Languages
         HoChunk,
 
         /// <summary>
+        /// USA - Alaska (Eagle, Fairbanks) and Canada - Yukon (Dawson City), ISO 639-3 haa
+        /// athabaskan, one of alaska's 20 official alaska native languages under the 2014 state law, closest to gwich'in
+        /// fewer than a dozen first language speakers, all elderly, with a small second language community taught in dawson city by the tr'ondëk hwëch'in
+        /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.NaDene)]
+        [NumberOfNativeSpeakers(5, 12)]
+        [WrittenInScripts(WritingScripts.Latin)]
+        [AlsoKnownAs("Han")]
+        Hän,
+
+        /// <summary>
+        /// USA - Alaska (Nikolai, Telida, McGrath), ISO 639-3 kuu
+        /// athabaskan, one of alaska's 20 official alaska native languages under the 2014 state law, also called kolchan
+        /// about 40 speakers in the 1990s, documented by ray and sally collins and later in andrej kibrik's grammar, fewer than 5 native speakers reported by 2020
+        /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.NaDene)]
+        [NumberOfNativeSpeakers(2, 15)]
+        [WrittenInScripts(WritingScripts.Latin)]
+        UpperKuskokwim,
+
+        /// <summary>
         /// Mexico. Apparently the remaining two native speakers are reported to no longer speak to each other
         /// Language family: Mixe–Zoquean
         /// Chance of "Hidden" Native speakers: Extremely unlikely
@@ -1697,6 +1718,20 @@ namespace Existence.Earth.Languages
         [NumberOfNativeSpeakers(0, 0)]
         [WrittenInScripts(WritingScripts.Latin)]
         Klallam,
+
+        /// <summary>
+        /// USA - Alaska (Innoko River, the village of Holikachuk moved to Grayling in the 1960s), ISO 639-3 hoi
+        /// Last known native speaker: Wilson "Tiny" Deacon
+        /// some sources instead give 2023 with the death of Mary Deacon, which is unconfirmed
+        /// athabaskan, one of alaska's 20 official alaska native languages under the 2014 state law, one of the least documented
+        /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.NaDene)]
+        [LastKnownNativeSpeakerDied(2012)]
+        [NoNativeSpeakersStatus(NoNativeSpeakersStatus.Extinct)]
+        [NumberOfFluentSpeakers(0, 0)]
+        [NumberOfNativeSpeakers(0, 0)]
+        [WrittenInScripts(WritingScripts.Latin)]
+        Holikachuk,
 
         /// <summary>
         /// Andaman Islands, India
