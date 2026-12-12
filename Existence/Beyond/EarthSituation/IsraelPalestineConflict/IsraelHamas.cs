@@ -1,4 +1,4 @@
-﻿
+﻿using Existence.Beyond.Infrastructure;
 using Existence.Earth.Alphabet;
 using Existence.Earth.Countries;
 using Existence.Earth.Countries.Israel.Politics;
@@ -16,6 +16,16 @@ using System;
 
 namespace Existence.Earth.War
 {
+    /// <summary>
+    /// version history for post-2023-10-07 Israeli hostages and assassinations document
+    /// </summary>
+    public enum VersionHistory
+    {
+        [BeyondObjectVersion(1, 0, 0, 0)]
+        [YearDate(2026, 12, 11)]
+        CreatedFromEarthWorkshop,
+    }
+
     public class HostagesConstants
     {
         public const string OPERATION_PROTECTIVE_EDGE = "Operation Protective Edge";
