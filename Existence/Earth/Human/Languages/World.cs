@@ -261,6 +261,47 @@ namespace Existence.Earth.Languages
     }
 
     /// <summary>
+    /// what has happened to a language since its last known native speaker died (<see cref="LastKnownNativeSpeakerDiedAttribute"/>)
+    /// </summary>
+    public enum NoNativeSpeakersStatus
+    {
+        /// <summary>
+        /// no one speaks or is learning to speak the language, it survives only in recordings and documentation
+        /// </summary>
+        Extinct,
+
+        /// <summary>
+        /// the language is being taught and learned again, with second language speakers but no native speakers yet
+        /// sustained instruction (school programs, courses) is producing a growing number of learners who can use the language
+        /// </summary>
+        Revitalizing,
+
+        /// <summary>
+        /// like <see cref="Revitalizing"/>, but only a handful of teachers and learners, working mostly from recordings and documentation,
+        /// without sustained instruction producing new speakers who can use the language
+        /// </summary>
+        RevitalizingLimited,
+
+        /// <summary>
+        /// the language never stopped being learned as a second language (liturgy, scholarship, education), without any effort to bring back native speakers
+        /// e.g. <see cref="WorldLanguages.Latin"/>
+        /// </summary>
+        ContinuedAsSecondLanguage,
+    }
+
+    /// <summary>
+    /// explains the current status of a language with no native speakers remaining (e.g. extinct or revitalizing)
+    /// </summary>
+    public class NoNativeSpeakersStatusAttribute : Attribute
+    {
+        public NoNativeSpeakersStatus Status { get; set; }
+        public NoNativeSpeakersStatusAttribute(NoNativeSpeakersStatus Status)
+        {
+            this.Status = Status;
+        }
+    }
+
+    /// <summary>
     /// Languages are grouped into one value when they are largely mutually intelligible and use the same writing system
     /// (<see cref="WorldLanguages.Indonesian"/> includes Malay, <see cref="WorldLanguages.Persian"/> includes Dari).
     /// They are separate values when they are not largely mutually intelligible (<see cref="WorldLanguages.Mandarin"/> and
@@ -1542,11 +1583,10 @@ namespace Existence.Earth.Languages
         /// USA - California
         /// Last known native speaker: Marie Wilcox
         /// She did not maintain fluency thoughout her entire life, she lost fluency and gained it back later
-        /// Language family (Yokutsan)
-        /// Chance of "Hidden" Native speakers: Extremely unlikely
         /// </summary>
         [LanguageFamily(WorldLanguageFamilies.Yokutsan)]
         [LastKnownNativeSpeakerDied(2021)]
+        [NoNativeSpeakersStatus(NoNativeSpeakersStatus.RevitalizingLimited)]
         [NumberOfFluentSpeakers(0, 0)]
         [NumberOfNativeSpeakers(0, 0)]
         [WrittenInScripts(WritingScripts.Latin)]
@@ -1555,10 +1595,10 @@ namespace Existence.Earth.Languages
         /// <summary>
         /// USA - North Dakota
         /// Last known native speaker: Edwin Benson
-        /// Functionally extinct as a native language, though limited revitalization.
         /// </summary>
         [LanguageFamily(WorldLanguageFamilies.Siouan)]
         [LastKnownNativeSpeakerDied(2016)]
+        [NoNativeSpeakersStatus(NoNativeSpeakersStatus.RevitalizingLimited)]
         [NumberOfFluentSpeakers(0, 0)]
         [NumberOfNativeSpeakers(0, 0)]
         [WrittenInScripts(WritingScripts.Latin)]
@@ -1567,10 +1607,11 @@ namespace Existence.Earth.Languages
         /// <summary>
         /// USA (Washington State)
         /// Last known native speaker: Hazel Sampson
-        /// Extinct as a native language, but actively taught and being revitalized. Culturally alive.
+        /// actively taught and culturally alive.
         /// </summary>
         [LanguageFamily(WorldLanguageFamilies.Salishan)]
         [LastKnownNativeSpeakerDied(2014)]
+        [NoNativeSpeakersStatus(NoNativeSpeakersStatus.Revitalizing)]
         [NumberOfFluentSpeakers(0, 0)]
         [NumberOfNativeSpeakers(0, 0)]
         [WrittenInScripts(WritingScripts.Latin)]
@@ -1579,10 +1620,11 @@ namespace Existence.Earth.Languages
         /// <summary>
         /// Andaman Islands, India
         /// Last Known Native Speaker: Boa Sr.
-        /// Completely extinct. Bo is considered fully dead. One of the clearest modern examples of language extinction.
+        /// One of the clearest modern examples of language extinction.
         /// </summary>
         [LanguageFamily(WorldLanguageFamilies.GreatAndamanese)]
         [LastKnownNativeSpeakerDied(2010)]
+        [NoNativeSpeakersStatus(NoNativeSpeakersStatus.Extinct)]
         [NumberOfFluentSpeakers(0, 0)]
         [NumberOfNativeSpeakers(0, 0)]
         [WritingSystemUnknown]
@@ -1591,10 +1633,13 @@ namespace Existence.Earth.Languages
         /// <summary>
         /// USA  - Alaska
         /// Last Known Native Speaker: Marie Smith Jones
-        /// Extinct as a native language, but revitalization is active. Language learners but no native speakers.
+        /// Revitalization is active. Language learners but no native speakers.
+        /// The revival depends on a very small group, most notably Guillaume Leduey, a French learner who taught himself from archives.
+        /// There's no steady flow of new learners.
         /// </summary>
         [LanguageFamily(WorldLanguageFamilies.NaDene)]
         [LastKnownNativeSpeakerDied(2008)]
+        [NoNativeSpeakersStatus(NoNativeSpeakersStatus.RevitalizingLimited)]
         [NumberOfFluentSpeakers(0, 0)]
         [NumberOfNativeSpeakers(0, 0)]
         [WrittenInScripts(WritingScripts.Latin)]
@@ -1603,10 +1648,11 @@ namespace Existence.Earth.Languages
         /// <summary>
         /// Caucasus/Turkey
         /// Last Known Native Speaker: Tevfik Esenç
-        /// Fully extinct, though well-documented by linguists like Georges Dumézil.
+        /// well-documented by linguists like Georges Dumézil (1898–1986).
         /// </summary>
         [LanguageFamily(WorldLanguageFamilies.NorthwestCaucasian)]
         [LastKnownNativeSpeakerDied(1992)]
+        [NoNativeSpeakersStatus(NoNativeSpeakersStatus.Extinct)]
         [NumberOfFluentSpeakers(0, 0)]
         [NumberOfNativeSpeakers(0, 0)]
         [WritingSystemUnknown]
@@ -1615,11 +1661,11 @@ namespace Existence.Earth.Languages
         /// <summary>
         /// USA - California
         /// Last Known Native Speaker: Laura Fish Somersal
-        /// Completely extinct.
         /// not given <see cref="LanguageFamilyAttribute"/> or <see cref="IsolateAttribute"/>: usually treated as an isolate, but a relationship with
         /// the extinct yuki language of california (yuki-wappo) has been proposed and is still debated, and it is sometimes placed in the disputed hokan grouping
         /// </summary>
         [LastKnownNativeSpeakerDied(1990)]
+        [NoNativeSpeakersStatus(NoNativeSpeakersStatus.Extinct)]
         [NumberOfFluentSpeakers(0, 0)]
         [NumberOfNativeSpeakers(0, 0)]
         [WritingSystemUnknown]
@@ -1628,12 +1674,13 @@ namespace Existence.Earth.Languages
         /// <summary>
         /// USA - California
         /// Last Known Native Speaker: Ishi
-        /// Fully extinct. One of the earliest and best-documented "last speaker" cases
+        /// One of the earliest and best-documented "last speaker" cases
         /// not given <see cref="LanguageFamilyAttribute"/> or <see cref="IsolateAttribute"/>: yana and its dialects (northern, central and southern yana, and yahi, ishi's dialect)
         /// make up the small yanan family, which is often placed in the disputed hokan grouping, so it is either a one-language family or an isolate depending on
         /// whether the dialects are counted as separate languages
         /// </summary>
         [LastKnownNativeSpeakerDied(1916)]
+        [NoNativeSpeakersStatus(NoNativeSpeakersStatus.Extinct)]
         [NumberOfFluentSpeakers(0, 0)]
         [NumberOfNativeSpeakers(0, 0)]
         [WritingSystemUnknown]
@@ -1648,6 +1695,7 @@ namespace Existence.Earth.Languages
         /// </summary>
         [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [LastKnownNativeSpeakerDied(800, 900)]
+        [NoNativeSpeakersStatus(NoNativeSpeakersStatus.ContinuedAsSecondLanguage)]
         [NumberOfFluentSpeakers(0, 0)]
         [NumberOfNativeSpeakers(0, 0)]
         [NumberOfSomewhatFunctionalSpeakers(1000, 5000)]
