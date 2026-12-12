@@ -638,6 +638,8 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(11300000)] //11.3 million
         [ExecutivePowerType(ExecutivePowerTypes.Presidential)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.ProportionalWithConstituencyCompensated)]
+        [OfficialLanguagesByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Spanish, WorldLanguages.Quechua)] //article 5, the national government must use spanish and at least one indigenous language
+        [TODO("article 5 makes spanish and the languages of all 36 indigenous nations official, add aymara, guarani and the rest once they are in WorldLanguages")]
         Bolivia,
 
         [UnitedNationsMembership(1992, 5, 22)]
@@ -1799,6 +1801,8 @@ namespace Existence.Earth.Countries
         [ExecutivePowerType(ExecutivePowerTypes.Presidential)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
         [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Spanish)]
+        [OfficialStatusLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Quechua)] //article 48, official in the areas where it predominates
+        [TODO("article 48 also makes aymara and the other indigenous languages official where they predominate, law 29735 (2011) lists 47 of them, add them once they are in WorldLanguages")]
         Peru,
 
         [UnitedNationsMembership(1945, 10, 24)]

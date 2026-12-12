@@ -726,6 +726,21 @@ namespace Existence.Earth.Languages
         Balochi,
 
         /// <summary>
+        /// the quechuan languages of the andes, under the name used for them in the laws of peru and bolivia, ISO 639-3 que (macrolanguage, over 40 codes)
+        /// not a single language: quechua I (central peru: ancash, huánuco, junín, pasco) and quechua II (southern peru, bolivia, argentina's santiago del estero,
+        /// northern peru, and kichwa in ecuador and colombia) have limited intelligibility between them, and quechua II is itself split, so like <see cref="Tamazight"/>
+        /// it could be split into separate entries; southern quechua (cusco-collao and ayacucho-chanka, ISO 639-3 quz, quy) has the most speakers
+        /// the administrative lingua franca of the inca empire, then used by the spanish church for evangelisation
+        /// peru made it official in 1975, the first american country to give an indigenous language official status
+        /// written in <see cref="WritingScripts.Latin"/>, the peruvian standard uses three vowels (a, i, u), and five-vowel spellings are still common
+        /// speaker numbers have been falling as speakers shift to <see cref="Spanish"/>
+        /// </summary>
+        [NumberOfFluentSpeakers(7000000, 9000000)] //7-9 million
+        [NumberOfNativeSpeakers(6000000, 8000000)] //6-8 million
+        [WrittenInScripts(WritingScripts.Latin)]
+        Quechua,
+
+        /// <summary>
         /// bulgaria, a south slavic language, ISO 639-3 bul. old church slavonic, the first slavic literary
         /// language, was based on a south slavic dialect around thessaloniki, and the cyrillic alphabet was developed
         /// in the first bulgarian empire in the late 9th century. modern bulgarian has lost noun cases and the
