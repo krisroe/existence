@@ -256,12 +256,14 @@ namespace Existence.Earth.Languages
     [TODO("Ladino/Bukhori, Get all languages supported by Google Translate on this list, all wikipedia wikis would be better but any improvement is valuable")]
     public enum WorldLanguages
     {
+        [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [NumberOfFluentSpeakers(1500000000, 1900000000)] //1.5-1.9 billion
         [NumberOfNativeSpeakers(380000000, 400000000)] //380-400 million
         [OfficialLanguageOf(OfficialLanguageContext.UnitedNations)]
         [WrittenInScripts(WritingScripts.Latin)]
         English,
 
+        [LanguageFamily(WorldLanguageFamilies.SinoTibetan)]
         [NumberOfFluentSpeakers(1100000000, 1300000000)] //1.1-1.3 billion
         [NumberOfNativeSpeakers(940000000, 1000000000)] //0.94-1 billion
         [OfficialLanguageOf(OfficialLanguageContext.UnitedNations)]
@@ -272,12 +274,14 @@ namespace Existence.Earth.Languages
         [MutuallyIntelligibleWrittenAcrossScripts(WritingScripts.HanTraditional, LevelOfIntelligibility.High, WritingScripts.HanSimplified)]
         Mandarin,
 
+        [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [NumberOfFluentSpeakers(600000000, 700000000)] //600-700 million
         [NumberOfNativeSpeakers(345000000, 370000000)] //345-370 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Full, WorldLanguages.Urdu)]
         [WrittenInScripts(WritingScripts.Devanagari)]
         Hindi,
 
+        [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [NumberOfFluentSpeakers(590000000, 600000000)] //590-600 million
         [NumberOfNativeSpeakers(495000000, 500000000)] //495-500 million
         [OfficialLanguageOf(OfficialLanguageContext.UnitedNations)]
@@ -287,23 +291,27 @@ namespace Existence.Earth.Languages
         [MutuallyIntelligibleWrittenWith(WritingScripts.Latin, LevelOfIntelligibility.Partial, WorldLanguages.Italian)]
         Spanish,
 
+        [LanguageFamily(WorldLanguageFamilies.AfroAsiatic)]
         [NumberOfFluentSpeakers(390000000, 460000000)] //390-460 million
         [NumberOfNativeSpeakers(360000000, 400000000)] //360-400 million
         [OfficialLanguageOf(OfficialLanguageContext.UnitedNations)]
         [WrittenInScripts(WritingScripts.Arabic)]
         Arabic,
 
+        [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [NumberOfFluentSpeakers(300000000, 390000000)] //300-390 million
         [NumberOfNativeSpeakers(80000000, 90000000)] //80-90 million
         [OfficialLanguageOf(OfficialLanguageContext.UnitedNations)]
         [WrittenInScripts(WritingScripts.Latin)]
         French,
 
+        [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [NumberOfFluentSpeakers(260000000, 290000000)] //260-290 million
         [NumberOfNativeSpeakers(230000000, 250000000)] //230-250 million
         [WrittenInScripts(WritingScripts.Bengali)]
         Bengali,
 
+        [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [NumberOfFluentSpeakers(260000000, 285000000)] //260-285 million
         [NumberOfNativeSpeakers(150000000, 160000000)] //150-160 million
         [OfficialLanguageOf(OfficialLanguageContext.UnitedNations)]
@@ -312,6 +320,7 @@ namespace Existence.Earth.Languages
         [MutuallyIntelligibleWrittenWith(WritingScripts.Cyrillic, LevelOfIntelligibility.Partial, WorldLanguages.Ukrainian)]
         Russian,
 
+        [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [NumberOfFluentSpeakers(255000000, 280000000)] //255-280 million
         [NumberOfNativeSpeakers(235000000, 250000000)] //235-250 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.High, WorldLanguages.Spanish)]
@@ -324,6 +333,7 @@ namespace Existence.Earth.Languages
         /// <summary>
         /// grouping with Malay
         /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.Austronesian)]
         [NumberOfFluentSpeakers(250000000, 270000000)] //250-270 million
         [NumberOfNativeSpeakers(60000000, 70000000)] //60-70 million
         [WrittenInScripts(WritingScripts.Latin, WritingScripts.Arabic)]
@@ -331,6 +341,7 @@ namespace Existence.Earth.Languages
         [MutuallyIntelligibleWrittenAcrossScripts(WritingScripts.Arabic, LevelOfIntelligibility.Full, WritingScripts.Latin)]
         Indonesian,
 
+        [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [NumberOfFluentSpeakers(230000000, 270000000)] //230-270 million
         [NumberOfNativeSpeakers(70000000, 100000000)] //70-100 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Full, WorldLanguages.Hindi)]
@@ -342,27 +353,32 @@ namespace Existence.Earth.Languages
         /// ISO 639-3 fas macrolanguage (pes, prs)
         /// speaker numbers may include tajik speakers, check before relying on them
         /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [NumberOfFluentSpeakers(125000000, 140000000)] //125-140 million
         [NumberOfNativeSpeakers(75000000, 80000000)] //75-80 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.High, WorldLanguages.Tajik)]
         [WrittenInScripts(WritingScripts.Arabic)]
         Persian,
 
+        [LanguageFamily(WorldLanguageFamilies.Japonic)]
         [NumberOfFluentSpeakers(121000000, 127000000)] //121-127 million
         [NumberOfNativeSpeakers(120000000, 125000000)] //120-125 million
         [WrittenInScripts(WritingScripts.Kanji, WritingScripts.Hiragana, WritingScripts.Katakana)]
         Japanese,
 
+        [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [NumberOfFluentSpeakers(90000000, 135000000)] //90-135 million
         [NumberOfNativeSpeakers(75000000, 80000000)] //75-80 million
         [WrittenInScripts(WritingScripts.Latin)]
         German,
 
+        [LanguageFamily(WorldLanguageFamilies.NigerCongo)]
         [NumberOfFluentSpeakers(80000000, 120000000)] //80-120 million
         [NumberOfNativeSpeakers(16000000, 20000000)] //16-20 million
         [WrittenInScripts(WritingScripts.Latin)]
         Swahili,
 
+        [LanguageFamily(WorldLanguageFamilies.SinoTibetan)]
         [NumberOfFluentSpeakers(90000000, 110000000)] //90-110 million
         [NumberOfNativeSpeakers(85000000, 100000000)] //85-100 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Limited, WorldLanguages.Mandarin)]
@@ -372,11 +388,13 @@ namespace Existence.Earth.Languages
         [MutuallyIntelligibleWrittenAcrossScripts(WritingScripts.HanSimplified, LevelOfIntelligibility.High, WritingScripts.HanTraditional)]
         Cantonese,
 
+        [LanguageFamily(WorldLanguageFamilies.Austroasiatic)]
         [NumberOfFluentSpeakers(88000000, 95000000)] //88-95 million
         [NumberOfNativeSpeakers(85000000, 90000000)] //85-90 million
         [WrittenInScripts(WritingScripts.Latin)]
         Vietnamese,
 
+        [LanguageFamily(WorldLanguageFamilies.Turkic)]
         [NumberOfFluentSpeakers(88000000, 93000000)] //88-93 million
         [NumberOfNativeSpeakers(85000000, 88000000)] //85-88 million
         [WrittenInScripts(WritingScripts.Latin)]
@@ -386,12 +404,14 @@ namespace Existence.Earth.Languages
         /// pakistan (punjab province), shahmukhi script, ISO 639-3 pnb
         /// boundary with saraiki and hindko is debated
         /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [NumberOfFluentSpeakers(88000000, 95000000)] //88-95 million
         [NumberOfNativeSpeakers(85000000, 90000000)] //85-90 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Full, WorldLanguages.PunjabiEasternIndia)]
         [WrittenInScripts(WritingScripts.Arabic)]
         PunjabiWesternPakistan,
 
+        [LanguageFamily(WorldLanguageFamilies.Austronesian)]
         [NumberOfFluentSpeakers(85000000, 100000000)] //85-100 million
         [NumberOfNativeSpeakers(84000000, 95000000)] //84-95 million
         [WrittenInScripts(WritingScripts.Latin, WritingScripts.Javanese)]
@@ -399,16 +419,19 @@ namespace Existence.Earth.Languages
         [MutuallyIntelligibleWrittenAcrossScripts(WritingScripts.Javanese, LevelOfIntelligibility.Full, WritingScripts.Latin)]
         Javanese,
 
+        [LanguageFamily(WorldLanguageFamilies.Dravidian)]
         [NumberOfFluentSpeakers(85000000, 100000000)] //85-100 million
         [NumberOfNativeSpeakers(82000000, 95000000)] //82-95 million
         [WrittenInScripts(WritingScripts.Telugu)]
         Telugu,
 
+        [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [NumberOfFluentSpeakers(86000000, 90000000)] //86-90 million
         [NumberOfNativeSpeakers(83000000, 85000000)] //83-85 million
         [WrittenInScripts(WritingScripts.Devanagari)]
         Marathi,
 
+        [LanguageFamily(WorldLanguageFamilies.KraDai)]
         [NumberOfFluentSpeakers(80000000, 100000000)] //80-100 million
         [NumberOfNativeSpeakers(60000000, 70000000)] //60-70 million
         [WrittenInScripts(WritingScripts.Thai)]
@@ -426,11 +449,13 @@ namespace Existence.Earth.Languages
         [WrittenInScripts(WritingScripts.Latin)]
         EnglishPidginNigeria,
         
+        [LanguageFamily(WorldLanguageFamilies.Dravidian)]
         [NumberOfFluentSpeakers(85000000, 90000000)] //85-90 million
         [NumberOfNativeSpeakers(75000000, 80000000)] //75-80 million
         [WrittenInScripts(WritingScripts.Tamil)]
         Tamil,
 
+        [LanguageFamily(WorldLanguageFamilies.Koreanic)]
         [NumberOfFluentSpeakers(78000000, 82000000)] //78-82 million
         [NumberOfNativeSpeakers(77000000, 80000000)] //77-80 million
         [WrittenInScripts(WritingScripts.Hangul)]
@@ -440,6 +465,7 @@ namespace Existence.Earth.Languages
         /// chadic branch of afro-asiatic, northern nigeria and southern niger, widely used as a lingua franca across west africa, ISO 639-3 hau
         /// written in latin (boko) and also in arabic script (ajami)
         /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.AfroAsiatic)]
         [NumberOfFluentSpeakers(80000000, 100000000)] //80-100 million
         [NumberOfNativeSpeakers(50000000, 60000000)] //50-60 million
         [WrittenInScripts(WritingScripts.Latin, WritingScripts.Arabic)]
@@ -448,11 +474,13 @@ namespace Existence.Earth.Languages
         /// <summary>
         /// includes filipino, the national language of the philippines, which is standardised tagalog
         /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.Austronesian)]
         [NumberOfFluentSpeakers(75000000, 80000000)] //75-80 million
         [NumberOfNativeSpeakers(28000000, 30000000)] //28-30 million
         [WrittenInScripts(WritingScripts.Latin)]
         Tagalog,
 
+        [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [NumberOfFluentSpeakers(67000000, 72000000)] //67-72 million
         [NumberOfNativeSpeakers(64000000, 67000000)] //64-67 million
         [OfficialLanguageOf(OfficialLanguageContext.Vatican)]
@@ -465,11 +493,13 @@ namespace Existence.Earth.Languages
         /// <summary>
         /// afghanistan, pakistan (khyber pakhtunkhwa, balochistan), written in an extended perso-arabic alphabet, ISO 639-3 pus
         /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [NumberOfFluentSpeakers(60000000, 70000000)] //60-70 million
         [NumberOfNativeSpeakers(55000000, 65000000)] //55-65 million
         [WrittenInScripts(WritingScripts.Arabic)]
         Pashto,
 
+        [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [NumberOfFluentSpeakers(60000000, 65000000)] //60-65 million
         [NumberOfNativeSpeakers(56000000, 60000000)] //56-60 million
         [WrittenInScripts(WritingScripts.Gujarati)]
@@ -479,16 +509,19 @@ namespace Existence.Earth.Languages
         /// volta-niger branch of niger-congo, southwestern nigeria, benin and togo, ISO 639-3 yor
         /// tonal, written in latin with diacritics marking tone
         /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.NigerCongo)]
         [NumberOfFluentSpeakers(48000000, 55000000)] //48-55 million
         [NumberOfNativeSpeakers(42000000, 48000000)] //42-48 million
         [WrittenInScripts(WritingScripts.Latin)]
         Yoruba,
 
+        [LanguageFamily(WorldLanguageFamilies.AfroAsiatic)]
         [NumberOfFluentSpeakers(55000000, 60000000)] //55-60 million
         [NumberOfNativeSpeakers(33000000, 38000000)] //33-38 million
         [WrittenInScripts(WritingScripts.Geez)]
         Amharic,
 
+        [LanguageFamily(WorldLanguageFamilies.AfroAsiatic)]
         [NumberOfFluentSpeakers(40000000, 50000000)] //40-50 million
         [NumberOfNativeSpeakers(37000000, 45000000)] //37-45 million
         [WrittenInScripts(WritingScripts.Latin)]
@@ -500,11 +533,13 @@ namespace Existence.Earth.Languages
         /// strongly diglossic, the formal written register differs from everyday speech in grammar particles and vocabulary
         /// rakhine (arakanese) and the tavoyan and intha dialects are sometimes counted as separate languages
         /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.SinoTibetan)]
         [NumberOfFluentSpeakers(43000000, 50000000)] //43-50 million
         [NumberOfNativeSpeakers(33000000, 38000000)] //33-38 million
         [WrittenInScripts(WritingScripts.Myanmar)]
         Burmese,
 
+        [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [NumberOfFluentSpeakers(41000000, 48000000)] //41-48 million
         [NumberOfNativeSpeakers(40000000, 45000000)] //40-45 million
         [WrittenInScripts(WritingScripts.Latin)]
@@ -514,11 +549,13 @@ namespace Existence.Earth.Languages
         /// volta-niger branch of niger-congo, southeastern nigeria, ISO 639-3 ibo
         /// tonal, many dialects, written in latin (standard orthography based on the onwu alphabet)
         /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.NigerCongo)]
         [NumberOfFluentSpeakers(32000000, 42000000)] //32-42 million
         [NumberOfNativeSpeakers(30000000, 40000000)] //30-40 million
         [WrittenInScripts(WritingScripts.Latin)]
         Igbo,
 
+        [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [NumberOfFluentSpeakers(40000000, 50000000)] //40-50 million
         [NumberOfNativeSpeakers(30000000, 35000000)] //30-35 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.High, WorldLanguages.Russian)]
@@ -534,6 +571,7 @@ namespace Existence.Earth.Languages
         /// is still unfinished, and cyrillic is widely used in print, signs and by older readers
         /// also spoken by large minorities in tajikistan, kyrgyzstan, kazakhstan, turkmenistan and xinjiang
         /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.Turkic)]
         [NumberOfFluentSpeakers(40000000, 50000000)] //40-50 million
         [NumberOfNativeSpeakers(35000000, 45000000)] //35-45 million
         [WrittenInScripts(WritingScripts.Latin, WritingScripts.Cyrillic, WritingScripts.Arabic)]
@@ -542,12 +580,14 @@ namespace Existence.Earth.Languages
         /// <summary>
         /// india (punjab state) and diaspora, gurmukhi script, ISO 639-3 pan
         /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [NumberOfFluentSpeakers(35000000, 40000000)] //35-40 million
         [NumberOfNativeSpeakers(33000000, 37000000)] //33-37 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Full, WorldLanguages.PunjabiWesternPakistan)]
         [WrittenInScripts(WritingScripts.Gurmukhi)]
         PunjabiEasternIndia,
 
+        [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [NumberOfFluentSpeakers(28000000, 32000000)] //28-32 million
         [NumberOfNativeSpeakers(24000000, 26000000)] //24-26 million
         [WrittenInScripts(WritingScripts.Latin)]
@@ -559,11 +599,13 @@ namespace Existence.Earth.Languages
         /// also spoken in india (sikkim, where it is official, the darjeeling hills of west bengal, and parts of the northeast),
         /// where it is a scheduled language under the eighth schedule of the constitution, and in bhutan by the lhotshampa
         /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [NumberOfFluentSpeakers(25000000, 32000000)] //25-32 million
         [NumberOfNativeSpeakers(16000000, 20000000)] //16-20 million
         [WrittenInScripts(WritingScripts.Devanagari)]
         Nepali,
 
+        [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [NumberOfFluentSpeakers(27000000, 29000000)] //27-29 million
         [NumberOfNativeSpeakers(23000000, 24000000)] //23-24 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.High, WorldLanguages.Afrikaans)]
@@ -580,11 +622,13 @@ namespace Existence.Earth.Languages
         /// kabyle is mostly written in latin; arabic script is also used. speaker estimates vary widely because many
         /// berbers have shifted to arabic
         /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.AfroAsiatic)]
         [NumberOfFluentSpeakers(22000000, 30000000)] //22-30 million
         [NumberOfNativeSpeakers(20000000, 28000000)] //20-28 million
         [WrittenInScripts(WritingScripts.Tifinagh, WritingScripts.Latin, WritingScripts.Arabic)]
         Tamazight,
 
+        [LanguageFamily(WorldLanguageFamilies.AfroAsiatic)]
         [NumberOfFluentSpeakers(22000000, 26000000)] //22-26 million
         [NumberOfNativeSpeakers(20000000, 24000000)] //20-24 million
         [WrittenInScripts(WritingScripts.Latin)]
@@ -609,6 +653,7 @@ namespace Existence.Earth.Languages
         /// (the traditional tai noi script fell out of use in the 20th century) and lao in <see cref="WritingScripts.Lao"/>
         /// nearly all speakers are bilingual in <see cref="Thai"/>, which has strongly influenced its vocabulary, especially among younger speakers
         /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.KraDai)]
         [NumberOfFluentSpeakers(18000000, 22000000)] //18-22 million
         [NumberOfNativeSpeakers(13000000, 16000000)] //13-16 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Full, WorldLanguages.LaoLaos)]
@@ -624,6 +669,7 @@ namespace Existence.Earth.Languages
         /// spoken natively by about three quarters of sri lankans, official alongside <see cref="Tamil"/>
         /// dhivehi (maldives) is its closest relative
         /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [NumberOfFluentSpeakers(18000000, 20000000)] //18-20 million
         [NumberOfNativeSpeakers(16000000, 17000000)] //16-17 million
         [WrittenInScripts(WritingScripts.Sinhala)]
@@ -636,6 +682,7 @@ namespace Existence.Earth.Languages
         /// where it was official until independence in 1990
         /// dutch speakers understand it more easily than afrikaans speakers understand dutch, because afrikaans has simplified dutch grammar
         /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [NumberOfFluentSpeakers(15000000, 23000000)] //15-23 million
         [NumberOfNativeSpeakers(6500000, 7200000)] //6.5-7.2 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.Dutch)]
@@ -649,21 +696,25 @@ namespace Existence.Earth.Languages
         /// and the main language of urban gambia. gambian wolof differs slightly from senegalese (urban dakar) wolof, which borrows heavily from <see cref="French"/>
         /// written in latin with an orthography set by senegalese decree (1971, revised 1985), and also in an arabic-based script (wolofal) with a long religious tradition
         /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.NigerCongo)]
         [NumberOfFluentSpeakers(15000000, 22000000)] //15-22 million
         [NumberOfNativeSpeakers(5500000, 7000000)] //5.5-7 million
         [WrittenInScripts(WritingScripts.Latin, WritingScripts.Arabic)]
         Wolof,
 
+        [LanguageFamily(WorldLanguageFamilies.Uralic)]
         [NumberOfFluentSpeakers(13000000, 15000000)] //13-15 million
         [NumberOfNativeSpeakers(12000000, 13000000)] //12-13 million
         [WrittenInScripts(WritingScripts.Latin)]
         Hungarian,
 
+        [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [NumberOfFluentSpeakers(13000000, 15000000)] //13-15 million
         [NumberOfNativeSpeakers(12000000, 13000000)] //12-13 million
         [WrittenInScripts(WritingScripts.Greek)]
         Greek,
 
+        [LanguageFamily(WorldLanguageFamilies.AfroAsiatic)]
         [NumberOfFluentSpeakers(11000000, 13000000)] //11-13 million
         [NumberOfNativeSpeakers(9000000, 10000000)] //9-10 million
         [WrittenInScripts(WritingScripts.Hebrew)]
@@ -677,12 +728,14 @@ namespace Existence.Earth.Languages
         /// also spoken in georgia and in dagestan (russia), where it is one of the republic's official languages
         /// partially intelligible with <see cref="Turkish"/>, more so for azerbaijanis because of exposure to turkish media
         /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.Turkic)]
         [NumberOfFluentSpeakers(11000000, 13000000)] //11-13 million
         [NumberOfNativeSpeakers(9000000, 11000000)] //9-11 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.Turkish)]
         [WrittenInScripts(WritingScripts.Latin)]
         AzerbaijaniNorthAzerbaijan,
 
+        [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [NumberOfFluentSpeakers(10500000, 11500000)] //10.5-11.5 million
         [NumberOfNativeSpeakers(10000000, 10700000)] //10-10.7 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.High, WorldLanguages.Slovak)]
@@ -690,6 +743,7 @@ namespace Existence.Earth.Languages
         [MutuallyIntelligibleWrittenWith(WritingScripts.Latin, LevelOfIntelligibility.High, WorldLanguages.Slovak)]
         Czech,
 
+        [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [NumberOfFluentSpeakers(10000000, 12000000)] //10-12 million
         [NumberOfNativeSpeakers(9000000, 10000000)] //9-10 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.High, WorldLanguages.Norwegian)]
@@ -702,12 +756,14 @@ namespace Existence.Earth.Languages
         /// tajikistan, uzbekistan (samarkand, bukhara), variety of persian written in cyrillic since 1940, ISO 639-3 tgk
         /// bukhori is a jewish dialect of tajik
         /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [NumberOfFluentSpeakers(9000000, 11000000)] //9-11 million
         [NumberOfNativeSpeakers(8000000, 10000000)] //8-10 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.High, WorldLanguages.Persian)]
         [WrittenInScripts(WritingScripts.Cyrillic)]
         Tajik,
 
+        [LanguageFamily(WorldLanguageFamilies.AfroAsiatic)]
         [NumberOfFluentSpeakers(8000000, 10000000)] //8-10 million
         [NumberOfNativeSpeakers(7000000, 8000000)] //7-8 million
         [WrittenInScripts(WritingScripts.Geez)]
@@ -720,6 +776,7 @@ namespace Existence.Earth.Languages
         /// written in an extended <see cref="WritingScripts.Arabic"/> script, with no single agreed standard
         /// no national official status anywhere, regional official status under afghanistan's 2004 constitution
         /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [NumberOfFluentSpeakers(8000000, 10000000)] //8-10 million
         [NumberOfNativeSpeakers(7000000, 9000000)] //7-9 million
         [WrittenInScripts(WritingScripts.Arabic)]
@@ -735,6 +792,7 @@ namespace Existence.Earth.Languages
         /// written in <see cref="WritingScripts.Latin"/>, the peruvian standard uses three vowels (a, i, u), and five-vowel spellings are still common
         /// speaker numbers have been falling as speakers shift to <see cref="Spanish"/>
         /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.Quechuan)]
         [NumberOfFluentSpeakers(7000000, 9000000)] //7-9 million
         [NumberOfNativeSpeakers(6000000, 8000000)] //6-8 million
         [WrittenInScripts(WritingScripts.Latin)]
@@ -749,6 +807,7 @@ namespace Existence.Earth.Languages
         /// also spoken by bulgarian minorities in ukraine and moldova (bessarabia), and as a second language by most
         /// of bulgaria's turkish and roma minorities. an official language of the european union since 2007
         /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [NumberOfFluentSpeakers(8000000, 9000000)] //8-9 million
         [NumberOfNativeSpeakers(7000000, 8000000)] //7-8 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.High, WorldLanguages.Macedonian)]
@@ -756,6 +815,7 @@ namespace Existence.Earth.Languages
         [MutuallyIntelligibleWrittenWith(WritingScripts.Cyrillic, LevelOfIntelligibility.High, WorldLanguages.Macedonian)]
         Bulgarian,
 
+        [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [NumberOfFluentSpeakers(7500000, 9000000)] //7.5-9 million
         [NumberOfNativeSpeakers(6500000, 8000000)] //6.5-8 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Full, WorldLanguages.Bosnian, WorldLanguages.Croatian)]
@@ -771,6 +831,7 @@ namespace Existence.Earth.Languages
         /// written in <see cref="WritingScripts.Latin"/> in turkmenistan since 1993 (cyrillic before that), and in <see cref="WritingScripts.Arabic"/>
         /// by the turkmen of northeastern iran (about 1-2 million) and northwestern afghanistan (about 1.5 million)
         /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.Turkic)]
         [NumberOfFluentSpeakers(7000000, 9000000)] //7-9 million
         [NumberOfNativeSpeakers(6500000, 8000000)] //6.5-8 million
         [WrittenInScripts(WritingScripts.Latin, WritingScripts.Arabic, WritingScripts.Cyrillic)]
@@ -783,6 +844,7 @@ namespace Existence.Earth.Languages
         /// 1972 Congress of Orthography, is based mainly on tosk. the latin alphabet was adopted at the 1908
         /// Congress of Manastir. arbëresh (italy) and arvanitika (greece) are old tosk varieties
         /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [NumberOfFluentSpeakers(7000000, 8000000)] //7-8 million
         [NumberOfNativeSpeakers(6000000, 7500000)] //6-7.5 million
         [WrittenInScripts(WritingScripts.Latin)]
@@ -795,11 +857,13 @@ namespace Existence.Earth.Languages
         /// and orthography (see <see cref="WritingScripts.Armenian"/>); western armenian is classed as endangered
         /// more than half of all armenian speakers live outside armenia
         /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [NumberOfFluentSpeakers(6000000, 7000000)] //6-7 million
         [NumberOfNativeSpeakers(5000000, 6500000)] //5-6.5 million
         [WrittenInScripts(WritingScripts.Armenian)]
         Armenian,
 
+        [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [NumberOfFluentSpeakers(6000000, 6500000)] //6-6.5 million
         [NumberOfNativeSpeakers(5500000, 6000000)] //5.5-6 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.High, WorldLanguages.Norwegian)]
@@ -808,6 +872,7 @@ namespace Existence.Earth.Languages
         [MutuallyIntelligibleWrittenWith(WritingScripts.Latin, LevelOfIntelligibility.High, WorldLanguages.Norwegian, WorldLanguages.Swedish)]
         Danish,
 
+        [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [NumberOfFluentSpeakers(5500000, 6500000)] //5.5-6.5 million
         [NumberOfNativeSpeakers(5000000, 5600000)] //5-5.6 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Full, WorldLanguages.Bosnian, WorldLanguages.Serbian)]
@@ -821,6 +886,7 @@ namespace Existence.Earth.Languages
         /// slovaks tend to understand czech more easily than the reverse
         /// also spoken by minorities in serbia (vojvodina, where it is one of the province's official languages), hungary, romania and the czech republic
         /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [NumberOfFluentSpeakers(5500000, 6000000)] //5.5-6 million
         [NumberOfNativeSpeakers(5000000, 5200000)] //5-5.2 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.High, WorldLanguages.Czech)]
@@ -835,6 +901,7 @@ namespace Existence.Earth.Languages
         /// meänkieli (sweden, ISO 639-3 fit) and kven (norway, fkv) are close relatives with their own standards and are not grouped in
         /// related to <see cref="Estonian"/>; <see cref="Hungarian"/> is a distant relative in the same family, not intelligible
         /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.Uralic)]
         [NumberOfFluentSpeakers(5500000, 6000000)] //5.5-6 million
         [NumberOfNativeSpeakers(5000000, 5400000)] //5-5.4 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Limited, WorldLanguages.Estonian)]
@@ -842,6 +909,7 @@ namespace Existence.Earth.Languages
         [MutuallyIntelligibleWrittenWith(WritingScripts.Latin, LevelOfIntelligibility.Partial, WorldLanguages.Estonian)]
         Finnish,
 
+        [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [NumberOfFluentSpeakers(5300000, 5600000)] //5.3-5.6 million
         [NumberOfNativeSpeakers(5000000, 5300000)] //5-5.3 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.High, WorldLanguages.Danish, WorldLanguages.Swedish)]
@@ -863,6 +931,7 @@ namespace Existence.Earth.Languages
         /// no official status in any country
         /// speaker numbers depend on how much of china's miao is counted
         /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.HmongMien)]
         [NumberOfFluentSpeakers(4200000, 5500000)] //4.2-5.5 million
         [NumberOfNativeSpeakers(4000000, 5000000)] //4-5 million
         [WrittenInScripts(WritingScripts.Latin, WritingScripts.PahawhHmong)]
@@ -878,6 +947,7 @@ namespace Existence.Earth.Languages
         /// also speak spanish or french. not an official language of the european union, though it can be used in
         /// some of its institutions
         /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [NumberOfFluentSpeakers(9000000, 10000000)] //9-10 million
         [NumberOfNativeSpeakers(4000000, 4500000)] //4-4.5 million
         [WrittenInScripts(WritingScripts.Latin)]
@@ -889,6 +959,7 @@ namespace Existence.Earth.Languages
         /// see <see cref="LaoIsanThailand"/>, which is spoken in thailand by several times as many people
         /// partially intelligible with <see cref="Thai"/>, helped by thai television being widely watched in laos
         /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.KraDai)]
         [NumberOfFluentSpeakers(6000000, 7500000)] //6-7.5 million
         [NumberOfNativeSpeakers(3500000, 4500000)] //3.5-4.5 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Full, WorldLanguages.LaoIsanThailand)]
@@ -902,6 +973,7 @@ namespace Existence.Earth.Languages
         /// traditional script taught in schools since the 1990s and required alongside cyrillic in official documents from 2025, if readers become fluent in it the split from <see cref="MongolianInnerChina"/> may no longer hold
         /// buryat and oirat/kalmyk are not grouped in
         /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.Mongolic)]
         [NumberOfFluentSpeakers(3300000, 3600000)] //3.3-3.6 million
         [NumberOfNativeSpeakers(3200000, 3400000)] //3.2-3.4 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Full, WorldLanguages.MongolianInnerChina)]
@@ -914,11 +986,13 @@ namespace Existence.Earth.Languages
         /// known for keeping many archaic indo-european features, including a pitch accent and a rich noun case system
         /// related to <see cref="Latvian"/> but not mutually intelligible with it
         /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [NumberOfFluentSpeakers(3000000, 3200000)] //3-3.2 million
         [NumberOfNativeSpeakers(2800000, 3000000)] //2.8-3 million
         [WrittenInScripts(WritingScripts.Latin)]
         Lithuanian,
 
+        [LanguageFamily(WorldLanguageFamilies.AfroAsiatic)]
         [NumberOfFluentSpeakers(2500000, 3200000)] //2.5-3.2 million
         [NumberOfNativeSpeakers(2300000, 3000000)] //2.3-3 million
         [WrittenInScripts(WritingScripts.Latin)]
@@ -928,6 +1002,7 @@ namespace Existence.Earth.Languages
         /// inner mongolia in china, standard based on chakhar, traditional script, ISO 639-3 mvf
         /// speaker estimates vary widely because of the shift to chinese
         /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.Mongolic)]
         [NumberOfFluentSpeakers(2500000, 3200000)] //2.5-3.2 million
         [NumberOfNativeSpeakers(2300000, 3000000)] //2.3-3 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Full, WorldLanguages.MongolianKhalkhaMongolia)]
@@ -945,11 +1020,13 @@ namespace Existence.Earth.Languages
         /// country, cyrillic in some balkan countries. many roma have shifted to the majority language, so speaker
         /// estimates are uncertain and much lower than the roma population (10-12 million in europe)
         /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [NumberOfFluentSpeakers(2500000, 4000000)] //2.5-4 million
         [NumberOfNativeSpeakers(2000000, 3500000)] //2-3.5 million
         [WrittenInScripts(WritingScripts.Latin, WritingScripts.Cyrillic)]
         Romani,
 
+        [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [NumberOfFluentSpeakers(2500000, 3000000)] //2.5-3 million
         [NumberOfNativeSpeakers(2000000, 2700000)] //2-2.7 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Full, WorldLanguages.Croatian, WorldLanguages.Serbian)]
@@ -965,6 +1042,7 @@ namespace Existence.Earth.Languages
         /// has an unusually large number of dialects for its size (often counted as 40-50), and keeps the dual number
         /// also spoken by minorities in italy (friuli-venezia giulia), austria (carinthia, styria) and hungary
         /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [NumberOfFluentSpeakers(2300000, 2500000)] //2.3-2.5 million
         [NumberOfNativeSpeakers(2000000, 2300000)] //2-2.3 million
         [WrittenInScripts(WritingScripts.Latin)]
@@ -977,6 +1055,7 @@ namespace Existence.Earth.Languages
         /// dispute that has held up north macedonia's EU accession talks. also widely understood by serbian speakers.
         /// spoken as a second language by most of north macedonia's albanian and other minorities
         /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [NumberOfFluentSpeakers(2000000, 2500000)] //2-2.5 million
         [NumberOfNativeSpeakers(1400000, 1700000)] //1.4-1.7 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.High, WorldLanguages.Bulgarian)]
@@ -990,6 +1069,7 @@ namespace Existence.Earth.Languages
         /// fluent speaker numbers include most of latvia's russian-speaking minority, who learn it as a second language
         /// related to <see cref="Lithuanian"/> but not mutually intelligible with it
         /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [NumberOfFluentSpeakers(2000000, 2200000)] //2-2.2 million
         [NumberOfNativeSpeakers(1300000, 1500000)] //1.3-1.5 million
         [WrittenInScripts(WritingScripts.Latin)]
@@ -1002,6 +1082,7 @@ namespace Existence.Earth.Languages
         /// related to <see cref="Finnish"/>; estonians, especially in the north, understand finnish better than finns understand estonian,
         /// helped by finnish television being widely watched in soviet-era estonia
         /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.Uralic)]
         [NumberOfFluentSpeakers(1100000, 1300000)] //1.1-1.3 million
         [NumberOfNativeSpeakers(1000000, 1100000)] //1-1.1 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.Finnish)]
@@ -1065,6 +1146,7 @@ namespace Existence.Earth.Languages
         [WrittenInScripts(WritingScripts.Latin)]
         FrenchCreoleReunion,
 
+        [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [NumberOfFluentSpeakers(700000, 950000)]
         [NumberOfNativeSpeakers(600000, 750000)]
         [WrittenInScripts(WritingScripts.Hebrew)]
@@ -1076,16 +1158,19 @@ namespace Existence.Earth.Languages
         /// like <see cref="Tamazight"/> they could be split into separate entries
         /// rarely written, with a small literature and school materials in <see cref="WritingScripts.Arabic"/> script; nearly all speakers also speak <see cref="Pashto"/> or <see cref="Persian"/>
         /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [NumberOfFluentSpeakers(450000, 650000)]
         [NumberOfNativeSpeakers(400000, 600000)]
         [WrittenInScripts(WritingScripts.Arabic)]
         Pashayi,
 
+        [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [NumberOfFluentSpeakers(300000, 560000)]
         [NumberOfNativeSpeakers(150000, 250000)]
         [WrittenInScripts(WritingScripts.Latin)]
         Welsh,
 
+        [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [NumberOfFluentSpeakers(350000, 400000)]
         [NumberOfNativeSpeakers(320000, 360000)]
         [WrittenInScripts(WritingScripts.Latin)]
@@ -1099,6 +1184,7 @@ namespace Existence.Earth.Languages
         /// mostly unwritten, written in <see cref="WritingScripts.Cyrillic"/> in tajikistan, <see cref="WritingScripts.Arabic"/> in afghanistan and pakistan, and <see cref="WritingScripts.Latin"/> in some materials
         /// nearly all speakers also speak <see cref="Persian"/> or <see cref="Tajik"/>, the main written language of the region
         /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [NumberOfFluentSpeakers(200000, 300000)]
         [NumberOfNativeSpeakers(200000, 300000)]
         [WrittenInScripts(WritingScripts.Cyrillic, WritingScripts.Arabic, WritingScripts.Latin)]
@@ -1111,6 +1197,7 @@ namespace Existence.Earth.Languages
         /// which are not mutually intelligible, so like <see cref="Tamazight"/> they could be split into separate entries
         /// rarely written, with a few materials in <see cref="WritingScripts.Arabic"/> script; most speakers also speak <see cref="Pashto"/> or <see cref="Persian"/>
         /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [NumberOfFluentSpeakers(120000, 220000)]
         [NumberOfNativeSpeakers(100000, 200000)]
         [WrittenInScripts(WritingScripts.Arabic)]
@@ -1120,6 +1207,7 @@ namespace Existence.Earth.Languages
         /// tonga, also spoken by the diaspora in new zealand, australia and the united states, ISO 639-3 ton
         /// tongic branch of polynesian with <see cref="Niuean"/>
         /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.Austronesian)]
         [NumberOfFluentSpeakers(170000, 200000)]
         [NumberOfNativeSpeakers(150000, 180000)]
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.Niuean)]
@@ -1192,6 +1280,7 @@ namespace Existence.Earth.Languages
         [WrittenInScripts(WritingScripts.Latin)]
         FrenchCreoleSeychelles,
 
+        [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [NumberOfFluentSpeakers(150000, 200000)]
         [NumberOfNativeSpeakers(40000, 80000)]
         [WrittenInScripts(WritingScripts.Latin)]
@@ -1201,12 +1290,14 @@ namespace Existence.Earth.Languages
         /// new zealand, te reo māori, written with macrons for long vowels, ISO 639-3 mri
         /// cook islands māori is a separate language
         /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.Austronesian)]
         [NumberOfFluentSpeakers(150000, 190000)]
         [NumberOfNativeSpeakers(20000, 50000)]
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.MaoriCookIslands)]
         [WrittenInScripts(WritingScripts.Latin)]
         Maori,
 
+        [LanguageFamily(WorldLanguageFamilies.NaDene)]
         [NumberOfFluentSpeakers(120000, 170000)]
         [NumberOfNativeSpeakers(100000, 120000)]
         [WrittenInScripts(WritingScripts.Latin)]
@@ -1215,6 +1306,7 @@ namespace Existence.Earth.Languages
         /// <summary>
         /// scotland, mainly the highlands and western isles
         /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [NumberOfFluentSpeakers(57000, 70000)]
         [NumberOfNativeSpeakers(20000, 35000)]
         [WrittenInScripts(WritingScripts.Latin)]
@@ -1232,6 +1324,7 @@ namespace Existence.Earth.Languages
         /// cook islands (rarotongan), also spoken in new zealand and australia by the diaspora, ISO 639-3 rar
         /// closely related to new zealand <see cref="Maori"/> but a separate language
         /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.Austronesian)]
         [NumberOfFluentSpeakers(15000, 22000)]
         [NumberOfNativeSpeakers(10000, 15000)]
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.Maori)]
@@ -1241,6 +1334,7 @@ namespace Existence.Earth.Languages
         /// <summary>
         /// Alaska Native language, spoken mainly in western Alaska.
         /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.EskimoAleut)]
         [NumberOfSpeakers(10000, 13000)]
         [WrittenInScripts(WritingScripts.Latin)]
         Yupik,
@@ -1269,6 +1363,7 @@ namespace Existence.Earth.Languages
         /// tongic branch of polynesian, closer to <see cref="Tongan"/> than to new zealand <see cref="Maori"/>
         /// endangered, use is declining in the new zealand diaspora
         /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.Austronesian)]
         [NumberOfFluentSpeakers(6000, 9000)]
         [NumberOfNativeSpeakers(4000, 7000)]
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.Tongan)]
@@ -1278,6 +1373,7 @@ namespace Existence.Earth.Languages
         /// <summary>
         /// Athabaskan family, spoken in Arizona, New Mexico.
         /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.NaDene)]
         [NumberOfSpeakers(2000, 3000)]
         [WrittenInScripts(WritingScripts.Latin)]
         Apache,
@@ -1285,6 +1381,7 @@ namespace Existence.Earth.Languages
         /// <summary>
         /// Siouan language family
         /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.Siouan)]
         [NumberOfSpeakers(2000, 2000)]
         [WrittenInScripts(WritingScripts.Latin)]
         Lakota,
@@ -1292,6 +1389,7 @@ namespace Existence.Earth.Languages
         /// <summary>
         /// Significant revitalization efforts, including language immersion schools in Oklahoma and North Carolina.
         /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.Iroquoian)]
         [NumberOfSpeakers(1500, 2000)]
         [WrittenInScripts(WritingScripts.CherokeeSyllabary, WritingScripts.Latin)]
         Cherokee,
@@ -1299,6 +1397,7 @@ namespace Existence.Earth.Languages
         /// <summary>
         /// Siouan language family
         /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.Siouan)]
         [NumberOfSpeakers(290, 300)]
         [WrittenInScripts(WritingScripts.Latin)]
         Dakota,
@@ -1309,6 +1408,7 @@ namespace Existence.Earth.Languages
         /// Thank you: Wąąkšhą
         /// Ho-Chunk people (self-name): Hoocąk
         /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.Siouan)]
         [NumberOfSpeakers(100, 100)]
         [WrittenInScripts(WritingScripts.Latin)]
         HoChunk,
@@ -1319,6 +1419,7 @@ namespace Existence.Earth.Languages
         /// Chance of "Hidden" Native speakers: Extremely unlikely
         /// Speaker names: Manuel Segovia, Isidro Velázquez (also seen as Isidro Velásquez)
         /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.MixeZoquean)]
         [NumberOfNativeSpeakers(2, 2)]
         [WrittenInScripts(WritingScripts.Latin)]
         Ayapaneco,
@@ -1339,6 +1440,7 @@ namespace Existence.Earth.Languages
         /// Language family (Yokutsan)
         /// Chance of "Hidden" Native speakers: Extremely unlikely
         /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.Yokutsan)]
         [NumberOfFluentSpeakers(0, 0)]
         [NumberOfNativeSpeakers(0, 0)]
         [WrittenInScripts(WritingScripts.Latin)]
@@ -1349,6 +1451,7 @@ namespace Existence.Earth.Languages
         /// Last known native speaker: Edwin Benson (died 2016)
         /// Functionally extinct as a native language, though limited revitalization.
         /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.Siouan)]
         [NumberOfFluentSpeakers(0, 0)]
         [NumberOfNativeSpeakers(0, 0)]
         [WrittenInScripts(WritingScripts.Latin)]
@@ -1359,6 +1462,7 @@ namespace Existence.Earth.Languages
         /// Last known native speaker: Hazel Sampson (died 2014)
         /// Extinct as a native language, but actively taught and being revitalized. Culturally alive.
         /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.Salishan)]
         [NumberOfFluentSpeakers(0, 0)]
         [NumberOfNativeSpeakers(0, 0)]
         [WrittenInScripts(WritingScripts.Latin)]
@@ -1369,6 +1473,7 @@ namespace Existence.Earth.Languages
         /// Last Known Native Speaker: Boa Sr. (died 2010)
         /// Completely extinct. Bo is considered fully dead. One of the clearest modern examples of language extinction.
         /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.GreatAndamanese)]
         [NumberOfFluentSpeakers(0, 0)]
         [NumberOfNativeSpeakers(0, 0)]
         [WritingSystemUnknown]
@@ -1379,6 +1484,7 @@ namespace Existence.Earth.Languages
         /// Last Known Native Speaker: Marie Smith Jones (died 2008)
         /// Extinct as a native language, but revitalization is active. Language learners but no native speakers.
         /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.NaDene)]
         [NumberOfFluentSpeakers(0, 0)]
         [NumberOfNativeSpeakers(0, 0)]
         [WrittenInScripts(WritingScripts.Latin)]
@@ -1389,6 +1495,7 @@ namespace Existence.Earth.Languages
         /// Last Known Native Speaker: Tevfik Esenç (died 1992)
         /// Fully extinct, though well-documented by linguists like Georges Dumézil.
         /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.NorthwestCaucasian)]
         [NumberOfFluentSpeakers(0, 0)]
         [NumberOfNativeSpeakers(0, 0)]
         [WritingSystemUnknown]
@@ -1422,6 +1529,7 @@ namespace Existence.Earth.Languages
         /// or elites might have gotten the closest
         /// last native speaking latin speaker died: 800-900 CE
         /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [NumberOfFluentSpeakers(0, 0)]
         [NumberOfNativeSpeakers(0, 0)]
         [NumberOfSomewhatFunctionalSpeakers(1000, 5000)]
