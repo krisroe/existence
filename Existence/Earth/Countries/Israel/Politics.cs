@@ -74,6 +74,13 @@ namespace Existence.Earth.Countries.Israel.Politics
         BarakEhud,
 
         /// <summary>
+        /// Likud member of the Knesset, mayor of Jerusalem from 2008 to 2018. Called on Netanyahu to resign as Likud leader
+        /// after the 2026 election, and was absent from the confidence vote in the Eisenkot government
+        /// </summary>
+        [Gender(Gender.Male)]
+        BarkatNir,
+
+        /// <summary>
         /// born in Brest-Litovsk
         /// </summary>
         [Gender(Gender.Male)]
