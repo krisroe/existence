@@ -443,6 +443,7 @@ namespace Existence.Earth.Languages
         /// no official status and no settled orthography, the naija langwej akedemi has proposed a standard
         /// closely related to the pidgins of cameroon and ghana
         /// </summary>
+        [Creole(WorldLanguages.English)]
         [NumberOfFluentSpeakers(75000000, 120000000)] //75-120 million
         [NumberOfNativeSpeakers(5000000, 10000000)] //5-10 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.English)]
@@ -640,6 +641,7 @@ namespace Existence.Earth.Languages
         /// standard orthography from 1979 (made official in 1980)
         /// intelligibility with <see cref="French"/> is limited, and with the indian ocean creoles (<see cref="FrenchCreoleMauritius"/>) is low because they formed separately
         /// </summary>
+        [Creole(WorldLanguages.French)]
         [NumberOfFluentSpeakers(12000000, 13000000)] //12-13 million
         [NumberOfNativeSpeakers(12000000, 13000000)] //12-13 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.FrenchCreoleAntilles, WorldLanguages.FrenchCreoleGuiana, WorldLanguages.FrenchCreoleLouisiana)]
@@ -863,6 +865,20 @@ namespace Existence.Earth.Languages
         [WrittenInScripts(WritingScripts.Armenian)]
         Armenian,
 
+        /// <summary>
+        /// paraguay, a tupi-guarani (tupian) language, ISO 639-3 grn (macrolanguage), paraguayan guarani gug
+        /// spoken by most paraguayans, of all backgrounds, the only indigenous language of the americas spoken by a majority of a country's non-indigenous population;
+        /// official alongside <see cref="Spanish"/> under paraguay's 1992 constitution, and everyday speech often mixes the two (jopara)
+        /// also spoken in argentina (corrientes, where it is co-official by provincial law, and misiones) and brazil (mato grosso do sul)
+        /// includes eastern bolivian guarani (chiriguano, ISO 639-3 gui), named in bolivia's constitution, which is partially intelligible with paraguayan guarani
+        /// and could be split out; mbyá, kaiwá and the other guarani languages of brazil and paraguay are not grouped in
+        /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.Tupian)]
+        [NumberOfFluentSpeakers(6000000, 7000000)] //6-7 million
+        [NumberOfNativeSpeakers(4500000, 6000000)] //4.5-6 million
+        [WrittenInScripts(WritingScripts.Latin)]
+        Guarani,
+
         [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [NumberOfFluentSpeakers(6000000, 6500000)] //6-6.5 million
         [NumberOfNativeSpeakers(5500000, 6000000)] //5.5-6 million
@@ -1076,6 +1092,19 @@ namespace Existence.Earth.Languages
         Latvian,
 
         /// <summary>
+        /// the altiplano around lake titicaca, bolivia (la paz, oruro, potosí), southern peru (puno, tacna, moquegua) and northern chile, ISO 639-3 aym (macrolanguage)
+        /// the largest of the aymaran languages; its relatives jaqaru and kawki are spoken by a few hundred people in lima region, peru
+        /// central (bolivian) and southern (peruvian) aymara are highly intelligible and grouped here
+        /// written in <see cref="WritingScripts.Latin"/>, with a unified alphabet adopted by bolivia and peru in the 1980s
+        /// long in contact with <see cref="Quechua"/>, with which it shares much vocabulary
+        /// </summary>
+        [LanguageFamily(WorldLanguageFamilies.Aymaran)]
+        [NumberOfFluentSpeakers(1700000, 2200000)] //1.7-2.2 million
+        [NumberOfNativeSpeakers(1500000, 2000000)] //1.5-2 million
+        [WrittenInScripts(WritingScripts.Latin)]
+        Aymara,
+
+        /// <summary>
         /// estonia, a finnic (uralic) language, ISO 639-3 ekk (standard estonian; est is the macrolanguage including võro)
         /// võro and seto in the southeast are sometimes counted as separate languages, and võro has its own written standard
         /// fluent speaker numbers include part of estonia's russian-speaking minority, who learn it as a second language
@@ -1099,6 +1128,7 @@ namespace Existence.Earth.Languages
         /// largely mutually intelligible with <see cref="FrenchCreoleSeychelles"/>, which is kept separate because of its constitutional status in seychelles
         /// intelligibility with <see cref="French"/> is limited for French speakers but higher in the other direction because most Mauritians know some French
         /// </summary>
+        [Creole(WorldLanguages.French)]
         [NumberOfFluentSpeakers(1200000, 1300000)] //1.2-1.3 million
         [NumberOfNativeSpeakers(1000000, 1150000)] //1-1.15 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.High, WorldLanguages.FrenchCreoleSeychelles)]
@@ -1120,6 +1150,7 @@ namespace Existence.Earth.Languages
         /// saint lucia has moved furthest towards recognition, with a kwéyòl version of the national anthem and a national language policy bringing it into schools
         /// speaker estimates vary widely (some cite figures in the millions, which are not credible), these ranges include the antillean diaspora in metropolitan france
         /// </summary>
+        [Creole(WorldLanguages.French)]
         [NumberOfFluentSpeakers(1100000, 1500000)] //1.1-1.5 million
         [NumberOfNativeSpeakers(900000, 1200000)] //0.9-1.2 million
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.High, WorldLanguages.FrenchCreoleGuiana)]
@@ -1138,6 +1169,7 @@ namespace Existence.Earth.Languages
         /// no official status, french is the only official language of france (constitution article 2), regional languages are recognised as heritage only (article 75-1)
         /// formed separately from <see cref="FrenchCreoleMauritius"/>, so the two are only partially intelligible despite being neighbours
         /// </summary>
+        [Creole(WorldLanguages.French)]
         [NumberOfFluentSpeakers(750000, 850000)]
         [NumberOfNativeSpeakers(600000, 750000)]
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.FrenchCreoleMauritius, WorldLanguages.FrenchCreoleSeychelles)]
@@ -1145,6 +1177,20 @@ namespace Existence.Earth.Languages
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.French)]
         [WrittenInScripts(WritingScripts.Latin)]
         FrenchCreoleReunion,
+
+        /// <summary>
+        /// euskara, the basque country and navarre in spain and the french basque country (labourd, lower navarre, soule), ISO 639-3 eus
+        /// the only surviving pre-indo-european language of western europe, with no demonstrated relatives
+        /// co-official with <see cref="Spanish"/> in the basque autonomous community and the basque-speaking zone of navarre under their statutes of autonomy,
+        /// no official status in france
+        /// standard basque (euskara batua) was set by the basque language academy (euskaltzaindia) from 1968, the dialects can differ a great deal
+        /// suppressed in public life under franco, revived since the 1980s through basque-medium schooling, so many speakers learned it as a second language
+        /// </summary>
+        [Isolate]
+        [NumberOfFluentSpeakers(850000, 950000)]
+        [NumberOfNativeSpeakers(400000, 500000)]
+        [WrittenInScripts(WritingScripts.Latin)]
+        Basque,
 
         [LanguageFamily(WorldLanguageFamilies.IndoEuropean)]
         [NumberOfFluentSpeakers(700000, 950000)]
@@ -1222,6 +1268,7 @@ namespace Existence.Earth.Languages
         /// no official status, french is the only official language of france (constitution article 2), regional languages are recognised as heritage only (article 75-1)
         /// speaker estimates vary widely between sources
         /// </summary>
+        [Creole(WorldLanguages.French)]
         [NumberOfFluentSpeakers(150000, 250000)]
         [NumberOfNativeSpeakers(60000, 135000)]
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.High, WorldLanguages.FrenchCreoleAntilles)]
@@ -1241,6 +1288,7 @@ namespace Existence.Earth.Languages
         /// speech runs along a continuum from basilectal kriol to belizean english, native speaker estimates vary widely
         /// a large diaspora lives in the united states
         /// </summary>
+        [Creole(WorldLanguages.English)]
         [NumberOfFluentSpeakers(200000, 280000)]
         [NumberOfNativeSpeakers(100000, 160000)]
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.English, WorldLanguages.EnglishCreoleLeewardIslands)]
@@ -1258,6 +1306,7 @@ namespace Existence.Earth.Languages
         /// a large diaspora lives in the united kingdom and the united states
         /// speaker figures are old (ethnologue, 2001-2011)
         /// </summary>
+        [Creole(WorldLanguages.English)]
         [NumberOfFluentSpeakers(150000, 220000)]
         [NumberOfNativeSpeakers(120000, 160000)]
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.English, WorldLanguages.EnglishCreoleBelize)]
@@ -1271,6 +1320,7 @@ namespace Existence.Earth.Languages
         /// by the grouping rule it would sit inside <see cref="FrenchCreoleMauritius"/>, but is kept separate because the constitution of seychelles gives it national language status
         /// standard orthography from 1981, used as a medium of early schooling
         /// </summary>
+        [Creole(WorldLanguages.French)]
         [NumberOfFluentSpeakers(100000, 115000)]
         [NumberOfNativeSpeakers(90000, 100000)]
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.High, WorldLanguages.FrenchCreoleMauritius)]
@@ -1315,6 +1365,7 @@ namespace Existence.Earth.Languages
         /// <summary>
         /// most successful constructed (planned) language in the world. Created in 1887.
         /// </summary>
+        [Constructed(1887)]
         [NumberOfFluentSpeakers(10000, 100000)]
         [NumberOfNativeSpeakers(1000, 2000)]
         [WrittenInScripts(WritingScripts.Latin)]
@@ -1350,6 +1401,7 @@ namespace Existence.Earth.Languages
         /// not the same as cajun french (louisiana french), which descends from acadian french and is a variety of <see cref="French"/>, not a creole
         /// many speakers have used both and the boundary between them can blur
         /// </summary>
+        [Creole(WorldLanguages.French)]
         [NumberOfFluentSpeakers(6000, 10000)]
         [NumberOfNativeSpeakers(4000, 8000)]
         [MutuallyIntelligibleSpokenWith(LevelOfIntelligibility.Partial, WorldLanguages.FrenchCreoleHaiti, WorldLanguages.FrenchCreoleAntilles)]
@@ -1429,6 +1481,7 @@ namespace Existence.Earth.Languages
         /// Language family: Isolate (no known relatives)
         /// Chance of "Hidden" Native speakers: Very unlikely, though small remote chance
         /// </summary>
+        [Isolate]
         [NumberOfNativeSpeakers(1, 1)]
         [WritingSystemUnknown]
         Taushiro,
@@ -1505,6 +1558,8 @@ namespace Existence.Earth.Languages
         /// USA - California
         /// Last Known Native Speaker: Laura Fish Somersal (died 1990)
         /// Completely extinct.
+        /// not given <see cref="LanguageFamilyAttribute"/> or <see cref="IsolateAttribute"/>: usually treated as an isolate, but a relationship with
+        /// the extinct yuki language of california (yuki-wappo) has been proposed and is still debated, and it is sometimes placed in the disputed hokan grouping
         /// </summary>
         [NumberOfFluentSpeakers(0, 0)]
         [NumberOfNativeSpeakers(0, 0)]
@@ -1515,6 +1570,9 @@ namespace Existence.Earth.Languages
         /// USA - California
         /// Last Known Native Speaker: Ishi (died 1916)
         /// Fully extinct. One of the earliest and best-documented "last speaker" cases
+        /// not given <see cref="LanguageFamilyAttribute"/> or <see cref="IsolateAttribute"/>: yana and its dialects (northern, central and southern yana, and yahi, ishi's dialect)
+        /// make up the small yanan family, which is often placed in the disputed hokan grouping, so it is either a one-language family or an isolate depending on
+        /// whether the dialects are counted as separate languages
         /// </summary>
         [NumberOfFluentSpeakers(0, 0)]
         [NumberOfNativeSpeakers(0, 0)]
