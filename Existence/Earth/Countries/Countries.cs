@@ -2426,6 +2426,21 @@ namespace Existence.Earth.Countries
         [ExecutivePowerType(ExecutivePowerTypes.SemiPresidentialPremierPresidential)]
         SãoToméandPríncipe,
 
+        /// <summary>
+        /// Svalbard is an Arctic archipelago between mainland Norway and the North Pole, the largest island
+        /// being Spitsbergen. Under the Svalbard Treaty, signed in 1920 and in force since 1925, it is fully
+        /// part of Norway and not a dependency, but citizens and companies of every signatory have equal
+        /// rights to live, work, and carry on economic activity there, and it may not be used for warlike
+        /// purposes. Russia keeps the coal mining town of Barentsburg. Svalbard is outside the Schengen Area
+        /// and the EEA, has its own low taxes, and is governed by a Governor (Sysselmester) appointed by
+        /// Norway rather than through a county. It has no indigenous population, and anyone may live there
+        /// without a visa as long as they can support themselves.
+        /// </summary>
+        [Capital((int)WorldCities.SvalbardLongyearbyen)]
+        [LargestCity((int)WorldCities.SvalbardLongyearbyen)]
+        [PopulationEstimate(2500)]
+        Svalbard,
+
         [UnitedNationsMembership(1999, 9, 14)]
         [Capital((int)WorldCities.TongaNukualofa)]
         [LargestCity((int)WorldCities.TongaNukualofa)]
@@ -2971,21 +2986,6 @@ namespace Existence.Earth.Countries
 
         public static class Norway
         {
-            /// <summary>
-            /// Svalbard is an Arctic archipelago between mainland Norway and the North Pole, the largest island
-            /// being Spitsbergen. Under the Svalbard Treaty, signed in 1920 and in force since 1925, it is fully
-            /// part of Norway and not a dependency, but citizens and companies of every signatory have equal
-            /// rights to live, work, and carry on economic activity there, and it may not be used for warlike
-            /// purposes. Russia keeps the coal mining town of Barentsburg. Svalbard is outside the Schengen Area
-            /// and the EEA, has its own low taxes, and is governed by a Governor (Sysselmester) appointed by
-            /// Norway rather than through a county. It has no indigenous population, and anyone may live there
-            /// without a visa as long as they can support themselves.
-            /// </summary>
-            [Capital((int)WorldCities.SvalbardLongyearbyen)]
-            [LargestCity((int)WorldCities.SvalbardLongyearbyen)]
-            [PopulationEstimate(2500)]
-            public static class Svalbard { }
-
             /// <summary>
             /// Jan Mayen is a volcanic Arctic island between Iceland, Greenland, and Svalbard, dominated by the
             /// Beerenberg volcano. Norway annexed it in 1929, and a 1930 law made it fully part of Norway rather than a
