@@ -996,6 +996,19 @@ namespace Existence.Earth.Countries
         [GovernmentWorkingLanguages(WorldLanguages.Amharic)]
         Ethiopia,
 
+        /// <summary>
+        /// The Faroe Islands are an autonomous territory of Denmark, with a self-governing parliament.
+        /// While there is no immediate push for independence, the Faroe Islands have continued 
+        /// to develop as an autonomous region, and there are periodic discussions about full 
+        /// independence. The Faroe Islands advocates for a referendum on independence, although 
+        /// the population favors ties with Denmark.
+        /// </summary>
+        [Capital((int)WorldCities.FaroeIslandsTórshavn)]
+        [LargestCity((int)WorldCities.FaroeIslandsTórshavn)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Faroese, WorldLanguages.Danish)]
+        [NumberOfMembers(55000)]
+        FaroeIslands,
+
         [UnitedNationsMembership(1970, 10, 13)]
         [Capital((int)WorldCities.FijiSuva)]
         [LargestCity((int)WorldCities.FijiSuva)]
@@ -1069,6 +1082,22 @@ namespace Existence.Earth.Countries
         [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
         Greece,
+
+        /// <summary>
+        /// Greenland is a country with its own government, but it remains a dependency of Denmark.
+        /// The Greenlandic government will get more control over its natural resources and economic
+        /// affairs due to Greenland's importance in geopolitics. Greenland will never achieve
+        /// full independence but it will slowly get greater self-determination. The 2009 Self-
+        /// Government Act replaced the 1978 Home Rule Act. Greenland has more autonomy, including
+        /// some control over a natural resource, and a path to independence, specifically a
+        /// referendum in Greenland and the consent of Denmark. The referendum will take place
+        /// in 2028.
+        /// </summary>
+        [Capital((int)WorldCities.GreenlandNuuk)]
+        [LargestCity((int)WorldCities.GreenlandNuuk)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Greenlandic)]
+        [NumberOfMembers(62824)]
+        Greenland,
 
         [UnitedNationsMembership(1974, 9, 17)]
         [Capital((int)WorldCities.GrenadaStGeorges)]
@@ -2902,44 +2931,6 @@ namespace Existence.Earth.Countries
             [LargestCity((int)WorldCities.PortugalFunchal)]
             [PopulationEstimate(256000)]
             public static class Madeira { }
-        }
-
-        public static class Denmark
-        {
-            /// <summary>
-            /// Greenland is an autonomous territory of Denmark, with its own government, but it 
-            /// remains part of the Kingdom of Denmark. Greenland has had increasing calls for full 
-            /// independence, especially in recent years as the Greenlandic government has sought 
-            /// more control over its natural resources and economic affairs. The issue has gained 
-            /// traction due to climate change and Greenland's importance in global geopolitics.
-            /// While full independence has not yet been achieved, there has been growing support for 
-            /// greater self-determination. Home rule began in 1979 under the 1978 Home Rule Act. The 2009
-            /// Self-Government Act replaced it, giving Greenland more autonomy, including control over its
-            /// natural resources, and setting out a path to independence: a referendum in Greenland and the
-            /// consent of the Danish parliament. It also made <see cref="WorldLanguages.Greenlandic"/> the
-            /// official language.
-            /// </summary>
-            [Capital((int)WorldCities.GreenlandNuuk)]
-            [LargestCity((int)WorldCities.GreenlandNuuk)]
-            [OfficialLanguageByLaw(OfficialLanguageLawSource.Statute, WorldLanguages.Greenlandic)]
-            [PopulationEstimate(56542)]
-            public static class Greenland { }
-
-            /// <summary>
-            /// The Faroe Islands are an autonomous territory of Denmark, with a self-governing parliament.
-            /// While there is no immediate push for independence, the Faroe Islands have continued 
-            /// to develop as an autonomous region, and there are periodic discussions about full 
-            /// independence. The Independence Party in the Faroe Islands advocates for a future 
-            /// referendum on independence, although the majority of the population still favors 
-            /// maintaining ties with Denmark, at least for the time being. The 1948 Home Rule Act
-            /// recognized <see cref="WorldLanguages.Faroese"/> as the principal language, while Danish must
-            /// still be taught and may be used in public affairs.
-            /// </summary>
-            [Capital((int)WorldCities.FaroeIslandsTórshavn)]
-            [LargestCity((int)WorldCities.FaroeIslandsTórshavn)]
-            [OfficialLanguageByLaw(OfficialLanguageLawSource.Statute, WorldLanguages.Faroese)]
-            [PopulationEstimate(55000)]
-            public static class FaroeIslands { }
         }
 
         public static class Norway
