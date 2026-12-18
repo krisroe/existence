@@ -509,14 +509,6 @@ namespace Existence.Earth.Countries
         [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Portuguese)]
         Angola,
 
-        [UnitedNationsMembership(1981, 11, 11)]
-        [Capital((int)WorldCities.AntiguaAndBarbudaStJohns)]
-        [LargestCity((int)WorldCities.AntiguaAndBarbudaStJohns)]
-        [NumberOfMembers(94000)] //94,000
-        [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
-        [NoOfficialLanguageByLaw(WorldLanguages.English, WorldLanguages.EnglishCreoleLeewardIslands)]
-        AntiguaAndBarbuda,
-
         [UnitedNationsMembership(1945, 10, 24)]
         [Capital((int)WorldCities.ArgentinaBuenosAires)]
         [LargestCity((int)WorldCities.ArgentinaBuenosAires)]
@@ -738,16 +730,6 @@ namespace Existence.Earth.Countries
         [OfficialLanguagesByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.English, WorldLanguages.French)]
         Canada,
 
-        [UnitedNationsMembership(1975, 9, 16)]
-        [Capital((int)WorldCities.CapeVerdePraia)]
-        [LargestCity((int)WorldCities.CapeVerdePraia)]
-        [LocalName("Cabo Verde")]
-        [NumberOfMembers(527000)] //527,000
-        [ExecutivePowerType(ExecutivePowerTypes.ParliamentaryWithPaperPresident)]
-        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
-        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Portuguese)]
-        CapeVerde,
-
         [UnitedNationsMembership(1960, 9, 20)]
         [Capital((int)WorldCities.CentralAfricanRepublicBangui)]
         [LargestCity((int)WorldCities.CentralAfricanRepublicBangui)]
@@ -792,13 +774,6 @@ namespace Existence.Earth.Countries
         [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Spanish)]
         Colombia,
 
-        [UnitedNationsMembership(1975, 11, 12)]
-        [Capital((int)WorldCities.ComorosMoroni)]
-        [LargestCity((int)WorldCities.ComorosMoroni)]
-        [NumberOfMembers(880000)] //880,000
-        [ExecutivePowerType(ExecutivePowerTypes.Autocracy)]
-        Comoros,
-
         [UnitedNationsMembership(1960, 9, 20)]
         [Capital((int)WorldCities.CongoBrazzaville)]
         [LargestCity((int)WorldCities.CongoBrazzaville)]
@@ -842,14 +817,6 @@ namespace Existence.Earth.Countries
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
         [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Croatian)]
         Croatia,
-
-        [UnitedNationsMembership(1945, 10, 24)]
-        [Capital((int)WorldCities.CubaHavana)]
-        [LargestCity((int)WorldCities.CubaHavana)]
-        [NumberOfMembers(9700000)] //9.7 million
-        [ExecutivePowerType(ExecutivePowerTypes.OnePartyState)]
-        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Spanish)]
-        Cuba,
 
         /// <summary>
         /// 1974: A Greek-backed coup attempted to unite Cyprus with Greece.
@@ -910,14 +877,6 @@ namespace Existence.Earth.Countries
         [ExecutivePowerType(ExecutivePowerTypes.Autocracy)]
         [OfficialLanguagesByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.French, WorldLanguages.Arabic)]
         Djibouti,
-
-        [UnitedNationsMembership(1978, 12, 18)]
-        [Capital((int)WorldCities.DominicaRoseau)]
-        [LargestCity((int)WorldCities.DominicaRoseau)]
-        [NumberOfMembers(66000)] //66,000
-        [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
-        [NoOfficialLanguageByLaw(WorldLanguages.English, WorldLanguages.FrenchCreoleAntilles)]
-        Dominica,
 
         [UnitedNationsMembership(1945, 10, 24)]
         [Capital((int)WorldCities.DominicanRepublicSantoDomingo)]
@@ -1009,14 +968,6 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(55000)]
         FaroeIslands,
 
-        [UnitedNationsMembership(1970, 10, 13)]
-        [Capital((int)WorldCities.FijiSuva)]
-        [LargestCity((int)WorldCities.FijiSuva)]
-        [NumberOfMembers(930000)] //930,000
-        [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
-        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
-        Fiji,
-
         [UnitedNationsMembership(1955, 12, 14)]
         [Capital((int)WorldCities.FinlandHelsinki)]
         [LargestCity((int)WorldCities.FinlandHelsinki)]
@@ -1098,13 +1049,6 @@ namespace Existence.Earth.Countries
         [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Greenlandic)]
         [NumberOfMembers(62824)]
         Greenland,
-
-        [UnitedNationsMembership(1974, 9, 17)]
-        [Capital((int)WorldCities.GrenadaStGeorges)]
-        [LargestCity((int)WorldCities.GrenadaStGeorges)]
-        [NumberOfMembers(117000)] //117,000
-        [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
-        Greneda,
 
         [UnitedNationsMembership(1945, 11, 21)]
         [Capital((int)WorldCities.GuatemalaGuatemalaCity)]
@@ -1286,13 +1230,6 @@ namespace Existence.Earth.Countries
         [OfficialLanguagesByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Swahili, WorldLanguages.English)]
         Kenya,
 
-        [UnitedNationsMembership(1999, 9, 14)]
-        [Capital((int)WorldCities.KiribatiTarawa)]
-        [LargestCity((int)WorldCities.KiribatiTarawa)]
-        [NumberOfMembers(136000)] //136,000
-        [ExecutivePowerType(ExecutivePowerTypes.ParliamentElectedPresident)]
-        Kiribati,
-
         [UnitedNationsMembership(1963, 5, 14)]
         [Capital((int)WorldCities.KuwaitKuwaitCity)]
         [LargestCity((int)WorldCities.KuwaitKuwaitCity)]
@@ -1431,13 +1368,6 @@ namespace Existence.Earth.Countries
         [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
         Malaysia,
 
-        [UnitedNationsMembership(1965, 9, 21)]
-        [Capital((int)WorldCities.MaldivesMale)]
-        [LargestCity((int)WorldCities.MaldivesMale)]
-        [NumberOfMembers(530000)] //530,000
-        [ExecutivePowerType(ExecutivePowerTypes.Presidential)]
-        Maldives,
-
         [UnitedNationsMembership(1960, 9, 28)]
         [Capital((int)WorldCities.MaliBamako)]
         [LargestCity((int)WorldCities.MaliBamako)]
@@ -1477,15 +1407,6 @@ namespace Existence.Earth.Countries
         [ExecutivePowerType(ExecutivePowerTypes.Presidential)]
         [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Arabic)]
         Mauritania,
-
-        [UnitedNationsMembership(1968, 4, 24)]
-        [Capital((int)WorldCities.MauritiusPortLouis)]
-        [LargestCity((int)WorldCities.MauritiusPortLouis)]
-        [NumberOfMembers(1260000)] //1.26 million
-        [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
-        [GovernmentWorkingLanguages(WorldLanguages.English, WorldLanguages.French)]
-        [NoOfficialLanguageByLaw(WorldLanguages.FrenchCreoleMauritius)]
-        Mauritius,
 
         [UnitedNationsMembership(1945, 11, 7)]
         [Capital((int)WorldCities.MexicoMexicoCity)]
@@ -1578,13 +1499,6 @@ namespace Existence.Earth.Countries
         [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.English)]
         Namibia,
 
-        [UnitedNationsMembership(1999, 9, 14)]
-        [UnofficialCapital((int)WorldCities.NauruYaren)]
-        [LargestCity((int)WorldCities.NauruYaren)]
-        [NumberOfMembers(12000)] //12,000
-        [ExecutivePowerType(ExecutivePowerTypes.ParliamentElectedPresident)]
-        Nauru,
-
         [UnitedNationsMembership(1955, 12, 14)]
         [Capital((int)WorldCities.NepalKathmandu)]
         [LargestCity((int)WorldCities.NepalKathmandu)]
@@ -1643,23 +1557,6 @@ namespace Existence.Earth.Countries
         [GovernmentWorkingLanguages(WorldLanguages.English)]
         [NoOfficialLanguageByLaw(WorldLanguages.EnglishPidginNigeria, WorldLanguages.English, WorldLanguages.Hausa, WorldLanguages.Yoruba, WorldLanguages.Igbo)]
         Nigeria,
-
-        /// <summary>
-        /// self-governing in free association with New Zealand since 1974, Niueans are New Zealand citizens and
-        /// New Zealand is responsible for defence. Runs its own foreign affairs.
-        /// One of the world's largest raised coral islands. Far more Niueans live in New Zealand (~30,000) than on Niue.
-        /// Vagahau Niue Act 2012 makes Niuean "the official language of Niue". Article 23 of the constitution does not declare
-        /// official languages, but makes Niuean and English the languages of the Assembly, with equally authentic versions of laws.
-        /// </summary>
-        [FreeAssociation(NewZealand, 1974, 10, 19)]
-        [UnitedNationsTreatyMakingCapacity(1994)]
-        [Capital((int)WorldCities.NiueAlofi)]
-        [LargestCity((int)WorldCities.NiueAlofi)]
-        [NumberOfMembers(1700)] //1,700
-        [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
-        [OfficialLanguageByLaw(OfficialLanguageLawSource.Statute, WorldLanguages.Niuean)]
-        [OfficialStatusLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.English)]
-        Niue,
 
         /// <summary>
         /// Northern Ireland was created in 1921 as a separate entity within the United Kingdom,
@@ -1750,14 +1647,6 @@ namespace Existence.Earth.Countries
         [OfficialLanguagesByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.English, WorldLanguages.Urdu)]
         [NuclearWeaponState(1998, TotalWarheads: 170, DeployedWarheads: 0)] //Chagai-I; FAS, beginning of 2026
         Pakistan,
-
-        [UnitedNationsMembership(1994, 12, 15)]
-        [Capital((int)WorldCities.PalauNgerulmud)]
-        [LargestCity((int)WorldCities.PalauKoror)]
-        [NumberOfMembers(18000)] //18,000
-        [ExecutivePowerType(ExecutivePowerTypes.Presidential)]
-        [FreeAssociation(UnitedStates, 1994, 10, 1)]
-        Palau,
 
         /// <summary>
         /// Hamas-controlled area of Palestine
@@ -1903,37 +1792,6 @@ namespace Existence.Earth.Countries
         [ExecutivePowerType(ExecutivePowerTypes.Autocracy)]
         Rwanda,
 
-        [UnitedNationsMembership(1983, 9, 23)]
-        [Capital((int)WorldCities.SaintKittsAndNevisBasseterre)]
-        [LargestCity((int)WorldCities.SaintKittsAndNevisBasseterre)]
-        [NumberOfMembers(47000)] //47,000
-        [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
-        [NoOfficialLanguageByLaw(WorldLanguages.English, WorldLanguages.EnglishCreoleLeewardIslands)]
-        SaintKittsAndNevis,
-
-        [UnitedNationsMembership(1979, 9, 18)]
-        [Capital((int)WorldCities.SaintLuciaCastries)]
-        [LargestCity((int)WorldCities.SaintLuciaCastries)]
-        [NumberOfMembers(180000)] //180,000
-        [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
-        [NoOfficialLanguageByLaw(WorldLanguages.English, WorldLanguages.FrenchCreoleAntilles)]
-        SaintLucia,
-
-        [UnitedNationsMembership(1980, 9, 16)]
-        [Capital((int)WorldCities.SaintVincentAndTheGrenadinesKingstown)]
-        [LargestCity((int)WorldCities.SaintVincentAndTheGrenadinesKingstown)]
-        [NumberOfMembers(100000)] //100,000
-        [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
-        SaintVincentAndTheGrenadines,
-
-        [UnitedNationsMembership(1976, 12, 15)]
-        [Capital((int)WorldCities.SamoaApia)]
-        [LargestCity((int)WorldCities.SamoaApia)]
-        [NumberOfMembers(220000)] //220,000
-        [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
-        [OfficialLanguageByLaw(OfficialLanguageLawSource.Statute, WorldLanguages.Samoan)]
-        Samoa,
-
         [UnitedNationsMembership(1992, 3, 2)]
         [Capital((int)WorldCities.SanMarinoSanMarinoCity)]
         [LargestCity((int)WorldCities.SanMarinoSanMarinoCity)]
@@ -1941,13 +1799,6 @@ namespace Existence.Earth.Countries
         [ExecutivePowerType(ExecutivePowerTypes.Directorial)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
         SanMarino,
-
-        [UnitedNationsMembership(1975, 9, 16)]
-        [Capital((int)WorldCities.SãoToméandPríncipeSãoTomé)]
-        [LargestCity((int)WorldCities.SãoToméandPríncipeSãoTomé)]
-        [NumberOfMembers(235000)] //235,000
-        [ExecutivePowerType(ExecutivePowerTypes.SemiPresidentialPremierPresidential)]
-        SãoToméandPríncipe,
 
         /// <summary>
         /// Basic Law of Governance of 1992 treated as uncodified constitution (declared Quran and Sunnah as the constitution)
@@ -2206,20 +2057,6 @@ namespace Existence.Earth.Countries
         [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.French)]
         Togo,
 
-        [UnitedNationsMembership(1999, 9, 14)]
-        [Capital((int)WorldCities.TongaNukualofa)]
-        [LargestCity((int)WorldCities.TongaNukualofa)]
-        [NumberOfMembers(104000)] //104,000
-        [ExecutivePowerType(ExecutivePowerTypes.ExecutiveMonarchy)]
-        Tonga,
-
-        [UnitedNationsMembership(1962, 9, 18)]
-        [Capital((int)WorldCities.TrinidadAndTobagoPortofSpain)]
-        [LargestCity((int)WorldCities.TrinidadAndTobagoSanFernando)]
-        [NumberOfMembers(1370000)] //1.37 million
-        [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
-        TrinidadAndTobago,
-
         [UnitedNationsMembership(1956, 11, 12)]
         [Capital((int)WorldCities.TunisiaTunis)]
         [LargestCity((int)WorldCities.TunisiaTunis)]
@@ -2245,13 +2082,6 @@ namespace Existence.Earth.Countries
         [ExecutivePowerType(ExecutivePowerTypes.Autocracy)]
         [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Turkmen)]
         Turkmenistan,
-
-        [UnitedNationsMembership(2000, 9, 5)]
-        [Capital((int)WorldCities.TuvaluFunafuti)]
-        [LargestCity((int)WorldCities.TuvaluFunafuti)]
-        [NumberOfMembers(10000)] //10,000
-        [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
-        Tuvalu,
 
         [UnitedNationsMembership(1962, 10, 25)]
         [Capital((int)WorldCities.UgandaKampala)]
@@ -2315,13 +2145,6 @@ namespace Existence.Earth.Countries
         [ExecutivePowerType(ExecutivePowerTypes.Autocracy)]
         [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Uzbek)]
         Uzbekistan,
-
-        [UnitedNationsMembership(1981, 9, 15)]
-        [Capital((int)WorldCities.VanuatuPortVila)]
-        [LargestCity((int)WorldCities.VanuatuPortVila)]
-        [NumberOfMembers(330000)] //330,000
-        [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
-        Vanuatu,
 
         /// <summary>
         /// Holy See holds sovereignty over Vatican City
@@ -2417,6 +2240,219 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(16900000)] //16.9 million
         [ExecutivePowerType(ExecutivePowerTypes.Autocracy)]
         Zimbabwe,
+    }
+
+    public enum IslandCountries
+    {
+        [UnitedNationsMembership(1981, 11, 11)]
+        [Capital((int)WorldCities.AntiguaAndBarbudaStJohns)]
+        [LargestCity((int)WorldCities.AntiguaAndBarbudaStJohns)]
+        [NumberOfMembers(94000)] //94,000
+        [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
+        [NoOfficialLanguageByLaw(WorldLanguages.English, WorldLanguages.EnglishCreoleLeewardIslands)]
+        AntiguaAndBarbuda,
+
+        /// <summary>
+        /// The Autonomous Region of Bougainville is made up of Bougainville Island, Buka Island, and
+        /// smaller nearby islands, with 367,093 people (2024 census). Geographically and culturally it
+        /// is part of the Solomon Islands chain. From 1988 to 1998 it was the scene of a civil war
+        /// that began over the Panguna copper and gold mine and killed an estimated 15,000-20,000
+        /// people. The 2001 Bougainville Peace Agreement created an autonomous government with its own
+        /// constitution, president, and parliament, and promised a non-binding independence referendum.
+        /// In the 2019 referendum, 97.7% of voters chose independence. Under the peace agreement the
+        /// result had to be ratified by Papua New Guinea's national parliament, which needed the
+        /// support of three-quarters of its 118 members. On December 2, 2026, parliament rejected
+        /// ratification 81-25. Prime Minister James Marape proposed a 15-year period of self-governance
+        /// instead, after which independence could be revisited. Bougainville President Ishmael Toroama
+        /// said the push for independence would continue, and some Bougainville leaders have suggested
+        /// declaring independence without Papua New Guinea's consent. A unilateral declaration would
+        /// make Bougainville a candidate for <see cref="CountryLikeThingsThatAreNotCountries"/>.
+        /// Buka has been the seat of government since the civil war damaged Arawa, which is the
+        /// largest town and the planned future capital.
+        /// </summary>
+        [Capital((int)WorldCities.BougainvilleBuka)]
+        [PlannedCapital((int)WorldCities.BougainvilleArawa)]
+        [LargestCity((int)WorldCities.BougainvilleArawa)]
+        [PopulationEstimate(367093)]
+        Bougainville,
+
+        [UnitedNationsMembership(1975, 9, 16)]
+        [Capital((int)WorldCities.CapeVerdePraia)]
+        [LargestCity((int)WorldCities.CapeVerdePraia)]
+        [LocalName("Cabo Verde")]
+        [NumberOfMembers(527000)] //527,000
+        [ExecutivePowerType(ExecutivePowerTypes.ParliamentaryWithPaperPresident)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Portuguese)]
+        CapeVerde,
+
+        [UnitedNationsMembership(1975, 11, 12)]
+        [Capital((int)WorldCities.ComorosMoroni)]
+        [LargestCity((int)WorldCities.ComorosMoroni)]
+        [NumberOfMembers(880000)] //880,000
+        [ExecutivePowerType(ExecutivePowerTypes.Autocracy)]
+        Comoros,
+
+        [UnitedNationsMembership(1945, 10, 24)]
+        [Capital((int)WorldCities.CubaHavana)]
+        [LargestCity((int)WorldCities.CubaHavana)]
+        [NumberOfMembers(9700000)] //9.7 million
+        [ExecutivePowerType(ExecutivePowerTypes.OnePartyState)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Spanish)]
+        Cuba,
+
+        [Capital((int)WorldCities.CyprusSouthGreekNicosia)]
+        [PlannedCapital((int)WorldCities.CyprusNorthTurkishNorthNicosia)]
+        [LargestCity((int)WorldCities.CyprusSouthGreekNicosia)]
+        [NumberOfMembers(1450000)] //1,450,000
+        [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
+        [OfficialLanguagesByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Greek, WorldLanguages.Turkish)]
+        Cyprus,
+
+        [UnitedNationsMembership(1978, 12, 18)]
+        [Capital((int)WorldCities.DominicaRoseau)]
+        [LargestCity((int)WorldCities.DominicaRoseau)]
+        [NumberOfMembers(66000)] //66,000
+        [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
+        [NoOfficialLanguageByLaw(WorldLanguages.English, WorldLanguages.FrenchCreoleAntilles)]
+        Dominica,
+
+        [UnitedNationsMembership(1970, 10, 13)]
+        [Capital((int)WorldCities.FijiSuva)]
+        [LargestCity((int)WorldCities.FijiSuva)]
+        [NumberOfMembers(930000)] //930,000
+        [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
+        Fiji,
+
+        [UnitedNationsMembership(1974, 9, 17)]
+        [Capital((int)WorldCities.GrenadaStGeorges)]
+        [LargestCity((int)WorldCities.GrenadaStGeorges)]
+        [NumberOfMembers(117000)] //117,000
+        [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
+        Greneda,
+
+        [UnitedNationsMembership(1999, 9, 14)]
+        [Capital((int)WorldCities.KiribatiTarawa)]
+        [LargestCity((int)WorldCities.KiribatiTarawa)]
+        [NumberOfMembers(136000)] //136,000
+        [ExecutivePowerType(ExecutivePowerTypes.ParliamentElectedPresident)]
+        Kiribati,
+
+        [UnitedNationsMembership(1965, 9, 21)]
+        [Capital((int)WorldCities.MaldivesMale)]
+        [LargestCity((int)WorldCities.MaldivesMale)]
+        [NumberOfMembers(530000)] //530,000
+        [ExecutivePowerType(ExecutivePowerTypes.Presidential)]
+        Maldives,
+
+        [UnitedNationsMembership(1968, 4, 24)]
+        [Capital((int)WorldCities.MauritiusPortLouis)]
+        [LargestCity((int)WorldCities.MauritiusPortLouis)]
+        [NumberOfMembers(1260000)] //1.26 million
+        [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
+        [GovernmentWorkingLanguages(WorldLanguages.English, WorldLanguages.French)]
+        [NoOfficialLanguageByLaw(WorldLanguages.FrenchCreoleMauritius)]
+        Mauritius,
+
+        [UnitedNationsMembership(1999, 9, 14)]
+        [UnofficialCapital((int)WorldCities.NauruYaren)]
+        [LargestCity((int)WorldCities.NauruYaren)]
+        [NumberOfMembers(12000)] //12,000
+        [ExecutivePowerType(ExecutivePowerTypes.ParliamentElectedPresident)]
+        Nauru,
+
+        /// <summary>
+        /// self-governing in free association with New Zealand since 1974, Niueans are New Zealand citizens and
+        /// New Zealand is responsible for defence. Runs its own foreign affairs.
+        /// One of the world's largest raised coral islands. Far more Niueans live in New Zealand (~30,000) than on Niue.
+        /// Vagahau Niue Act 2012 makes Niuean "the official language of Niue". Article 23 of the constitution does not declare
+        /// official languages, but makes Niuean and English the languages of the Assembly, with equally authentic versions of laws.
+        /// </summary>
+        [FreeAssociation(NewZealand, 1974, 10, 19)]
+        [UnitedNationsTreatyMakingCapacity(1994)]
+        [Capital((int)WorldCities.NiueAlofi)]
+        [LargestCity((int)WorldCities.NiueAlofi)]
+        [NumberOfMembers(1700)] //1,700
+        [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Statute, WorldLanguages.Niuean)]
+        [OfficialStatusLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.English)]
+        Niue,
+
+        [UnitedNationsMembership(1994, 12, 15)]
+        [Capital((int)WorldCities.PalauNgerulmud)]
+        [LargestCity((int)WorldCities.PalauKoror)]
+        [NumberOfMembers(18000)] //18,000
+        [ExecutivePowerType(ExecutivePowerTypes.Presidential)]
+        [FreeAssociation(UnitedStates, 1994, 10, 1)]
+        Palau,
+
+        [UnitedNationsMembership(1983, 9, 23)]
+        [Capital((int)WorldCities.SaintKittsAndNevisBasseterre)]
+        [LargestCity((int)WorldCities.SaintKittsAndNevisBasseterre)]
+        [NumberOfMembers(47000)] //47,000
+        [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
+        [NoOfficialLanguageByLaw(WorldLanguages.English, WorldLanguages.EnglishCreoleLeewardIslands)]
+        SaintKittsAndNevis,
+
+        [UnitedNationsMembership(1979, 9, 18)]
+        [Capital((int)WorldCities.SaintLuciaCastries)]
+        [LargestCity((int)WorldCities.SaintLuciaCastries)]
+        [NumberOfMembers(180000)] //180,000
+        [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
+        [NoOfficialLanguageByLaw(WorldLanguages.English, WorldLanguages.FrenchCreoleAntilles)]
+        SaintLucia,
+
+        [UnitedNationsMembership(1980, 9, 16)]
+        [Capital((int)WorldCities.SaintVincentAndTheGrenadinesKingstown)]
+        [LargestCity((int)WorldCities.SaintVincentAndTheGrenadinesKingstown)]
+        [NumberOfMembers(100000)] //100,000
+        [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
+        SaintVincentAndTheGrenadines,
+
+        [UnitedNationsMembership(1976, 12, 15)]
+        [Capital((int)WorldCities.SamoaApia)]
+        [LargestCity((int)WorldCities.SamoaApia)]
+        [NumberOfMembers(220000)] //220,000
+        [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Statute, WorldLanguages.Samoan)]
+        Samoa,
+
+        [UnitedNationsMembership(1975, 9, 16)]
+        [Capital((int)WorldCities.SãoToméandPríncipeSãoTomé)]
+        [LargestCity((int)WorldCities.SãoToméandPríncipeSãoTomé)]
+        [NumberOfMembers(235000)] //235,000
+        [ExecutivePowerType(ExecutivePowerTypes.SemiPresidentialPremierPresidential)]
+        SãoToméandPríncipe,
+
+        [UnitedNationsMembership(1999, 9, 14)]
+        [Capital((int)WorldCities.TongaNukualofa)]
+        [LargestCity((int)WorldCities.TongaNukualofa)]
+        [NumberOfMembers(104000)] //104,000
+        [ExecutivePowerType(ExecutivePowerTypes.ExecutiveMonarchy)]
+        Tonga,
+
+        [UnitedNationsMembership(1962, 9, 18)]
+        [Capital((int)WorldCities.TrinidadAndTobagoPortofSpain)]
+        [LargestCity((int)WorldCities.TrinidadAndTobagoSanFernando)]
+        [NumberOfMembers(1370000)] //1.37 million
+        [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
+        TrinidadAndTobago,
+
+        [UnitedNationsMembership(2000, 9, 5)]
+        [Capital((int)WorldCities.TuvaluFunafuti)]
+        [LargestCity((int)WorldCities.TuvaluFunafuti)]
+        [NumberOfMembers(10000)] //10,000
+        [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
+        Tuvalu,
+
+        [UnitedNationsMembership(1981, 9, 15)]
+        [Capital((int)WorldCities.VanuatuPortVila)]
+        [LargestCity((int)WorldCities.VanuatuPortVila)]
+        [NumberOfMembers(330000)] //330,000
+        [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
+        Vanuatu,
     }
 
     public static class CountryLikeThingsThatAreNotCountries
@@ -3010,33 +3046,6 @@ namespace Existence.Earth.Countries
             [LargestCity((int)WorldCities.RodriguesPortMathurin)]
             [PopulationEstimate(44000)]
             public static class Rodrigues { }
-        }
-
-        public static class PapuaNewGuinea
-        {
-            /// <summary>
-            /// The Autonomous Region of Bougainville is made up of Bougainville Island, Buka Island, and
-            /// smaller nearby islands, with 367,093 people (2024 census). Geographically and culturally it
-            /// is part of the Solomon Islands chain. From 1988 to 1998 it was the scene of a civil war
-            /// that began over the Panguna copper and gold mine and killed an estimated 15,000-20,000
-            /// people. The 2001 Bougainville Peace Agreement created an autonomous government with its own
-            /// constitution, president, and parliament, and promised a non-binding independence referendum.
-            /// In the 2019 referendum, 97.7% of voters chose independence. Under the peace agreement the
-            /// result had to be ratified by Papua New Guinea's national parliament, which needed the
-            /// support of three-quarters of its 118 members. On December 2, 2026, parliament rejected
-            /// ratification 81-25. Prime Minister James Marape proposed a 15-year period of self-governance
-            /// instead, after which independence could be revisited. Bougainville President Ishmael Toroama
-            /// said the push for independence would continue, and some Bougainville leaders have suggested
-            /// declaring independence without Papua New Guinea's consent. A unilateral declaration would
-            /// make Bougainville a candidate for <see cref="CountryLikeThingsThatAreNotCountries"/>.
-            /// Buka has been the seat of government since the civil war damaged Arawa, which is the
-            /// largest town and the planned future capital.
-            /// </summary>
-            [Capital((int)WorldCities.BougainvilleBuka)]
-            [PlannedCapital((int)WorldCities.BougainvilleArawa)]
-            [LargestCity((int)WorldCities.BougainvilleArawa)]
-            [PopulationEstimate(367093)]
-            public static class Bougainville { }
         }
 
         public static class Kurdistan
