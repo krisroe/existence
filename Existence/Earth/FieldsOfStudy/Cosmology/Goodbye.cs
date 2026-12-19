@@ -1,7 +1,6 @@
 ﻿
-namespace Existence.Earth.FieldsOfStudy.Astrology
+namespace Existence.Earth.FieldsOfStudy.Cosmology
 {
-
     public class Capricorn20242025
     {
         /// <summary>
@@ -64,10 +63,15 @@ namespace Existence.Earth.FieldsOfStudy.Astrology
         public static class SuperBowl59 { }
     }
 
-    /// <summary>
-    /// 2/18/2025 10:06 UTC
-    /// </summary>
-    public static class Pisces2025
+    public static class AstrologyOriginStoryBad
     {
+        public static class UsedToBeAstronomy { }
+        public static class BecameScienceAstronomy { }
+        public static class BecameScienceAstrologyBullshit { }
+        public static class BecameScienceAstrologyNotBullshit { }
+        public static class NowScienceAstrology { }
+        public static class NowScienceAstrologyAndAstronomyHaveReconciledTheirTroubledPast { }
+        public static class AndHaveGivenBirthToAUniverseGood { }
+
     }
 }

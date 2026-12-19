@@ -3,7 +3,6 @@ using Existence.Beyond.JudgmentDay;
 using Existence.Earth.Countries;
 using Existence.Earth.Countries.UnitedStates;
 using Existence.Earth.Countries.UnitedStates.States;
-using Existence.Earth.FieldsOfStudy.Astrology;
 using Existence.Earth.Human.People;
 using Existence.Earth.Human.Politics;
 using Existence.Personal;
@@ -70,6 +69,10 @@ namespace Existence.Beyond.ThumbOnTheScale
             [BeyondObjectVersion(2, 7, 0, 0)]
             [YearDate(2026, 11, 18)]
             ChangedEnumPersonFormatToSurnameFirst,
+
+            [BeyondObjectVersion(2, 7, 0, 1)]
+            [YearDate(2026, 12, 18)]
+            RemoveAstrologicalSignForSecondUnitedStatesPresidentVoteForRonPaulInTheRepublicanPrimary {}
         }
 
         public InternetMemeHowYourHouseIsLookedAt PropertyTaxMeme = new InternetMemeHowYourHouseIsLookedAt();
@@ -313,7 +316,6 @@ namespace Existence.Beyond.ThumbOnTheScale
             /// not winning the nomination, but by that time I believe I decided another primary vote was not ok.
             /// I also donated $200 to the 2008 Ron Paul campaign.
             /// </summary>
-            [AstrologicalSign(AstrologicalSigns.Pisces)] //pisces cutoff within 2/18/2008
             [YearDate(2008, 2, 19)]
             public class USPresidentVote2 : VoteEvent
             {

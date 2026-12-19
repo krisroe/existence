@@ -2,7 +2,7 @@
 using System;
 using System.Drawing;
 
-namespace Existence.Earth.FieldsOfStudy.Astronomy
+namespace Existence.Earth.FieldsOfStudy.Cosmology.Astronomy
 {
     public static class Astronomy
     {
@@ -1392,7 +1392,7 @@ namespace Existence.Earth.FieldsOfStudy.Astronomy
             public StarType StarType;
             public Star(StarType starType) : base(AstronomicalBodyType.Star)
             {
-                this.StarType = starType;
+                StarType = starType;
             }
         }
 

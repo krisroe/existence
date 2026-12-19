@@ -1,15 +1,16 @@
-﻿using Existence.Earth.FieldsOfStudy.Astrology;
+﻿using Existence.Earth.FieldsOfStudy.Cosmology.Astrology;
+using Existence.Earth.Human.People;
 using Existence.Time;
 
 namespace Existence.Personal
 {
     [AstrologicalSign(AstrologicalSigns.Sagittarius)]
     [BirthDate(1980, 12, 6)]
+    [SexAndGender(Sexes.Male)]
     internal static class Self
     {
         public static class Characteristics
         {
-            public static class Male { }
             public static class Alive { }
             public static class Name
             {
@@ -19,19 +20,27 @@ namespace Existence.Personal
             {
                 public const int FIRST_FAVORITE_NUMBER = 24865;
                 public const int SECOND_FAVORITE_NUMBER = 4;
+                public const int THIRD_FAVORITE_NUMBER = 22;
+                public const int FOURTH_FAVORITE_NUMBER = 9501;
+                public const int FIFTH_AND_LAST_FAVORITE_NUMBER = 23;
             }
 
             public static class FavoriteMovies
             {
+                /// <summary>
+                /// I wish this was my favorite movie, but my teaching skills aren't up to it at human-scale.
+                /// </summary>
+                public static class ChocolateWar { }
+
                 /// <summary>
                 /// I just might be able to break the whole damn system! (Internet says the movie says "crash")
                 /// </summary>
                 public static class Sneakers { }
 
                 /// <summary>
-                /// I wish this was my favorite movie, but my teaching skills aren't up to it at human-scale.
+                /// This movie taught me about tic-tac-toe, chess, nuclear conflict, and games
                 /// </summary>
-                public static class ChocolateWar { }
+                public static class Wargames { }
             }
         }
 
@@ -54,22 +63,23 @@ namespace Existence.Personal
         {
             [BirthDate(1973, 7, 18)]
             [AstrologicalSign(AstrologicalSigns.Cancer)]
-            public static class FemaleSpouse { }
+            [SexAndGender(Sexes.Female)]
+            public static class Spouse { }
             public static class Alive { }
         }
 
         [BirthDate(2011, 6, 28)]
         [AstrologicalSign(AstrologicalSigns.Cancer)]
+        [SexAndGender(Sexes.Female)]
         public static class Child1
         {
-            public static class Female { }
         }
 
         [BirthDate(2013, 4, 11)]
         [AstrologicalSign(AstrologicalSigns.Aries)]
+        [SexAndGender(Sexes.Male)]
         public static class Child2
         {
-            public static class Male { }
         }
 
         public static class Cousins
@@ -135,7 +145,10 @@ namespace Existence.Personal
                 public static class AutomatedBuild { }
                 public static class BFS
                 {
-                    public static class BuildersFirstSource { }
+                    public static class BuildersFirstSource
+                    {
+                        public static int EMPLOYEE_NUMBER = 681;
+                    }
                 }
             }
             public static class Past
@@ -237,6 +250,7 @@ namespace Existence.Personal
                     {
                         public static class YearsLaterBelievedToBeLevelTwoScorigami { }
                         public static class EvenLaterUnderstoodWasActuallyLevelFourteenScorigami { }
+                        public static class EvenLaterUnderstoodWhyTheScoreWasTwentyTwoToNothing { }
                     }
                     public static class AtTheTimeBelievedSingingOfNationalAnthemTriggeredButterflyEffectSoPackersGotShutoutWin
                     {
@@ -253,7 +267,7 @@ namespace Existence.Personal
 
             public static class v2022
             {
-                public static class AugustMarkedTheReasonableIncidentWithSpouse
+                public static class AugustMarkedTheYoureNotReasonableIncidentWithSpouse
                 {
                     public static class IHaveSinceDiscussedTheObjectiveReasonablenessIssueWithDaughterWhoHasSameIssueWithSon { }
                 }
@@ -287,7 +301,7 @@ namespace Existence.Personal
                             public static class OwedAFairChunkOfChangeToTheAmbulanceServiceThough { }
                         }
                     }
-                    public static class IRememberABitOfDisorientationForPsychiatristVisitButNoFullscaleRebootHappened { }
+                    public static class IRememberABitOfAlienRelatedDisorientationForPsychiatristVisit { }
                 }
 
                 public static class OctoberDiscoveredSocioEmotionalAgnosiaWasAKey { }
@@ -321,7 +335,24 @@ namespace Existence.Personal
                 public static class JanuaryFebruaryManicAndSchizophrenicEpisodeMissedWeeksOfWork { }
                 public static class HumanConclusionIsICantExperimentWithTheMedsAnymore { }
             }
-        }
+            public static class v2026
+            {
+                public static class PreciseTaper1
+                {
+                    public const string Always1 = "450mg Lithium not taken, put in wallet until return to medication bottle";
+                    public const string Always2 = "For 300mg Quetiapine days, record best guess for actual Quetiapine dose from bite on pill";
+                    public const string Day1 = "300mg (approximate) Quetiapine, 450mg Lithium, 0.5mg Lorazepam";
+                    public const string Day2 = "400mg Quetiapine, 450mg Lithium, 0.5mg Lorazepam";
+                    public const string Day3 = "400mg Quetiapine, 450mg Lithium, 0.5mg Lorazepam";
+                    public const string Day4 = "400mg Quetiapine, 450mg Lithium, 0.5mg Lorazepam";
+                    public const string Day5 = "400mg Quetiapine, 450mg Lithium, 0.5mg Lorazepam";
+                    public const string Day6 = "375mg (approximate) Quetiapine, 450mg Lithium, 0.5mg Lorazepam";
+                }
+                public static class GoalTaper
+                {
+                    //same as precise taper (now 300mg Quetiapine), do exact same thing (day structure) except from 450mg to 225mg Lithium.
+                }
+            }        }
 
         public static class CharitableHistory
         {
@@ -352,9 +383,8 @@ namespace Existence.Personal
 
             /// <summary>
             /// Gives me the chance to see halley's comet, which I missed the first time around (I was 5 years old).
-            /// I get to my birthday, one week past to taylor swift's birthday (guessing she's not around at that point
-            /// even though I am nine years old). I survive one week past that point. Mercifully, I skip the
-            /// Christmas/New-Years holiday season entirely.
+            /// I get to my birthday, one week past to taylor swift's birthday. I survive one week past that point.
+            /// Mercifully, I skip the Christmas/New-Years holiday season entirely.
             /// </summary>
             [YearDate(2061, 12, 20)]
             public static class ProposedDeathDate { }

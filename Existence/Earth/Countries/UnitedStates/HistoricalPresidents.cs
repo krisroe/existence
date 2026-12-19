@@ -1,5 +1,4 @@
-﻿
-using Existence.Earth.War;
+﻿using Existence.Earth.War.Library;
 using Existence.Time;
 
 namespace Existence.Earth.Countries.UnitedStates

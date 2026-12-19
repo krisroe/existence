@@ -2358,7 +2358,7 @@ namespace Existence.Earth.Countries
         /// Vagahau Niue Act 2012 makes Niuean "the official language of Niue". Article 23 of the constitution does not declare
         /// official languages, but makes Niuean and English the languages of the Assembly, with equally authentic versions of laws.
         /// </summary>
-        [FreeAssociation(NewZealand, 1974, 10, 19)]
+        [FreeAssociation(CountryLikeThings.NewZealand, 1974, 10, 19)]
         [UnitedNationsTreatyMakingCapacity(1994)]
         [Capital((int)WorldCities.NiueAlofi)]
         [LargestCity((int)WorldCities.NiueAlofi)]
