@@ -54,8 +54,12 @@ namespace Existence.Personal
 
         public static class Married
         {
+            [WeddingRingFinger()]
+            public static class Me { }
+
             [BirthDate(1973, 7, 18)]
             [MarriageDate(2007, 4, 28)]
+            [WeddingRingFinger(Fingers.RightRing)]
             [FirstTimeWeHadSex(2007, 4, 28)]
             [AstrologicalSign(AstrologicalSigns.Cancer)]
             [SexAndGender(Sexes.Female)]
@@ -624,6 +628,7 @@ namespace Existence.Personal
     [SexAndGender(Sexes.Male)]
     [IsAlive(isAlive: true)]
     [PeopleEnumerated(PeopleEnumerated.RoweChris)]
+    [WeddingRingFinger(Fingers.RightPointer)]
     [CurrentSexDrive(SexDriveStatus.High)]
     internal static class FakeSelf
     {
@@ -641,6 +646,7 @@ namespace Existence.Personal
             [IsAlive(isAlive: true)]
             [DisplayName("Taylor Swift")]
             [PeopleEnumerated(PeopleEnumerated.SwiftTaylor)]
+            [WeddingRingFinger(Fingers.RightRing)]
             [CurrentSexDrive(SexDriveStatus.High)]
             public static class WifeReal
             {   

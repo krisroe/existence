@@ -37,4 +37,20 @@ namespace Existence.Earth.FieldsOfStudy.Biology
             this.SexDriveStatus = SexDriveStatus;
         }
     }
+
+    public enum Fingers
+    {
+        LeftThumb = 1,
+        LeftIndex = 2,
+        LeftPointer = 3,
+        LeftMiddle = 3,
+        LeftRing = 4,
+        LeftPinkie = 5,
+        RightThumb = 6,
+        RightIndex = 7,
+        RightPointer = 8,
+        RightMiddle = 8,
+        RightRing = 9,
+        RightPinkie = 10,
+    }
 }

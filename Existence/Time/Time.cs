@@ -1,5 +1,6 @@
 ﻿using System;
 using Existence.Earth.Alphabet;
+using Existence.Earth.FieldsOfStudy.Biology;
 using Existence.Earth.War;
 
 namespace Existence.Time
@@ -272,6 +273,33 @@ namespace Existence.Time
         public MarriageDateAttribute(int Year) : base(Year) { }
 
         public MarriageDateAttribute(int Year, int Month, int Day) : base(Year, Month, Day) { }
+    }
+
+    /// <summary>
+    /// what finger a wedding ring is worn on
+    /// </summary>
+    public class WeddingRingFingerAttribute : Attribute
+    {
+        /// <summary>
+        /// wedding ring finger
+        /// </summary>
+        public Fingers? WeddingRingFinger { get; set; }
+
+        /// <summary>
+        /// specifies the wedding ring finger
+        /// </summary>
+        /// <param name="WeddingRingFinger">wedding ring finger</param>
+        public WeddingRingFingerAttribute(Fingers WeddingRingFinger)
+        {
+            this.WeddingRingFinger = WeddingRingFinger;
+        }
+
+        /// <summary>
+        /// specifies no wedding ring
+        /// </summary>
+        public WeddingRingFingerAttribute()
+        {
+        }
     }
 
     public class SheGotPregnantTheFirstTimeWeTried : Attribute
