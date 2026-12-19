@@ -173,6 +173,10 @@ namespace Existence.Beyond.Timeless
             [BeyondObjectVersion(7, 3, 0, 0)]
             [YearDate(2026, 11, 18)]
             AddMusicalInstruments,
+
+            [BeyondObjectVersion(7, 4, 0, 0)]
+            [YearDate(2026, 12, 18)]
+            AddTaylorSwiftToEnumeratedPeopleAndCorrectCapitalizationOfMindDeathDateAndBodyDeathDateAttributes,
         }
 
         /// <summary>
@@ -220,8 +224,8 @@ namespace Existence.Beyond.Timeless
                 public static class v1
                 {
                     [BirthDate(1952, 2, 18)]
-                    [MindDeathdate(2024, 7, 21)]
-                    [BodyDeathdate(2024, 7, 21)]
+                    [MindDeathDate(2024, 7, 21)]
+                    [BodyDeathDate(2024, 7, 21)]
                     public class Mother
                     {
                         public static class SiblingsByAgeDescending
@@ -703,5 +707,9 @@ namespace Existence.Beyond.Timeless
         /// Jesus Christ
         /// </summary>
         Jesus = 2,
+        /// <summary>
+        /// Taylor Swift
+        /// </summary>
+        TaylorSwift = 3,
     }
 }

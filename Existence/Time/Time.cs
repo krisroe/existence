@@ -117,6 +117,15 @@ namespace Existence.Time
         }
     }
 
+    public class ProposedCauseOfDeathAttribute : Attribute
+    {
+        public CausesOfDeath Cause { get; set; }
+        public ProposedCauseOfDeathAttribute(CausesOfDeath Cause)
+        {
+            this.Cause = Cause;
+        }
+    }
+
     public enum CausesOfDeath
     {
         /// <summary>
@@ -146,6 +155,29 @@ namespace Existence.Time
         public MissingdateAttribute(int Year, int Month, int Day) : base(Year, Month, Day) { }
     }
 
+    public class ProposedDeathDateAttribute : DeathDateAttribute
+    {
+        public string Explanation { get; set; }
+        public ProposedDeathDateAttribute(int Year, int Month, int Day, string Explanation) : base(Year, Month, Day)
+        {
+            this.Explanation = Explanation;
+        }
+    }
+
+    public class ProposedMindDeathDateAttribute : MindDeathDateAttribute
+    {
+        public ProposedMindDeathDateAttribute(int Year, int Month, int Day) : base(Year, Month, Day)
+        {
+        }
+    }
+
+    public class ProposedBodyDeathDateAttribute : BodyDeathDateAttribute
+    {
+        public ProposedBodyDeathDateAttribute(int Year, int Month, int Day) : base(Year, Month, Day)
+        {
+        }
+    }
+
     public class DeathDateAttribute : YearDateAttribute
     {
         public Seasons? Season { get; set; }
@@ -163,16 +195,16 @@ namespace Existence.Time
         public DeathDateAttribute(int Year, int Month, int Day) : base(Year, Month, Day) { }
     }
 
-    public class MindDeathdateAttribute : DeathDateAttribute
+    public class MindDeathDateAttribute : DeathDateAttribute
     {
-        public MindDeathdateAttribute(int Year, int Month, int Day) : base(Year, Month, Day)
+        public MindDeathDateAttribute(int Year, int Month, int Day) : base(Year, Month, Day)
         {
         }
     }
 
-    public class BodyDeathdateAttribute : DeathDateAttribute
+    public class BodyDeathDateAttribute : DeathDateAttribute
     {
-        public BodyDeathdateAttribute(int Year, int Month, int Day) : base(Year, Month, Day)
+        public BodyDeathDateAttribute(int Year, int Month, int Day) : base(Year, Month, Day)
         {
         }
     }
@@ -304,6 +336,15 @@ namespace Existence.Time
 
     public class SheGotPregnantTheFirstTimeWeTried : Attribute
     {
+    }
+
+    public class DivorcedAttribute : Attribute
+    {
+        public bool Divorced { get; set; }
+        public DivorcedAttribute(bool Divorced)
+        {
+            this.Divorced = Divorced;
+        }
     }
 
     public class ElectionDateAttribute : YearDateAttribute
