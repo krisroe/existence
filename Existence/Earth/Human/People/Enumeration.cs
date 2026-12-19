@@ -192,6 +192,15 @@ namespace Existence.Earth.Human.People
         Serious,
     }
 
+    public class PeopleEnumeratedAttribute : Attribute
+    {
+        public PeopleEnumerated Person { get; set; }
+        public PeopleEnumeratedAttribute(PeopleEnumerated Person)
+        {
+            this.Person = Person;
+        }
+    }
+
     /// <summary>
     /// people important enough to have their own enumeration value
     /// </summary>
@@ -207,5 +216,13 @@ namespace Existence.Earth.Human.People
         RoweSonya,
         SwiftTaylor,
         ZuppiMatteo,
+    }
+
+    public enum MoviesEnumerated
+    {
+        AvengersDoomsday,
+        ChocolateWar,
+        Sneakers,
+        Wargames,
     }
 }

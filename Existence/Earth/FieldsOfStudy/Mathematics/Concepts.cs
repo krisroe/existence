@@ -56,6 +56,13 @@ namespace Existence.Earth.FieldsOfStudy.Mathematics
         }
     }
 
+    public class FavoriteNumbersFinalFormAttribute : FavoriteNumbersAttribute
+    {
+        public FavoriteNumbersFinalFormAttribute(params int[] FavoriteNumbers) : base(FavoriteNumbers)
+        {
+        }
+    }
+
     public class FavoriteNumbersAttribute : Attribute
     {
         public int[] FavoriteNumbers { get; set; }

@@ -3,6 +3,7 @@ using Existence.Earth.FieldsOfStudy.Cosmology.Astrology;
 using Existence.Earth.FieldsOfStudy.Mathematics;
 using Existence.Earth.Human.People;
 using Existence.Time;
+using System;
 using System.ComponentModel;
 
 namespace Existence.Personal
@@ -12,7 +13,7 @@ namespace Existence.Personal
     [SexAndGender(Sexes.Male)]
     [IsAlive(isAlive: true)]
     [DisplayName("Chris Rowe")]
-    [FavoriteNumbers(24865, 4, 22, 9501, 23)]
+    [FavoriteNumbersFinalForm(24865, 4, 22, 9501, 23)]
     internal static class Self
     {
         public static class Characteristics
@@ -54,10 +55,12 @@ namespace Existence.Personal
         public static class Married
         {
             [BirthDate(1973, 7, 18)]
+            [MarriageDate(2007, 4, 28)]
+            [FirstTimeWeHadSex(2007, 4, 28)]
             [AstrologicalSign(AstrologicalSigns.Cancer)]
             [SexAndGender(Sexes.Female)]
+            [IsAlive(isAlive: true)]
             public static class Spouse { }
-            public static class Alive { }
         }
 
         [BirthDate(2011, 6, 28)]
@@ -620,8 +623,16 @@ namespace Existence.Personal
     [BirthDate(1980, 12, 6)]
     [SexAndGender(Sexes.Male)]
     [IsAlive(isAlive: true)]
+    [PeopleEnumerated(PeopleEnumerated.RoweChris)]
+    [CurrentSexDrive(SexDriveStatus.High)]
     internal static class FakeSelf
     {
+        [FirstDate(2026, 12, 18, MoviesEnumerated.AvengersDoomsday, HadSexAfterward: true)]
+        [FirstTimeWeHadSex(2026, 12, 17)]
+        [SheGotPregnantTheFirstTimeWeTried]
+        [PregnancyConceptionTime(2026, 12, 17, 23, 37)]
+        [MarriageDate(2026, 12, 18)]
+        [MarriageDateRange(2026, int.MaxValue)]
         public static class Married
         {
             [BirthDate(1989, 12, 13)]
@@ -629,7 +640,33 @@ namespace Existence.Personal
             [SexAndGender(Sexes.Female)]
             [IsAlive(isAlive: true)]
             [DisplayName("Taylor Swift")]
-            public static class Wife { }
+            [PeopleEnumerated(PeopleEnumerated.SwiftTaylor)]
+            [CurrentSexDrive(SexDriveStatus.High)]
+            public static class WifeReal
+            {   
+            }
+        }
+    }
+
+    public class FirstDateAttribute : Attribute
+    {
+        public DateTime FirstDate { get; set; }
+        public MoviesEnumerated Movie { get; set; }
+        public bool HadSexAfterward { get; set; }
+        public FirstDateAttribute(int Year, int Month, int Day, MoviesEnumerated Movie, bool HadSexAfterward)
+        {
+            this.FirstDate = new DateTime(Year, Month, Day);
+            this.Movie = Movie;
+            this.HadSexAfterward = HadSexAfterward;
+        }
+    }
+
+    public class FirstTimeWeHadSexAttribute : Attribute
+    {
+        public DateTime FirstTimeWeHadSexDate { get; set; }
+        public FirstTimeWeHadSexAttribute(int Year, int Month, int Day)
+        {
+            this.FirstTimeWeHadSexDate = new DateTime(Year, Month, Day);
         }
     }
 }

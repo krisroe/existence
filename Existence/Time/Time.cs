@@ -274,6 +274,10 @@ namespace Existence.Time
         public MarriageDateAttribute(int Year, int Month, int Day) : base(Year, Month, Day) { }
     }
 
+    public class SheGotPregnantTheFirstTimeWeTried : Attribute
+    {
+    }
+
     public class ElectionDateAttribute : YearDateAttribute
     {
         public ElectionDateAttribute(int Year, int Month, int Day) : base(Year, Month, Day) { }
