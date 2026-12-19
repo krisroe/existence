@@ -71,8 +71,12 @@ namespace Existence.Beyond.ThumbOnTheScale
             ChangedEnumPersonFormatToSurnameFirst,
 
             [BeyondObjectVersion(2, 7, 0, 1)]
-            [YearDate(2026, 12, 18)]
-            RemoveAstrologicalSignForSecondUnitedStatesPresidentVoteForRonPaulInTheRepublicanPrimary {}
+            [YearDate(2026, 12, 18, 20, 16)]
+            RemoveAstrologicalSignForSecondUnitedStatesPresidentVoteForRonPaulInTheRepublicanPrimary,
+
+            [BeyondObjectVersion(2, 7, 0, 2)]
+            [YearDate(2026, 12, 18, 21, 8)]
+            FixCompileForPreviousVersionEnumerationValue,
         }
 
         public InternetMemeHowYourHouseIsLookedAt PropertyTaxMeme = new InternetMemeHowYourHouseIsLookedAt();

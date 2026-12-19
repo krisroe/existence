@@ -381,14 +381,6 @@ namespace Existence.Personal
             public static class AverageDeathDateForMyDemographics { }
 
             /// <summary>
-            /// Gives me the chance to see halley's comet, which I missed the first time around (I was 5 years old).
-            /// I get to my birthday, one week past to taylor swift's birthday. I survive one week past that point.
-            /// Mercifully, I skip the Christmas/New-Years holiday season entirely.
-            /// </summary>
-            [YearDate(2061, 12, 20)]
-            public static class ProposedDeathDate { }
-
-            /// <summary>
             /// death date if I tied the longest lived male human
             /// </summary>
             [YearDate(2097, 1, 28)]
@@ -630,6 +622,10 @@ namespace Existence.Personal
     [PeopleEnumerated(PeopleEnumerated.RoweChris)]
     [WeddingRingFinger(Fingers.RightPointer)]
     [CurrentSexDrive(SexDriveStatus.High)]
+    [ProposedCauseOfDeath(CausesOfDeath.Unknown)]
+    [ProposedDeathDate(2061, 12, 20, "I get to see Halley's Comet, which I missed the first time around when I was five years old, and I live one week past Taylor Swift's birthday. Mercifully, I skip the Christmas/New-Years holiday season entirely.")]
+    [ProposedMindDeathDate(2061, 12, 20)]
+    [ProposedBodyDeathDate(2061, 12, 20)]
     internal static class FakeSelf
     {
         [FirstDate(2026, 12, 18, MoviesEnumerated.AvengersDoomsday, HadSexAfterward: true)]
@@ -637,7 +633,7 @@ namespace Existence.Personal
         [SheGotPregnantTheFirstTimeWeTried]
         [PregnancyConceptionTime(2026, 12, 17, 23, 37)]
         [MarriageDate(2026, 12, 18)]
-        [MarriageDateRange(2026, int.MaxValue)]
+        [Divorced(Divorced: false)]
         public static class Married
         {
             [BirthDate(1989, 12, 13)]
@@ -648,6 +644,10 @@ namespace Existence.Personal
             [PeopleEnumerated(PeopleEnumerated.SwiftTaylor)]
             [WeddingRingFinger(Fingers.RightRing)]
             [CurrentSexDrive(SexDriveStatus.High)]
+            [ProposedCauseOfDeath(CausesOfDeath.Unknown)]
+            [ProposedDeathDate(2061, 12, 20, "I get to see Halley's Comet, which I missed the first time around because I wasn't alive then, and I live one week past my birthday. Mercifully, we skip the Christmas/New-Years holiday season entirely.")]
+            [ProposedMindDeathDate(2061, 12, 20)]
+            [ProposedBodyDeathDate(2061, 12, 20)]
             public static class WifeReal
             {   
             }
