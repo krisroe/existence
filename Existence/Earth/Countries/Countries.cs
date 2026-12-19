@@ -552,13 +552,6 @@ namespace Existence.Earth.Countries
         [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.AzerbaijaniNorthAzerbaijan)]
         Azerbaijan,
 
-        [UnitedNationsMembership(1973, 9, 18)]
-        [Capital((int)WorldCities.BahamasNassau)]
-        [LargestCity((int)WorldCities.BahamasNassau)]
-        [NumberOfMembers(400000)] //400,000
-        [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
-        Bahamas,
-
         [UnitedNationsMembership(1971, 9, 21)]
         [Capital((int)WorldCities.BahrainManama)]
         [LargestCity((int)WorldCities.BahrainManama)]
@@ -574,13 +567,6 @@ namespace Existence.Earth.Countries
         [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
         [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Bengali)]
         Bangladesh,
-
-        [UnitedNationsMembership(1966, 12, 9)]
-        [Capital((int)WorldCities.BarbadosBridgetown)]
-        [LargestCity((int)WorldCities.BarbadosBridgetown)]
-        [NumberOfMembers(283000)] //283,000
-        [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
-        Barbados,
 
         [UnitedNationsMembership(1945, 10, 24)]
         [Capital((int)WorldCities.BelarusMinsk)]
@@ -784,22 +770,6 @@ namespace Existence.Earth.Countries
         [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.French)]
         Congo,
 
-        /// <summary>
-        /// self-governing in free association with New Zealand since 1965, Cook Islanders are New Zealand citizens and
-        /// New Zealand is responsible for defence. Runs its own foreign affairs and has diplomatic relations with 50+ countries,
-        /// including the United States since 2023. Relations with New Zealand were strained in 2025 when the Cook Islands
-        /// signed agreements with China without consulting it, and New Zealand paused some funding.
-        /// Avarua is on Rarotonga, the main island. Head of state is the British monarch, represented by the King's Representative.
-        /// </summary>
-        [FreeAssociation(NewZealand, 1965, 8, 4)]
-        [UnitedNationsTreatyMakingCapacity(1992)]
-        [Capital((int)WorldCities.CookIslandsAvarua)]
-        [LargestCity((int)WorldCities.CookIslandsAvarua)]
-        [NumberOfMembers(15000)] //15,000
-        [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
-        [OfficialLanguagesByLaw(OfficialLanguageLawSource.Statute, WorldLanguages.MaoriCookIslands, WorldLanguages.English)]
-        CookIslands,
-
         [UnitedNationsMembership(1945, 11, 2)]
         [Capital((int)WorldCities.CostaRicaSanJose)]
         [LargestCity((int)WorldCities.CostaRicaSanJose)]
@@ -817,6 +787,14 @@ namespace Existence.Earth.Countries
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
         [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Croatian)]
         Croatia,
+
+        [UnitedNationsMembership(1945, 10, 24)]
+        [Capital((int)WorldCities.CubaHavana)]
+        [LargestCity((int)WorldCities.CubaHavana)]
+        [NumberOfMembers(9700000)] //9.7 million
+        [ExecutivePowerType(ExecutivePowerTypes.OnePartyState)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Spanish)]
+        Cuba,
 
         /// <summary>
         /// 1974: A Greek-backed coup attempted to unite Cyprus with Greece.
@@ -921,6 +899,9 @@ namespace Existence.Earth.Countries
         [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Spanish)]
         ElSalvador,
 
+        /// <summary>
+        /// not an island country since it is partly on the African mainland
+        /// </summary>
         [UnitedNationsMembership(1968, 11, 12)]
         [Capital((int)WorldCities.EquatorialGuineaMalabo)]
         [PlannedCapital((int)WorldCities.EquatorialGuineaCiudadDeLaPaz)]
@@ -954,19 +935,6 @@ namespace Existence.Earth.Countries
         [ExecutivePowerType(ExecutivePowerTypes.Autocracy)]
         [GovernmentWorkingLanguages(WorldLanguages.Amharic)]
         Ethiopia,
-
-        /// <summary>
-        /// The Faroe Islands are an autonomous territory of Denmark, with a self-governing parliament.
-        /// While there is no immediate push for independence, the Faroe Islands have continued 
-        /// to develop as an autonomous region, and there are periodic discussions about full 
-        /// independence. The Faroe Islands advocates for a referendum on independence, although 
-        /// the population favors ties with Denmark.
-        /// </summary>
-        [Capital((int)WorldCities.FaroeIslandsTórshavn)]
-        [LargestCity((int)WorldCities.FaroeIslandsTórshavn)]
-        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Faroese, WorldLanguages.Danish)]
-        [NumberOfMembers(55000)]
-        FaroeIslands,
 
         [UnitedNationsMembership(1955, 12, 14)]
         [Capital((int)WorldCities.FinlandHelsinki)]
@@ -1033,22 +1001,6 @@ namespace Existence.Earth.Countries
         [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
         Greece,
-
-        /// <summary>
-        /// Greenland is a country with its own government, but it remains a dependency of Denmark.
-        /// The Greenlandic government will get more control over its natural resources and economic
-        /// affairs due to Greenland's importance in geopolitics. Greenland will never achieve
-        /// full independence but it will slowly get greater self-determination. The 2009 Self-
-        /// Government Act replaced the 1978 Home Rule Act. Greenland has more autonomy, including
-        /// some control over a natural resource, and a path to independence, specifically a
-        /// referendum in Greenland and the consent of Denmark. The referendum will take place
-        /// in 2028.
-        /// </summary>
-        [Capital((int)WorldCities.GreenlandNuuk)]
-        [LargestCity((int)WorldCities.GreenlandNuuk)]
-        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Greenlandic)]
-        [NumberOfMembers(62824)]
-        Greenland,
 
         [UnitedNationsMembership(1945, 11, 21)]
         [Capital((int)WorldCities.GuatemalaGuatemalaCity)]
@@ -1375,14 +1327,6 @@ namespace Existence.Earth.Countries
         [ExecutivePowerType(ExecutivePowerTypes.MilitaryJunta)]
         Mali,
 
-        [UnitedNationsMembership(1964, 12, 1)]
-        [Capital((int)WorldCities.MaltaValletta)]
-        [LargestCity((int)WorldCities.MaltaValletta)]
-        [NumberOfMembers(570000)] //570,000
-        [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
-        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.SingleTransferableVote)]
-        Malta,
-
         /// <summary>
         /// not a sovereign state but an entity, has observer status
         /// </summary>
@@ -1391,14 +1335,6 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(13500)] //13,500
         [ExecutivePowerType(ExecutivePowerTypes.AbsoluteMonarchy)]
         MaltaSovereignMilitaryOrder,
-
-        [UnitedNationsMembership(1991, 9, 17)]
-        [Capital((int)WorldCities.MarshallIslandsMajuro)]
-        [LargestCity((int)WorldCities.MarshallIslandsMajuro)]
-        [NumberOfMembers(37000)] //37,000
-        [ExecutivePowerType(ExecutivePowerTypes.ParliamentElectedPresident)]
-        [FreeAssociation(UnitedStates, 1986, 10, 21)]
-        MarshallIslands,
 
         [UnitedNationsMembership(1961, 10, 27)]
         [Capital((int)WorldCities.MauritaniaNouakchott)]
@@ -1416,15 +1352,6 @@ namespace Existence.Earth.Countries
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.ProportionalWithConstituencyParallel)]
         [NoOfficialLanguageByLaw(WorldLanguages.Spanish)]
         Mexico,
-
-        [UnitedNationsMembership(1991, 9, 17)]
-        [Capital((int)WorldCities.MicronesiaPalikir)]
-        [LargestCity((int)WorldCities.MicronesiaPalikir)]
-        [FullName("Federated States of Micronesia")]
-        [NumberOfMembers(113000)] //113,000
-        [ExecutivePowerType(ExecutivePowerTypes.ParliamentElectedPresident)]
-        [FreeAssociation(UnitedStates, 1986, 11, 3)]
-        Micronesia,
 
         [UnitedNationsMembership(1992, 3, 2)]
         [Capital((int)WorldCities.MoldovaChișinău)]
@@ -1854,14 +1781,6 @@ namespace Existence.Earth.Countries
         [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Serbian)]
         Serbia,
 
-        [UnitedNationsMembership(1976, 9, 21)]
-        [Capital((int)WorldCities.SeychellesVictoria)]
-        [LargestCity((int)WorldCities.SeychellesVictoria)]
-        [NumberOfMembers(125000)] //125,000
-        [ExecutivePowerType(ExecutivePowerTypes.Presidential)]
-        [OfficialLanguagesByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.FrenchCreoleSeychelles, WorldLanguages.English, WorldLanguages.French)]
-        Seychelles,
-
         [UnitedNationsMembership(1961, 9, 27)]
         [Capital((int)WorldCities.SierraLeoneFreetown)]
         [LargestCity((int)WorldCities.SierraLeoneFreetown)]
@@ -1898,13 +1817,6 @@ namespace Existence.Earth.Countries
         [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Slovene)]
         [OfficialStatusLanguagesByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Italian, WorldLanguages.Hungarian)] //article 11, in the municipalities where the italian and hungarian national communities live
         Slovenia,
-
-        [UnitedNationsMembership(1978, 9, 19)]
-        [Capital((int)WorldCities.SolomanIslandsHoniara)]
-        [LargestCity((int)WorldCities.SolomanIslandsHoniara)]
-        [NumberOfMembers(840000)] //840,000
-        [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
-        SolomonIslands,
 
         [UnitedNationsMembership(1960, 9, 20)]
         [Capital((int)WorldCities.SomaliaMogadishu)]
@@ -2252,6 +2164,20 @@ namespace Existence.Earth.Countries
         [NoOfficialLanguageByLaw(WorldLanguages.English, WorldLanguages.EnglishCreoleLeewardIslands)]
         AntiguaAndBarbuda,
 
+        [UnitedNationsMembership(1973, 9, 18)]
+        [Capital((int)WorldCities.BahamasNassau)]
+        [LargestCity((int)WorldCities.BahamasNassau)]
+        [NumberOfMembers(400000)] //400,000
+        [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
+        Bahamas,
+
+        [UnitedNationsMembership(1966, 12, 9)]
+        [Capital((int)WorldCities.BarbadosBridgetown)]
+        [LargestCity((int)WorldCities.BarbadosBridgetown)]
+        [NumberOfMembers(283000)] //283,000
+        [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
+        Barbados,
+
         /// <summary>
         /// The Autonomous Region of Bougainville is made up of Bougainville Island, Buka Island, and
         /// smaller nearby islands, with 367,093 people (2024 census). Geographically and culturally it
@@ -2293,13 +2219,21 @@ namespace Existence.Earth.Countries
         [ExecutivePowerType(ExecutivePowerTypes.Autocracy)]
         Comoros,
 
-        [UnitedNationsMembership(1945, 10, 24)]
-        [Capital((int)WorldCities.CubaHavana)]
-        [LargestCity((int)WorldCities.CubaHavana)]
-        [NumberOfMembers(9700000)] //9.7 million
-        [ExecutivePowerType(ExecutivePowerTypes.OnePartyState)]
-        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Spanish)]
-        Cuba,
+        /// <summary>
+        /// self-governing in free association with New Zealand since 1965, Cook Islanders are New Zealand citizens and
+        /// New Zealand is responsible for defence. Runs its own foreign affairs and has diplomatic relations with 50+ countries,
+        /// including the United States since 2023. Relations with New Zealand were strained in 2025 when the Cook Islands
+        /// signed agreements with China without consulting it, and New Zealand paused some funding.
+        /// Avarua is on Rarotonga, the main island. Head of state is the British monarch, represented by the King's Representative.
+        /// </summary>
+        [FreeAssociation(CountryLikeThings.NewZealand, 1965, 8, 4)]
+        [UnitedNationsTreatyMakingCapacity(1992)]
+        [Capital((int)WorldCities.CookIslandsAvarua)]
+        [LargestCity((int)WorldCities.CookIslandsAvarua)]
+        [NumberOfMembers(15000)] //15,000
+        [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
+        [OfficialLanguagesByLaw(OfficialLanguageLawSource.Statute, WorldLanguages.MaoriCookIslands, WorldLanguages.English)]
+        CookIslands,
 
         [Capital((int)WorldCities.CyprusSouthGreekNicosia)]
         [PlannedCapital((int)WorldCities.CyprusNorthTurkishNorthNicosia)]
@@ -2318,6 +2252,19 @@ namespace Existence.Earth.Countries
         [NoOfficialLanguageByLaw(WorldLanguages.English, WorldLanguages.FrenchCreoleAntilles)]
         Dominica,
 
+        /// <summary>
+        /// The Faroe Islands are an autonomous territory of Denmark, with a self-governing parliament.
+        /// While there is no immediate push for independence, the Faroe Islands have continued 
+        /// to develop as an autonomous region, and there are periodic discussions about full 
+        /// independence. The Faroe Islands advocates for a referendum on independence, although 
+        /// the population favors ties with Denmark.
+        /// </summary>
+        [Capital((int)WorldCities.FaroeIslandsTórshavn)]
+        [LargestCity((int)WorldCities.FaroeIslandsTórshavn)]
+        [OfficialLanguagesByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Faroese, WorldLanguages.Danish)]
+        [NumberOfMembers(55000)]
+        FaroeIslands,
+
         [UnitedNationsMembership(1970, 10, 13)]
         [Capital((int)WorldCities.FijiSuva)]
         [LargestCity((int)WorldCities.FijiSuva)]
@@ -2325,6 +2272,22 @@ namespace Existence.Earth.Countries
         [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
         [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.Proportional)]
         Fiji,
+
+        /// <summary>
+        /// Greenland is a country with its own government, but it remains a dependency of Denmark.
+        /// The Greenlandic government will get more control over its natural resources and economic
+        /// affairs due to Greenland's importance in geopolitics. Greenland will never achieve
+        /// full independence but it will slowly get greater self-determination. The 2009 Self-
+        /// Government Act replaced the 1978 Home Rule Act. Greenland has more autonomy, including
+        /// some control over a natural resource, and a path to independence, specifically a
+        /// referendum in Greenland and the consent of Denmark. The referendum will take place
+        /// in 2028.
+        /// </summary>
+        [Capital((int)WorldCities.GreenlandNuuk)]
+        [LargestCity((int)WorldCities.GreenlandNuuk)]
+        [OfficialLanguageByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.Greenlandic)]
+        [NumberOfMembers(62824)]
+        Greenland,
 
         [UnitedNationsMembership(1974, 9, 17)]
         [Capital((int)WorldCities.GrenadaStGeorges)]
@@ -2347,6 +2310,22 @@ namespace Existence.Earth.Countries
         [ExecutivePowerType(ExecutivePowerTypes.Presidential)]
         Maldives,
 
+        [UnitedNationsMembership(1964, 12, 1)]
+        [Capital((int)WorldCities.MaltaValletta)]
+        [LargestCity((int)WorldCities.MaltaValletta)]
+        [NumberOfMembers(570000)] //570,000
+        [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
+        [ParliamentaryProportionalElectoralSystemFamily(ParliamentaryProportionalElectoralSystemFamily.SingleTransferableVote)]
+        Malta,
+
+        [UnitedNationsMembership(1991, 9, 17)]
+        [Capital((int)WorldCities.MarshallIslandsMajuro)]
+        [LargestCity((int)WorldCities.MarshallIslandsMajuro)]
+        [NumberOfMembers(37000)] //37,000
+        [ExecutivePowerType(ExecutivePowerTypes.ParliamentElectedPresident)]
+        [FreeAssociation(CountryLikeThings.UnitedStates, 1986, 10, 21)]
+        MarshallIslands,
+
         [UnitedNationsMembership(1968, 4, 24)]
         [Capital((int)WorldCities.MauritiusPortLouis)]
         [LargestCity((int)WorldCities.MauritiusPortLouis)]
@@ -2355,6 +2334,15 @@ namespace Existence.Earth.Countries
         [GovernmentWorkingLanguages(WorldLanguages.English, WorldLanguages.French)]
         [NoOfficialLanguageByLaw(WorldLanguages.FrenchCreoleMauritius)]
         Mauritius,
+
+        [UnitedNationsMembership(1991, 9, 17)]
+        [Capital((int)WorldCities.MicronesiaPalikir)]
+        [LargestCity((int)WorldCities.MicronesiaPalikir)]
+        [FullName("Federated States of Micronesia")]
+        [NumberOfMembers(113000)] //113,000
+        [ExecutivePowerType(ExecutivePowerTypes.ParliamentElectedPresident)]
+        [FreeAssociation(CountryLikeThings.UnitedStates, 1986, 11, 3)]
+        Micronesia,
 
         [UnitedNationsMembership(1999, 9, 14)]
         [UnofficialCapital((int)WorldCities.NauruYaren)]
@@ -2385,7 +2373,7 @@ namespace Existence.Earth.Countries
         [LargestCity((int)WorldCities.PalauKoror)]
         [NumberOfMembers(18000)] //18,000
         [ExecutivePowerType(ExecutivePowerTypes.Presidential)]
-        [FreeAssociation(UnitedStates, 1994, 10, 1)]
+        [FreeAssociation(CountryLikeThings.UnitedStates, 1994, 10, 1)]
         Palau,
 
         [UnitedNationsMembership(1983, 9, 23)]
@@ -2425,6 +2413,21 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(235000)] //235,000
         [ExecutivePowerType(ExecutivePowerTypes.SemiPresidentialPremierPresidential)]
         SãoToméandPríncipe,
+
+        [UnitedNationsMembership(1976, 9, 21)]
+        [Capital((int)WorldCities.SeychellesVictoria)]
+        [LargestCity((int)WorldCities.SeychellesVictoria)]
+        [NumberOfMembers(125000)] //125,000
+        [ExecutivePowerType(ExecutivePowerTypes.Presidential)]
+        [OfficialLanguagesByLaw(OfficialLanguageLawSource.Constitution, WorldLanguages.FrenchCreoleSeychelles, WorldLanguages.English, WorldLanguages.French)]
+        Seychelles,
+
+        [UnitedNationsMembership(1978, 9, 19)]
+        [Capital((int)WorldCities.SolomanIslandsHoniara)]
+        [LargestCity((int)WorldCities.SolomanIslandsHoniara)]
+        [NumberOfMembers(840000)] //840,000
+        [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
+        SolomonIslands,
 
         /// <summary>
         /// Svalbard is an Arctic archipelago between mainland Norway and the North Pole, the largest island
