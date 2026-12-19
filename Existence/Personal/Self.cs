@@ -1,30 +1,22 @@
-﻿using Existence.Earth.FieldsOfStudy.Cosmology.Astrology;
+﻿using Existence.Earth.FieldsOfStudy.Biology;
+using Existence.Earth.FieldsOfStudy.Cosmology.Astrology;
+using Existence.Earth.FieldsOfStudy.Mathematics;
 using Existence.Earth.Human.People;
 using Existence.Time;
+using System.ComponentModel;
 
 namespace Existence.Personal
 {
     [AstrologicalSign(AstrologicalSigns.Sagittarius)]
     [BirthDate(1980, 12, 6)]
     [SexAndGender(Sexes.Male)]
+    [IsAlive(isAlive: true)]
+    [DisplayName("Chris Rowe")]
+    [FavoriteNumbers(24865, 4, 22, 9501, 23)]
     internal static class Self
     {
         public static class Characteristics
         {
-            public static class Alive { }
-            public static class Name
-            {
-                public static class Personal { }
-            }
-            public static class SinceChildhoodTheseHaveNotChangedSinceAge6Or7
-            {
-                public const int FIRST_FAVORITE_NUMBER = 24865;
-                public const int SECOND_FAVORITE_NUMBER = 4;
-                public const int THIRD_FAVORITE_NUMBER = 22;
-                public const int FOURTH_FAVORITE_NUMBER = 9501;
-                public const int FIFTH_AND_LAST_FAVORITE_NUMBER = 23;
-            }
-
             public static class FavoriteMovies
             {
                 /// <summary>
@@ -621,6 +613,23 @@ namespace Existence.Personal
             public static class Pope { }
             public static class Knows { }
             public static class Something { }
+        }
+    }
+
+    [AstrologicalSign(AstrologicalSigns.Sagittarius)]
+    [BirthDate(1980, 12, 6)]
+    [SexAndGender(Sexes.Male)]
+    [IsAlive(isAlive: true)]
+    internal static class FakeSelf
+    {
+        public static class Married
+        {
+            [BirthDate(1989, 12, 13)]
+            [AstrologicalSign(AstrologicalSigns.Sagittarius)]
+            [SexAndGender(Sexes.Female)]
+            [IsAlive(isAlive: true)]
+            [DisplayName("Taylor Swift")]
+            public static class Wife { }
         }
     }
 }

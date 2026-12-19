@@ -32,6 +32,10 @@ namespace Existence.Beyond.CosmicGambling
             [BeyondObjectVersion(1, 4, 0, 0)]
             [YearDate(2026, 10, 25)]
             UpdatePapalVotePredictionCorrectnessNoChangeAndRemoveUnusedUsing,
+
+            [BeyondObjectVersion(1, 5, 0, 0)]
+            [YearDate(2026, 12, 18)]
+            FillOutHindsightOfPapalConclaveFakeBet,
         }
 
         /// <summary>
@@ -44,13 +48,13 @@ namespace Existence.Beyond.CosmicGambling
         /// </summary>
         [Odds(7.6, 1)]
         [Bet("Matteo Zuppi", 20, Currencies.UnitedStatesDollar)]
-        [ThumbOnTheScale((int)PeopleEnumerated.ZuppiMatteo, 
-                         ThumbOnTheScaleAmount.Full, 
-                         ThumbOnTheScaleImportance.Low, 
-                         (int)PeopleEnumerated.ParolinPietro,
-                         (int)PeopleEnumerated.PrevostRobertFrancis,
-                         PredictionCorrectness: Correctness.Incorrect,
-                         ThumbOnTheScaleHindsightCorrectness:Correctness.Future)]
+        [ThumbOnTheScale((int)PeopleEnumerated.ZuppiMatteo, //I bet on him
+                         ThumbOnTheScaleAmount.Full, //put my full thumb on the scale
+                         ThumbOnTheScaleImportance.Low, //it didn't really matter
+                         (int)PeopleEnumerated.ParolinPietro, //I predicted him
+                         (int)PeopleEnumerated.PrevostRobertFrancis, //He actually won
+                         PredictionCorrectness: Correctness.Incorrect, //My prediction was incorrect
+                         ThumbOnTheScaleHindsightCorrectness:Correctness.Indeterminate)] //none of this means anything (cosmically)
         public enum PapalVacancyBet
         {
         }

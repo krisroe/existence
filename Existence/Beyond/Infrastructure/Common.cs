@@ -797,7 +797,11 @@ namespace Existence.Beyond.Infrastructure
         /// <summary>
         /// neither fundamentally correct nor fundamentally incorrect, requires significant explanation
         /// </summary>
-        Complicated = 4
+        Complicated = 4,
+        /// <summary>
+        /// it is impossible to tell whether the correctness was any correct or any incorrect or a mixture of the two
+        /// </summary>
+        Indeterminate = 5,
     }
 
     internal class ThumbOnTheScaleAttribute : Attribute
