@@ -19,6 +19,13 @@ namespace Existence.Earth.FieldsOfStudy.Cosmology.Astronomy
             }
         }
 
+        /// <summary>
+        /// The star is on the main sequence: it is fusing hydrogen into helium in its core
+        /// </summary>
+        public class MainSequenceAttribute : Attribute
+        {
+        }
+
         public class PlanetTypeAttribute : Attribute
         {
             public PlanetType PlanetType { get; set; }
@@ -147,9 +154,12 @@ namespace Existence.Earth.FieldsOfStudy.Cosmology.Astronomy
             Pluto,
         }
 
-        public enum StarType
+        public enum StarColorType
         {
-            Sun,
+            Blue,
+            Orange,
+            Red,
+            Yellow,
         }
 
         public class AstronomicalBody
@@ -188,8 +198,8 @@ namespace Existence.Earth.FieldsOfStudy.Cosmology.Astronomy
 
         public class SolarSystem : AstronomicalBody
         {
-            public Sun SolarSystemSun;
-            public SolarSystem(Sun s) : base(AstronomicalBodyType.SolarSystem)
+            public YellowDwarf SolarSystemSun;
+            public SolarSystem(YellowDwarf s) : base(AstronomicalBodyType.SolarSystem)
             {
                 SolarSystemSun = s;
             }
@@ -854,16 +864,51 @@ namespace Existence.Earth.FieldsOfStudy.Cosmology.Astronomy
 
         public class Star : AstronomicalBody
         {
-            public StarType StarType;
-            public Star(StarType starType) : base(AstronomicalBodyType.Star)
+            public StarColorType StarColorType;
+            public Star(StarColorType starColorType) : base(AstronomicalBodyType.Star)
             {
-                StarType = starType;
+                StarColorType = starColorType;
             }
         }
 
-        public class Sun : Star
+        /// <summary>
+        /// Blue: hot, massive and very luminous, e.g. Rigel (spectral type B8 Ia)
+        /// </summary>
+        public class BlueSupergiant : Star
         {
-            public Sun() : base(StarType.Sun)
+            public BlueSupergiant() : base(StarColorType.Blue)
+            {
+            }
+        }
+
+        /// <summary>
+        /// Orange: a K-type main-sequence star, smaller and cooler than the Sun, e.g. Epsilon Eridani
+        /// </summary>
+        [MainSequence]
+        public class OrangeDwarf : Star
+        {
+            public OrangeDwarf() : base(StarColorType.Orange)
+            {
+            }
+        }
+
+        /// <summary>
+        /// Red: an evolved star that has used up the hydrogen in its core and swollen, e.g. Aldebaran
+        /// </summary>
+        public class RedGiant : Star
+        {
+            public RedGiant() : base(StarColorType.Red)
+            {
+            }
+        }
+
+        /// <summary>
+        /// Yellow: a G-type main-sequence star (yellow dwarf), e.g. the Sun (G2V)
+        /// </summary>
+        [MainSequence]
+        public class YellowDwarf : Star
+        {
+            public YellowDwarf() : base(StarColorType.Yellow)
             {
             }
         }
