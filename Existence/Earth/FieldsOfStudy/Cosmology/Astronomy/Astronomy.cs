@@ -101,6 +101,22 @@ namespace Existence.Earth.FieldsOfStudy.Cosmology.Astronomy
             }
         }
 
+        /// <summary>
+        /// How publicly known something is changed from one visibility to another
+        /// </summary>
+        public class VisibilityReclassifiedAttribute : Attribute
+        {
+            public ReclassificationVisibility SourceVisibility { get; set; }
+            public ReclassificationVisibility TargetVisibility { get; set; }
+            public int Year { get; set; }
+            public VisibilityReclassifiedAttribute(ReclassificationVisibility SourceVisibility, ReclassificationVisibility TargetVisibility, int Year)
+            {
+                this.SourceVisibility = SourceVisibility;
+                this.TargetVisibility = TargetVisibility;
+                this.Year = Year;
+            }
+        }
+
         public class PerihelonDateAttribute : YearDateAttribute
         {
             public PerihelonDateAttribute(int Year, int Month, int Day) : base(Year, Month, Day)
@@ -243,6 +259,7 @@ namespace Existence.Earth.FieldsOfStudy.Cosmology.Astronomy
             Public,
             Private,
             Protected,
+            Secret,
         }
 
         public enum StarColorType
@@ -1142,6 +1159,7 @@ namespace Existence.Earth.FieldsOfStudy.Cosmology.Astronomy
 
             [PlanetType(PlanetType.Oceanus)]
             [Secret(true)]
+            [VisibilityReclassified(ReclassificationVisibility.Secret, ReclassificationVisibility.Protected, 2026)]
             public static class Rogue1 { }
         }
     }
