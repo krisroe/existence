@@ -65,6 +65,24 @@ namespace Existence.Earth.FieldsOfStudy.Cosmology.Astronomy
             }
         }
 
+        /// <summary>
+        /// A star moved from one color type to another
+        /// </summary>
+        public class StarColorReclassifiedAttribute : Attribute
+        {
+            public StarColorType SourceStarColorType { get; set; }
+            public StarColorType TargetStarColorType { get; set; }
+            public int Year { get; set; }
+            public ReclassificationVisibility Visibility { get; set; }
+            public StarColorReclassifiedAttribute(StarColorType SourceStarColorType, StarColorType TargetStarColorType, int Year, ReclassificationVisibility Visibility)
+            {
+                this.SourceStarColorType = SourceStarColorType;
+                this.TargetStarColorType = TargetStarColorType;
+                this.Year = Year;
+                this.Visibility = Visibility;
+            }
+        }
+
         public class PerihelonDateAttribute : YearDateAttribute
         {
             public PerihelonDateAttribute(int Year, int Month, int Day) : base(Year, Month, Day)
@@ -196,6 +214,7 @@ namespace Existence.Earth.FieldsOfStudy.Cosmology.Astronomy
         {
             Public,
             Private,
+            Protected,
         }
 
         public enum StarColorType
@@ -242,8 +261,8 @@ namespace Existence.Earth.FieldsOfStudy.Cosmology.Astronomy
 
         public class SolarSystem : AstronomicalBody
         {
-            public YellowDwarf SolarSystemSun;
-            public SolarSystem(YellowDwarf s) : base(AstronomicalBodyType.SolarSystem)
+            public SunOurs SolarSystemSun;
+            public SolarSystem(SunOurs s) : base(AstronomicalBodyType.SolarSystem)
             {
                 SolarSystemSun = s;
             }
@@ -955,6 +974,14 @@ namespace Existence.Earth.FieldsOfStudy.Cosmology.Astronomy
             public YellowDwarf() : base(StarColorType.Yellow)
             {
             }
+        }
+
+        /// <summary>
+        /// Our sun, a G2V yellow dwarf
+        /// </summary>
+        [StarColorReclassified(StarColorType.Yellow, StarColorType.Orange, 2026, ReclassificationVisibility.Protected)]
+        public class SunOurs : YellowDwarf
+        {
         }
 
         public static class Planets
