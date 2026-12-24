@@ -83,12 +83,14 @@ namespace Existence.Earth.FieldsOfStudy.Cosmology.Astronomy
             public PlanetType TargetPlanetType { get; set; }
             public int Year { get; set; }
             public ReclassificationVisibility Visibility { get; set; }
-            public PlanetTypeReclassifiedAttribute(PlanetType SourcePlanetType, PlanetType TargetPlanetType, int Year, ReclassificationVisibility Visibility)
+            public string? Explanation { get; set; }
+            public PlanetTypeReclassifiedAttribute(PlanetType SourcePlanetType, PlanetType TargetPlanetType, int Year, ReclassificationVisibility Visibility, string? Explanation = null)
             {
                 this.SourcePlanetType = SourcePlanetType;
                 this.TargetPlanetType = TargetPlanetType;
                 this.Year = Year;
                 this.Visibility = Visibility;
+                this.Explanation = Explanation;
             }
         }
 
@@ -1132,25 +1134,13 @@ namespace Existence.Earth.FieldsOfStudy.Cosmology.Astronomy
                 }
             }
             [PlanetType(PlanetType.Ouranos)]
-            [PlanetTypeReclassified(PlanetType.Uranus, PlanetType.Ouranos, 2026, ReclassificationVisibility.Protected)]
+            [PlanetTypeReclassified(PlanetType.Uranus, PlanetType.Ouranos, 2026, ReclassificationVisibility.Protected,
+                Explanation: $"{nameof(PlanetType.Uranus)} doesn't work in English, Earth's dominant language, or in Spanish, its secondary adjunct: " +
+                    "1. Bathroom reference: \"your anus\". " +
+                    "2. Bathroom reference: \"urine-us\". " +
+                    "3. An Esperanto backformation with Spanish vowels (\"oo-rahn-oos\") simplifies to \"noose\", with black/white racial connotations.")]
             public static class Planet7
             {
-                public static class Feature1
-                {
-                    public static class Funny { }
-                    public static class Sounding { }
-                    public static class Name { }
-                    public static class In { }
-                    public static class English { }
-                    public static class Meaning
-                    {
-                        public static class Your { }
-                        public static class Anus { }
-                        public static class Or { }
-                        public static class Urine { }
-                        public static class Us { }
-                    }
-                }
                 public static class Feature2
                 {
                     public static class Dark { }
