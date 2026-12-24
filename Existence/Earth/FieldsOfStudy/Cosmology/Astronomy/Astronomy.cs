@@ -47,6 +47,24 @@ namespace Existence.Earth.FieldsOfStudy.Cosmology.Astronomy
             }
         }
 
+        public class FormedFromAttribute : Attribute
+        {
+            public AsteroidType AsteroidType { get; set; }
+            public FormedFromAttribute(AsteroidType AsteroidType)
+            {
+                this.AsteroidType = AsteroidType;
+            }
+        }
+
+        public class AsteroidsAttribute : Attribute
+        {
+            public AsteroidType[] Asteroids { get; set; }
+            public AsteroidsAttribute(params AsteroidType[] Asteroids)
+            {
+                this.Asteroids = Asteroids;
+            }
+        }
+
         /// <summary>
         /// A body moved from one planet type to another, e.g. Pluto to dwarf planet under the IAU's 2006 definition of a planet
         /// </summary>
@@ -205,6 +223,15 @@ namespace Existence.Earth.FieldsOfStudy.Cosmology.Astronomy
             Oceanus,
             Dwarf,
             Rogue,
+        }
+
+        public enum AsteroidType
+        {
+            Ceres,
+            Pallas,
+            Juno,
+            Vesta,
+            Theia,
         }
 
         /// <summary>
@@ -1020,6 +1047,12 @@ namespace Existence.Earth.FieldsOfStudy.Cosmology.Astronomy
                     c1 = Color.Blue;
                     c2 = Color.Green;
                 }
+
+                /// <summary>
+                /// there was a Mars-sized protoplanet whose collision with the early Earth formed the Moon
+                /// </summary>
+                [FormedFrom(AsteroidType.Theia)]
+                public static class Moon { }
             }
             [PlanetType(PlanetType.Mars)]
             public class Planet4
@@ -1030,6 +1063,11 @@ namespace Existence.Earth.FieldsOfStudy.Cosmology.Astronomy
                     c = Color.Red;
                 }
             }
+            /// <summary>
+            /// Ceres is currently classified as a dwarf planet (IAU 2006), the only one in the asteroid belt
+            /// </summary>
+            [Asteroids(AsteroidType.Ceres, AsteroidType.Pallas, AsteroidType.Juno, AsteroidType.Vesta)]
+            public static class AsteroidBelt { }
             [PlanetType(PlanetType.Jupiter)]
             public static class Planet5
             {
