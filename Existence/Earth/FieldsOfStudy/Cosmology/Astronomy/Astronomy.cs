@@ -122,11 +122,13 @@ namespace Existence.Earth.FieldsOfStudy.Cosmology.Astronomy
             public ReclassificationVisibility SourceVisibility { get; set; }
             public ReclassificationVisibility TargetVisibility { get; set; }
             public int Year { get; set; }
-            public VisibilityReclassifiedAttribute(ReclassificationVisibility SourceVisibility, ReclassificationVisibility TargetVisibility, int Year)
+            public string? Explanation { get; set; }
+            public VisibilityReclassifiedAttribute(ReclassificationVisibility SourceVisibility, ReclassificationVisibility TargetVisibility, int Year, string? Explanation = null)
             {
                 this.SourceVisibility = SourceVisibility;
                 this.TargetVisibility = TargetVisibility;
                 this.Year = Year;
+                this.Explanation = Explanation;
             }
         }
 
@@ -1176,7 +1178,10 @@ namespace Existence.Earth.FieldsOfStudy.Cosmology.Astronomy
 
             [PlanetType(PlanetType.Oceanus)]
             [Secret(true)]
-            [VisibilityReclassified(ReclassificationVisibility.Secret, ReclassificationVisibility.Protected, 2026)]
+            [VisibilityReclassified(ReclassificationVisibility.Secret, ReclassificationVisibility.Protected, 2026,
+                Explanation: $"If you hypothesize {nameof(PlanetType.Oceanus)} existed with an obvious \"your anus\" English-only pronunciation problem, " +
+                    $"you can solve the {nameof(PlanetType.Uranus)} pronunciation conundrum and from there figure out the {nameof(AstronomicalBodyType.Sun)} " +
+                    "actually appears externally to be an orange dwarf")]
             public static class Rogue1 { }
         }
     }
