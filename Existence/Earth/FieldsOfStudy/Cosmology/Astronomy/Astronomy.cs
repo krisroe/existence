@@ -103,12 +103,14 @@ namespace Existence.Earth.FieldsOfStudy.Cosmology.Astronomy
             public StarColorType TargetStarColorType { get; set; }
             public int Year { get; set; }
             public ReclassificationVisibility Visibility { get; set; }
-            public StarColorReclassifiedAttribute(StarColorType SourceStarColorType, StarColorType TargetStarColorType, int Year, ReclassificationVisibility Visibility)
+            public string? Explanation { get; set; }
+            public StarColorReclassifiedAttribute(StarColorType SourceStarColorType, StarColorType TargetStarColorType, int Year, ReclassificationVisibility Visibility, string? Explanation = null)
             {
                 this.SourceStarColorType = SourceStarColorType;
                 this.TargetStarColorType = TargetStarColorType;
                 this.Year = Year;
                 this.Visibility = Visibility;
+                this.Explanation = Explanation;
             }
         }
 
@@ -1040,7 +1042,8 @@ namespace Existence.Earth.FieldsOfStudy.Cosmology.Astronomy
         /// <summary>
         /// Our sun, a G2V yellow dwarf
         /// </summary>
-        [StarColorReclassified(StarColorType.Yellow, StarColorType.Orange, 2026, ReclassificationVisibility.Protected)]
+        [StarColorReclassified(StarColorType.Yellow, StarColorType.Orange, 2026, ReclassificationVisibility.Protected,
+            Explanation: $"The {nameof(PlanetType.Earth)} is going to get to {nameof(PlanetType.Mars)} much earlier than typically happens.")]
         public class SunOurs : YellowDwarf
         {
         }
