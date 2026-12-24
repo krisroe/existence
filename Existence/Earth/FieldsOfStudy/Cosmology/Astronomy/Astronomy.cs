@@ -216,6 +216,7 @@ namespace Existence.Earth.FieldsOfStudy.Cosmology.Astronomy
             Saturn,
             [AlsoKnownAs("Uranus")]
             Ouranos,
+            Uranus,
             Neptune,
             Pluto,
             PlutoCharon,
@@ -1095,6 +1096,7 @@ namespace Existence.Earth.FieldsOfStudy.Cosmology.Astronomy
                 }
             }
             [PlanetType(PlanetType.Ouranos)]
+            [PlanetTypeReclassified(PlanetType.Uranus, PlanetType.Ouranos, 2026, ReclassificationVisibility.Protected)]
             public static class Planet7
             {
                 public static class Feature1
