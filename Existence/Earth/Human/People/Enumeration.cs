@@ -228,6 +228,7 @@ namespace Existence.Earth.Human.People
         DuninElonka,
 
         [BirthDate(1930, 5, 31)]
+        [DeathDate(2026, 12, 22)]
         [Sex(Sexes.Male)]
         EastwoodClint,
 
