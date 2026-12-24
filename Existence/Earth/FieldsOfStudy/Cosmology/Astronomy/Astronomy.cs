@@ -47,6 +47,15 @@ namespace Existence.Earth.FieldsOfStudy.Cosmology.Astronomy
             }
         }
 
+        public class CometTypeAttribute : Attribute
+        {
+            public CometType CometType { get; set; }
+            public CometTypeAttribute(CometType CometType)
+            {
+                this.CometType = CometType;
+            }
+        }
+
         public class FormedFromAttribute : Attribute
         {
             public AsteroidType AsteroidType { get; set; }
@@ -249,6 +258,11 @@ namespace Existence.Earth.FieldsOfStudy.Cosmology.Astronomy
             Juno,
             Vesta,
             Theia,
+        }
+
+        public enum CometType
+        {
+            Halley,
         }
 
         /// <summary>
@@ -1042,6 +1056,11 @@ namespace Existence.Earth.FieldsOfStudy.Cosmology.Astronomy
                     c2 = Color.DarkGray;
                 }
             }
+            /// <summary>
+            /// Halley's closest point to the Sun, ~0.59 AU, between Mercury (~0.39 AU) and Venus (~0.72 AU)
+            /// </summary>
+            [CometType(CometType.Halley)]
+            public static class Comet1Perihelion { }
             [PlanetType(PlanetType.Venus)]
             public class Planet2
             {
@@ -1141,6 +1160,11 @@ namespace Existence.Earth.FieldsOfStudy.Cosmology.Astronomy
             }
             [PlanetType(PlanetType.Neptune)]
             public static class Planet8 { }
+            /// <summary>
+            /// Halley's farthest point from the Sun, ~35 AU, beyond Neptune (~30 AU) and inside Pluto's average distance (~39.5 AU)
+            /// </summary>
+            [CometType(CometType.Halley)]
+            public static class Comet1Aphelion { }
             [PlanetType(PlanetType.PlutoCharon)]
             [PlanetTypeReclassified(PlanetType.Pluto, PlanetType.Dwarf, 2006, ReclassificationVisibility.Public)]
             public static class BinaryPlanet1 { }
