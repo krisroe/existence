@@ -19,6 +19,15 @@ namespace Existence.Earth.FieldsOfStudy.Cosmology.Astronomy
             }
         }
 
+        public class PlanetTypeAttribute : Attribute
+        {
+            public PlanetType PlanetType { get; set; }
+            public PlanetTypeAttribute(PlanetType PlanetType)
+            {
+                this.PlanetType = PlanetType;
+            }
+        }
+
         public class PerihelonDateAttribute : YearDateAttribute
         {
             public PerihelonDateAttribute(int Year, int Month, int Day) : base(Year, Month, Day)
@@ -861,47 +870,52 @@ namespace Existence.Earth.FieldsOfStudy.Cosmology.Astronomy
 
         public static class Planets
         {
-            public class Mercury
+            [PlanetType(PlanetType.Mercury)]
+            public class Planet1
             {
                 public Color c1;
                 public Color c2;
-                public Mercury()
+                public Planet1()
                 {
                     c1 = Color.Gray;
                     c2 = Color.DarkGray;
                 }
             }
-            public class Venus
+            [PlanetType(PlanetType.Venus)]
+            public class Planet2
             {
                 public Color c1;
                 public Color c2;
-                public Venus()
+                public Planet2()
                 {
                     c1 = Color.Yellow;
-                    c1 = Color.White;
+                    c2 = Color.White;
                 }
             }
 
+            [PlanetType(PlanetType.Earth)]
             [Life(true)]
-            public class Earth
+            public class Planet3
             {
                 public Color c1;
                 public Color c2;
-                public Earth()
+                public Planet3()
                 {
                     c1 = Color.Blue;
                     c2 = Color.Green;
                 }
             }
-            public class Mars
+            [PlanetType(PlanetType.Mars)]
+            public class Planet4
             {
                 public Color c;
-                public Mars()
+                public Planet4()
                 {
                     c = Color.Red;
                 }
             }
-            public static class Jupiter
+            [PlanetType(PlanetType.Jupiter)]
+            public static class Planet5
             {
                 public static class Feature1
                 {
@@ -916,7 +930,8 @@ namespace Existence.Earth.FieldsOfStudy.Cosmology.Astronomy
                     public static class Rings { }
                 }
             }
-            public static class Saturn
+            [PlanetType(PlanetType.Saturn)]
+            public static class Planet6
             {
                 public static class Feature
                 {
@@ -925,7 +940,8 @@ namespace Existence.Earth.FieldsOfStudy.Cosmology.Astronomy
                     public static class Rings { }
                 }
             }
-            public static class Uranus
+            [PlanetType(PlanetType.Ouranos)]
+            public static class Planet7
             {
                 public static class Feature1
                 {
@@ -950,9 +966,11 @@ namespace Existence.Earth.FieldsOfStudy.Cosmology.Astronomy
                     public static class Rings { }
                 }
             }
-            public static class Neptune { }
+            [PlanetType(PlanetType.Neptune)]
+            public static class Planet8 { }
             public static class DefinitionOfPlanetWasChangedIn2006 { }
-            public static class Pluto
+            [PlanetType(PlanetType.Pluto)]
+            public static class Planet9
             {
                 public static class NoLongerMeetsDefinitionOfPlanetButIConsiderItPlanetLikeEnoughToStayOnThePlanetList { }
                 public static class Moon
