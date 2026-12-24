@@ -1,5 +1,7 @@
 ﻿using System;
 using Existence.Earth.Countries;
+using Existence.Earth.FieldsOfStudy.Cosmology.Astrology;
+using Existence.Time;
 
 namespace Existence.Earth.Human.People
 {
@@ -206,15 +208,75 @@ namespace Existence.Earth.Human.People
     /// </summary>
     public enum PeopleEnumerated
     {
+        [BirthDate(1932, 2, 26)]
+        [DeathDate(2003, 9, 12)]
+        [Sex(Sexes.Male)]
+        CashJohnny,
+
+        [BirthDate(1943, 12, 31)]
+        [DeathDate(1997, 10, 12)]
+        [Sex(Sexes.Male)]
+        DenverJohn,
+
+        [BirthDate(1918, 9, 2)]
+        [DeathDate(1998, 9, 2)]
+        [Sex(Sexes.Male)]
+        DruryAllen,
+
+        [BirthDate(1958, 12, 29)]
+        [Sex(Sexes.Female)]
         DuninElonka,
+
+        [BirthDate(1930, 5, 31)]
+        [Sex(Sexes.Male)]
+        EastwoodClint,
+
+        [BirthDate(1949, 5, 9)]
+        [Sex(Sexes.Male)]
+        JoelBilly,
+
+        [BirthDate(1947, 3, 25)]
+        [Sex(Sexes.Male)]
+        JohnElton,
+
+        [BirthDate(1946, 9, 5)]
+        [DeathDate(1991, 11, 24)]
+        [Sex(Sexes.Male)]
+        MercuryFreddie,
+
+        [BirthDate(1903, 6, 25)]
+        [DeathDate(1950, 1, 21)]
+        [Sex(Sexes.Male)]
+        OrwellGeorge,
+
+        [BirthDate(1955, 1, 17)]
+        [Sex(Sexes.Male)]
         ParolinPietro,
+
         /// <summary>
         /// pope Leo XIV
         /// </summary>
+        [BirthDate(1955, 9, 14)]
+        [Sex(Sexes.Male)]
         PrevostRobertFrancis,
+
+        [AstrologicalSign(AstrologicalSigns.Sagittarius)]
+        [BirthDate(1980, 12, 6)]
+        [SexAndGender(Sexes.Male)]
         RoweChris,
+
+        [AstrologicalSign(AstrologicalSigns.Capricorn)]
+        [BirthDate(1982, 12, 31)]
+        [Sex(Sexes.Female)]
         RoweSonya,
+
+        [AstrologicalSign(AstrologicalSigns.Sagittarius)]
+        [BirthDate(1989, 12, 13)]
+        [SexAndGender(Sexes.Female)]
         SwiftTaylor,
+
+        [BirthDate(1955, 10, 11)]
+        [Sex(Sexes.Male)]
         ZuppiMatteo,
     }
 
