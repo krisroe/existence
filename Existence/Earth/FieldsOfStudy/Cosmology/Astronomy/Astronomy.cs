@@ -26,6 +26,18 @@ namespace Existence.Earth.FieldsOfStudy.Cosmology.Astronomy
         {
         }
 
+        /// <summary>
+        /// Whether a planet is a secret
+        /// </summary>
+        public class SecretAttribute : Attribute
+        {
+            public bool IsSecret { get; set; }
+            public SecretAttribute(bool IsSecret)
+            {
+                this.IsSecret = IsSecret;
+            }
+        }
+
         public class PlanetTypeAttribute : Attribute
         {
             public PlanetType PlanetType { get; set; }
@@ -172,7 +184,9 @@ namespace Existence.Earth.FieldsOfStudy.Cosmology.Astronomy
             Pluto,
             PlutoCharon,
             Eris,
+            Oceanus,
             Dwarf,
+            Rogue,
         }
 
         /// <summary>
@@ -1044,16 +1058,8 @@ namespace Existence.Earth.FieldsOfStudy.Cosmology.Astronomy
             [PlanetType(PlanetType.Neptune)]
             public static class Planet8 { }
             [PlanetType(PlanetType.PlutoCharon)]
-            [PlanetTypeReclassified(PlanetType.Pluto, PlanetType.Dwarf, 2006, Visibility: ReclassificationVisibility.Public)]
-            public static class BinaryPlanet1
-            {
-                public static class NoLongerMeetsDefinitionOfPlanetButIConsiderItPlanetLikeEnoughToStayOnThePlanetList { }
-                public static class Moon
-                {
-
-                    public static class Charon { }
-                }
-            }
+            [PlanetTypeReclassified(PlanetType.Pluto, PlanetType.Dwarf, 2006, ReclassificationVisibility.Public)]
+            public static class BinaryPlanet1 { }
 
             /// <summary>
             /// Discovered in 2005. Slightly smaller than Pluto but ~27% more massive, its discovery led to the IAU's 2006 definition of a planet.
@@ -1066,6 +1072,10 @@ namespace Existence.Earth.FieldsOfStudy.Cosmology.Astronomy
                     public static class Dysnomia { }
                 }
             }
+
+            [PlanetType(PlanetType.Oceanus)]
+            [Secret(true)]
+            public static class Rogue1 { }
         }
     }
 }
