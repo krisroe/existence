@@ -9,9 +9,19 @@ namespace Existence.Beyond.Definitions
     /// </summary>
     public enum VersionHistory
     {
+        /// <summary>
+        /// created
+        /// </summary>
         [BeyondObjectVersion(1, 0, 0, 0)]
         [YearDate(2026, 12, 11)]
         IntergalacticPulsarTimeCodeFileUnderVersionControl,
+
+        /// <summary>
+        /// add acronym information for new concepts
+        /// </summary>
+        [BeyondObjectVersion(1, 1, 0, 0)]
+        [YearDate(2026, 12, 23)]
+        AddUPSAndIPTAndUniformResourceLocatorOrIdentifierAcronyms,
     }
 
     /// <summary>
@@ -33,9 +43,38 @@ namespace Existence.Beyond.Definitions
         /// <summary>
         /// one feature of intergalactic pulsar time communication is an attempt to format lines
         /// of text in consistent width, such as with text in a fixed width font using a fixed
-        /// number of characters. Perhaps this is a communication format used in intergalactic
+        /// number of characters. This is a communication format used in intergalactic
         /// pulsar time communication mechanisms.
         /// </summary>
         public static class FixedLengthText { }
+    }
+
+    internal class UPS
+    {
+        public static class U
+        {
+            public static class United { }
+            public static class Universal { }
+        }
+        public static class P
+        {
+            public static class Postal { }
+            public static class Parcel { }
+        }
+        public static class Service { }
+    }
+
+    internal class IPT
+    {
+        public static class Intergalactic { }
+        public static class Pulsar { }
+        public static class Time { }
+    }
+
+    internal class LinkURX
+    {
+        public static class Uniform { }
+        public static class Resource { }
+        public static class LocatorOrIdentifier { }
     }
 }

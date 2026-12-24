@@ -4,14 +4,48 @@ using System;
 
 namespace Existence.Earth.Time
 {
+    /// <summary>
+    /// time periods ordered from shorter to longer
+    /// </summary>
     public enum TimePeriods
     {
+        /// <summary>
+        /// seconds
+        /// </summary>
         Seconds,
+        /// <summary>
+        /// minutes
+        /// </summary>
         Minutes,
+        /// <summary>
+        /// hours
+        /// </summary>
         Hours,
+        /// <summary>
+        /// days
+        /// </summary>
         Days,
+        /// <summary>
+        /// months
+        /// </summary>
         Months,
+        /// <summary>
+        /// years
+        /// </summary>
         Years,
+        /// <summary>
+        /// millions of years
+        /// </summary>
+        MillionsOfYears,
+    }
+
+    public class TimePeriodAttribute : Attribute
+    {
+        public TimePeriods Period { get; set; }
+        public TimePeriodAttribute(TimePeriods Period)
+        {
+            this.Period = Period;
+        }
     }
 
     public static class TimeStatic

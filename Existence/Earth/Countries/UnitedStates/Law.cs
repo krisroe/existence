@@ -368,6 +368,9 @@ namespace Existence.Earth.Countries.UnitedStates
         HarrisonBenjamin,
 
         [Gender(Gender.Male)]
+        HayesRutherford,
+
+        [Gender(Gender.Male)]
         HendricksThomas,
 
         [Gender(Gender.Male)]
@@ -581,6 +584,9 @@ namespace Existence.Earth.Countries.UnitedStates
         ThurmondStrom,
 
         [Gender(Gender.Male)]
+        TildenSamuel,
+
+        [Gender(Gender.Male)]
         TrumanHarry,
 
         [Gender(Gender.Male)]
@@ -618,6 +624,9 @@ namespace Existence.Earth.Countries.UnitedStates
 
         [Gender(Gender.Male)]
         WheelerBurton,
+
+        [Gender(Gender.Male)]
+        WheelerWilliam,
 
         [Gender(Gender.Male)]
         WillkieWendell,

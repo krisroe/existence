@@ -137,10 +137,23 @@ namespace Existence.Tests
         }
 
         /// <summary>
+        /// validates disputed votes: all of the Coast's 6 are disputed, still counted as Congress counted them
+        /// </summary>
+        [TestMethod]
+        public void ValidateDisputedConstituencyVotes()
+        {
+            XDocument election = Election();
+            Constituency(election, "Coast").Add(new XAttribute("DisputedConstituencyVotes", 6));
+            (int iExitCode, string sError) = Run(election);
+            Assert.AreEqual(0, iExitCode, sError);
+        }
+
+        /// <summary>
         /// validates a United States presidential election against the constituency allocation its electoral votes
         /// come from, without changing it
         /// </summary>
         [TestMethod]
+        [DataRow("1876-11-07", "HayesRutherford", 2, 0, null)]
         [DataRow("1880-11-02", "GarfieldJames", 2, 0, null)]
         [DataRow("1884-11-04", "ClevelandGrover", 2, 0, null)]
         [DataRow("1888-11-06", "HarrisonBenjamin", 2, 0, "ClevelandGrover")]
@@ -235,6 +248,8 @@ namespace Existence.Tests
         [DataRow("FaithlessSwitchNotMarked", "the candidates' votes show at least 1 faithless electors, but the constituencies' FaithlessElectors add up to 0")]
         [DataRow("FaithlessTooMany", "Constituency Federal District has 2 FaithlessElectors and 2 ElectorAbstentions, more than its 3 pledged electors")]
         [DataRow("FaithlessZero", "Constituency Capital has to have FaithlessElectors of 1 to its 8 electoral votes, not 0, or leave it out")]
+        [DataRow("DisputedTooMany", "Constituency Coast has to have DisputedConstituencyVotes of 1 to its 6 electoral votes, not 7, or leave it out")]
+        [DataRow("DisputedZero", "Constituency Coast has to have DisputedConstituencyVotes of 1 to its 6 electoral votes, not 0, or leave it out")]
         [DataRow("ConstituencyTotal", "Constituency Capital gives 7 votes, but it has 8 electoral votes")]
         [DataRow("PartyOrder", "Constituency Coast has to list its parties by votes, most first, and alphabetically when equal, so Democratic goes before Republican")]
         [DataRow("TieOrder", "Constituency Coast has to list its parties by votes, most first, and alphabetically when equal, so Democratic goes before Republican")]
@@ -280,6 +295,8 @@ namespace Existence.Tests
                 case "FaithlessSwitchNotMarked": trump.Attribute("ElectorVotes")!.Value = "9"; harris.Attribute("ElectorVotes")!.Value = "8"; break;
                 case "FaithlessTooMany": harris.Attribute("ElectorVotes")!.Value = "5"; Constituency(election, "Federal District").Add(new XAttribute("ElectorAbstentions", 2), new XAttribute("FaithlessElectors", 2)); break;
                 case "FaithlessZero": Constituency(election, "Capital").Add(new XAttribute("FaithlessElectors", 0)); break;
+                case "DisputedTooMany": coast.Add(new XAttribute("DisputedConstituencyVotes", 7)); break;
+                case "DisputedZero": coast.Add(new XAttribute("DisputedConstituencyVotes", 0)); break;
                 case "ConstituencyTotal": Constituency(election, "Capital").Attribute("Republican")!.Value = "7"; break;
                 case "PartyOrder": coast.ReplaceAttributes(new XAttribute("Name", "Coast"), new XAttribute("Republican", 2), new XAttribute("Democratic", 4)); break;
                 case "TieOrder": coast.ReplaceAttributes(new XAttribute("Name", "Coast"), new XAttribute("Republican", 3), new XAttribute("Democratic", 3)); break;
@@ -300,6 +317,66 @@ namespace Existence.Tests
         }
 
         /// <summary>
+        /// validates the 1876 United States presidential election as it was and its alternates: without the Act of May
+        /// 30, 1872, Hayes and Tilden tie, and with the 292 seats apportioned by Hamilton's method, Tilden wins
+        /// </summary>
+        [TestMethod]
+        [DataRow("1876-11-07.constituencyelection.xml", 185, 184)]
+        [DataRow("1876-11-07.constituencyelection.alternate.without-may-1872-act.xml", 180, 180)]
+        [DataRow("1876-11-07.constituencyelection.alternate.hamilton-292seats.xml", 184, 185)]
+        public void ValidateUnitedStates1876(string sFileName, int iHayes, int iTilden)
+        {
+            string? sDirectory = AppContext.BaseDirectory;
+            while (sDirectory != null && !Directory.Exists(Path.Combine(sDirectory, "CalculateParliamentaryApportionment"))) sDirectory = Path.GetDirectoryName(sDirectory);
+            Assert.IsNotNull(sDirectory, "couldn't find the CalculateParliamentaryApportionment folder");
+            string sPath = Path.Combine(sDirectory, "CalculateParliamentaryApportionment", "CountryLikeThings", "UnitedStates", sFileName);
+            string sBefore = File.ReadAllText(sPath);
+            TextWriter original = Console.Error;
+            StringWriter error = new StringWriter();
+            try
+            {
+                Console.SetError(error);
+                Assert.AreEqual(0, ApportionmentProgram.Main(new[] { sPath }), error.ToString());
+            }
+            finally
+            {
+                Console.SetError(original);
+            }
+            Assert.AreEqual(sBefore, File.ReadAllText(sPath));
+            XDocument election = XDocument.Load(sPath);
+            Assert.AreEqual(iHayes, (int)Candidate(election, "HayesRutherford").Attribute("ElectorVotes")!);
+            Assert.AreEqual(iTilden, (int)Candidate(election, "TildenSamuel").Attribute("ElectorVotes")!);
+        }
+
+        /// <summary>
+        /// validates an alternate constituency election's name, and that only it can point to an alternate
+        /// constituency allocation, which needs a version and has to exist
+        /// </summary>
+        [TestMethod]
+        [DataRow("2026-11-03.constituencyelection.alternate.what-if.xml", null, null, null)]
+        [DataRow("2026-11-03.constituencyelection.alternate.what-if.xml", "made-up", "1", "there's no alternate constituency allocation 2026-01-01-v1.constituencyallocation.alternate.made-up.xml")]
+        [DataRow("2026-11-03.constituencyelection.alternate.what-if.xml", "made-up", null, "ConstituencyAllocation with an Alternate attribute needs a Version attribute")]
+        [DataRow("2026-11-03.constituencyelection.xml", "made-up", "1", "only an alternate constituency election's ConstituencyAllocation can have an Alternate attribute")]
+        [DataRow("2026-11.constituencyelection.alternate.what-if.xml", null, null, "the name of a constituency election file has to be the date of the election")]
+        public void ValidateAlternateConstituencyElection(string sFileName, string? sAlternate, string? sVersion, string? sExpectedError)
+        {
+            XDocument election = Election();
+            XElement reference = election.Descendants("ConstituencyAllocation").Single();
+            if (sAlternate != null) reference.Add(new XAttribute("Alternate", sAlternate));
+            if (sVersion != null) reference.Add(new XAttribute("Version", sVersion));
+            (int iExitCode, string sError) = Run(election, sFileName);
+            if (sExpectedError == null)
+            {
+                Assert.AreEqual(0, iExitCode, sError);
+            }
+            else
+            {
+                Assert.AreEqual(1, iExitCode);
+                StringAssert.Contains(sError, sExpectedError);
+            }
+        }
+
+        /// <summary>
         /// validates that a constituency election file's name has to be a date
         /// </summary>
         [TestMethod]
@@ -307,7 +384,7 @@ namespace Existence.Tests
         {
             (int iExitCode, string sError) = Run(Election(), "2026-11" + ApportionmentProgram.ConstituencyElectionFileSuffix);
             Assert.AreEqual(1, iExitCode);
-            StringAssert.Contains(sError, "the name of a constituency election file has to be the date of the election, written yyyy-MM-dd, then .constituencyelection.xml, not 2026-11.constituencyelection.xml");
+            StringAssert.Contains(sError, "the name of a constituency election file has to be the date of the election, written yyyy-MM-dd, then .constituencyelection.xml, or .constituencyelection.alternate. and a description and .xml, not 2026-11.constituencyelection.xml");
         }
     }
 }

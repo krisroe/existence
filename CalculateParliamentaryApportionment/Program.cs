@@ -176,7 +176,8 @@ namespace CalculateParliamentaryApportionment
     /// the date it took effect. A file named for the same date and version with
     /// <see cref="ConstituencyAllocationEquivalentInfix"/> and ending in .xml works out the same seats another way, and
     /// one with <see cref="ConstituencyAllocationAlternateInfix"/> and ending in .xml is what would have happened another
-    /// way or with other populations, whose official seats are the ones it would have had; nothing refers to either.
+    /// way or with other populations, whose official seats are the ones it would have had; nothing refers to
+    /// either, except that an alternate constituency election can refer to an alternate one.
     /// Its top element is ConstituencyAllocation, and its Input
     /// element has a Method element, a Basis element whose Meaning attribute is a <see cref="PopulationMeaning"/>
     /// saying what the populations count, and a Constituencies element with a Constituency element for each, with a
@@ -295,6 +296,14 @@ namespace CalculateParliamentaryApportionment
         /// admitted between censuses gets its seats, rather than shared out by population
         /// </summary>
         public const string ConstituencyAllocationAdHocFileSuffix = ".constituencyallocation.adhoc.xml";
+
+        /// <summary>
+        /// the end of the name of a government formation file, such as 1912-12-12.governmentformation.xml, which
+        /// records the parties' seats after the election its Election attribute names and at the formation of a
+        /// government, which of them are in it, and how they voted in the confidence vote. Nothing here calculates one;
+        /// the tests check it adds up
+        /// </summary>
+        public const string GovernmentFormationFileSuffix = ".governmentformation.xml";
 
         /// <summary>
         /// in the name of a constituency allocation file that is an alternate version of the one of the same date, in
@@ -644,7 +653,7 @@ namespace CalculateParliamentaryApportionment
                     bool bAllocation = IsConstituencyAllocationFile(sPath);
                     bool bConstituencyElection = IsConstituencyElectionFile(sPath);
                     if (!bAllocation && !bConstituencyElection && !sPath.EndsWith(ElectionFileSuffix, StringComparison.OrdinalIgnoreCase))
-                        throw new FormatException($"the file name has to end in {ElectionFileSuffix} or {ConstituencyAllocationFileSuffix} or {ConstituencyAllocationAdHocFileSuffix} or {ConstituencyElectionFileSuffix}, or have {ConstituencyAllocationEquivalentInfix} or {ConstituencyAllocationAlternateInfix} and end in .xml");
+                        throw new FormatException($"the file name has to end in {ElectionFileSuffix} or {ConstituencyAllocationFileSuffix} or {ConstituencyAllocationAdHocFileSuffix} or {ConstituencyElectionFileSuffix}, or have {ConstituencyAllocationEquivalentInfix}, {ConstituencyAllocationAlternateInfix} or {ConstituencyElectionAlternateInfix} and end in .xml");
                     XDocument doc = XDocument.Load(sPath);
                     XElement input = GetRequiredElement(doc.Root!, InputElement);
                     if (bConstituencyElection)
@@ -678,7 +687,7 @@ namespace CalculateParliamentaryApportionment
             }
             else
             {
-                Console.Error.WriteLine($"usage: CalculateParliamentaryApportionment <path of a *{ElectionFileSuffix}, *{ConstituencyAllocationFileSuffix}, *{ConstituencyAllocationAdHocFileSuffix}, *{ConstituencyElectionFileSuffix}, *{ConstituencyAllocationEquivalentInfix}*.xml or *{ConstituencyAllocationAlternateInfix}*.xml file>");
+                Console.Error.WriteLine($"usage: CalculateParliamentaryApportionment <path of a *{ElectionFileSuffix}, *{ConstituencyAllocationFileSuffix}, *{ConstituencyAllocationAdHocFileSuffix}, *{ConstituencyElectionFileSuffix}, *{ConstituencyAllocationEquivalentInfix}*.xml, *{ConstituencyAllocationAlternateInfix}*.xml or *{ConstituencyElectionAlternateInfix}*.xml file>");
                 rc = 1;
             }
             return rc;

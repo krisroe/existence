@@ -659,4 +659,11 @@ namespace Existence.Earth.Languages
         {
         }
     }
+
+    /// <summary>
+    /// applied to alphabet values using the compound Latinate prefix-number format
+    /// </summary>
+    public class CompoundLatinatePrefixNumberAttribute : Attribute
+    {
+    }
 }

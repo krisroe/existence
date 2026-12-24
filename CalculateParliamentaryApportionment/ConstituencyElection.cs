@@ -50,7 +50,15 @@ namespace CalculateParliamentaryApportionment
     ///   UnpledgedElectors. All the constituencies' FaithlessElectors have to be at least the faithless votes the
     ///   candidates show: the ElectorVotes the candidates with ConstituencyVotes fell short of them, less the
     ///   ElectorAbstentions, and the ElectorVotes of the candidates without ConstituencyVotes, less the
-    ///   UnpledgedElectors. They can be more, as when two electors pledged to different candidates swap
+    ///   UnpledgedElectors. They can be more, as when two electors pledged to different candidates swap. An optional
+    ///   DisputedConstituencyVotes attribute, after the parties, is how many of its electoral votes were disputed, 1
+    ///   or more and no more than its electoral votes, as Florida's, Louisiana's, South Carolina's and one of Oregon's
+    ///   in 1876; the parties have its votes as Congress counted them
+    /// A file named for the same date with <see cref="ConstituencyElectionAlternateInfix"/> and ending in .xml, such
+    /// as 1876-11-07.constituencyelection.alternate.hamilton-292seats.xml, is what would have happened another way,
+    /// checked the same way; its ConstituencyAllocation element can have an Alternate attribute, with a Version
+    /// attribute, naming the alternate constituency allocation of that date and version it comes from, the part of
+    /// its name between <see cref="ConstituencyAllocationAlternateInfix"/> and .xml.
     /// The program only checks it, leaving it as it is
     /// </summary>
     public partial class Program
@@ -60,6 +68,12 @@ namespace CalculateParliamentaryApportionment
         /// States presidential election, whose constituencies give the candidates their electoral votes
         /// </summary>
         public const string ConstituencyElectionFileSuffix = ".constituencyelection.xml";
+
+        /// <summary>
+        /// in the name of a constituency election file that is an alternate version of the one of the same date, in the
+        /// form 1876-11-07.constituencyelection.alternate.description.xml, what would have happened another way
+        /// </summary>
+        public const string ConstituencyElectionAlternateInfix = ".constituencyelection.alternate.";
 
         private const string ConstituencyElectionElement = "ConstituencyElection";
         private const string ElectoralVotesElement = "ElectoralVotes";
@@ -77,11 +91,24 @@ namespace CalculateParliamentaryApportionment
         private const string ElectorAbstentionsAttribute = "ElectorAbstentions";
         private const string UnpledgedElectorsAttribute = "UnpledgedElectors";
         private const string FaithlessElectorsAttribute = "FaithlessElectors";
+        private const string DisputedConstituencyVotesAttribute = "DisputedConstituencyVotes";
+        private const string AlternateAttribute = "Alternate";
 
         /// <summary>
-        /// whether a file is a constituency election, by its name: ending in <see cref="ConstituencyElectionFileSuffix"/>
+        /// whether a file is a constituency election, by its name: ending in <see cref="ConstituencyElectionFileSuffix"/>,
+        /// or an alternate one, with <see cref="ConstituencyElectionAlternateInfix"/> and ending in .xml
         /// </summary>
-        private static bool IsConstituencyElectionFile(string sPath) => Path.GetFileName(sPath).EndsWith(ConstituencyElectionFileSuffix, StringComparison.OrdinalIgnoreCase);
+        private static bool IsConstituencyElectionFile(string sPath) => Path.GetFileName(sPath).EndsWith(ConstituencyElectionFileSuffix, StringComparison.OrdinalIgnoreCase) || IsAlternateConstituencyElectionFile(sPath);
+
+        /// <summary>
+        /// whether a file is an alternate constituency election, by its name: with
+        /// <see cref="ConstituencyElectionAlternateInfix"/> and ending in .xml
+        /// </summary>
+        private static bool IsAlternateConstituencyElectionFile(string sPath)
+        {
+            string sFileName = Path.GetFileName(sPath);
+            return sFileName.Contains(ConstituencyElectionAlternateInfix, StringComparison.OrdinalIgnoreCase) && sFileName.EndsWith(".xml", StringComparison.OrdinalIgnoreCase);
+        }
 
         /// <summary>
         /// checks a constituency election file, described on <see cref="Program"/>'s ConstituencyElection.cs part
@@ -91,9 +118,11 @@ namespace CalculateParliamentaryApportionment
         {
             if (doc.Root!.Name != ConstituencyElectionElement) throw new FormatException($"a constituency election file has to have a {ConstituencyElectionElement} element at the top, not {doc.Root.Name}");
             string sFileName = Path.GetFileName(sPath);
-            if (!DateTime.TryParseExact(sFileName[..^ConstituencyElectionFileSuffix.Length], DateFormat, CultureInfo.InvariantCulture, DateTimeStyles.None, out _))
-                throw new FormatException($"the name of a constituency election file has to be the date of the election, written {DateFormat}, then {ConstituencyElectionFileSuffix}, not {sFileName}");
-            (AllocationVersion version, ConstituencyAllocation a, _, _) = ReadReferencedConstituencyAllocation(sPath, GetRequiredElement(input, ConstituencyAllocationElement));
+            bool bAlternate = IsAlternateConstituencyElectionFile(sPath);
+            string sDate = bAlternate ? sFileName[..sFileName.IndexOf(ConstituencyElectionAlternateInfix, StringComparison.OrdinalIgnoreCase)] : sFileName[..^ConstituencyElectionFileSuffix.Length];
+            if (!DateTime.TryParseExact(sDate, DateFormat, CultureInfo.InvariantCulture, DateTimeStyles.None, out _))
+                throw new FormatException($"the name of a constituency election file has to be the date of the election, written {DateFormat}, then {ConstituencyElectionFileSuffix}, or {ConstituencyElectionAlternateInfix} and a description and .xml, not {sFileName}");
+            (AllocationVersion version, ConstituencyAllocation a) = ReadElectionConstituencyAllocation(sPath, GetRequiredElement(input, ConstituencyAllocationElement), bAlternate);
             Dictionary<string, int> electoralVotes = ReadElectoralVotes(input, a, version);
             int iElectoralVotes = electoralVotes.Values.Sum();
             (Dictionary<string, (string Name, int Votes)> parties, int iElectorVotes) = ReadCandidates(input);
@@ -112,12 +141,13 @@ namespace CalculateParliamentaryApportionment
                 int iConstituencyAbstentions = ReadElectorCount(next, sName, ElectorAbstentionsAttribute, iConstituencyElectoralVotes);
                 int iConstituencyUnpledged = ReadElectorCount(next, sName, UnpledgedElectorsAttribute, iConstituencyElectoralVotes);
                 int iConstituencyFaithless = ReadElectorCount(next, sName, FaithlessElectorsAttribute, iConstituencyElectoralVotes);
+                ReadElectorCount(next, sName, DisputedConstituencyVotesAttribute, iConstituencyElectoralVotes);
                 if (iConstituencyFaithless + iConstituencyAbstentions > iConstituencyElectoralVotes - iConstituencyUnpledged)
                     throw new FormatException($"Constituency {sName} has {iConstituencyFaithless} {FaithlessElectorsAttribute} and {iConstituencyAbstentions} {ElectorAbstentionsAttribute}, more than its {iConstituencyElectoralVotes - iConstituencyUnpledged} pledged electors");
                 iAbstentions += iConstituencyAbstentions;
                 iUnpledged += iConstituencyUnpledged;
                 iFaithless += iConstituencyFaithless;
-                foreach (XAttribute attribute in next.Attributes().Where(at => at.Name != NameAttribute && at.Name != ElectorAbstentionsAttribute && at.Name != UnpledgedElectorsAttribute && at.Name != FaithlessElectorsAttribute))
+                foreach (XAttribute attribute in next.Attributes().Where(at => at.Name != NameAttribute && at.Name != ElectorAbstentionsAttribute && at.Name != UnpledgedElectorsAttribute && at.Name != FaithlessElectorsAttribute && at.Name != DisputedConstituencyVotesAttribute))
                 {
                     string sParty = attribute.Name.LocalName;
                     if (!parties.ContainsKey(sParty)) throw new FormatException($"Constituency {sName} gives votes to {sParty}, which isn't the {PartyAttribute} of a {CandidateElement} with {ConstituencyVotesAttribute}");
@@ -154,8 +184,39 @@ namespace CalculateParliamentaryApportionment
         }
 
         /// <summary>
-        /// reads an optional attribute of a constituency counting some of its electors, 1 or more and no more than its
-        /// electoral votes
+        /// reads the constituency allocation a constituency election's ConstituencyAllocation element points to: the
+        /// scheduled or ad hoc one of its date and version, or, for an alternate constituency election, the alternate
+        /// one its Alternate attribute names, which needs a Version attribute
+        /// </summary>
+        /// <param name="bAlternate">whether the constituency election is an alternate one</param>
+        /// <returns>the allocation's date and version, and the allocation</returns>
+        private static (AllocationVersion Version, ConstituencyAllocation Allocation) ReadElectionConstituencyAllocation(string sPath, XElement reference, bool bAlternate)
+        {
+            string? sAlternate = (string?)reference.Attribute(AlternateAttribute);
+            if (sAlternate == null)
+            {
+                (AllocationVersion version, ConstituencyAllocation a, _, _) = ReadReferencedConstituencyAllocation(sPath, reference);
+                return (version, a);
+            }
+            if (!bAlternate) throw new FormatException($"only an alternate constituency election's {ConstituencyAllocationElement} can have an {AlternateAttribute} attribute");
+            (string sDate, DateTime date, int? iVersion) = ReadReference(reference);
+            if (iVersion == null) throw new FormatException($"{ConstituencyAllocationElement} with an {AlternateAttribute} attribute needs a {VersionAttribute} attribute");
+            string sAllocationPath = Path.Combine(Path.GetDirectoryName(Path.GetFullPath(sPath))!, $"{sDate}{VersionSeparator}{iVersion}{ConstituencyAllocationAlternateInfix}{sAlternate}.xml");
+            if (!File.Exists(sAllocationPath)) throw new FormatException($"there's no alternate constituency allocation {Path.GetFileName(sAllocationPath)}");
+            XElement input = GetRequiredElement(XDocument.Load(sAllocationPath).Root!, InputElement);
+            try
+            {
+                return (new AllocationVersion(sDate, date, iVersion.Value), ReadConstituencyAllocation(input, false));
+            }
+            catch (Exception ex) when (ex is FormatException or ArgumentException or OverflowException)
+            {
+                throw new FormatException($"{sAllocationPath}: {ex.Message}", ex);
+            }
+        }
+
+        /// <summary>
+        /// reads an optional attribute of a constituency counting some of its electors or electoral votes, 1 or more
+        /// and no more than its electoral votes
         /// </summary>
         /// <returns>the electors, or 0 without the attribute</returns>
         private static int ReadElectorCount(XElement constituency, string sName, string sAttribute, int iElectoralVotes)
