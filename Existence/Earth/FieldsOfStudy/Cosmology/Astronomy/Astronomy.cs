@@ -35,6 +35,24 @@ namespace Existence.Earth.FieldsOfStudy.Cosmology.Astronomy
             }
         }
 
+        /// <summary>
+        /// A body moved from one planet type to another, e.g. Pluto to dwarf planet under the IAU's 2006 definition of a planet
+        /// </summary>
+        public class PlanetTypeReclassifiedAttribute : Attribute
+        {
+            public PlanetType SourcePlanetType { get; set; }
+            public PlanetType TargetPlanetType { get; set; }
+            public int Year { get; set; }
+            public ReclassificationVisibility Visibility { get; set; }
+            public PlanetTypeReclassifiedAttribute(PlanetType SourcePlanetType, PlanetType TargetPlanetType, int Year, ReclassificationVisibility Visibility)
+            {
+                this.SourcePlanetType = SourcePlanetType;
+                this.TargetPlanetType = TargetPlanetType;
+                this.Year = Year;
+                this.Visibility = Visibility;
+            }
+        }
+
         public class PerihelonDateAttribute : YearDateAttribute
         {
             public PerihelonDateAttribute(int Year, int Month, int Day) : base(Year, Month, Day)
@@ -152,6 +170,18 @@ namespace Existence.Earth.FieldsOfStudy.Cosmology.Astronomy
             Ouranos,
             Neptune,
             Pluto,
+            PlutoCharon,
+            Eris,
+            Dwarf,
+        }
+
+        /// <summary>
+        /// Whether a reclassification is publicly known
+        /// </summary>
+        public enum ReclassificationVisibility
+        {
+            Public,
+            Private,
         }
 
         public enum StarColorType
@@ -1013,15 +1043,27 @@ namespace Existence.Earth.FieldsOfStudy.Cosmology.Astronomy
             }
             [PlanetType(PlanetType.Neptune)]
             public static class Planet8 { }
-            public static class DefinitionOfPlanetWasChangedIn2006 { }
-            [PlanetType(PlanetType.Pluto)]
-            public static class Planet9
+            [PlanetType(PlanetType.PlutoCharon)]
+            [PlanetTypeReclassified(PlanetType.Pluto, PlanetType.Dwarf, 2006, Visibility: ReclassificationVisibility.Public)]
+            public static class BinaryPlanet1
             {
                 public static class NoLongerMeetsDefinitionOfPlanetButIConsiderItPlanetLikeEnoughToStayOnThePlanetList { }
                 public static class Moon
                 {
 
                     public static class Charon { }
+                }
+            }
+
+            /// <summary>
+            /// Discovered in 2005. Slightly smaller than Pluto but ~27% more massive, its discovery led to the IAU's 2006 definition of a planet.
+            /// </summary>
+            [PlanetType(PlanetType.Eris)]
+            public static class DwarfPlanet1
+            {
+                public static class Moon
+                {
+                    public static class Dysnomia { }
                 }
             }
         }
