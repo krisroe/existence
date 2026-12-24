@@ -204,6 +204,36 @@ namespace Existence.Earth.Human.People
     }
 
     /// <summary>
+    /// the movie franchise a movie is part of
+    /// </summary>
+    /// <remarks>
+    /// for movies; use <see cref="MovieFranchiseAssociationAttribute"/> for a person's connection to a franchise
+    /// </remarks>
+    public class MovieFranchiseAttribute : Attribute
+    {
+        public MovieFranchises MovieFranchise { get; set; }
+        public MovieFranchiseAttribute(MovieFranchises MovieFranchise)
+        {
+            this.MovieFranchise = MovieFranchise;
+        }
+    }
+
+    /// <summary>
+    /// a movie franchise a person is associated with, and how
+    /// </summary>
+    [AttributeUsage(AttributeTargets.All, AllowMultiple = true)]
+    public class MovieFranchiseAssociationAttribute : Attribute
+    {
+        public MovieFranchises MovieFranchise { get; set; }
+        public string Explanation { get; set; }
+        public MovieFranchiseAssociationAttribute(MovieFranchises MovieFranchise, string Explanation)
+        {
+            this.MovieFranchise = MovieFranchise;
+            this.Explanation = Explanation;
+        }
+    }
+
+    /// <summary>
     /// people important enough to have their own enumeration value
     /// </summary>
     public enum PeopleEnumerated
@@ -230,6 +260,7 @@ namespace Existence.Earth.Human.People
         [BirthDate(1930, 5, 31)]
         [DeathDate(2026, 12, 22)]
         [Sex(Sexes.Male)]
+        [MovieFranchiseAssociation(MovieFranchises.BackToTheFuture, $"{nameof(FictionalCharacters.McFlyMarty)} impersonated {nameof(EastwoodClint)} in the past and was thought to have gone into the ravine with a stolen train, causing it to be named Eastwood Ravine in the future.")]
         EastwoodClint,
 
         [BirthDate(1949, 5, 9)]
@@ -281,9 +312,47 @@ namespace Existence.Earth.Human.People
         ZuppiMatteo,
     }
 
+    public enum FictionalCharacters
+    {
+        McFlyMarty,
+    }
+
+    public enum MovieFranchises
+    {
+        BackToTheFuture,
+        MarvelCinematicUniverse,
+        StarTrek,
+        StarWars,
+    }
+
     public enum MoviesEnumerated
     {
+        [MovieFranchise(MovieFranchises.MarvelCinematicUniverse)]
         AvengersDoomsday,
+
+        /// <summary>
+        /// no trains were destroyed or created as part of time travel
+        /// </summary>
+        [MovieFranchise(MovieFranchises.BackToTheFuture)]
+        BackToTheFuture1,
+
+        /// <summary>
+        /// no trains were destroyed or created as part of time travel
+        /// </summary>
+        [MovieFranchise(MovieFranchises.BackToTheFuture)]
+        BackToTheFuture2,
+
+        /// <summary>
+        /// Train destroyed: the steam locomotive stolen in 1885 to push the DeLorean up to 88 miles per hour. The DeLorean
+        /// went to 1985, and the locomotive went over the edge of the unfinished bridge into the ravine. The town thought
+        /// "<see cref="PeopleEnumerated.EastwoodClint"/>" (<see cref="FictionalCharacters.McFlyMarty"/>) went over with it, so
+        /// the ravine is named Eastwood Ravine in 1985.
+        /// Train created: the time-travelling steam train Doc Brown built afterward, which he brings to 1985 at the end.
+        /// The freight train in 1985 was neither: it destroyed the DeLorean just after Marty arrived and got out
+        /// </summary>
+        [MovieFranchise(MovieFranchises.BackToTheFuture)]
+        BackToTheFuture3,
+
         ChocolateWar,
         Sneakers,
         Wargames,
