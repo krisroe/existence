@@ -427,6 +427,43 @@ namespace Existence.Earth.Countries
     }
 
     /// <summary>
+    /// why a former country was absorbed into another country-like thing
+    /// </summary>
+    public enum CountryAbsorptionReason
+    {
+        /// <summary>
+        /// the transition period after a civil war ended
+        /// </summary>
+        CivilWarPostTransition,
+
+        /// <summary>
+        /// the civil war is over
+        /// </summary>
+        CivilWarOver,
+    }
+
+    /// <summary>
+    /// <see cref="FormerCountry"/> was absorbed into the country-like thing that has this attribute (not the other way around).
+    /// <see cref="Year"/> is when, or null when it isn't given
+    /// (attribute parameters can't be nullable, so leave it out to get null)
+    /// </summary>
+    public class AbsorbedIntoAttribute : Attribute
+    {
+        public FormerCountries FormerCountry { get; set; }
+        public CountryAbsorptionReason CountryAbsorptionReason { get; set; }
+        public int? Year { get; set; }
+        public AbsorbedIntoAttribute(FormerCountries FormerCountry, CountryAbsorptionReason CountryAbsorptionReason)
+        {
+            this.FormerCountry = FormerCountry;
+            this.CountryAbsorptionReason = CountryAbsorptionReason;
+        }
+        public AbsorbedIntoAttribute(FormerCountries FormerCountry, CountryAbsorptionReason CountryAbsorptionReason, int Year) : this(FormerCountry, CountryAbsorptionReason)
+        {
+            this.Year = Year;
+        }
+    }
+
+    /// <summary>
     /// A stateless person is someone who is not recognized as a citizen by any country, meaning they have 
     /// no nationality and no legal protection from any government.
     /// </summary>
@@ -2039,6 +2076,7 @@ namespace Existence.Earth.Countries
         [ExecutivePowerType(ExecutivePowerTypes.Presidential)]
         [NoOfficialLanguageByLaw(WorldLanguages.English, WorldLanguages.Spanish)]
         [NuclearWeaponState(1945, TotalWarheads: 5042, DeployedWarheads: 1770)] //Trinity test; FAS, beginning of 2026
+        [AbsorbedInto(FormerCountries.AmericaConfederate, CountryAbsorptionReason.CivilWarPostTransition, 1876)]
         UnitedStates,
 
         [UnitedNationsMembership(1945, 12, 18)]
@@ -2471,6 +2509,41 @@ namespace Existence.Earth.Countries
         [NumberOfMembers(330000)] //330,000
         [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
         Vanuatu,
+    }
+
+    /// <summary>
+    /// two country-like things thought of as one. The number of members of each value is the sum of its two parts,
+    /// so update it when the numbers in <see cref="CountryLikeThings"/> change
+    /// </summary>
+    public enum BinaryCountries
+    {
+        /// <summary>
+        /// <see cref="CountryLikeThings.Spain"/> and <see cref="CountryLikeThings.Portugal"/>
+        /// </summary>
+        [Capital((int)WorldCities.SpainMadrid)]
+        [NumberOfMembers(60150000)] //60.15 million = Spain 49.4 million + Portugal 10.75 million
+        [ExecutivePowerType(ExecutivePowerTypes.Parliamentary)]
+        Iberia,
+
+        /// <summary>
+        /// includes both the United States and the Confederate States (<see cref="FormerCountries.AmericaConfederate"/>).
+        /// The Confederate States' territory is all part of <see cref="CountryLikeThings.UnitedStates"/> today, so its people are already counted there
+        /// </summary>
+        [Capital((int)WorldCities.UnitedStatesWashingtonDC)]
+        [NumberOfMembers(341800000)] //341.8 million = United States, which already includes the former Confederate States
+        [ExecutivePowerType(ExecutivePowerTypes.Presidential)]
+        [AbsorbedInto(FormerCountries.AmericaConfederate, CountryAbsorptionReason.CivilWarOver, 2026)]
+        AmericaNorthUnited,
+    }
+
+    public enum FormerCountries
+    {
+        /// <summary>
+        /// the Confederate States of America (1861-1865), 11 southern states that seceded from
+        /// <see cref="CountryLikeThings.UnitedStates"/> and lost the American Civil War.
+        /// No other country formally recognized it
+        /// </summary>
+        AmericaConfederate,
     }
 
     public static class CountryLikeThingsThatAreNotCountries
