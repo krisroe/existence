@@ -305,7 +305,7 @@ namespace Existence.Earth.Human.People
         [AstrologicalSign(AstrologicalSigns.Sagittarius)]
         [BirthDate(1989, 12, 13)]
         [SexAndGender(Sexes.Female)]
-        SwiftTaylor,
+        SwiftTaylorAlison,
 
         [BirthDate(1955, 10, 11)]
         [Sex(Sexes.Male)]
