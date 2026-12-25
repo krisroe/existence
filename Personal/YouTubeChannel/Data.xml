@@ -830,7 +830,7 @@
  <rule>
   <id>35</id>
   <number><![CDATA[32]]></number>
-  <rule><![CDATA[<a href="ExceptionLists.php">The MAIN EXCEPTION LIST</a>. Entities, per video, can break some rulez, but only when NOT mentioned by name. They can...]]></rule>
+  <rule><![CDATA[<a href="exceptionlists.php">The MAIN EXCEPTION LIST</a>. Entities, per video, can break some rulez, but only when NOT mentioned by name. They can...]]></rule>
   <source><![CDATA[]]></source>
   <actualrule><![CDATA[It exists]]></actualrule>
   <videoid1>5</videoid1>
@@ -1000,7 +1000,7 @@
  <rule>
   <id>52</id>
   <number><![CDATA[46]]></number>
-  <rule><![CDATA[<a href="ExceptionLists.php">For some individuals, the rulez DO NOT APPLY</a>]]></rule>
+  <rule><![CDATA[<a href="exceptionlists.php">For some individuals, the rulez DO NOT APPLY</a>]]></rule>
   <source><![CDATA[]]></source>
   <actualrule><![CDATA[It exists and no one is on this list either]]></actualrule>
   <videoid1>14</videoid1>
