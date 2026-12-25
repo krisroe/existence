@@ -153,6 +153,7 @@ CREATE TABLE IF NOT EXISTS public.exception_list_members
 	name character varying COLLATE pg_catalog."default" NOT NULL,
 	categoryid integer NOT NULL,
 	videoid integer NOT NULL,
+	additional_context_text character varying COLLATE pg_catalog."default",
 	CONSTRAINT pk_exception_list_members PRIMARY KEY (exceptionlistid,ord),
 	CONSTRAINT fk_exception_list_members_exception_list FOREIGN KEY (exceptionlistid)
     REFERENCES public.exception_lists (id) MATCH SIMPLE

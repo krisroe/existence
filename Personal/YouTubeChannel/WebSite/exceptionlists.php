@@ -33,6 +33,7 @@ class ExceptionListMember
 	public $name;
 	public $youtubeid;
 	public $shortname;
+	public $additionalcontexttext;
 }
 
 
@@ -186,7 +187,7 @@ while ($line = pg_fetch_array($result, null, PGSQL_ASSOC))
 pg_free_result($result);
 
 //retrieve exception list members
-$query = 'SELECT el.id AS exceptionlistid,elmt.id AS membercategoryid,elm.name,v.youtubeid,v.shortname FROM public.exception_list_members elm INNER JOIN public.exception_lists el ON elm.exceptionlistid=el.id INNER JOIN public.exception_list_member_types elmt ON elmt.id=elm.categoryid INNER JOIN videos v ON v.id=elm.videoid ORDER BY el.ord,elmt.ord,elm.ord';
+$query = 'SELECT el.id AS exceptionlistid,elmt.id AS membercategoryid,elm.name,elm.additional_context_text,v.youtubeid,v.shortname FROM public.exception_list_members elm INNER JOIN public.exception_lists el ON elm.exceptionlistid=el.id INNER JOIN public.exception_list_member_types elmt ON elmt.id=elm.categoryid INNER JOIN videos v ON v.id=elm.videoid ORDER BY el.ord,elmt.ord,elm.ord';
 $result = pg_query($dbconn,$query);
 while ($line = pg_fetch_array($result, null, PGSQL_ASSOC))
 {
@@ -225,6 +226,7 @@ while ($line = pg_fetch_array($result, null, PGSQL_ASSOC))
 			$newmember->name = $line['name'];
 			$newmember->youtubeid = $line['youtubeid'];
 			$newmember->shortname = $line['shortname'];
+			$newmember->additionalcontexttext = $line['additional_context_text'];
 			array_push($foundcategory->members,$newmember);
 		}
 		if ($foundcategory != null)
@@ -263,6 +265,12 @@ foreach ($exceptionlists as $nextexceptionlist)
 				echo $nextmember->shortname;
 				echo "</a>";
 				echo ")";
+				if ($nextmember->additionalcontexttext != null)
+				{
+					echo " (";
+					echo htmlspecialchars($nextmember->additionalcontexttext);
+					echo ")";
+				}
 				echo "</li>";
 			}			
 			echo "</ul>";

@@ -802,6 +802,7 @@ namespace DatabasePopulator
                     string sCategoryID = string.Empty;
                     string sName = string.Empty;
                     string sVideoID = string.Empty;
+                    string? sAdditionalContextText = null;
                     foreach (XmlNode propNode in nextElement.ChildNodes)
                     {
                         if (CheckForValidXmlElement(propNode))
@@ -819,6 +820,10 @@ namespace DatabasePopulator
                             else if (propName == "videoid")
                             {
                                 sVideoID = propElement.InnerText;
+                            }
+                            else if (propName == "additionalcontexttext")
+                            {
+                                sAdditionalContextText = propElement.InnerText;
                             }
                             else
                             {
@@ -840,7 +845,7 @@ namespace DatabasePopulator
                         throw new InvalidDataException($"Invalid exception list member video {sVideoID}");
                     }
                     ++iMemberORD;
-                    members.Add(new ExceptionListMember(iMemberORD, sName, iVideoID, all, iCategoryID));
+                    members.Add(new ExceptionListMember(iMemberORD, sName, iVideoID, all, iCategoryID, sAdditionalContextText));
                 }
                 else
                 {
@@ -1442,7 +1447,7 @@ namespace DatabasePopulator
             string exceptionlistupdateStatement = GenerateSQLStatement("exception_lists", exceptionlistidCols, exceptionlistdataCols, true);
             string exceptionlistinsertStatement = GenerateSQLStatement("exception_lists", exceptionlistidCols, exceptionlistdataCols, false);
             List<string> exceptionlistmemberidCols = new List<string>() { "exceptionlistid", "ord" };
-            List<string> exceptionlistmemberdataCols = new List<string>() { "categoryid", "videoid", "name" };
+            List<string> exceptionlistmemberdataCols = new List<string>() { "categoryid", "videoid", "name", "additional_context_text" };
             string exceptionlistmemberupdateStatement = GenerateSQLStatement("exception_list_members", exceptionlistmemberidCols, exceptionlistmemberdataCols, true);
             string exceptionlistmemberinsertStatement = GenerateSQLStatement("exception_list_members", exceptionlistmemberidCols, exceptionlistmemberdataCols, false);
             foreach (ExceptionList nextExList in all.exceptionLists)
@@ -1469,6 +1474,7 @@ namespace DatabasePopulator
                         AddParameter(cmd, "@categoryid", NpgsqlDbType.Integer, member.Category.id);
                         AddParameter(cmd, "@videoid", NpgsqlDbType.Integer, member.SourceVideo.id);
                         AddParameter(cmd, "@name", NpgsqlDbType.Varchar, member.name);
+                        AddParameter(cmd, "@additional_context_text", NpgsqlDbType.Varchar, member.additionalContextText);
                         string key = nextExList.id + "," + member.ord;
                         updateRecord = all.exceptionlistmemberIDs.Contains(key);
                         cmd.CommandText = updateRecord ? exceptionlistmemberupdateStatement : exceptionlistmemberinsertStatement;
@@ -2333,10 +2339,11 @@ namespace DatabasePopulator
 
     internal class ExceptionListMember
     {
-        public ExceptionListMember(int ord, string name, int videoid, AllData allData, int categoryid)
+        public ExceptionListMember(int ord, string name, int videoid, AllData allData, int categoryid, string? additionalContextText)
         {
             this.ord = ord;
             this.name = name;
+            this.additionalContextText = additionalContextText;
             this.SourceVideo = allData.GetVideoByID(videoid, "exception list member");
             foreach (NamedEntity ne in allData.exceptionListMemberTypes)
             {
@@ -2355,6 +2362,10 @@ namespace DatabasePopulator
         public string name { get; set; }
         public Video SourceVideo { get; set; }
         public NamedEntity Category { get; set; }
+        /// <summary>
+        /// optional plain text displayed after the exception list member
+        /// </summary>
+        public string? additionalContextText { get; set; }
     }
 
     public enum DocumentType

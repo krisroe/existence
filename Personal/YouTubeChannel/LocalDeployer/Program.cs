@@ -28,7 +28,7 @@ namespace LocalDeployer
         /// </remarks>
         static int Main(string[] args)
         {
-            int requiredArgsCount = 2;
+            int requiredArgsCount = 3;
             if (args == null || args.Length < requiredArgsCount)
             {
                 Console.Error.WriteLine($"{requiredArgsCount} arguments are required.");
