@@ -1,0 +1,36 @@
+2026-12-25
+To My Congressman (Mark Pocan (D), Wisconsin WI-02 Representative):
+
+From:
+Chris Rowe
+6635 Franklin Ave
+Middleton, WI 53562
+chris.rowe@myparadigm.com
+
+Now that the Democratic Party will gain legislative power on 2027-01-03, I suggest you (or appropriate congresspeople you have connections with) show leadership in the area of constitutional amendments. The most recent constitutional amendment was finalized in 1992-05-05 (congressional pay tweak), but that was a long time ago. Constitutional amendments seem like a difficult hurdle, but you never know if one will work unless you try. Below are two I have in mind. I have also attached suggested amendment text which I workshopped with Claude (Anthropic Artificial Intelligence product).
+
+1. Electoral College Reform
+
+As far as I can tell, Republicans prefer the status quo for the Electoral College over anything proposed by Democrats, such as abolishing the Electoral College or the National Popular Vote Compact (which I believe is currently illegal under the constitution's Compact Clause). Democrats are right to think the Electoral College should be reformed, but I think those are wrong ways.
+
+The Electoral College IS valuable. The United States is primarily a collection of States, not a collection of American people. Those States have differing interests and changing to elect the President by popular vote would alter that balance for the worse. But concern over an Electoral College winner losing the popular vote is valid, and my proposed amendment takes that concern into account.
+ 
+Proposed changes:
+1a. Remove the electors (people) from the equation, and have States electoral votes flow from their certifications. This eliminates the concern a "faithless elector" could change the outcome of a Presidential Election.
+1b. Going forward, if a Presidential election results in the Electoral College winner losing the popular vote, change the next election to be by popular vote. But keep the Electoral College the default option. This is a better solution than the National Popular Vote Compact.
+1c. Allow for three methods of allocating electoral votes, which States can choose (locked on January 1st of the election year). Compacts between States surrounding the choice of method would be allowed.
+1c-i. Winner-take-all, which we are very familiar with
+1c-ii. Proportional using the Jefferson/D'Hondt method (two names for same thing). This method has the advantage of not being subject to gerrymandering.
+1c-iii. By district like done in Maine and Nebraska. But switching to this is not allowed without of the consent of the States using this method, so States likely to gerrymander will not be allowed to use this method.
+1d. There are also smaller changes, like requiring the States to use their State popular vote to allocate their electoral votes, preventing Congress from rejecting certified results, setting a certification deadline, and giving the Supreme Court original jurisdiction over certification disputes.
+
+2. Supreme Court Reform
+
+I don't like either term limits or so-called "court packing". I think the main problem is the lack of predictability in Supreme Court appointments. Whenever a justice retires, in the current system they will inevitably be accused timing their retirement, regardless of whether this is true or not. We have had multiple contentious Supreme Court appointments (Clarence Thomas and Brett Kavanaugh) where it is impossible to tell from publicly easily available information whether they are evil monsters or just judges with ordinary human failings.
+
+Proposed Changes:
+1a. Only fill Supreme Court vacancies after an elected or reelected President takes office. Always have one vacancy, but if there are fewer than eight justices at the time add additional vacancy(s) to make the total size nine. Congress can no longer alter the number of members of the Supreme Court. The number of justices on the card can float, but will usually be at or above nine.
+1b. Justices must declare by July 1st before a Presidential election whether they will retire for the purpose of having their seat filled after the Presidential election. Later retirements push their replacement selection to the next Presidential election cycle to prevent the appearance of gaming the system.
+1c. The regular Supreme Court appointment and confirmation process proceeds as usual, but with a six-month deadline. If deadline elapses, a new procedure takes effect.
+1d. The new procedure is the existing Supreme Court members get to nominate existing tenured Federal judges, providing opinions explaining the wisdom of their choices. The people conduct an election using approval voting (voters can approve of any or all of the nominees). The judge(s) with the most approvals is seated once election results are certified. Reasonable campaign finance restrictions can be attached to this election.
+1e. If the People desire to switch to always using the new procedure, this can be effected by statute, but does not require Consitutional change.
