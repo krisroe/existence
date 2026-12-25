@@ -239,10 +239,18 @@ pg_free_result($result);
 
 pg_close($dbconn);
 
+//section anchors by exception list id
+$exceptionlistanchors = [
+	1 => 'exceptionlistmain',
+	2 => 'exceptionlistexceptionalindividuals',
+];
+
 $exceptionlistcounter = 0;
 foreach ($exceptionlists as $nextexceptionlist)
 {
-	echo "<h2>";
+	echo "<h2 id=\"";
+	echo $exceptionlistanchors[$nextexceptionlist->id] ?? "exceptionlist" . $nextexceptionlist->id;
+	echo "\">";
 	echo $nextexceptionlist->name;
 	echo "</h2>";
 	echo $nextexceptionlist->detail;
